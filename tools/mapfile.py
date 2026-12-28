@@ -71,12 +71,13 @@ def prism(name, outline, axis, low, high, paint, ghost=True):
     return shape(name, out, ghost)
 
 
-def sheet(name, texture, rows, scale=1):
-    """A bendy sheet that players walk through, for blended ground, wires and signs. rows are lists of points
+def sheet(name, texture, rows, scale=1, contents="nonColliding"):
+    """A bendy sheet for blended ground, wires, signs and water. rows are lists of points
     (x, y, z, how solid 0 to 255, across, down). Across and down are inches along the picture. It faces the side
-    you get by turning from the way the rows are stacked to the way each row runs, so east then north is up."""
+    you get by turning from the way the rows are stacked to the way each row runs, so east then north is up.
+    Everything passes through it, bullets too, unless contents says otherwise."""
     k = 16 / scale
-    out = f'{{\n guid "{new_id(name)}"\n mesh\n {{\n contents nonColliding;\n toolFlags;\n  {texture}\n  lightmap_gray\n  {len(rows)} {len(rows[0])} 0 8\n'
+    out = f'{{\n guid "{new_id(name)}"\n mesh\n {{\n contents {contents};\n toolFlags;\n  {texture}\n  lightmap_gray\n  {len(rows)} {len(rows[0])} 0 8\n'
     for row in rows:
         out += "  (\n"
         for x, y, z, solid, u, v in row:

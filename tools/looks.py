@@ -31,7 +31,7 @@ LINK = ("t7_metal_chainlink_worn", 32)
 GRAVEL_OVER, DIRT_OVER = "dea_gravel_over", "t7_dirt_rocky_01_blend"
 RUTS, OIL = "dea_ruts", "t7_decal_grunge_oil_stain_01"
 STREAKS = (("t7_decal_grunge_leaking_02", 32, 64), ("t7_decal_grunge_leakage_01", 64, 32), ("t7_decal_grunge_rust_01", 64, 32), ("t7_decal_grunge_leaking_01", 64, 16))
-WATER = ("t7_water_sector_opacity_40", 256)
+LAKE, POOL = "t7_water_pond", "t7_water_sector_opacity_40"  # the lake ripples and flows. Both splash when they are shot
 LETTERS, NUMBERS = "t7_decal_signage_letters_upper_stencil", "t7_decal_signage_numbers_stencil"
 
 # Our own colours of Treyarch's textures. sync.ps1 has materials() turn them into a file the Mod Tools can read
@@ -215,6 +215,10 @@ class Scene:
 
     def sheet(self, texture, rows, scale=1):
         self.world.append(M.sheet(self.name("sheet"), texture, rows, scale))
+
+    def water(self, texture, rows, scale=1):
+        """Water that bullets hit, set up the way Treyarch's maps do it. The game adds the splash and the ripples."""
+        self.world.append(M.sheet(self.name("water"), texture, rows, scale, "umbraTarget"))
 
     def prop(self, kind, x, y, z=0, turn=0, scale=1, solid=False):
         if kind in MIDDLE:
@@ -621,7 +625,9 @@ def outside(s, scene):
     for n, r in enumerate(FAR_SHORE):
         s.box((*r[:2], -16, *r[2:], 0), (GRASS, *(SOIL,) * 4, SOIL), solid=True)
     for x1, y1, x2, y2 in ((1504, -1984, 3328, 4160), (2176, -2496, 3328, -1984)):
-        s.box((x1, y1, -14, x2, y2, -12), WATER)
+        nx, ny = round((x2 - x1) / 192), round((y2 - y1) / 192)
+        s.water(LAKE, [[(x, y, -12, 255, x, -y) for y in (y1 + (y2 - y1) * k / ny for k in range(ny + 1))] for x in (x1 + (x2 - x1) * k / nx for k in range(nx + 1))], 24)
+        s.box((x1, y1, -52, x2, y2, -12.5), "clip_water", solid=True)
         s.box((x1, y1, -60, x2, y2, -52), SOIL, solid=True)
     # The bank slopes down into the water
     for (x1, y1, x2, y2) in ((1504, -1984, 1504, 256), (1568, 256, 1568, 608), (1760, 608, 1760, 1344), (1760, 1472, 1760, 1920), (1504, 1920, 1504, 4160)):
@@ -957,8 +963,12 @@ def dress_prop(s, b):
                 a += wide + 3
     elif kind == "pool":
         x, y = b.x1 + n / 2, b.y1 + w / 2
-        s.prism(on_ellipse(x, y, 31, 31, 16), "z", 0, 13, own("paint_blue"), True)
-        s.prism(on_ellipse(x, y, 28, 28, 16), "z", 13, 13.5, WATER)
+        rim, bed = on_ellipse(x, y, 31, 31, 16), on_ellipse(x, y, 28, 28, 16)
+        for k in range(16):
+            q = (k + 1) % 16
+            s.prism([rim[k], rim[q], bed[q], bed[k]], "z", 0, 13 + k % 2 * .6, own("paint_blue"), True)
+        s.prism(on_ellipse(x, y, 28, 28, 16), "z", 2, 3, own("paint_teal"), True)
+        s.water(POOL, [[(x + side * (28.5 ** 2 - (28.5 * k / 6) ** 2) ** .5, y + 28.5 * k / 6, 11, 255, 28 * side, -28 * k / 6) for k in range(-6, 7)] for side in (-1, 1)])
         s.prop("ball_rubber_gym_01_small_red", x + 9, y - 7, 18, 0, .5)
     elif kind == "grill":
         x, y = b.x1 + n / 2, b.y1 + w / 2
