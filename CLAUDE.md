@@ -17,14 +17,16 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | `docs/LORE.md` | Story, characters and signs. Check every sign, line, quest step and prop against it, and flag contradictions | When the story changes |
 | `docs/LAYOUT.md` | Top-down map, sizes, doors, spawns and routes | Text only. The map and tables come from `tools/layout.py` |
 | `tools/layout.py` | Every size and position. Run `py tools/layout.py` after a change to check the layout and redraw it | Yes |
-| `tools/scene.py`, `tools/walk.html` | The 3D version: what things look like, and the page you walk around in. `tools/layout.py` turns them into `docs/sunnyvale-3d.html` | Yes, but not the copy in `docs` |
-| `tools/greybox.py`, `tools/mapfile.py` | Turn the layout into plain blocks for Radiant, and check them. Run `py tools/greybox.py`, then `to-game` | Yes |
+| `tools/scene.py`, `tools/walk.html` | The 3D version, from the planning stage. It shows the park as of 27 December. `py tools/layout.py 3d` would rebuild `docs/sunnyvale-3d.html` | Only when asked |
+| `tools/greybox.py`, `tools/mapfile.py` | Turn the layout into the real map for Radiant, and check it. Run `py tools/greybox.py`, then `to-game` | Yes |
+| `tools/looks.py` | What everything looks like: textures, colours, roofs, fences, trees and junk. Used by `tools/greybox.py` | Yes |
 | `tools/test/` | Tests that walk every route, try to escape the map, and train zombies on every loop. Run `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1` after changing the layout or the 3D version | Yes |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |
 | `map/zm_dead_end_acres.map` | Copy of the Radiant map source | Only when asked |
-| `map/prefabs/blocks.map` | The plain blocks, made by `tools/greybox.py`. The main map places this file, so rebuilding it never touches work done in Radiant | Never by hand |
+| `map/prefabs/` | Made by `tools/greybox.py`. `blocks.map` is what you bump into, buy and get chased by, and `looks.map` is how it looks. The main map places them, so rebuilding never touches work done in Radiant | Never by hand |
+| `map/materials/` | Our own colours of Treyarch's textures, made by `tools/greybox.py` | Never by hand |
 | Mod Tools folder, `share/raw/scripts/` | Stock Treyarch scripts, for reference | Never |
 
 `sync.ps1 where` prints the game and Mod Tools folders. If a path does not match what is on disk, trust the disk and tell me.
@@ -38,7 +40,7 @@ Run as: `powershell -ExecutionPolicy Bypass -File sync.ps1 <action>`
 | `where` | Any time. Shows the folders it found and changes nothing |
 | `import` | Once, after the template is created in the launcher |
 | `from-game` | After I save in Radiant, before committing or reading the .map |
-| `to-game` | After script, zone or block changes, before I build |
+| `to-game` | After script, zone, block or look changes, before I build |
 | `map-to-game` | Only after you edited the .map and I confirm Radiant is closed |
 | `built-to-game` | After each build, if the Mod Tools have their own folder. Copies the built map to the game |
 
@@ -68,16 +70,18 @@ The .map is edited in Radiant: always run `from-game` before touching it here.
 
 | Area | Name in scripts | Role |
 |---|---|---|
-| Julian's | `start_zone` (from the template) | Start. Julian's trailer and driveway, Ricky's car, and three doors out |
+| Julian's | `start_zone` (from the template) | Start. Julian's trailer and driveway, Ricky's car, and three doors out. Pack-a-Punch inside, which needs the power |
 | Trailer Row | `row_zone` | Long lane by the lake, with loops around the trailers. J-Roc's studio is a shortcut |
 | Front Gate | `gate_zone` | Entrance, Sunnyvale sign, Dirty Burger truck to circle |
 | Bubbles' Field | `field_zone` | Biggest open space. The main spot for training zombies |
-| Supervisor's Office | `office_zone` | Power switch, inside Lahey's trailer. Lucy and Sarah's salon |
+| Supervisor's Office | `office_zone` | Lahey's trailer, with a mystery box spot. Lucy and Sarah's salon |
 | The Docks | `docks_zone` | Quiet shore path. Narrow and risky |
 | The Dump | `dump_zone` | Wide gravel yard with junk to weave around. Juggernog |
-| Lahey's Still | `still_zone` | Pack-a-Punch. Opens with the power |
+| Lahey's Still | `still_zone` | Power switch on the back of the pump house, at least three doors from the start. Second Pack-a-Punch |
+| The Campground | `camp_zone` | Clearing in the woods with a motorhome to run around. Deadshot |
 
-Every area except the Still has at least two ways out and a loop for training zombies. Keep it that way.
+Every area has at least two ways out and a loop for training zombies. Keep it that way.
+Zombies climb out of trailers you can't enter, never through the windows of ones you can.
 Everyone named on the map comes from the show. Some trailers cannot be entered, but they still get detail on the outside.
 
 ## Milestones
