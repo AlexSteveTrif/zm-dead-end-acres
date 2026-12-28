@@ -90,10 +90,6 @@ def step(yaw):
     return round(cos(radians(yaw))), round(sin(radians(yaw)))
 
 
-def indoors(x, y):
-    return any(b.kind == "open" and b.x1 <= x <= b.x2 and b.y1 <= y <= b.y2 for b in L.TRAILERS)
-
-
 class Pen:
     """A boarded-up window in a closed trailer, and the little room behind it."""
     def __init__(self, name):
@@ -149,8 +145,9 @@ def build():
     for z in L.ZONES:
         mine = left & grow(ground[z.key] | set().union(*(cells(d[4:8]) for d in L.DOORS if d.a == z.key), set()), EDGE)
         left -= mine
-        for r in rects(mine):
-            kind = K.FENCES[z.key]
+        clear = {c for r in K.SEE_THROUGH for c in cells(r)}  # where a window looks out over it
+        for r in rects(mine - clear) + rects(mine & clear):
+            kind = "chain" if cells(r) <= clear else K.FENCES[z.key]
             fences.append((kind, r))
             paint = K.FENCE_PAINT.get(kind)
             if paint:
@@ -196,20 +193,22 @@ def build():
 
     # Decks, steps and rails
     for b in L.RAISED:
-        add("deck", b[1:5], 0, b.height, K.DECK)
+        add("deck", b[1:5], 0, b.height, K.SOFT if b.kind == "ring" else K.DECK)
     for b in L.STEPS:
         for k in range(6):
             near, far = 16 * k, 16 * k + 16
             r = {"w": (b.x2 - far, b.y1, b.x2 - near, b.y2), "n": (b.x1, b.y1 + near, b.x2, b.y1 + far),
-                 "s": (b.x1, b.y2 - far, b.x2, b.y2 - near)}[b.kind]
+                 "s": (b.x1, b.y2 - far, b.x2, b.y2 - near), "e": (b.x1 + near, b.y1, b.x1 + far, b.y2)}[b.kind]
             add("step", r, 0, 8 * k + 8, K.DECK)
     for r in L.RAILS:
-        add("rail", r, L.FLOOR, L.FLOOR + 32, K.RAIL)
+        add("rail", r, L.FLOOR, L.FLOOR + 32, CLIP)
+    for r in L.ROPES:  # the looks draw the railings and the ropes
+        add("rope", r, L.FLOOR, L.FLOOR + 32, CLIP)
 
     # Cars, boats, tables and the rest. The blocks are invisible, and the looks go inside them
     for b in L.PROPS:
-        base = L.FLOOR if indoors(b.x1 + 1, b.y1 + 1) else 0
-        add("prop", b[1:5], base, L.CEILING if base else CLIP_TOP, CLIP)
+        room = any(t.kind == "open" and t.x1 <= b.x1 < t.x2 and t.y1 <= b.y1 < t.y2 for t in L.TRAILERS)
+        add("prop", b[1:5], L.FLOOR if room else 0, L.CEILING if room else CLIP_TOP, CLIP)
 
     # A door is a gate you can't miss: something to see, a clip that stops everyone, and places to press the button
     for d in L.DOORS:
@@ -258,7 +257,7 @@ def build():
 
     # Perks, power, Pack-a-Punch, the mystery box and the guns
     for i in L.ITEMS:
-        z = L.FLOOR if indoors(i.x, i.y) else 0
+        z = L.floor_at(i.x, i.y)
         if i.kind != "box":
             file, turn, up = MACHINES[i.name]
             keys = {} if i.kind == "power" else {"script_string": "zclassic_perks_start_room"}
@@ -296,7 +295,7 @@ def solids_of(entities, doors_open):
             out += [M.bounds(corners) for corners, _ in M.blocks_of(e)]
     out += [(*r[:2], 0, *r[2:], L.ROOF) for r in L.WINDOWS.values()]  # boarded up
     for i in L.ITEMS:  # Treyarch's machines bring their own invisible blocks
-        r, z = L.footprint(i), L.FLOOR if indoors(i.x, i.y) else 0
+        r, z = L.footprint(i), L.floor_at(i.x, i.y)
         if r and i.kind != "box":
             out.append((*r[:2], z, *r[2:], z + 96))
     return out
@@ -398,6 +397,10 @@ def check(text):
     walked = reach.get(True)
     if not walked:
         return problems, seen, reach
+    for b in L.RAISED:  # decks are as high as the layout says
+        middle = L.cell((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2)
+        if walked.get(middle) != {b.height}:
+            problems.append(f"{b.name} should be {b.height} high in the middle, not {sorted(walked.get(middle, []))}")
     for k in keys:
         name = k.get("model", "").split("/")[-1].removesuffix(".map")
         if name.startswith("spawnable_weapon_"):
@@ -424,7 +427,7 @@ def check(text):
         if not L.at(open_floor, i.x, i.y):
             problems.append(f"{i.name} in {i.zone} is inside a wall or off the map")
         dx, dy = step(i.yaw)
-        if not any((L.FLOOR if indoors(i.x, i.y) else 0) in walked.get(L.cell(i.x + n * dx, i.y + n * dy), set()) for n in (40, 48, 56)):
+        if not any(L.floor_at(i.x, i.y) in walked.get(L.cell(i.x + n * dx, i.y + n * dy), set()) for n in (40, 48, 56)):
             problems.append(f"There is no room to stand in front of {i.name} in {i.zone}")
     # Every window belongs to a spawn, and the other way round
     entries = [sorted(k["script_string"] for k in keys if k.get("script_string", "").startswith("entry_") and k["classname"] == c) for c in ("misc_prefab", "script_struct")]
@@ -443,7 +446,7 @@ def door_lines():
 
 # --- Setup: fit the template's own map around the blocks -----------------------------------
 
-FACING = 180  # the way players look when the game starts
+FACING = 150  # the way players look when the game starts: at the bar
 
 
 def setup(text):

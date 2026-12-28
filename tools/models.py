@@ -1,0 +1,1083 @@
+"""Our own 3D models: tired old cars, a van, a pickup, a camper, an RV, boats and mattresses.
+
+Everything here is shaped by hand from curves, and none of it is any real make or anybody else's model.
+tools/art.py turns these into files the Mod Tools can read, with paint from tools/paint.html.
+
+Sizes are inches. x runs forward, y to the left and z up, and (0, 0, 0) is on the ground in the middle.
+"""
+import random
+from collections import namedtuple
+from math import asin, atan2, ceil, cos, degrees, hypot, pi, radians, sin, sqrt
+
+GLASS, RUBBER, DARK = "dea_glass_dark", "dea_rubber", "t7_metal_bare_iron_matte"
+CHROME, STEEL, RUSTY = "t7_metal_bare_chrome_matte", "t7_metal_paint_worn_grey_dk", "t7_metal_paint_rust_brown"
+LENS, RED, AMBER = "t7_plastic_base_clean", "dea_paint_red", "dea_paint_orange"
+WHITE, WOOD, VINYL = "t7_metal_paint_worn_white", "t7_wood_planks_rustic", "dea_vinyl"
+BODY = "body"  # stands for the model's own painted picture
+
+
+# --- Shapes -------------------------------------------------------------------------------
+
+def mix(a, b, t):
+    return a + (b - a) * t
+
+
+def add(a, b, k=1.0):
+    return tuple(p + q * k for p, q in zip(a, b))
+
+
+def between(a, b, t):
+    return tuple(p + (q - p) * t for p, q in zip(a, b))
+
+
+def cross(a, b):
+    return a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]
+
+
+def dot(a, b):
+    return sum(p * q for p, q in zip(a, b))
+
+
+def unit(a):
+    n = sqrt(dot(a, a))
+    return tuple(p / n for p in a) if n > 1e-9 else (0.0, 0.0, 1.0)
+
+
+def along(points, x):
+    """The height of a line drawn through some (x, height) points, eased at each point so it has no corners."""
+    points = sorted(points)
+    if x <= points[0][0]:
+        return points[0][1]
+    for (a, p), (b, q) in zip(points, points[1:]):
+        if x <= b:
+            return mix(p, q, (x - a) / (b - a))
+    return points[-1][1]
+
+
+class Mesh:
+    """Triangles, each with a paint. Corners that meet at a shallow angle are shaded as one smooth surface."""
+    def __init__(self, picture=None):
+        self.tris, self.picture, self.group = [], picture, 0
+        self.marks = {}  # where the doors, arches and gaps are, for tools/paint.html
+
+    def tri(self, paint, a, b, c, view=None, uv=None):
+        n = cross(add(b, a, -1), add(c, a, -1))
+        if dot(n, n) > 1e-8:
+            self.tris.append((paint, self.group, (a, b, c), view, uv))
+
+    def quad(self, paint, a, b, c, d, view=None, uv=None):
+        """Corners go anticlockwise, seen from outside."""
+        self.tri(paint, a, b, c, view, uv and (uv[0], uv[1], uv[2]))
+        self.tri(paint, a, c, d, view, uv and (uv[0], uv[2], uv[3]))
+
+    def grid(self, paint, rows, core=None, view=None, inward=False):
+        """A sheet through rows of points. It faces away from core, a point or a function that gives one."""
+        for a, b in zip(rows, rows[1:]):
+            for k in range(len(a) - 1):
+                p, q, r, s = a[k], a[k + 1], b[k + 1], b[k]
+                paint_ = paint(k) if callable(paint) else paint
+                if paint_ is None:
+                    continue
+                n = add(cross(add(q, p, -1), add(r, p, -1)), cross(add(r, p, -1), add(s, p, -1)))
+                middle = tuple((p[i] + q[i] + r[i] + s[i]) / 4 for i in range(3))
+                here = core(middle) if callable(core) else core
+                turned = here is not None and (dot(n, add(middle, here, -1)) < 0) != inward
+                self.quad(paint_, *((s, r, q, p) if turned else (p, q, r, s)), view(k) if callable(view) else view)
+        self.group += 1
+
+    def box(self, paint, x0, y0, z0, x1, y1, z1, r=.6, view=None):
+        """A box with its edges taken off."""
+        lo, hi = (min(x0, x1), min(y0, y1), min(z0, z1)), (max(x0, x1), max(y0, y1), max(z0, z1))
+        r = min(r, *((hi[k] - lo[k]) * .45 for k in range(3)))
+        middle = tuple((lo[k] + hi[k]) / 2 for k in range(3))
+        corner = lambda s, axis: tuple((hi[k] if s[k] > 0 else lo[k]) - (0 if k == axis else s[k] * r) for k in range(3))
+
+        def face(points):
+            n = cross(add(points[1], points[0], -1), add(points[2], points[0], -1))
+            points = points if dot(n, add(points[0], middle, -1)) > 0 else points[::-1]
+            self.quad(paint, *points, view) if len(points) == 4 else self.tri(paint, *points, view)
+        for axis in range(3):
+            u, v = (k for k in range(3) if k != axis)
+            for side in (-1, 1):
+                ring = []
+                for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                    s = [0, 0, 0]
+                    s[axis], s[u], s[v] = side, a, b
+                    ring.append(corner(s, axis))
+                face(ring)
+            for a in (-1, 1):  # the four edges that run along this axis
+                for b in (-1, 1):
+                    ends = []
+                    for e in (-1, 1):
+                        s = [0, 0, 0]
+                        s[axis], s[u], s[v] = e, a, b
+                        ends.append((corner(s, u), corner(s, v)))
+                    face([ends[0][0], ends[1][0], ends[1][1], ends[0][1]])
+        for s in ((a, b, c) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)):
+            face([corner(s, 0), corner(s, 1), corner(s, 2)])
+        self.group += 1
+
+    def lathe(self, paint, at, profile, sides=20, axis="y", out=1, back=False):
+        """Spin a line of (how far along the axis, how far from it) points. The line starts at the outside edge and ends
+        in the middle of the side you see. A closed ring runs the same way round. back is for the side facing the other way."""
+        rows = []
+        for k in range(sides + 1):
+            t = 2 * pi * k / sides
+            rows.append([self._spun(at, axis, d * out, r, t) for d, r in profile])
+        turned = (out > 0) != back
+        turned = turned if axis != "y" else not turned
+        self.grid(paint, rows[::-1] if turned else rows)
+
+    @staticmethod
+    def _spun(at, axis, d, r, t):
+        a, b = r * cos(t), r * sin(t)
+        return {"x": (at[0] + d, at[1] + a, at[2] + b), "y": (at[0] + a, at[1] + d, at[2] + b), "z": (at[0] + a, at[1] + b, at[2] + d)}[axis]
+
+    def tube(self, paint, points, r, sides=8, cap=True):
+        """A pipe through some points. r is one thickness, or one for each point."""
+        rows, up = [], (0.0, 0.0, 1.0)
+        for k, p in enumerate(points):
+            way = unit(add(points[min(k + 1, len(points) - 1)], points[max(k - 1, 0)], -1))
+            u = unit(cross(way, up if abs(way[2]) < .9 else (1.0, 0.0, 0.0)))
+            v = cross(way, u)
+            thick = r[k] if isinstance(r, (list, tuple)) else r
+            rows.append([add(add(p, u, thick * cos(2 * pi * n / sides)), v, thick * sin(2 * pi * n / sides)) for n in range(sides + 1)])
+        middle = lambda q: min((between(a, b, max(0, min(1, dot(add(q, a, -1), add(b, a, -1)) / max(dot(add(b, a, -1), add(b, a, -1)), 1e-9)))) for a, b in zip(points, points[1:])),
+                               key=lambda c: dot(add(q, c, -1), add(q, c, -1)))
+        self.grid(paint, rows, middle)
+        if cap:
+            for ring, p, q in ((rows[0], points[0], points[1]), (rows[-1], points[-1], points[-2])):
+                self.grid(paint, [ring, [p] * len(ring)], q)
+
+    def moved(self, change, start=0):
+        """Run every corner from the start-th triangle on through change(point)."""
+        self.tris[start:] = [(p, g, tuple(change(c) for c in corners), v, uv) for p, g, corners, v, uv in self.tris[start:]]
+
+    def finish(self, crease=44):
+        """Triangles ready to save: (paint, ((point, normal, uv), ...))."""
+        faces, meet, edge = [], {}, cos(radians(crease))
+        key = lambda g, c: (g, round(c[0], 2), round(c[1], 2), round(c[2], 2))
+        for paint, g, corners, view, uv in self.tris:
+            n = cross(add(corners[1], corners[0], -1), add(corners[2], corners[0], -1))
+            faces.append((paint, g, corners, view, uv, n, unit(n)))
+            for c in corners:
+                meet.setdefault(key(g, c), []).append((n, unit(n)))
+        out = []
+        for paint, g, corners, view, uv, n, u in faces:
+            normals = []
+            for c in corners:
+                near = [m for m, w in meet[key(g, c)] if dot(w, u) > edge]
+                normals.append(unit(tuple(sum(m[k] for m in near) for k in range(3))))
+            if uv is None:
+                uv = self.picture.place(corners, u, view) if paint == BODY else tiled(corners, u)
+            out.append((paint, tuple(zip(corners, normals, uv))))
+        return out
+
+
+def tiled(corners, n, size=64.0):
+    """Lay a repeating texture on from whichever side the face looks towards."""
+    k = max(range(3), key=lambda i: abs(n[i]))
+    return [((c[1] if k == 0 else c[0]) / size, (c[1] if k == 2 else -c[2]) / size) for c in corners]
+
+
+class Picture:
+    """Where each part of a painted model is in its picture, in inches: its side on top, then from above, then its two ends."""
+    def __init__(self, long, tall=58.0, wide=80.0):
+        self.half, self.tall, self.wide = long / 2, tall, wide
+        self.size = max(long + 8, 2 * tall + wide)
+
+    def place(self, corners, n, view=None):
+        view = view or ("top" if n[2] > .72 else "front" if n[0] > .72 else "back" if n[0] < -.72 else "side")
+        if view == "side":
+            spots = [(c[0] + 4 + self.half, self.tall - c[2]) for c in corners]
+        elif view == "top":
+            spots = [(c[0] + 4 + self.half, self.tall + self.wide / 2 + c[1]) for c in corners]
+        else:
+            spots = [(self.wide * (.5 if view == "front" else 1.5) + c[1] * (1 if view == "front" else -1), 2 * self.tall + self.wide - c[2]) for c in corners]
+        return [(u / self.size, v / self.size) for u, v in spots]
+
+
+# --- Parts every vehicle shares -----------------------------------------------------------
+
+def wheel(m, x, y, z, r=13.0, wide=7.4, cap=True, flat=False, tire=True):
+    """A wheel on the left when y is above 0, and on the right when it is below."""
+    out, first = 1 if y > 0 else -1, len(m.tris)
+    w, rim = wide / 2, r * .62
+    if tire:
+        m.lathe(RUBBER, (x, y, z), [(-w * .9, rim), (-w * 1.05, r * .80), (-w * .97, r * .93), (-w * .72, r), (w * .72, r), (w * .97, r * .93), (w * 1.05, r * .80), (w * .9, rim)], 24, "y", out)
+    m.lathe(STEEL if not cap else CHROME, (x, y, z), [(w * .92, rim), (w * .72, rim * .96), (w * .50, rim * .90), (w * .42, rim * .72), (w * .60, rim * .52), (w * .66, rim * .30), (w * .66, 0)], 24, "y", out)
+    if cap:
+        m.lathe(CHROME, (x, y, z), [(w * .66, rim * .50), (w * .86, rim * .40), (w * .98, rim * .16), (w * .98, 0)], 16, "y", out)
+    else:
+        for k in range(5):
+            t = 2 * pi * k / 5
+            m.lathe(RUSTY, (x + rim * .40 * cos(t), y, z + rim * .40 * sin(t)), [(w * .55, .55), (w * .82, .55), (w * .82, 0)], 6, "y", out)
+    m.lathe(DARK, (x, y, z), [(-w * .8, rim), (-w * .3, rim * .9), (-w * .3, 0)], 16, "y", out, True)
+    if flat:
+        drop = r * .16
+
+        def squash(p):
+            low = p[2] - drop
+            if low < .3:
+                return p[0] * 1.0 + (p[0] - x) * .10, p[1] + (p[1] - y) * .28, .1
+            return p[0], p[1] + (p[1] - y) * .22 * max(0, 1 - low / 5), low
+        m.moved(squash, first)
+
+
+def pane(m, bottom, top, core, frame=RUBBER, glass=GLASS, edge=.9, out=.3, deep=.55):
+    """A window between two lines of points, with a frame round it. It faces away from core."""
+    n = len(bottom)
+    rise = [unit(add(top[k], bottom[k], -1)) for k in range(n)]
+    side = [unit(add(bottom[min(k + 1, n - 1)], bottom[max(k - 1, 0)], -1)) for k in range(n)]
+    face = []
+    for k in range(n):
+        f = unit(cross(side[k], rise[k]))
+        face.append(f if dot(f, add(bottom[k], core(bottom[k]) if callable(core) else core, -1)) > 0 else tuple(-v for v in f))
+    shift = lambda k: 1 if k == 0 else -1 if k == n - 1 else 0
+    low = [add(add(bottom[k], rise[k], edge), side[k], edge * shift(k)) for k in range(n)]
+    high = [add(add(top[k], rise[k], -edge), side[k], edge * shift(k)) for k in range(n)]
+    push = lambda row, by: [add(row[k], face[k], by) for k in range(n)]
+    for a, b in ((bottom, low), (high, top)):
+        m.grid(frame, [push(a, out), push(b, out)], core)
+    for k in (0, n - 1):
+        m.grid(frame, [[add(bottom[k], face[k], out), add(top[k], face[k], out)], [add(low[k], face[k], out), add(high[k], face[k], out)]], core)
+    loop = lambda a, b: [*a, *b[::-1], a[0]]
+    middle = tuple(sum(p[i] for p in bottom + top) / (2 * n) for i in range(3))
+    faces, inner = [face[k] for k in (*range(n), *range(n - 1, -1, -1), 0)], loop(low, high)
+    m.grid(frame, [[add(p, f, out) for p, f in zip(inner, faces)], [add(p, f, -deep) for p, f in zip(inner, faces)]], middle, inward=True)
+    m.grid(frame, [[add(p, f, out) for p, f in zip(loop(bottom, top), faces)], list(loop(bottom, top))], middle)
+    if glass:
+        m.grid(glass, [push(low, -deep), push(high, -deep)], core)
+
+
+Car = namedtuple("Car", "long wide sill line top arch wheels tire house roof stops", defaults=(None,))
+# top: (x, height) along the edge where the body side meets the bonnet, windows and boot
+# house: the glasshouse: x of the front and back at the bottom, then at the top, then half its width at the bottom and top
+# stops: the side windows, as (x of the front edge at the bottom, at the top, then the back edge at the bottom, at the top)
+
+
+def shell(m, c, bed=None, crown=1.3, end=4.0):
+    """The lower body of a car: one smooth skin with round wheel arches cut out of it."""
+    half, w = c.long / 2, c.wide / 2
+    belt = max(z for _, z in c.top)
+    r = c.arch
+
+    def side_y(z, x):
+        t = (z - c.line) / ((c.line - c.sill) if z < c.line else (belt - c.line + 1e-6))
+        y = w - (2.7 if z < c.line else 1.2) * t * t - .16 * exp(-((z - c.line) / 1.1) ** 2)
+        far = max(0.0, (abs(x) - half * .58) / (half * .42))
+        return y * (1 - .055 * far * far)
+
+    def rounded(x):
+        d = half - abs(x)
+        return end - sqrt(max(0.0, end * end - (end - d) ** 2)) if d < end else 0.0
+
+    def bottom(x):
+        for wx in c.wheels:
+            if abs(x - wx) < r:
+                return max(c.sill, c.tire + sqrt(max(0.0, r * r - (x - wx) ** 2)))
+        return c.sill + max(0.0, abs(x) - half * .8) * .10
+    stations = {-half, half}
+    for d in (.35, .9, 1.8, 3.0, end):
+        stations |= {half - d, d - half}
+    n = ceil(c.long / 11)
+    stations |= {-half + c.long * k / n for k in range(1, n)}
+    low = asin(max(-1.0, (c.sill - c.tire) / r))
+    for wx in c.wheels:
+        stations = {x for x in stations if abs(x - wx) > r + 1.2}
+        stations |= {wx + r * cos(low + (pi - 2 * low) * k / 14) for k in range(15)}
+        stations |= {wx + (r + 1.2) * s for s in (-1, 1)}
+    if bed:
+        stations = {x for x in stations if min(abs(x - bed[0]), abs(x - bed[1])) > .5} | {bed[0] - .02, bed[0] + .02, bed[1] - .02, bed[1] + .02}
+    stations |= {x for x, _ in c.top if abs(x) < half}
+    levels, turn = (0, .05, .16, .34, .52, .70, .86, 1), (30, 60, 90)
+
+    def section(x):
+        e, top = rounded(x), along(c.top, x)
+        top -= e * .55
+        low_z, bend = bottom(x), 2.4
+        out = []
+        for f in levels:
+            z = mix(low_z, top - bend, f)
+            y = side_y(z, x) - e
+            near = min((hypot(x - wx, z - c.tire) - r for wx in c.wheels), default=99)
+            y += .55 * exp(-(near / 1.6) ** 2) if near > -.5 else 0
+            out.append((x, y, z))
+        base = side_y(top - bend, x) - e
+        for a in turn:
+            out.append((x, base - bend * (1 - cos(radians(a))), top - bend + bend * sin(radians(a))))
+        inner = base - bend
+        if bed and bed[0] < x < bed[1]:
+            out += [(x, inner - 1.2, top), (x, inner - 1.2, bed[2]), (x, inner * .4, bed[2]), (x, 0, bed[2])]
+        else:
+            out += [(x, inner * t, top + crown * (1 - t * t)) for t in (.72, .45, .2, 0)]
+        return out
+    rows = [section(x) for x in sorted(stations)]
+    sides = len(levels) + 1
+    whole = [row + [(p[0], -p[1], p[2]) for p in row[-2::-1]] for row in rows]
+    n = len(whole[0]) - 1
+    view = lambda k: "side" if k < sides or k >= n - sides else "top"
+    if bed:
+        inside, out = [], []
+        for row in whole:
+            (inside if bed[0] < row[0][0] < bed[1] else out).append(row)
+        lead = [r for r in whole if r[0][0] < bed[0] + .1], [r for r in whole if r[0][0] > bed[1] - .1]
+        a = len(levels) + len(turn)
+        for part in lead:
+            m.grid(BODY, part, lambda q: (q[0], 0, (c.sill + belt) / 2 - 4), view)
+        skin = inside
+        m.grid(BODY, [r[:a + 1] for r in skin], lambda q: (q[0], 0, 20), "side")
+        m.grid(BODY, [r[-a - 1:] for r in skin], lambda q: (q[0], 0, 20), "side")
+        m.grid(BODY, [r[a:a + 2] for r in skin], lambda q: (q[0], 0, 99), "side", True) if False else None
+        for r_ in (slice(a, a + 2), slice(-a - 2, -a)):
+            m.grid(RUSTY, [r[r_] for r in skin], lambda q: (q[0], q[1] * 2, q[2]))
+        m.grid(RUSTY, [r[a + 1:-a - 1] for r in skin], lambda q: (q[0], q[1], -50))
+        for x, core in ((bed[0], -999), (bed[1], 999)):
+            top = along(c.top, x)
+            y = side_y(top - 2.4, x) - 3.6
+            m.grid(RUSTY, [[(x, -y, bed[2]), (x, y, bed[2])], [(x, -y, top), (x, y, top)]], (core, 0, 30))
+    else:
+        m.grid(BODY, whole, lambda q: (q[0], 0, (c.sill + belt) / 2 - 4), view)
+    # Close off the two ends
+    for row, view_ in ((whole[-1], "front"), (whole[0], "back")):
+        h = len(row) // 2
+        m.grid(BODY, [[between(row[k], row[-1 - k], t / 6) for t in range(7)] for k in range(h + 1)], (0, 0, 24), view_)
+    # The dark inside of the arches, and a floor so you can't see through underneath
+    for wx in c.wheels:
+        for s in (-1, 1):
+            arc = [(wx + r * cos(low + (pi - 2 * low) * k / 14), c.tire + r * sin(low + (pi - 2 * low) * k / 14)) for k in range(15)]
+            outer = [(x, s * (side_y(z, x) + .5), z) for x, z in arc]
+            deep = [(x, s * (w - 13), z) for x, z in arc]
+            m.grid(DARK, [outer, deep], (wx, s * (w - 6), c.tire), inward=True)
+            m.grid(DARK, [deep, [(wx, s * (w - 13), c.tire)] * 15], (wx, s * 90, c.tire), inward=False)
+    floor = c.sill + 1.5
+    spans = sorted(c.wheels)
+    marks = [-half + 3, *(v for wx in spans for v in (wx - r, wx + r)), half - 3]
+    for k, (a, b) in enumerate(zip(marks, marks[1:])):
+        y = w - 13 if k % 2 else w - 3
+        m.grid(DARK, [[(a, -y, floor), (a, y, floor)], [(b, -y, floor), (b, y, floor)]], (0, 0, 90))
+    return side_y, rounded
+
+
+def exp(v):
+    return 2.718281828459045 ** v
+
+
+def marks(m, c, side, top=()):
+    """Note where the painter should put gaps between panels: lines on the side, then lines seen from above."""
+    m.marks = dict(sill=c.sill, belt=max(z for _, z in c.top), arches=[*c.wheels, c.tire, c.arch], side=side, top=list(top))
+
+
+def lid(x0, x1, y):
+    """A bonnet or boot lid, seen from above."""
+    return [(x0, -y, x1, -y), (x0, y, x1, y), (x0, -y, x0, y), (x1, -y, x1, y)]
+
+
+def glasshouse(m, c, frame=RUBBER, roof_paint=BODY, glass=lambda name: GLASS, r=4.5, bow=2.4, low=.07, high=.90, back=True, vent=0):
+    """The windows and roof of a car. Returns a function that gives a point on its side."""
+    x0, x3, x1, x2, w0, w1 = c.house
+    base = lambda x: along(c.top, x) - .8
+    z1 = c.roof - 2.0
+    height = lambda x, h: mix(base(x), z1, h)
+
+    def edge(h, grow=0.0):
+        """Half the outline at height h, from the middle of the windscreen round to the middle of the back window."""
+        f, b, w = mix(x0, x1, h) + grow, mix(x3, x2, h) - grow, mix(w0, w1, h) + grow
+        pts, names = [], []
+
+        def put(x, y, name):
+            pts.append((x, y))
+            names.append(name)
+        nose = lambda y: f - bow * (y / w) ** 2
+        for t in (0, .25, .5, .75, 1):
+            put(nose(t * (w - r)), t * (w - r), "front")
+        for a in (30, 60, 90):
+            put(nose(w - r) - r * (1 - cos(radians(a))) * .9, w - r + r * sin(radians(a)), "post")
+        for n, (a0, a1, b0, b1) in enumerate(c.stops):
+            put(mix(a0, a1, h), w, "post")
+            put(mix(b0, b1, h), w, f"side{n}")
+        tail = lambda y: b + bow * .7 * (y / w) ** 2
+        for a in (90, 60, 30, 0):
+            put(tail(w - r) + r * (1 - cos(radians(a))) * .9, w - r + r * sin(radians(a)), "post")
+        for t in (.75, .5, .25, 0):
+            put(tail(t * (w - r)), t * (w - r), "back")
+        return pts, names
+    names = edge(0)[1]
+    core = lambda q: (max(min(q[0], x1 - 8), x2 + 8), 0, q[2] - 6)
+    hs = (0, low, high, 1)
+    for s in (-1, 1):
+        lines = [[(x, s * y, height(x, h)) for x, y in edge(h)[0]] for h in hs]
+        for k in range(1, len(names)):
+            name = names[k]
+            paint = roof_paint if name != "front" and lines[0][k][0] < c.stops[-1][2] + 1 else BODY
+            view = "front" if name == "front" else "back" if name == "back" else "side"
+            if name == "post" or (name == "back" and not back):
+                m.grid(paint, [[line[k - 1], line[k]] for line in lines], core, view)
+                m.group -= 1
+                continue
+            for a, b in ((0, 1), (2, 3)):
+                m.grid(paint, [[lines[a][k - 1], lines[a][k]], [lines[b][k - 1], lines[b][k]]], core, view)
+                m.group -= 1
+        m.group += 1
+        for name in dict.fromkeys(n for n in names if n.startswith("side")):
+            k = names.index(name)
+            kind = glass(name)
+            if kind == "open":
+                pane(m, lines[1][k - 1:k + 1], lines[2][k - 1:k + 1], core, frame, None)
+            elif kind:
+                pane(m, lines[1][k - 1:k + 1], lines[2][k - 1:k + 1], core, frame, kind)
+            else:
+                m.grid(BODY, [lines[1][k - 1:k + 1], lines[2][k - 1:k + 1]], core, "side")
+    for name in ("front", "back") if back else ("front",):
+        picks = [k for k in range(len(names)) if names[k] == name]
+        picks = picks if name == "front" else [picks[0] - 1, *picks]
+        ends = []
+        for h in (low, high):
+            half = [(x, y, height(x, h)) for x, y in (edge(h)[0][k] for k in picks)]
+            half = half if name == "front" else half[::-1]
+            ends.append([(x, -y, z) for x, y, z in half[:0:-1]] + half)
+        if glass(name):
+            pane(m, *ends, core, frame, glass(name))
+        else:
+            m.grid(BODY, ends, core, name)
+    # The roof: round its edge, then a gentle hump
+    rings = [(0, z1), (-.5, c.roof - .95), (-1.6, c.roof - .3), (-3.6, c.roof)]
+    for s in (-1, 1):
+        m.grid(roof_paint, [[(x, s * y, z) for x, y in edge(1, g)[0]] for g, z in rings], (mix(x1, x2, .5), 0, c.roof - 20), "top")
+        m.group -= 1
+    m.grid(roof_paint, [[(x, y * t, c.roof + 1.1 * (1 - t * t) * max(0.0, min(1.0, (x1 - 3.6 - x) / 15, (x - x2 - 3.6) / 15))) for t in (-1, -.6, -.2, .2, .6, 1)] for x, y in edge(1, -3.6)[0]], (0, 0, 0), "top")
+    return lambda x, h, s=1: (x, s * (mix(w0, w1, h)), height(x, h))
+
+
+def bumper(m, x, w, z, tall=5.0, deep=3.6, paint=CHROME, tilt=0.0, wrap=13.0, guards=True):
+    """A bumper that wraps round the corners. x is above 0 at the front. tilt drops its left end."""
+    way, first = (1 if x > 0 else -1), len(m.tris)
+    path = [(x - way * wrap, w + .8), (x - way * 4.5, w + .9), (x - way * 1.2, w - .8), (x + way * .8, w - 4.5), (x + way * 1.6, w * .5), (x + way * 1.9, 0)]
+    path += [(px, -py) for px, py in path[-2::-1]]
+    shape = [(0, -tall / 2), (deep * .7, -tall / 2), (deep, -tall * .30), (deep * .86, -tall * .06), (deep, tall * .16), (deep * .8, tall / 2), (0, tall / 2)]
+    rows = []
+    for k, (px, py) in enumerate(path):
+        a, b = path[max(0, k - 1)], path[min(len(path) - 1, k + 1)]
+        tx, ty = b[0] - a[0], b[1] - a[1]
+        n = hypot(tx, ty)
+        nx, ny = (ty / n, -tx / n)
+        if nx * way < -1e-6 or (abs(nx) < 1e-6 and ny * py < 0):
+            nx, ny = -nx, -ny
+        if k in (0, len(path) - 1):
+            nx, ny = 0, (1 if py > 0 else -1)
+        rows.append([(px + nx * (d - deep * .6), py + ny * (d - deep * .6), z + u) for d, u in shape])
+    m.grid(paint, rows, lambda q: (max(min(q[0], abs(x) - 5), 5 - abs(x)), max(-w + 6, min(w - 6, q[1])), z))
+    for row in (rows[0], rows[-1]):
+        m.grid(paint, [row, [row[0]] * len(row)], (0, row[0][1], z))
+    if guards:
+        for y in (-w * .42, w * .42):
+            m.box(RUBBER, x + way * .6, y - 1.5, z - tall * .75, x + way * 4.2, y + 1.5, z + tall * .72, .8)
+    if tilt:
+        m.moved(lambda p: (p[0], p[1], p[2] - tilt * (p[1] + w) / (2 * w)), first)
+
+
+def lamp(m, x, y, z, wide, tall, paint, ring=CHROME, deep=1.6):
+    """A square lamp on the front (x above 0) or back."""
+    way = 1 if x > 0 else -1
+    m.box(ring, x - way * 2, y - wide / 2 - .7, z - tall / 2 - .7, x + way * deep * .7, y + wide / 2 + .7, z + tall / 2 + .7, .5)
+    m.box(paint, x - way * 1, y - wide / 2, z - tall / 2, x + way * deep, y + wide / 2, z + tall / 2, .7)
+
+
+def round_lamp(m, x, y, z, r, paint=LENS, ring=CHROME):
+    m.lathe(ring, (x, y, z), [(-2, r + 1), (.7, r + 1), (1.1, r + .5), (1.0, r), (.2, r - .1)], 18, "x", 1)
+    m.lathe(paint, (x, y, z), [(.2, r), (.7, r * .72), (1.0, r * .35), (1.1, 0)], 18, "x", 1)
+
+
+def grille(m, x, w, z0, z1, bars=5, upright=False, paint=CHROME):
+    m.box(DARK, x - 3, -w, z0, x + .4, w, z1, .3)
+    for a, b in ((z0 - .9, z0 + .3), (z1 - .3, z1 + .9)):
+        m.box(paint, x - 2, -w - .9, a, x + 1.3, w + .9, b, .4)
+    for s in (-1, 1):
+        m.box(paint, x - 2, s * w - .6, z0, x + 1.3, s * w + .6, z1, .4)
+    for k in range(1, bars):
+        if upright:
+            y = -w + 2 * w * k / bars
+            m.box(paint, x, y - .22, z0, x + .9, y + .22, z1, .15)
+        else:
+            z = z0 + (z1 - z0) * k / bars
+            m.box(paint, x, -w, z - .25, x + .9, w, z + .25, .15)
+
+
+def mirror(m, at, s, paint=CHROME, big=False):
+    x, y, z = at
+    a, b, c = (4.0, 6.4, 1.6) if not big else (6.4, 9.5, 1.8)
+    m.tube(paint, [(x, y, z), (x + .6, y + s * 2.4, z + 1.6), (x + .4, y + s * 3.6, z + 2.6)], .45, 6)
+    m.box(paint, x - .9, y + s * 2.6, z + 1.6, x + c, y + s * (2.6 + b if not big else 9.4), z + 1.6 + a, .7)
+    m.box(GLASS, x - 1.05, y + s * 3.1, z + 2.1, x - .7, y + s * (2.1 + b if not big else 8.9), z + 1.1 + a, .1)
+
+
+def handle(m, skin, x, z, s, h=None):
+    y = s * (skin(z, x) + .1)
+    m.box(CHROME, x - 2.9, y - .2 * s, z - .55, x + 2.9, y + .95 * s, z + .55, .35)
+
+
+def trim(m, skin, spans, z, tall=1.1, paint=CHROME):
+    """Strips along the body sides. Old cars have usually lost a few of them."""
+    for s in (-1, 1):
+        for n, (a, b) in enumerate(spans):
+            if (n + s) % 5 == 4:
+                continue
+            steps = max(1, round((b - a) / 12))
+            row = [a + (b - a) * k / steps for k in range(steps + 1)]
+            line = lambda dz, out: [(x, s * (skin(z, x) + out), z + dz) for x in row]
+            m.grid(paint, [line(-tall / 2, .0), line(-tall * .4, .45), line(tall * .4, .45), line(tall / 2, .0)], lambda q: (q[0], 0, z))
+
+
+def wipers(m, c, base):
+    x0, _, x1, _, w0, w1 = c.house
+    for y in (-w0 * .45, w0 * .2):
+        a, b = (x0 - .2, y, base(x0) + .6), (mix(x0, x1, .34) + .6, y + 13, mix(base(x0), c.roof - 2, .34) + .6)
+        m.tube(DARK, [a, b], .28, 5)
+
+
+def plate(m, x, z, y=0.0):
+    way = 1 if x > 0 else -1
+    m.box(WHITE, x - way * .3, y - 6, z - 3, x + way * .35, y + 6, z + 3, .12)
+    m.box("dea_paint_blue", x, y - 4.4, z - 1.3, x + way * .45, y + 4.4, z + 1.1, .08)
+
+
+def pipe(m, x, y):
+    m.tube(RUSTY, [(x + 40, y, 8.0), (x + 12, y, 7.0), (x - 1.5, y + .6, 6.4)], 1.15, 8, False)
+    m.tube(RUSTY, [(x + 46, y, 8.4), (x + 28, y, 8.4)], 3.4, 10)
+
+
+# --- The cars -----------------------------------------------------------------------------
+
+def sedan(look):
+    """A long four-door from the days of cheap petrol."""
+    c = Car(206, 76, 9.0, 24.0, [(103, 32.5), (84, 34.6), (36, 37.2), (31, 38), (-58, 38.4), (-64, 37.6), (-103, 35.6)], 16.4, (64, -54), 13.0,
+            (33, -66, 9, -44, 34.6, 28.0), 54.5, [(24, 5, -10.4, -10.4), (-12.6, -12.6, -47, -36)])
+    m = Mesh(Picture(c.long))
+    skin, _ = shell(m, c)
+    marks(m, c, [(28, 11, 28, 37), (-11.5, 11, -11.5, 53), (28, 11, -36, 11), (-48, 37, -44, 28), (-44, 28, -36, 20), (-73, 27, -73, 32), (-73, 32, -67, 32), (-67, 32, -67, 27), (-67, 27, -73, 27)],
+          [*lid(37, 100, 31), *lid(-100, -66, 30)])
+    glasshouse(m, c, CHROME, VINYL if look.vinyl else BODY, look.glass)
+    half = c.long / 2
+    grille(m, half + .1, 17, 20.5, 30.5, 9, True)
+    for s in (-1, 1):
+        for n, y in enumerate((21.6, 29.4)):
+            lamp(m, half - .4 - n * .8, s * y, 26.6, 6.6, 4.6, LENS if (s, n) != look.blind else DARK)
+        lamp(m, half - .9, s * 27.5, 21.2, 12, 2.0, AMBER)
+        lamp(m, -half + .2, s * 26, 28, 13, 5.2, RED)
+        lamp(m, -half + .2, s * 16, 28, 4.6, 5.2, LENS)
+        mirror(m, (22, s * 34.6, 38.6), s)
+        for x in (-5.5, -40):
+            handle(m, skin, x, 31, s)
+    bumper(m, half + .6, 36.2, 16.4, tilt=look.droop)
+    bumper(m, -half - .6, 36.2, 17.0)
+    trim(m, skin, [(half - 14, half - 22), (46, 30), (28, -10), (-13, -36), (-72, -half + 6)] if False else [(82, 97), (28, 45), (-10, 26), (-35, -13), (-96, -73)], 24.2)
+    trim(m, skin, [(-36, 46)], 10.4, 1.8, STEEL)
+    wipers(m, c, lambda x: along(c.top, x))
+    plate(m, -half - .4, 22.4)
+    m.tube(CHROME, [(70, -33, 36), (69, -33.4, 52), (66, -33.8, 66)], .16, 5)
+    pipe(m, -half + 2, -22)
+    for wx in c.wheels:
+        for s in (-1, 1):
+            wheel(m, wx, s * 32.6, 13, cap=(wx > 0) == (s > 0) or look.caps, flat=(wx > 0, s) in look.flats)
+    if look.sign:
+        m.box(WHITE, -8, -11, 55.6, -3, 11, 63, .8)
+        m.box("dea_paint_maroon", -8.3, -9.4, 57.4, -2.7, 9.4, 61.4, .2)
+    if look.beacon:
+        m.lathe(AMBER, (-14, 0, 55.4), [(0, 4), (3.4, 3.7), (5, 2.4), (5.6, 0)], 14, "z")
+    return m
+
+
+def wagon(look):
+    """The family car, with most of a sofa's worth of room in the back and plastic wood down the sides."""
+    c = Car(208, 77, 9.0, 24.5, [(104, 32), (86, 34.4), (38, 37.4), (33, 38), (-98, 38.4), (-104, 37)], 16.4, (65, -54), 13.0,
+            (35, -101, 11, -90, 34.8, 29.4), 56.5, [(26, 7, -8.4, -8.4), (-10.6, -10.6, -43, -43), (-45.6, -45.6, -92, -86)])
+    m = Mesh(Picture(c.long))
+    skin, _ = shell(m, c)
+    marks(m, c, [(30, 11, 30, 37), (-9.5, 11, -9.5, 54), (30, 11, -36, 11), (-46, 37, -43, 28), (-43, 28, -36, 20)], lid(40, 101, 31))
+    glasshouse(m, c, CHROME, BODY, look.glass)
+    half = c.long / 2
+    grille(m, half + .1, 24, 21, 30, 6)
+    for s in (-1, 1):
+        round_lamp(m, half - .2, s * 30.4, 26, 3.6, LENS if s != look.blind[0] else DARK)
+        lamp(m, half - .6, s * 30.4, 19.6, 7, 1.7, AMBER)
+        lamp(m, -half + .1, s * 33, 29, 4.4, 10, RED)
+        mirror(m, (24, s * 34.8, 38.6), s)
+        for x in (-3.5, -36):
+            handle(m, skin, x, 33.5, s)
+        m.tube(CHROME, [(-4, s * 25.5, 57), (-6, s * 25.5, 59.4), (-80, s * 25.5, 59.4), (-82, s * 25.5, 57)], .6, 6)
+    for x in (-22, -48, -74):
+        m.tube(CHROME, [(x, -25.5, 59.4), (x, 25.5, 59.4)], .5, 6)
+    if look.load:  # things tied to the roof: planks and a rolled-up rug
+        for k in range(4):
+            m.box(WOOD, -92 + 4 * k, -18 + 7.4 * k, 60 + (k % 2) * .4, 20 + 5 * k, -11.6 + 7.4 * k, 61.7 + (k % 2) * .4, .2)
+        m.tube("t7_cloth_carpet_backing", [(-78, 16, 63.6), (-6, 14, 63.6)], 4.4, 12)
+    bumper(m, half + .6, 36.6, 16.4, tilt=look.droop)
+    bumper(m, -half - .6, 36.6, 17.0)
+    for z in (15.6, 35.4):
+        trim(m, skin, [(-34, 44), (-97, -74), (84, 98)] if z < 20 else [(-97, 98)], z, .9)
+    wipers(m, c, lambda x: along(c.top, x))
+    plate(m, -half - .4, 23)
+    pipe(m, -half + 2, 24)
+    for wx in c.wheels:
+        for s in (-1, 1):
+            wheel(m, wx, s * 33, 13, cap=look.caps, flat=(wx > 0, s) in look.flats)
+    return m
+
+
+def hatch(look):
+    """A little two-door that was cheap when it was new."""
+    c = Car(164, 66, 8.0, 22.0, [(82, 29.5), (68, 31.5), (32, 35.6), (27, 36.4), (-66, 37.4), (-82, 36)], 14.2, (52, -46), 11.4,
+            (29, -78, 8, -56, 30.4, 24.6), 52, [(21, 5, -18.4, -18.4), (-20.6, -20.6, -57, -47)])
+    m = Mesh(Picture(c.long + 24))
+    m.picture.half = c.long / 2
+    skin, _ = shell(m, c, end=3.4)
+    marks(m, c, [(25, 10, 25, 36), (-19.5, 10, -19.5, 50), (25, 10, -19.5, 10), (-66, 28, -61, 28), (-61, 28, -61, 33), (-61, 33, -66, 33), (-66, 33, -66, 28)], lid(34, 79, 26))
+    glasshouse(m, c, RUBBER, BODY, look.glass, r=3.8)
+    half = c.long / 2
+    grille(m, half + .1, 15, 21, 27.4, 6, paint=DARK)
+    for s in (-1, 1):
+        lamp(m, half - .3, s * 21.6, 24.2, 9.4, 5.6, LENS if s != look.blind[0] else DARK, DARK)
+        lamp(m, half - .9, s * 28.4, 24.2, 2.6, 5.6, AMBER, DARK)
+        lamp(m, -half + .1, s * 24.6, 28, 9, 6.4, RED, DARK)
+        mirror(m, (19, s * 30.4, 37), s, DARK)
+        handle(m, skin, -13, 29.6, s)
+    bumper(m, half + .5, 31.4, 15.4, 5.4, 3.2, RUBBER, look.droop, guards=False)
+    bumper(m, -half - .5, 31.4, 16, 5.4, 3.2, RUBBER, guards=False)
+    trim(m, skin, [(-30, 36), (-74, -62), (67, 76)], 22, 1.8, RUBBER)
+    wipers(m, c, lambda x: along(c.top, x))
+    plate(m, -half - .4, 22)
+    pipe(m, -half + 1, -18)
+    for wx in c.wheels:
+        for s in (-1, 1):
+            wheel(m, wx, s * 28.4, 11.4, 11.4, 6.2, cap=look.caps, flat=(wx > 0, s) in look.flats)
+    return m
+
+
+def pickup(look):
+    """A farm truck. The bed is open, so there is room for rubbish in it."""
+    c = Car(206, 78, 13.0, 32.0, [(103, 40), (88, 42), (46, 44.6), (41, 45), (-20, 45.4), (-22, 44), (-103, 44)], 17.6, (68, -56), 14.6,
+            (42, -18, 24, -14, 34.6, 30.4), 72, [(35, 20, -11.5, -9.5)])
+    m = Mesh(Picture(c.long, 74, 82))
+    skin, _ = shell(m, c, (-100.5, -23, 24))
+    marks(m, c, [(38, 15, 38, 44), (-11, 15, -11, 68), (38, 15, -11, 15), (-21, 14, -21, 44)], lid(48, 100, 32))
+    glasshouse(m, c, RUBBER, BODY, look.glass, r=4, bow=1.6)
+    half = c.long / 2
+    grille(m, half + .1, 24.5, 26, 37, 5)
+    for s in (-1, 1):
+        round_lamp(m, half - .2, s * 31, 33.4, 3.7, LENS if s != look.blind[0] else DARK)
+        lamp(m, half - .5, s * 31, 27.6, 6.4, 1.8, AMBER)
+        lamp(m, -half + .1, s * 34.6, 33, 4, 9, RED)
+        mirror(m, (31, s * 35, 47), s, big=True)
+        handle(m, skin, -7, 39, s)
+        m.box(DARK, 34, s * 33, 11, -14, s * 38.4, 13, .5)  # a step under the door
+    bumper(m, half + .6, 37.6, 20.6, 6.4, 3.8, tilt=look.droop)
+    bumper(m, -half - .6, 36, 19, 6, 5, STEEL, wrap=2.5, guards=False)
+    trim(m, skin, [(-40, 48), (-98, -76), (88, 98)], 32, 1.2)
+    wipers(m, c, lambda x: along(c.top, x))
+    plate(m, -half - 1.6, 19, 14)
+    pipe(m, -half + 4, -24)
+    rng = random.Random(4)
+    if look.load:
+        for x, y in ((-84, 18), (-84, -14), (-60, 20)):  # old tires, a spare wheel and scrap wood
+            m.lathe(RUBBER, (x, y, 28), [(-3.6, 8.4), (-3.9, 11), (-2.6, 13), (2.6, 13), (3.9, 11), (3.6, 8.4), (-3.6, 8.4)], 18, "z")
+        for k in range(6):
+            y = -22 + 6.2 * k
+            m.box(WOOD, -97 + rng.uniform(0, 8), y, 26 + k % 3 * 3 + 8, -28 + rng.uniform(-9, 0), y + 5.4, 27.6 + k % 3 * 3 + 8, .2)
+    for wx in c.wheels:
+        for s in (-1, 1):
+            wheel(m, wx, s * 33.4, 14.6, 14.6, 8.4, cap=look.caps, flat=(wx > 0, s) in look.flats)
+    return m
+
+
+def van(look):
+    """A panel van, the sort bands and plumbers live in."""
+    c = Car(190, 78, 12.0, 34.0, [(95, 41), (88, 43.4), (70, 47.6), (66, 48), (-92, 48.4), (-95, 47.6)], 16.4, (60, -54), 13.4,
+            (69, -93.5, 47, -89, 36.2, 32.4), 81, [(61, 44, 25, 25), (22, 22, -30, -30), (-33, -33, -86, -84)])
+    m = Mesh(Picture(c.long, 84, 82))
+    skin, _ = shell(m, c)
+    marks(m, c, [(43, 14, 43, 47), (23.6, 14, 23.6, 74), (43, 14, 23.6, 14), (22, 16, -31.5, 16), (-31.5, 16, -31.5, 76), (22, 76, -31.5, 76)], lid(72, 92, 30))
+    glasshouse(m, c, RUBBER, BODY, look.glass, r=5, bow=3)
+    half = c.long / 2
+    grille(m, half + .1, 22, 28, 37.6, 6)
+    for s in (-1, 1):
+        round_lamp(m, half - .2, s * 29.6, 33, 3.6, LENS if s != look.blind[0] else DARK)
+        lamp(m, half - .5, s * 29.6, 26.4, 6.4, 1.8, AMBER)
+        lamp(m, -half + .1, s * 34, 37, 3.8, 11, RED)
+        mirror(m, (52, s * 36.6, 50), s, big=True)
+        handle(m, skin, 30, 41, s)
+    m.box(CHROME, -half - .8, -1, 38, -half, 1, 46, .3)
+    bumper(m, half + .6, 37.6, 19, 6, 3.6, tilt=look.droop)
+    bumper(m, -half - .6, 37.6, 19, 6, 3.6)
+    for x in (-70, -20):  # a ladder on the roof rack
+        m.tube(STEEL, [(x, -30, 81), (x, -30, 86), (x, 30, 86), (x, 30, 81)], .7, 6)
+    if look.load:
+        for y in (-10, 4):
+            m.box("t7_metal_bare_iron_matte", -92, y, 86.6, 34, y + 1.4, 89.6, .3)
+        for k in range(11):
+            m.tube("t7_metal_bare_iron_matte", [(-87 + 11.6 * k, -9, 88), (-87 + 11.6 * k, 4.6, 88)], .55, 6)
+    wipers(m, c, lambda x: along(c.top, x))
+    plate(m, -half - .4, 27, -18)
+    pipe(m, -half + 2, -22)
+    for wx in c.wheels:
+        for s in (-1, 1):
+            wheel(m, wx, s * 33.4, 13.4, 13.4, 8, cap=look.caps, flat=(wx > 0, s) in look.flats)
+    return m
+
+
+def crushed(m, seed, low=.50, wheels=False):
+    """Flatten a car the way a scrapyard does."""
+    rng = random.Random(seed)
+    waves = [(rng.uniform(.03, .11), rng.uniform(-.08, .08), rng.uniform(0, 6), rng.uniform(.8, 2.2)) for _ in range(5)]
+
+    def press(p):
+        x, y, z = p
+        lump = sum(k * sin(a * x + b * y + t) for a, b, t, k in waves)
+        z = z * low if z < 26 else 26 * low + (z - 26) * (low * .42) + lump * min(1, (z - 26) / 14)
+        return x + lump * .5, y * (1 + .035 * sin(x * .06 + seed)) + lump * .4, max(0.0, z)
+    if not wheels:
+        m.tris = [t for t in m.tris if t[0] not in (RUBBER, CHROME, LENS, STEEL)]
+    m.moved(press)
+    return m
+
+
+# --- Things to live in and float in -------------------------------------------------------
+
+def slab_body(m, outline, w, r=5.0, view_paint=BODY, skip=None, steps=4):
+    """A side outline of (x, z) points pulled across to both sides, with the edges rounded off."""
+    n = len(outline)
+    middle = tuple(sum(p[k] for p in outline) / n for k in (0, 1))
+
+    def inset(by):
+        """The outline moved in by some inches."""
+        out = []
+        for k in range(n):
+            a, b, c = outline[k - 1], outline[k], outline[(k + 1) % n]
+            normals = []
+            for p, q in ((a, b), (b, c)):
+                dx, dz = q[0] - p[0], q[1] - p[1]
+                size = hypot(dx, dz)
+                nx, nz = dz / size, -dx / size
+                if nx * (p[0] - middle[0]) + nz * (p[1] - middle[1]) < 0:
+                    nx, nz = -nx, -nz
+                normals.append((nx, nz))
+            nx, nz = normals[0][0] + normals[1][0], normals[0][1] + normals[1][1]
+            k2 = 2 / max(nx * nx + nz * nz, .5)
+            out.append((b[0] - nx * by * k2 / 2 * 1.0, b[1] - nz * by * k2 / 2 * 1.0))
+        return out
+    rows = []
+    for k in range(steps + 1):
+        t = pi / 2 * k / steps
+        ring = inset(r * (1 - sin(t)))
+        rows.append(([*ring, ring[0]], w - r + r * cos(t)))
+    core = (middle[0], 0, middle[1])
+    full = [[(x, y, z) for x, z in ring] for ring, y in rows] + [[(x, -y, z) for x, z in ring] for ring, y in rows[::-1]]
+    m.grid(view_paint, full, core)
+    return [(x, z) for x, z in inset(r)], w
+
+
+def flat_side(m, ring, w, holes=(), paint=BODY):
+    """Fill the two flat sides of a slab_body. holes are (side, x0, z0, x1, z1) left open."""
+    xs, zs = [p[0] for p in ring], [p[1] for p in ring]
+    n = len(ring)
+
+    def edge(x, up):
+        hits = []
+        for k in range(n):
+            (ax, az), (bx, bz) = ring[k], ring[(k + 1) % n]
+            if min(ax, bx) - 1e-6 <= x <= max(ax, bx) + 1e-6:
+                hits += [az, bz] if abs(bx - ax) < 1e-6 else [az + (bz - az) * (x - ax) / (bx - ax)]
+        return max(hits) if up else min(hits)
+    for s in (-1, 1):
+        mine = [h[1:] for h in holes if h[0] == s]
+        cuts = sorted({round(x, 4) for x in xs} | {v for h in mine for v in (h[0], h[2])} | {min(xs) + (max(xs) - min(xs)) * k / 14 for k in range(15)})
+        for a, b in zip(cuts, cuts[1:]):
+            if b - a < .01:
+                continue
+            here = sorted((h[1], h[3]) for h in mine if h[0] <= (a + b) / 2 <= h[2])
+            lo = [(a, edge(a + 1e-4, False)), (b, edge(b - 1e-4, False))]
+            for z0, z1 in here:
+                m.grid(paint, [[(a, s * w, lo[0][1]), (b, s * w, lo[1][1])], [(a, s * w, z0), (b, s * w, z0)]], (0, 0, 50), "side")
+                m.group -= 1
+                lo = [(a, z1), (b, z1)]
+            m.grid(paint, [[(a, s * w, lo[0][1]), (b, s * w, lo[1][1])], [(a, s * w, edge(a + 1e-4, True)), (b, s * w, edge(b - 1e-4, True))]], (0, 0, 50), "side")
+            m.group -= 1
+    m.group += 1
+
+
+def flat_pane(m, s, w, x0, z0, x1, z1, frame=CHROME, glass=GLASS, edge=1.4):
+    """A square window on the side of a van or trailer."""
+    pane(m, [(x0, s * w, z0), (x1, s * w, z0)], [(x0, s * w, z1), (x1, s * w, z1)], (0, 0, (z0 + z1) / 2), frame, glass, edge, .7, -.25)
+
+
+def camper(look):
+    """A small round-ended travel trailer, up on blocks and going nowhere. The hitch is at the front."""
+    half, w = 84, 42
+    line = [(-half, 24), (-half, 62), (-half + 6, 80), (-half + 22, 92), (-half + 48, 96), (half - 46, 96), (half - 20, 91), (half - 4, 76), (half, 58), (half, 30), (half - 8, 22), (-half + 8, 22)]
+    m = Mesh(Picture(2 * half + 46, 100, 90))
+    m.picture.half = half
+    m.marks = dict(sill=20, belt=96, arches=[0, 0, -99, 1], side=[(-15, 24, -15, 87), (15, 24, 15, 87)], top=[(x, -40, x, 40) for x in (-40, 0, 40)])
+    ring, y = slab_body(m, line, w, 6)
+    flat_side(m, ring, w)
+    for s in (-1, 1):
+        if s > 0:
+            m.box(BODY, -14, w - .4, 24, 14, w + 1.0, 86, .5, "side")
+            flat_pane(m, s, w + 1.0, -8, 62, 8, 78)
+            m.box(CHROME, 9.5, w + 1, 52, 12, w + 2.4, 57, .4)
+        for x0, x1 in ((-70, -34), (26, 62)) if s > 0 else ((-68, -34), (-14, 22), (36, 64)):
+            flat_pane(m, s, w, x0, 58, x1, 78, glass=look.glass(f"side{x0}"))
+        m.box(STEEL, -20, s * (w - 9), 19, 20, s * (w + .8), 31, 2)
+        for x in (-9.5, 9.5):
+            wheel(m, x + (2 if x > 0 else -2), s * (w - 5), 12, 12, 6.4, cap=False, flat=x < 0)
+    pane(m, [(half - .1, y_, 59) for y_ in (-26, 0, 26)], [(half - 3.7, y_, 75) for y_ in (-26, 0, 26)], (0, 0, 60), CHROME, look.glass("front"), 1.4, .9, -.3)
+    m.box(WHITE, -20, -12, 95, 6, 12, 103, 2)
+    m.tube(STEEL, [(half - 12, -26, 19), (half + 34, -2, 17)], 2, 6)
+    m.tube(STEEL, [(half - 12, 26, 19), (half + 34, 2, 17)], 2, 6)
+    m.box(DARK, half + 30, -3, 15, half + 42, 3, 20, 1)
+    for y_ in (-7.4, 7.4):
+        m.lathe(WHITE, (half + 12, y_, 20), [(0, 5), (2, 6.6), (18, 6.6), (22, 4.4), (24, 2), (24, 0)], 14, "z")
+    for x, y_ in ((half - 14, 30), (half - 14, -30), (-half + 14, 30), (-half + 14, -30)):  # standing on blocks
+        for k in range(2):
+            m.box("t7_concrete_bare_weathered_01", x - 8, y_ - 4, k * 8, x + 8, y_ + 4, k * 8 + 7.7, .4)
+        m.box(WOOD, x - 9, y_ - 5, 16, x + 9, y_ + 5, 22, .3)
+    m.box(STEEL, -12, w + 1, 0, 12, w + 15, 9, 1)
+    return m
+
+
+def rv(look):
+    """A long flat-nosed motorhome. With look.hatch it has a serving window on its right and a kitchen behind it."""
+    half, w = 162, 47
+    line = [(-half, 22), (-half, 96), (-half + 3, 106), (-half + 12, 111), (half - 40, 111), (half - 22, 107), (half - 9, 92), (half - 2, 62), (half, 50), (half, 24), (half - 5, 18), (-half + 5, 18)]
+    m = Mesh(Picture(2 * half, 116, 100))
+    m.marks = dict(sill=18, belt=111, arches=[104, -78, 14, 20], side=[(-108, 24, -108, 46), (-108, 46, -92, 46), (-92, 24, -92, 46), (20, 24, 20, 44), (48, 24, 48, 44), (20, 44, 48, 44)], top=[(x, -46, x, 46) for x in (-120, -60, 0, 60)])
+    ring, _ = slab_body(m, line, w, 7)
+    hole = (-1, -72, 54, 36, 94)
+    flat_side(m, ring, w, [hole] if look.hatch else [])
+    core = lambda q: (max(min(q[0], half - 40), 40 - half), 0, 60)
+    # Two big panes of windscreen, wrapping back a little
+    slope = lambda z: half - 2 - (z - 62) * 7 / 30 + .5
+    for a, b in ((-38, -2), (2, 38)):
+        pane(m, [(slope(62), y, 62) for y in (a, (a + b) / 2, b)], [(slope(90), y, 90) for y in (a, (a + b) / 2, b)], (0, 0, 70), RUBBER, look.glass("front"), 1.3, .8, -.2)
+    for s in (-1, 1):
+        flat_pane(m, s, w, 112, 60, 142, 88, RUBBER)
+        rows = ((-146, -112), (-98, -84), (52, 92)) if look.hatch and s < 0 else ((-146, -112), (-92, -40), (-22, 14), (60, 96))
+        for x0, x1 in rows:
+            flat_pane(m, s, w, x0, 62, x1, 88, glass=look.glass(f"{s}{x0}"))
+        round_lamp(m, half + .2, s * 31, 34, 4.2, LENS if s != look.blind[0] else DARK)
+        lamp(m, half + .3, s * 31, 26.6, 7, 2, AMBER)
+        lamp(m, -half - .1, s * 37, 40, 4.4, 14, RED)
+        m.tube(STEEL, [(134, s * w, 62), (142, s * (w + 9), 64), (142, s * (w + 9), 80), (134, s * w, 82)], .8, 6)
+        m.box(DARK, 139, s * (w + 5.5), 64, 141.6, s * (w + 12.5), 80, .8)
+        for wx in (104, -78):
+            arc = [(wx + 19 * cos(pi * k / 12), 14 + 19 * sin(pi * k / 12)) for k in range(13)]
+            m.grid(DARK, [[(x, s * (w + .15), z) for x, z in arc], [(wx, s * (w + .15), 14)] * 13], (0, 0, 14))
+            m.grid(CHROME, [[(wx + r * cos(pi * k / 12), s * (w + d), 14 + r * sin(pi * k / 12)) for k in range(13)] for r, d in ((19, .1), (19.4, 1.1), (21, 1.1), (21.4, .1))], (0, 0, 14))
+            wheel(m, wx, s * (w - 3.4), 15.5, 15.5, 8.6, cap=look.caps, flat=(wx > 0, s) in look.flats)
+    if look.hatch:
+        _, x0, z0, x1, z1 = hole
+        back, y = -w + 44, -w
+        steel, tile = "t7_metal_bare_chrome_brushed", "dea_paint_cream"
+        m.grid(tile, [[(x0, back, z0 - 14), (x1, back, z0 - 14)], [(x0, back, z1), (x1, back, z1)]], (0, 99, 70))
+        for x, c in ((x0, x0 - 50), (x1, x1 + 50)):
+            m.grid(tile, [[(x, y, z0 - 14), (x, back, z0 - 14)], [(x, y, z1), (x, back, z1)]], (c, -20, 70))
+        m.grid(LENS, [[(x0, y, z1), (x0, back, z1)], [(x1, y, z1), (x1, back, z1)]], (0, -20, 200))
+        m.grid(steel, [[(x0, y, z0 - 14), (x0, back, z0 - 14)], [(x1, y, z0 - 14), (x1, back, z0 - 14)]], (0, -20, -50))
+        m.box(steel, x0 + 1, back - 20, z0 - 14, x1 - 1, back - 1, z0 - 2, 1)       # the worktop along the back
+        m.box(DARK, x0 + 8, back - 18, z0 - 2, x0 + 40, back - 3, z0 + 1, .5)       # a flat grill
+        m.box(steel, x0 + 5, back - 21, z1 - 12, x0 + 44, back - 1, z1 - 1, 2)      # and its hood
+        m.box(STEEL, x1 - 34, back - 17, z0 - 2, x1 - 16, back - 3, z0 + 8, 1)      # a deep fryer
+        for z in (z0 + 14, z0 + 25):
+            m.box(WOOD, x0 + 50, back - 9, z, x1 - 4, back, z + 1.2, .2)
+        m.box(steel, x0 - 4, y - 13, z0 - 2.4, x1 + 4, y + 6, z0 - .4, .5)          # the counter you lean on
+        for x in (x0 + 6, x1 - 6):
+            m.tube(STEEL, [(x, y - 11, z0 - 2.4), (x, y - .2, z0 - 15)], .7, 6)
+        for a, b in (((x0 - 2, z0 - .4), (x0, z1 + 2)), ((x1, z0 - .4), (x1 + 2, z1 + 2)), ((x0 - 2, z1), (x1 + 2, z1 + 2))):
+            m.box(CHROME, a[0], y - .9, a[1], b[0], y + .4, b[1], .3)
+        lean = radians(20)  # the flap that covers it at night, swung up out of the way
+        long = z1 - z0
+        up = [(y - .6, z1 + 2), (y - .6 - long * cos(lean), z1 + 2 + long * sin(lean))]
+        for dz, facing in ((0, 200), (1.4, -200)):
+            m.grid(BODY if dz else WHITE, [[(x, up[0][0], up[0][1] + dz) for x in (x0, x1)], [(x, up[1][0], up[1][1] + dz) for x in (x0, x1)]], (0, -60, facing), "side" if dz else None)
+        m.tube(STEEL, [(x0, up[1][0], up[1][1] + .7), (x1, up[1][0], up[1][1] + .7)], 1, 6)
+        for x in (x0 + 3, x1 - 3):
+            m.tube(STEEL, [(x, y - .6, z0 + 22), (x, up[1][0] + 4, up[1][1] - 1)], .6, 6)
+    door = 28 if not look.hatch else -128  # a door on the other side, with a step
+    s = 1
+    m.box(BODY, door, w - .4, 22, door + 27, w + 1.1, 96, .6, "side")
+    flat_pane(m, s, w + 1.1, door + 5, 66, door + 22, 84, RUBBER)
+    m.box(CHROME, door + 22, w + 1, 54, door + 25, w + 2.6, 60, .4)
+    m.box(STEEL, door + 2, w - 2, 9, door + 25, w + 11, 12, .5)
+    # On the roof: two cooling units, a vent and a rack, and a ladder up the back
+    for x, long in ((58, 34), (-46, 30)):
+        m.box(WHITE, x, -14, 110.4, x + long, 14, 121, 3)
+        m.box(DARK, x + long - 1, -10, 113, x + long + .4, 10, 118.6, .3)
+    m.box(WHITE, -100, 8, 110.4, -84, 24, 114.5, 1.5)
+    for y in (-34, 34):
+        m.tube(CHROME, [(-150, y, 110), (-150, y, 116), (-104, y, 116), (-104, y, 110)], .7, 6)
+    for y in (-28, -14):
+        m.tube(CHROME, [(-half - .5, y, 26), (-half - 4, y, 28), (-half - 4, y, 110), (-half + 4, y, 117), (-half + 14, y, 112)], .7, 6)
+    for k in range(7):
+        m.tube(CHROME, [(-half - 4, -28, 34 + 11 * k), (-half - 4, -14, 34 + 11 * k)], .6, 6)
+    m.lathe(RUBBER, (-half - 4, 16, 52), [(-4, 8), (-4.4, 11), (-3, 14.5), (3, 14.5), (4.4, 11), (4, 8)], 20, "x")
+    m.lathe(STEEL, (-half - 4, 16, 52), [(-3, 9), (-3.4, 5), (-3.4, 0)], 14, "x", back=True)
+    grille(m, half + .3, 22, 27, 41, 7)
+    bumper(m, half + 1.6, w - .6, 17, 8, 4.2, tilt=look.droop, wrap=16)
+    bumper(m, -half - 1.6, w - .6, 19, 7, 4, wrap=8, guards=False)
+    plate(m, -half - .5, 30, 26)
+    pipe(m, -half + 4, -26)
+    m.grid(DARK, [[(-half + 8, -w + 6, 17.6), (-half + 8, w - 6, 17.6)], [(half - 8, -w + 6, 17.6), (half - 8, w - 6, 17.6)]], (0, 0, 90))
+    return m
+
+
+def boat(look):
+    """A small runabout with the motor tipped up. look.trailer puts it on wheels."""
+    m = Mesh(Picture(188, 60, 84))
+    m.marks = dict(sill=0, belt=60, arches=[0, 0, -99, 1], side=[], top=[])
+    up = 20 if look.trailer else 3
+    half, w = 92, 37
+    n = 18
+    keel = lambda t: up + 1 + (26 * ((t - .62) / .38) ** 2.2 if t > .62 else 0)
+    beam = lambda t: w * (.90 + .10 * min(1, t * 3)) * (1 - max(0, (t - .42) / .58) ** 2.3) + .4
+    gun = lambda t: up + 29 + 7 * max(0, t - .3) ** 1.4
+    rows = []
+    for k in range(n + 1):
+        t = k / n
+        x, b, z0, z1 = -half + 2 * half * t, beam(t), keel(t), gun(t)
+        chine = min(z1 - 4, z0 + 7 + 9 * max(0, t - .5))
+        half_row = [(x, 0, z0), (x, b * .45, mix(z0, chine, .55)), (x, b * .80, chine), (x, b * .93, mix(chine, z1, .45)), (x, b, z1 - 1.5), (x, b + .6, z1), (x, b - 1.8, z1 + .8)]
+        rows.append([(p[0], -p[1], p[2]) for p in half_row[:0:-1]] + half_row)
+    m.grid(BODY, rows, lambda q: (q[0], 0, up + 24), "side")
+    row = rows[0]
+    m.grid(BODY, [[between(row[k], row[-1 - k], t / 6) for t in range(7)] for k in range(len(row) // 2 + 1)], (0, 0, up + 14), "back")
+    top = lambda t, y: gun(t) + .8 + 2.2 * max(0, 1 - (y / max(beam(t), 1)) ** 2)
+    deck = [[(-half + 2 * half * t, (beam(t) - 1.8) * s, top(t, (beam(t) - 1.8) * s)) for s in (-1, -.6, -.2, .2, .6, 1)] for t in (.60, .68, .76, .84, .92, .97, 1)]
+    m.grid(BODY, deck, (0, 0, 0), "top")
+    well = up + 11  # the open part you sit in
+    cock = [(-half + 2 * half * t, beam(t) - 2.4, gun(t) + .8) for t in (0, .1, .2, .3, .4, .5, .6)]
+    for s in (-1, 1):
+        m.grid(WHITE, [[(x, s * y, z) for x, y, z in cock], [(x, s * (y - 3), well) for x, y, _ in cock]], lambda q: (q[0], q[1] * 3, q[2]))
+    m.grid(WOOD, [[(x, -y + 3, well) for x, y, _ in cock], [(x, y - 3, well) for x, y, _ in cock]], (0, 0, -90))
+    x = cock[-1][0]
+    m.grid(WHITE, [[(x, -cock[-1][1] + 3, well), (x, cock[-1][1] - 3, well)], [(x, -cock[-1][1], cock[-1][2] + 1), (x, cock[-1][1], cock[-1][2] + 1)]], (200, 0, 40))
+    m.grid(WHITE, [[(-half + .5, -w * .8, well), (-half + .5, w * .8, well)], [(-half + .5, -w * .86, gun(0)), (-half + .5, w * .86, gun(0))]], (-300, 0, 40))
+    for a in (-62, -22):  # bench seats
+        m.box("dea_paint_red", a, -30, well + 6, a + 17, 30, well + 10.5, 1.6)
+        m.box("dea_paint_red", a - 3, -30, well + 9, a + 2, 30, well + 24, 1.6)
+        m.box(WHITE, a + 1, -28, well, a + 15, 28, well + 6, .4)
+    z = gun(.62) + 2
+    pane(m, [(14, y, z + .8 * (1 - abs(y) / 30)) for y in (-29, -12, 0, 12, 29)], [(7, y * .92, z + 13) for y in (-29, -12, 0, 12, 29)], (-60, 0, z), CHROME, "t7_glass_dirty_streaks_02", .8, .2, .1)
+    m.lathe(DARK, (3, 14, z + 1), [(-.5, 6.6), (.5, 6.6), (.5, 5.8), (-.5, 5.8), (-.5, 6.6)], 16, "x")
+    # The outboard motor, tipped up out of the water
+    first = len(m.tris)
+    m.box(WHITE, -half - 15, -6.5, up + 30, -half - 1, 6.5, up + 47, 3)
+    m.box("dea_paint_blue", -half - 15.3, -6.7, up + 34, -half - .7, 6.7, up + 37, .8)
+    m.box(STEEL, -half - 11, -3, up + 4, -half - 5, 3, up + 31, 1)
+    m.box(STEEL, -half - 17, -1, up + 1, -half - 3, 1, up + 6, .5)
+    m.tube(STEEL, [(-half - 17, 0, up + 1), (-half - 2, 0, up + 1)], 2.4, 8)
+    for k in range(3):
+        t = 2 * pi * k / 3
+        m.box(STEEL, -half - 19, 5 * cos(t) - 2, up + 1 + 5 * sin(t) - 2, -half - 18, 5 * cos(t) + 2, up + 1 + 5 * sin(t) + 2, .4)
+    lean = radians(38)
+    px, pz = -half - 1, up + 30
+    m.moved(lambda p: (px + (p[0] - px) * cos(lean) + (p[2] - pz) * sin(lean), p[1], pz - (p[0] - px) * sin(lean) + (p[2] - pz) * cos(lean)), first)
+    if look.trailer:
+        for s in (-1, 1):
+            m.tube(RUSTY, [(-half + 14, s * 20, 15), (30, s * 20, 15), (half + 6, s * 1.5, 14)], 1.8, 6)
+            wheel(m, -22, s * 35, 11, 11, 6, cap=False, flat=(True, s) in look.flats)
+            m.grid(STEEL, [[(-22 + r * cos(pi * k / 10), s * y, 11 + r * sin(pi * k / 10)) for k in range(11)] for r, y in ((13.5, 31), (13.5, 39.5), (12.6, 39.7))], (-22, s * 35, 0))
+            for x in (-60, 10):
+                m.box(WOOD, x - 14, s * 17, 17, x + 14, s * 21, up + 6, .4)
+        for x in (-half + 16, -22, 26):
+            m.tube(RUSTY, [(x, -33 if x == -22 else -20, 14), (x, 33 if x == -22 else 20, 14)], 1.6, 6)
+        m.tube(RUSTY, [(half + 6, 0, 14), (half + 30, 0, 14)], 2, 6)
+        m.tube(RUSTY, [(half + 22, 4, 0), (half + 22, 4, 26)], 1.2, 6)
+    else:
+        for x in (-50, 20):  # sitting on two logs
+            m.tube("t7_wood_worn_darker_brown", [(x, -34, 3.4), (x, 34, 3.4)], 3.4, 9)
+    return m
+
+
+def mattress(look):
+    """An old mattress that has given up in the middle."""
+    long, wide, thick, nx, ny = 75, look.wide, 8.0, 16, 10
+    m = Mesh()
+    rng = random.Random(look.seed)
+    a, b = rng.uniform(.8, 1.4), rng.uniform(0, 6)
+
+    def skin(u, v, top):
+        x, y = (u - .5) * long, (v - .5) * wide
+        edge = min(1, min(u, 1 - u) * long / 4) * min(1, min(v, 1 - v) * wide / 4)
+        sag = look.sag * sin(pi * u) * sin(pi * v) + .5 * sin(u * 9 * a + b) * edge
+        return (x, y, (thick - 2.2 * (1 - edge) ** 2 - sag) if top else 1.6 * (1 - edge) ** 2)
+    uv = lambda p: (p[0] / 96 + .5, p[1] / 96 + .5)
+    for top in (True, False):
+        for i in range(nx):
+            for j in range(ny):
+                q = [skin((i + p) / nx, (j + r) / ny, top) for p, r in ((0, 0), (1, 0), (1, 1), (0, 1))]
+                q = q if top else q[::-1]
+                m.quad(BODY, *q, uv=[uv(p) for p in q])
+    rim = [(i / nx, 0) for i in range(nx)] + [(1, j / ny) for j in range(ny)] + [(1 - i / nx, 1) for i in range(nx)] + [(0, 1 - j / ny) for j in range(ny)]
+    rim.append(rim[0])
+    far = 0
+    for (u0, v0), (u1, v1) in zip(rim, rim[1:]):
+        lo0, hi0, lo1, hi1 = skin(u0, v0, False), skin(u0, v0, True), skin(u1, v1, False), skin(u1, v1, True)
+        step = hypot(lo1[0] - lo0[0], lo1[1] - lo0[1])
+        bulge = lambda p: (p[0] * (1 + .8 / long * 2), p[1] * (1 + .8 / wide * 2), (thick) / 2)
+        m0, m1 = bulge(lo0), bulge(lo1)
+        for p, q, r, s, t0, t1 in ((lo0, lo1, m1, m0, 8, 4), (m0, m1, hi1, hi0, 4, 0)):
+            m.quad(BODY, p, q, r, s, uv=[(far / 96, t0 / 96), ((far + step) / 96, t0 / 96), ((far + step) / 96, t1 / 96), (far / 96, t1 / 96)])
+        far += step
+    return m
+
+
+# --- What each one looks like -------------------------------------------------------------
+
+class Look:
+    """The choices for one model. Anything not given is the ordinary version."""
+    def __init__(self, shape, paint=None, bad=(), **more):
+        self.shape, self.paint = shape, paint or {}
+        self.vinyl = self.caps = self.sign = self.beacon = self.load = self.hatch = self.trailer = False
+        self.blind, self.droop, self.flats, self.wide, self.sag, self.seed, self.crush = (0, 0), 0.0, (), 39, 1.6, 1, 0
+        self.bad = dict(bad)  # windows that aren't glass any more
+        for k, v in more.items():
+            assert hasattr(self, k), k
+            setattr(self, k, v)
+
+    def glass(self, name):
+        return self.bad.get(name, GLASS)
+
+
+TAPED, GONE = "dea_plastic_sheet", DARK
+LOOKS = {
+    # Lived with
+    "sedan_sage": Look(sedan, dict(paint="#8a9a78", odd="#7b4a37", oddbox=(-11.5, 9, 28, 39), age=.95, fade=.66, seed=3), {"side1": TAPED}, droop=3.4, blind=(1, 1), flats=((False, -1),)),
+    "sedan_gold": Look(sedan, dict(paint="#a98d4f", age=.72, fade=.5, seed=8), vinyl=True, caps=True),
+    "sedan_cab": Look(sedan, dict(paint="#d08a1e", second="#e4dcc4", line=22, age=.80, fade=.55, seed=12), sign=True),
+    "wagon_tan": Look(wagon, dict(paint="#b7a684", wood=1, age=.82, fade=.58, seed=21), load=True, blind=(1, 0)),
+    "hatch_red": Look(hatch, dict(paint="#8f2f26", odd="#c9c6bb", oddbox=(-19, 8, 22, 37), age=.92, fade=.72, seed=31), flats=((True, 1),), droop=2.2),
+    "hatch_blue": Look(hatch, dict(paint="#5b7f97", age=.84, fade=.6, seed=36), {"side1": TAPED}, caps=True),
+    "pickup_two": Look(pickup, dict(paint="#4f7f8c", second="#d9d2bd", line=30, age=.90, fade=.6, seed=41), load=True, caps=True),
+    "van_brown": Look(van, dict(paint="#6b4a33", second="#c98a3a", line=30, age=.84, fade=.55, seed=51), {"side1": None, "side2": None}, load=True),
+    # Dead
+    "sedan_wreck": Look(sedan, dict(paint="#7d8c94", age=1.25, fade=.8, seed=61), {"front": GONE, "side0": "open", "side1": GONE}, flats=((True, 1), (True, -1), (False, 1), (False, -1)), droop=6, blind=(-1, 0)),
+    "sedan_flat": Look(sedan, dict(paint="#5c2f2a", age=1.2, fade=.7, seed=66), {k: GONE for k in ("front", "side0", "side1", "back")}, crush=5),
+    "wagon_flat": Look(wagon, dict(paint="#47604a", age=1.2, fade=.75, seed=71), {k: GONE for k in ("front", "side0", "side1", "side2", "back")}, crush=9),
+    "hatch_flat": Look(hatch, dict(paint="#8a6f3a", age=1.3, fade=.8, seed=76), {k: GONE for k in ("front", "side0", "side1", "back")}, crush=14),
+    # Homes, a kitchen and boats
+    "camper_mint": Look(camper, dict(paint="#d9d3bf", second="#5f9c92", third="#3c4a4c", band=(22, 46, 49, 51.5), ribs=4.5, age=.62, fade=.5, seed=81), {"side36": TAPED}),
+    "rv_stripe": Look(rv, dict(paint="#d8cfb6", second="#9a5a2c", third="#c98a3a", band=(42, 50, 52, 55), ribs=6, age=.60, fade=.5, seed=91), {"-1-92": TAPED}, caps=True),
+    "rv_burger": Look(rv, dict(paint="#2f6f73", second="#d9772b", third="#e6dcc0", band=(34, 43, 45, 48), ribs=6, age=.62, fade=.5, seed=96), hatch=True, droop=3),
+    "boat_red": Look(boat, dict(paint="#ddd8ca", second="#8d2c25", line=41, age=.45, fade=.5, seed=101), trailer=True, flats=((True, 1),)),
+    "boat_green": Look(boat, dict(paint="#d5d0be", second="#2f5f4c", line=24, age=.50, fade=.6, seed=106)),
+    "mattress_stripe": Look(mattress, dict(paint="#d8cdb8", second="#6f8aa3", pattern=0, seed=2)),
+    "mattress_flower": Look(mattress, dict(paint="#d9c9b4", second="#b9707a", pattern=1, seed=5), wide=54, sag=2.2, seed=3),
+    "mattress_plain": Look(mattress, dict(paint="#cbb994", second="#cbb994", pattern=2, seed=9), sag=2.6, seed=6),
+}
+
+
+def build(name):
+    """A finished model, and what tools/paint.html needs to know to paint it."""
+    look = LOOKS[name]
+    m = look.shape(look)
+    if look.crush:
+        crushed(m, look.crush)
+    return m, look

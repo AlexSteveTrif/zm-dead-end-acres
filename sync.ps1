@@ -2,7 +2,7 @@
 #   where          show the folders it found, and change nothing
 #   import         first time only: copy the new template map into this project
 #   from-game      copy the Radiant .map file into this project (run after saving in Radiant)
-#   to-game        copy scripts, zone files, generated blocks and our own colours to the Mod Tools (run before building)
+#   to-game        copy scripts, zone files, generated blocks and our own art to the Mod Tools (run before building)
 #   map-to-game    copy the .map file to the Mod Tools (close Radiant first; keeps a .bak)
 #   build          the same as the Launcher's Build button: Compile (Full), Light (Low) and Link (close Radiant first)
 #   built-to-game  copy the built map to the game, ready to play (run after building)
@@ -50,12 +50,11 @@ if (-not $Game) { throw 'Black Ops III was not found. Install it, or put its ful
 $ToolsUser = "$Tools\usermaps\$MapName"
 $ToolsMap = "$Tools\map_source\zm\$MapName.map"
 $ToolsBlocks = "$Tools\map_source\_prefabs\zm\$MapName"
-$ToolsPaints = "$Tools\source_data\$MapName.gdt"  # our own colours, one extra file beside Treyarch's
 $GameUser = "$Game\usermaps\$MapName"
 $RepoUser = "$Repo\usermap"
 $RepoMap = "$Repo\map\$MapName.map"
 $RepoBlocks = "$Repo\map\prefabs"
-$RepoLooks = "$Repo\tools\looks.py"
+$RepoArt = "$Repo\tools\art.py"
 # Made by the build, so it never moves between the project and the Mod Tools
 $BuildOutput = '^(zone|english|sound\\zone|zone_source\\[^\\]+)\\'
 
@@ -106,10 +105,11 @@ switch ($Action) {
         Need $ToolsUser $hintNew
         Copy-Folder $RepoUser $ToolsUser $BuildOutput
         if (Test-Path -LiteralPath $RepoBlocks) { Copy-Folder $RepoBlocks $ToolsBlocks }
-        if (Test-Path -LiteralPath $RepoLooks) {
-            # Our colours are Treyarch's textures with a tint, so they are mixed here from the Mod Tools' own settings
-            & py $RepoLooks $Tools $ToolsPaints
-            if ($LASTEXITCODE) { throw 'Our colours could not be made. The message above says why.' }
+        if (Test-Path -LiteralPath $RepoArt) {
+            # Our colours, signs and 3D models are made here, from the Mod Tools' own settings. The first time takes
+            # about a minute. After that only what changed is made again. They go in folders of their own beside Treyarch's
+            & py $RepoArt $Tools
+            if ($LASTEXITCODE) { throw 'Our art could not be made. The message above says why.' }
         }
     }
     'map-to-game' {
