@@ -1,12 +1,12 @@
-# Dead End Acres (zm_dead_end_acres)
+# Sunnyvale (zm_dead_end_acres)
 
 Custom Zombies map for Call of Duty: Black Ops III, built with the official Mod Tools.
-Setting: Dead End Acres, a rundown Nova Scotia trailer park in a blizzard. A fan-made map based on Trailer Park Boys.
+Setting: Sunnyvale, the Nova Scotia trailer park from Trailer Park Boys, in a blizzard. A fan-made map.
 
 `docs/PLAN.md` is the current plan. Do its phases in order and stop for my OK after each one.
 
 This project folder is separate from the game. `sync.ps1` copies files between them.
-The folder is still called `zm-last-service`. Leave that name alone.
+The park is called Sunnyvale everywhere players can see it. These older names stay as they are: the map `zm_dead_end_acres`, the GitHub repo `zm-dead-end-acres` and this folder, `zm-last-service`.
 
 ## Where things live
 

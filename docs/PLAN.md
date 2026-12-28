@@ -1,4 +1,4 @@
-# Build plan: Dead End Acres (zm_dead_end_acres)
+# Build plan: Sunnyvale (zm_dead_end_acres)
 
 A fan-made Zombies map for Black Ops III, based on Trailer Park Boys. Do the phases in order. Stop for my OK after each one.
 Commit each specific change separately, with a clear message. At the end of every phase, show me `git status` and push all the commits to GitHub together.
@@ -35,7 +35,7 @@ Commit each specific change separately, with a clear message. At the end of ever
 
 Write `docs/LORE.md` as the source of truth. Check all signs, dialogue, quests and props against it, and flag contradictions.
 
-- Setting: Dead End Acres, a rundown trailer park in Nova Scotia, Canada, based directly on the one in Trailer Park Boys. It is the middle of a blizzard.
+- Setting: Sunnyvale, the rundown trailer park from Trailer Park Boys, in Dartmouth, Nova Scotia, Canada. It is the middle of a blizzard.
 - Outbreak: the park's propane co-op bought a cheap experimental "winter blend". It leaked into the ground on bingo night.
 - Main characters, from the show: Julian, whose trailer is the start point; Ricky, whose beat-up 1975 Chrysler New Yorker is parked in the driveway; Bubbles; and Mr. Lahey.
 - Neighbours, original to this map:
