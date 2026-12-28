@@ -1,11 +1,11 @@
-// One zombie from each spawn has to reach a player standing still in every area.
+// One zombie from each spawn has to reach a player standing still in every area, and inside every trailer.
 allOpen();
 const out = {};
-for (const [name, x, y] of [...D.jumps, ["Julian's kitchen", -330, 200], ["J-Roc's", -640, -1056], ['the salon', -500, 1080], ['the office', -500, 1560]]) {
-  put(x, y, floorUnder(x, y, 60)); measure();
+for (const [name, x, y, z] of [...D.jumps, ...D.indoors]) {
+  put(x, y, z); measure();
   const bad = []; let slow = 0, tried = 0;
   for (const s of D.spawns) {
-    if (Math.hypot(s.x - x, s.y - y) > 2400 || (!s.path && dist[cellAt(s.x, s.y)] > 2200)) continue;      // too far: the page moves these closer
+    if (Math.hypot(s.x - x, s.y - y) > 2400 || dist[cellAt(...(s.path ? s.path[2] : [s.x, s.y]))] > 2200) continue;      // too far: the page moves these closer
     tried++; zombies.length = 0; loose = true; looseFor = 60; nextSpawn = nextPath = 1e9;
     zombies.push({ x: s.x, y: s.y, z: -76, yaw: 0, path: s.path || null, age: 0, pace: 1, look: 0, swing: 0 });
     let t = 0, got = false;

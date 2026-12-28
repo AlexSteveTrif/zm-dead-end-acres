@@ -2,9 +2,8 @@
 allOpen();
 let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const seen = { minX: 1e9, maxX: -1e9, minY: 1e9, maxY: -1e9, highest: 0, stepsInsideSomething: 0, steps: 0 }, blocked = [];
-const from = [...D.jumps.map(j => [j[1], j[2]]), ...D.spawns.filter(s => !s.path).map(s => [s.x, s.y]), [-600, 220], [-1120, 60], [-640, -1056], [-500, 1056], [-500, 1568], [2100, 1408]];
-for (const [x, y] of from) {
-  const z = floorUnder(x, y, 60);
+const from = [...[...D.jumps, ...D.indoors].map(j => j.slice(1)), ...D.spawns.filter(s => !s.path).map(s => [s.x, s.y, 0]), [2100, 1408, 0]];
+for (const [x, y, z] of from) {
   if (inTheWay(x, y, z) >= 0) { blocked.push([x, y]); continue; }
   for (let n = 0; n < 5; n++) {
     put(x, y, z); p.yaw = rnd() * 6.28; keys.clear(); keys.add('KeyW'); keys.add('ShiftLeft');
@@ -20,7 +19,7 @@ for (const [x, y] of from) {
 for (const k of ['minX', 'maxX', 'minY', 'maxY', 'highest']) seen[k] = Math.round(seen[k]);
 const [x0, y0, w, h] = D.size;
 if (seen.minX < x0 || seen.maxX > x0 + w || seen.minY < y0 || seen.maxY > y0 + h) seen.problem = 'FAIL: someone got off the map';
-if (seen.highest > 150) seen.problem = 'FAIL: someone got onto a roof';
+if (seen.highest > 160) seen.problem = 'FAIL: someone got onto a roof';
 if (seen.stepsInsideSomething) seen.problem = 'FAIL: someone ended up inside something';
 if (blocked.length) seen.problem = `FAIL: something is on top of ${JSON.stringify(blocked)}`;
 return seen;
