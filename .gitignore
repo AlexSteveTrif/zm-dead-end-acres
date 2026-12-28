@@ -1,6 +1,8 @@
 game-path.txt
 usermap/zone/
 usermap/zone_source/*/
+usermap/english/
+usermap/sound/zone/
 *.ff
 *.xpak
 # Reference images stay on this PC. Only the README is tracked.

@@ -54,7 +54,7 @@ $RepoUser = "$Repo\usermap"
 $RepoMap = "$Repo\map\$MapName.map"
 $RepoBlocks = "$Repo\map\prefabs"
 # Made by the build, so it never moves between the project and the Mod Tools
-$BuildOutput = '^(zone|zone_source\\[^\\]+)\\'
+$BuildOutput = '^(zone|english|sound\\zone|zone_source\\[^\\]+)\\'
 
 function Need($path, $hint) {
     if (-not (Test-Path -LiteralPath $path)) { throw "Missing: $path. $hint" }
