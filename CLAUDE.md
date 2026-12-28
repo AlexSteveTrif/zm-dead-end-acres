@@ -1,7 +1,7 @@
 # Sunnyvale (zm_dead_end_acres)
 
 Custom Zombies map for Call of Duty: Black Ops III, built with the official Mod Tools.
-Setting: Sunnyvale, the Nova Scotia trailer park from Trailer Park Boys, in a blizzard. A fan-made map.
+Setting: Sunnyvale, the Nova Scotia trailer park from Trailer Park Boys, on a hot summer day. A fan-made map.
 
 `docs/PLAN.md` is the current plan. Do its phases in order and stop for my OK after each one.
 
@@ -16,7 +16,8 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | `docs/LORE.md` | Story, characters and signs. Check every sign, line, quest step and prop against it, and flag contradictions | When the story changes |
 | `docs/LAYOUT.md` | Top-down map, sizes, doors, spawns and routes | Text only. The map and tables come from `tools/layout.py` |
 | `tools/layout.py` | Every size and position. Run `py tools/layout.py` after a change to check the layout and redraw it | Yes |
-| `tools/walk.html` | Template for the 3D walk-through. `tools/layout.py` fills it in and saves it as `docs/start-area-3d.html` | Yes, but not the copy in `docs` |
+| `tools/scene.py`, `tools/walk.html` | The 3D version: what things look like, and the page you walk around in. `tools/layout.py` turns them into `docs/sunnyvale-3d.html` | Yes, but not the copy in `docs` |
+| `tools/test/` | Tests that walk every route, try to escape the map, and train zombies on every loop. Run `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1` after changing the layout or the 3D version | Yes |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |
@@ -62,17 +63,17 @@ The .map is edited in Radiant: always run `from-game` before touching it here.
 
 | Area | Name in scripts | Role |
 |---|---|---|
-| Front Gate | `start_zone` (from the template) | Players start at Julian's trailer, with its deck and gravel driveway. Ricky's car is parked on one side |
-| Trailer Row | `row_zone` | Tight lanes and one walk-through trailer |
-| Laundromat | `laundry_zone` | Small interior, risky to hold |
-| Central Green | `green_zone` | Open training area with a frozen playground |
-| Propane Yard | `propane_zone` | Power switch |
-| Bingo Hall | `bingo_zone` | Large late-game interior |
-| Storm Cellar | `cellar_zone` | Later: Pack-a-Punch |
+| Julian's | `start_zone` (from the template) | Start. Julian's trailer and driveway, Ricky's car, and three doors out |
+| Trailer Row | `row_zone` | Long lane by the lake, with loops around the trailers. J-Roc's studio is a shortcut |
+| Front Gate | `gate_zone` | Entrance, Sunnyvale sign, Dirty Burger truck to circle |
+| Bubbles' Field | `field_zone` | Biggest open space. The main spot for training zombies |
+| Supervisor's Office | `office_zone` | Power switch, inside Lahey's trailer. Lucy and Sarah's salon |
+| The Docks | `docks_zone` | Quiet shore path. Narrow and risky |
+| The Dump | `dump_zone` | Wide gravel yard with junk to weave around. Juggernog |
+| Lahey's Still | `still_zone` | Pack-a-Punch. Opens with the power |
 
-Main loop: Front Gate > Trailer Row > Central Green > Laundromat > Front Gate.
-Propane Yard and Bingo Hall connect to Central Green.
-Trailers are packed tightly. Some cannot be entered, but they still get detail on the outside.
+Every area except the Still has at least two ways out and a loop for training zombies. Keep it that way.
+Everyone named on the map comes from the show. Some trailers cannot be entered, but they still get detail on the outside.
 
 ## Milestones
 
@@ -81,10 +82,10 @@ These match the phases in `docs/PLAN.md`.
 - [x] 0. GitHub
 - [x] 1. Project setup
 - [x] 2. Lore
-- [ ] 3. Layout (Front Gate and Trailer Row done, other areas later)
+- [x] 3. Layout
 - [ ] 4. References
-- [ ] 5. First playable test: Front Gate, Trailer Row and one buyable door
+- [ ] 5. First playable test: Julian's, Trailer Row and Door 1
 - [ ] 6. Rest of the park, power, perks, wall buys, mystery box
-- [ ] 7. Storm Cellar, Pack-a-Punch, one simple quest
+- [ ] 7. Lahey's Still, Pack-a-Punch, one simple quest
 - [ ] 8. Detail, lighting, sound
-- [ ] 9. Co-op test with a friend
+- [ ] 9. Online co-op test with a friend
