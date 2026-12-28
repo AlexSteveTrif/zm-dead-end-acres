@@ -25,7 +25,7 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |
 | `map/zm_dead_end_acres.map` | Copy of the Radiant map source | Only when asked |
 | `map/prefabs/blocks.map` | The plain blocks, made by `tools/greybox.py`. The main map places this file, so rebuilding it never touches work done in Radiant | Never by hand |
-| Game folder, `share/raw/scripts/` | Stock Treyarch scripts, for reference | Never |
+| Mod Tools folder, `share/raw/scripts/` | Stock Treyarch scripts, for reference | Never |
 
 `sync.ps1 where` prints the game and Mod Tools folders. If a path does not match what is on disk, trust the disk and tell me.
 
@@ -50,7 +50,7 @@ The .map is edited in Radiant: always run `from-game` before touching it here.
 1. Never edit, move or delete anything in the game folder, except through `sync.ps1`.
 2. Do not commit stock game scripts, assets or compiled output.
 3. This is BO3 (T7) GSC. Do not use syntax or functions from WaW, BO1, BO2 or later games.
-4. Before calling a stock function, find it in the game's `share/raw/scripts/` and check its namespace and arguments. If you cannot find it, say so. Do not guess.
+4. Before calling a stock function, find it in the Mod Tools' `share/raw/scripts/` and check its namespace and arguments. If you cannot find it, say so. Do not guess.
 5. Before editing the .map file: run `from-game`, commit, and confirm Radiant is closed. Keep edits small.
 6. Any new script or asset also needs an entry in the zone file. Check this every time.
 
