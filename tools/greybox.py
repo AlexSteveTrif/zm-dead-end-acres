@@ -165,16 +165,21 @@ def build():
 
     # Trailers you can enter have a raised floor, walls with holes, and a roof
     for b in homes:
-        out, look = K.siding(b.name), K.INSIDE[b.name]
+        out, look, up = K.siding(b.name), K.INSIDE[b.name], L.LIFT.get(b.name, 0)
         sides = [out if o else HIDDEN for o in faces_out(b[1:5], inside)]
-        add("trailer floor", b[1:5], 0, L.FLOOR, (look.floor, *sides, HIDDEN))
-        add("trailer roof", b[1:5], L.CEILING, L.ROOF, (K.ROOFING, *sides, look.ceiling))
+        if up:  # what holds it up is drawn by the looks, inside this invisible block
+            add("under a raised trailer", b[1:5], 0, up, CLIP)
+        add("trailer floor", b[1:5], up, up + L.FLOOR, (look.floor, *sides, HIDDEN))
+        add("trailer roof", b[1:5], up + L.CEILING, up + L.ROOF, (K.ROOFING, *sides, look.ceiling))
+
+    def home(r):
+        return next(b for b in homes if cells(r) & cells(b[1:5]))
 
     def wall(name, r, low, high):
-        b = next(b for b in homes if cells(r) & cells(b[1:5]))
-        out, look = K.siding(b.name), K.INSIDE[b.name]
+        b = home(r)
+        out, look, up = K.siding(b.name), K.INSIDE[b.name], L.LIFT.get(b.name, 0)
         sides = [out if o else look.wall for o in faces_out(r, inside)]
-        add(name, r, low, high, (look.wall, *sides, look.wall))
+        add(name, r, up + low, up + high, (look.wall, *sides, look.wall))
 
     holes = [(r[1:5], L.FLOOR, DOOR_TOP) for r in L.DOORWAYS] + [(r, SILL, DOOR_TOP) for r in L.GLASS]
     walls = inside - set().union(*(cells(r) for r in L.ROOMS), *(cells(h[0]) for h in holes))
@@ -189,29 +194,32 @@ def build():
             wall("under a window", r, L.FLOOR, bottom)
         wall("over a hole", r, top, L.CEILING)
         if bottom == SILL:
-            add("glass", r, bottom, top, CLIP)
+            up = L.LIFT.get(home(r).name, 0)
+            add("glass", r, up + bottom, up + top, CLIP)
 
     # Decks, steps and rails
     for b in L.RAISED:
         add("deck", b[1:5], 0, b.height, K.SOFT if b.kind == "ring" else K.DECK)
     for b in L.STEPS:
-        for k in range(6):
-            near, far = 16 * k, 16 * k + 16 if k < 5 else max(b.x2 - b.x1 if b.kind in "ew" else b.y2 - b.y1, 96)
+        rises, long = b.height // 8, b.x2 - b.x1 if b.kind in "ew" else b.y2 - b.y1
+        for k in range(rises):
+            near, far = 16 * k, 16 * k + 16 if k < rises - 1 else long
             r = {"w": (b.x2 - far, b.y1, b.x2 - near, b.y2), "n": (b.x1, b.y1 + near, b.x2, b.y1 + far),
                  "s": (b.x1, b.y2 - far, b.x2, b.y2 - near), "e": (b.x1 + near, b.y1, b.x1 + far, b.y2)}[b.kind]
             add("step", r, 0, 8 * k + 8, K.DECK)
     for r in L.RAILS:
-        add("rail", r, L.FLOOR, L.FLOOR + 32, CLIP)
+        low = r[4] if len(r) > 4 else L.FLOOR
+        add("rail", r[:4], 0 if low > TALL else low, low + 32, CLIP)  # nobody should fit underneath a high one
     for r in L.ROPES:  # the looks draw the railings and the ropes
         add("rope", r, L.FLOOR, L.FLOOR + 32, CLIP)
 
     # Cars, boats, tables and the rest. The blocks are invisible, and the looks go inside them
     for b in L.PROPS:
-        room = any(t.kind == "open" and t.x1 <= b.x1 < t.x2 and t.y1 <= b.y1 < t.y2 for t in L.TRAILERS)
+        room = L.floor_at(b.x1 + 4, b.y1 + 4) if any(t.kind == "open" and t.x1 <= b.x1 < t.x2 and t.y1 <= b.y1 < t.y2 for t in L.TRAILERS) else 0
         if b.turn and b.kind != "net":
             world.append(M.prism(f"prop {b.name}", L.outline(b), "z", 0, CLIP_TOP, CLIP, ghost=False))
         else:
-            add("prop", b[1:5], L.FLOOR if room else 0, L.CEILING if room else CLIP_TOP, CLIP)
+            add("prop", b[1:5], room, room + L.CEILING - L.FLOOR if room else CLIP_TOP, CLIP)
     for y in L.YARDS:
         add("yard", y[:4], 0, CLIP_TOP, CLIP)
 
@@ -284,6 +292,37 @@ def build():
         thing("script_struct", g.name, target=f"gun_{g.piece}", targetname="weapon_upgrade", zombie_weapon_upgrade=g.piece, origin=f"{x:g} {y:g} 56", **turn)
         world.extend(K.name_on_wall(g))
 
+    # Traps, set up the way The Giant's are: a trigger where zombies walk, a switch at each end, and points for the effects
+    for t in L.TRAPS:
+        z = L.floor_at((t.x1 + t.x2) / 2, (t.y1 + t.y2) / 2)
+        thing("trigger_multiple", t.key, [M.block(f"{t.key} zone", (t.x1, t.y1, z, t.x2, t.y2, z + EDGE_TOP), "trigger")], AI_AXIS=1, spawnflags=1, script_noteworthy=t.kind, script_flag_wait=t.flag, target=t.key, targetname="zombie_trap")
+        middle = {"origin": f"{(t.x1 + t.x2) // 2} {(t.y1 + t.y2) // 2} {z + 32}"}
+        thing("script_struct", f"{t.key} name", script_noteworthy=t.key, targetname=f"trap_{t.kind}", **middle)
+        for n, (x, y, yaw) in enumerate(t.switches):
+            dx, dy = step(yaw)
+            up = L.floor_at(x + 28 * dx, y + 28 * dy)
+            box = (*sorted((x - 24 * abs(dy), x + 24 * abs(dy) + 40 * dx)), *sorted((y - 24 * abs(dx), y + 24 * abs(dx) + 40 * dy)))
+            thing("trigger_use", f"{t.key} switch {n}", [M.block(f"{t.key} switch {n}", (box[0], box[2], up, box[1], box[3], up + 80), "trigger")], targetname=t.key, cursorhint="HINT_ACTIVATE")
+            thing("script_model", f"{t.key} handle {n}", angles=f"0 {yaw} 180", model="p7_zm_der_trap_control_handle", origin=f"{x + 11 * dx:g} {y + 11 * dy:g} {up + 46}", script_noteworthy="switch", targetname=t.key, modelscale=1)
+        for n, (x, y) in enumerate(K.trap_points(t)):
+            thing("script_struct", f"{t.key} effect {n}", angles="-90 0 0", origin=f"{x:g} {y:g} {z + 1}", script_sound="fire_med", targetname=t.key)
+
+    # The burger quest, the ring, the lander and the snack machines. Their scripts find these by name
+    for n, b in enumerate(L.BURGERS):
+        thing("script_struct", f"burger {n}", targetname="burger_spot", script_noteworthy=b.zone, origin=f"{b.x} {b.y} {b.z}", angles=f"0 {n * 37 % 360} 0")
+    thing("script_struct", "burger door", targetname="burger_door", origin="{} {} 0".format(*L.WATTIE), angles="0 270 0")
+    for n, (x, y) in enumerate(L.SNACKS):
+        thing("script_struct", f"snack machine {n}", targetname="snack_machine", origin=f"{x} {y} {L.floor_at(x, y)}", angles="0 0 0")
+    for n, (zone, x1, y1, x2, y2) in enumerate(L.PADS):
+        thing("script_struct", f"lander pad {n}", targetname="lander_pad", script_noteworthy=zone, origin=f"{(x1 + x2) // 2} {(y1 + y2) // 2} 1", angles=f"0 {(0, 45)[n]} 0")
+    ring = next(b for b in L.RAISED if b.kind == "ring")
+    thing("script_struct", "ring center", targetname="ring_center", origin=f"{(ring.x1 + ring.x2) // 2} {(ring.y1 + ring.y2) // 2} {ring.height}", angles="0 0 0")
+    for n, b in enumerate(b for b in L.STEPS if b.name.startswith("Ring")):  # a rope across the top of each set of steps, only there during a time-out
+        x1, x2 = (ring.x2 - 8, ring.x2) if b.x1 >= ring.x2 else (ring.x1, ring.x1 + 8)
+        thing("script_brushmodel", f"ring rope {n}", [M.block(f"ring rope {n}", (x1, b.y1, ring.height, x2, b.y2, CLIP_TOP), CLIP)], DYNAMICPATH=1, spawnflags=1, targetname="ring_rope")
+        away = 80 if b.x1 >= ring.x2 else -80
+        thing("script_struct", f"ring crowd {n}", targetname="ring_crowd", origin=f"{(b.x2 if away > 0 else b.x1) + away // 2} {(b.y1 + b.y2) // 2} 0", angles="0 0 0")
+
     things.append(M.entity("looks", {"classname": "misc_prefab", "angles": "0 0 0", "model": f"_prefabs/zm/{NAME}/looks.map", "origin": "0 0 0"}))
     first = M.entity("world", {"classname": "worldspawn", "fsi": "default", "gravity": 800, "lutmaterial": "luts_t7_default"}, world)
     return M.document([first, *things]), dict(fences=fences, pens=pens, ground=ground, open_ground=open_ground)
@@ -296,7 +335,7 @@ def solids_of(entities, doors_open):
     out = []
     for e in entities:
         kind = M.keys_of(e)["classname"]
-        if kind == "worldspawn" or (kind == "script_brushmodel" and not doors_open):
+        if kind == "worldspawn" or (kind == "script_brushmodel" and not doors_open and M.keys_of(e)["targetname"] != "ring_rope"):
             for corners, _ in M.blocks_of(e):
                 flat, box = {c[:2] for c in corners}, M.bounds(corners)
                 square = flat == {(x, y) for x in (box[0], box[3]) for y in (box[1], box[4])}

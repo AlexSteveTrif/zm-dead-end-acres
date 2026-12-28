@@ -32,30 +32,39 @@ A test bot ran every loop for 90 seconds with 24 zombies after it, the most the 
 <!-- loops:start -->
 | Loop | Where | Length | Narrowest spot |
 |---|---|---|---|
-| 1 | Around Ricky's car. Julian's | 1140 units, about 29 m | 96 |
-| 2 | Over the bar deck and round the lot. Julian's | 2180 units, about 55 m | 96 |
-| 3 | Around Phil Collins'. Trailer Row | 2960 units, about 75 m | 208 |
-| 4 | The long lake loop. Trailer Row | 3820 units, about 97 m | 160 |
-| 5 | Around J-Roc's. Trailer Row | 3060 units, about 78 m | 120 |
-| 6 | Open circle in Bubbles' Field. Bubbles' Field | 2430 units, about 62 m | 896 |
-| 7 | Around the guest shed. Bubbles' Field | 2000 units, about 51 m | 128 |
-| 8 | Around the burger RV. Front Gate | 2350 units, about 60 m | 216 |
-| 9 | Around Barb's flower bed. Supervisor's Office | 2180 units, about 55 m | 224 |
-| 16 | Around the mattress ring. Supervisor's Office | 2050 units, about 52 m | 152 |
-| 10 | Around the boats. The Docks | 1980 units, about 50 m | 232 |
-| 11 | Around the junk pile. The Dump | 2380 units, about 61 m | 336 |
-| 12 | Open circle at the Dump. The Dump | 2430 units, about 62 m | 856 |
-| 14 | Around the pump house. Lahey's Still | 1790 units, about 46 m | 288 |
-| 15 | Around the motorhome. The Campground | 1660 units, about 42 m | 360 |
+| 1 | Around the parked cars. Julian's | 1150 units, about 29 m | 96 |
+| 19 | Around the pile-up. Julian's | 1280 units, about 33 m | 128 |
+| 2 | Over the bar deck and round the lot. Julian's | 1280 units, about 33 m | 96 |
+| 3 | Around Phil's, and through it. Trailer Row | 1930 units, about 49 m | 96 |
+| 20 | Around Tyrone's, and through it. Trailer Row | 1940 units, about 49 m | 96 |
+| 4 | Around Mrs. Peterson's. Trailer Row | 2450 units, about 62 m | 136 |
+| 5 | Around J-Roc's, and through it. Trailer Row | 2010 units, about 51 m | 96 |
+| 6 | Around the giant bean can. Bubbles' Field | 1200 units, about 30 m | 112 |
+| 21 | Around the Honeymoon shed. Bubbles' Field | 1010 units, about 26 m | 120 |
+| 7 | Around the guest shed. Bubbles' Field | 1370 units, about 35 m | 112 |
+| 8 | Around the burger RV. Front Gate | 1840 units, about 47 m | 128 |
+| 9 | Around Barb's flower bed. Supervisor's Office | 1800 units, about 46 m | 96 |
+| 16 | Around the mattress ring. Supervisor's Office | 1730 units, about 44 m | 128 |
+| 10 | Around the boats. The Docks | 1300 units, about 33 m | 192 |
+| 11 | Around the garbage mountain. The Dump | 2350 units, about 60 m | 144 |
+| 12 | Around the sleeper. The Dump | 1420 units, about 36 m | 128 |
+| 22 | Up through High Rent. The Dump | 2070 units, about 53 m | 96 |
+| 23 | Around the Ice Box, and through it. Low Rent Lane | 2230 units, about 57 m | 96 |
+| 24 | Around Suds and Snacks, and through it. Low Rent Lane | 2140 units, about 54 m | 96 |
+| 14 | Around the pump house. Lahey's Still | 1390 units, about 35 m | 112 |
+| 15 | Around the motorhome. The Campground | 1270 units, about 32 m | 144 |
+| N | North lap. Julian's, Front Gate, Supervisor's Office | 4000 units, about 102 m | 128 |
+| W | West lap. Julian's, Trailer Row, Bubbles' Field, Front Gate | 5270 units, about 134 m | 144 |
+| E | Lake lap. Julian's, Supervisor's Office, The Docks, Trailer Row | 6150 units, about 156 m | 96 |
+| S | South lap. Trailer Row, The Dump, Low Rent Lane, Bubbles' Field | 7400 units, about 188 m | 96 |
+| C | Campground lap. Julian's, Supervisor's Office, The Campground, Front Gate | 6030 units, about 153 m | 96 |
+| P | Power lap. Trailer Row, The Dump, Lahey's Still | 3980 units, about 101 m | 112 |
 | 13 | Through J-Roc's studio (a shortcut, not a loop). Trailer Row | 1030 units, about 26 m | 96 |
-| 17 | Through the guest shed (a shortcut, not a loop). Bubbles' Field | 460 units, about 12 m | 64 |
-| 18 | Over the mattress ring (a shortcut, not a loop). Supervisor's Office | 610 units, about 15 m | 96 |
-| N | North lap. Julian's, Front Gate, Supervisor's Office | 3890 units, about 99 m | 112 |
-| W | West lap. Julian's, Trailer Row, Bubbles' Field, Front Gate | 5950 units, about 151 m | 112 |
-| E | Lake lap. Julian's, Trailer Row, The Docks, Supervisor's Office | 6470 units, about 164 m | 208 |
-| S | South lap. Trailer Row, The Dump, Bubbles' Field | 5880 units, about 149 m | 200 |
-| C | Campground lap. Julian's, Front Gate, The Campground, Supervisor's Office | 6780 units, about 172 m | 112 |
-| P | Power lap. Trailer Row, The Dump, Lahey's Still | 6270 units, about 159 m | 192 |
+| 17 | Through the guest shed (a shortcut, not a loop). Bubbles' Field | 600 units, about 15 m | 136 |
+| 18 | Over the mattress ring (a shortcut, not a loop). Supervisor's Office | 580 units, about 15 m | 96 |
+| 25 | Through the office (a shortcut, not a loop). Supervisor's Office | 700 units, about 18 m | 96 |
+| 26 | Through Marguerite's (a shortcut, not a loop). The Docks | 800 units, about 20 m | 96 |
+| 27 | Through the Back Forty (a shortcut, not a loop). The Dump | 400 units, about 10 m | 128 |
 <!-- loops:end -->
 
 The game's own guideline is at least 160 wide for a lane you fight in, with short pinch points down to 96.
@@ -91,7 +100,7 @@ The game's own guideline is at least 160 wide for a lane you fight in, with shor
 | 4 | Front Gate and Bubbles' Field | 1000 points |
 | 5 | Trailer Row and Bubbles' Field | 1000 points |
 | 6 | Trailer Row and The Dump | 1000 points |
-| 7 | Bubbles' Field and The Dump | 1000 points |
+| 7 | Bubbles' Field and Low Rent Lane | 1000 points |
 | 8 | Supervisor's Office and The Docks | 1000 points |
 | 9 | The Docks and Trailer Row | 1000 points |
 | 10 | Front Gate and Supervisor's Office | 1000 points |
@@ -99,6 +108,7 @@ The game's own guideline is at least 160 wide for a lane you fight in, with shor
 | 12 | Front Gate and The Campground | 1000 points |
 | 13 | The Campground and Supervisor's Office | 1000 points |
 | 14 | Trailer Row and Lahey's Still | 750 points, only from Lahey's Still |
+| 15 | Low Rent Lane and The Dump | 1000 points |
 <!-- doors:end -->
 
 The prices are a starting point. Players should start with 500 points, so a 750 door takes a few kills. We'll adjust them after you've played it.
@@ -111,48 +121,48 @@ Each square is 128 x 128 units. The numbers are the south edge (Y) and west edge
 ```text
   2560 |                                                                ~~~~~~~~~~~~
   2432 |  ..................................................            ~~~~~~~~~~~~
-  2304 |  ..................13..............................            ~~~~~~~~~~~~
+  2304 |  ..................................................            ~~~~~~~~~~~~
   2176 |  ..................13..............oooooooo........            ~~~~~~~~~~~~
-  2048 |  ..................13..............oooooooo........            ~~~~~~~~~~~~
+  2048 |  ..................................oooooooo........            ~~~~~~~~~~~~
   1920 |  ..................................................            ~~~~~~~~~~~~
   1792 |  ..................................................    ............~~~~~~~~
-  1664 |  ..........................................############............~~~~~~~~
-  1536 |  ..................    LLLLLLLLLLLL........D8##########............~~~~~~~~
-  1408 |  ......1212........10..LLLLLLLLLLLL........D8..............................
+  1664 |  ..................................XXXXXXXX############............~~~~~~~~
+  1536 |  ..................    LLLLLLLLLLLLXXXXXXXX############............~~~~~~~~
+  1408 |  ......1212............LLLLLLLLLLLL........D8..............................
   1280 |  ..................10......................D8..............................
-  1152 |  ....BBBBBBBB......10......................############............~~~~~~~~
-  1024 |  ....BBBBBBBB......    SSSSSSSSSSSS........############....oo......~~~~~~~~
-   896 |  ..................    SSSSSSSSSSSS........      ..........oo......~~~~~~~~
-   768 |  ..................D3..............D2D2D2D2      ..................~~~~~~~~
+  1152 |  ....BBBBBBBB..............................############............~~~~~~~~
+  1024 |  ....BBBBBBBB......    SSSSSSSSSSSS........############............~~~~~~~~
+   896 |  ..................    SSSSSSSSSSSS........      ..................~~~~~~~~
+   768 |  ......................................D2D2      ..................~~~~~~~~
    640 |  ..................D3......................############............~~~~~~~~
-   512 |  ..................D3......................############........~~~~~~~~~~~~
-   384 |####..####..####D4D4D3............................      ........~~~~~~~~~~~~
-   256 |####  ####  ####....JJJJJJJJJJJJJJJJ..............      D9D9D9D9~~~~~~~~~~~~
+   512 |  ..................D3................CCCC..############........~~~~~~~~~~~~
+   384 |####..####..####D4D4..............................      ........~~~~~~~~~~~~
+   256 |####  ####  ####....JJJJJJJJJJJJJJJJ..............      ..D9....~~~~~~~~~~~~
    128 |####  ####  ####....JJJJJJJJJJJJJJJJ........############........~~~~~~~~~~~~
      0 |####  ####  ####....JJJJ....................############........~~~~~~~~~~~~
-  -128 |####  ####  ####....JJJJ..........P*........      ..............~~~~~~~~~~~~
-  -256 |####  ####  ####............................      ..............~~~~~~~~~~~~
-  -384 |####..####..####............................############........~~~~~~~~~~~~
-  -512 |  ..................    ############D1D1D1D1############........~~~~~~~~~~~~
+  -128 |####  ####  ####....JJJJ..........P*......CC      ..............~~~~~~~~~~~~
+  -256 |####  ####  ####............CCCC..........CC      ..............~~~~~~~~~~~~
+  -384 |####..####..####............CCCC............############........~~~~~~~~~~~~
+  -512 |  ..................    ############D1D1....############........~~~~~~~~~~~~
   -640 |  ..................    ############............................~~~~~~~~~~~~
-  -768 |  ........BB......D5............................................~~~~~~~~~~~~
-  -896 |  ........BB......D5........................############........~~~~~~~~~~~~
- -1024 |  ................D5....RRRRRRRRRRRR........############........~~~~~~~~~~~~
+  -768 |  ..............................................................~~~~~~~~~~~~
+  -896 |  ................D5........................############........~~~~~~~~~~~~
+ -1024 |  ......................RRRRRRRRRRRRXXXXXXXX############........~~~~~~~~~~~~
  -1152 |  ......................RRRRRRRRRRRR............................~~~~~~~~~~~~
- -1280 |  ..............................................................~~~~~~~~~~~~
+ -1280 |  ......BBBB....................................................~~~~~~~~~~~~
  -1408 |  ..........................................############........~~~~~~~~~~~~
  -1536 |  ......................############........############........~~~~~~~~~~~~
  -1664 |  ..................    ############............................~~~~~~~~~~~~
  -1792 |  ..................                ............................~~~~~~~~~~~~
- -1920 |        ..D7D7D7....................D6D6D6D6............  1414
+ -1920 |        ....D7..................oooo....D6D6............  1414
  -2048 |        ................................................  ....
- -2176 |        ..................................................................
- -2304 |        oooooo..............oooooooooo....................................
- -2432 |        oooooo..............oooooooooo......oooooo......11................
- -2560 |        oooooo..............oooooooooo..................11................
- -2688 |        ..................................................................
- -2816 |        ..................................................................
- -2944 |        ..................................................................
+ -2176 |        ..############..######oo..........................................
+ -2304 |        ..############..######oo....oooooooooo....CC......................
+ -2432 |        ....................15......oooooooooo....oo....11................
+ -2560 |        ####################........oooooooooo..........11................
+ -2688 |        ####################..............................................
+ -2816 |        ......................oo......######..............................
+ -2944 |        ......................oo......      ..............................
      Y +|-------|-------|-------|-------|-------|-------|-------|-------|-------|
      X  -2560   -2048   -1536   -1024   -512    0       512     1024    1536    2048
 ```
@@ -179,65 +189,77 @@ Blank squares are off the map: trees, fences and back yards.
 | W3 | Julian's | Window | Out of Cory and Trevor's, into the yard across the lane | 352, 656 |
 | A3 | Julian's | Ground | West end of Julian's lawn | -1144, -312 |
 | A4 | Julian's | Ground | Yard across the lane | 384, 384 |
-| A5 | Julian's | Ground | Entrance road, by Door 3 | -1144, 768 |
-| A6 | Julian's | Ground | In front of Cory and Trevor's | 176, 704 |
+| A5 | Julian's | Ground | Entrance road, by Door 3 | -1144, 672 |
+| A6 | Julian's | Ground | In front of Cory and Trevor's | 176, 736 |
 | W4 | Trailer Row | Window | Out of the back of Jacob's | -640, -560 |
 | W5 | Trailer Row | Window | Out of Donny's, behind J-Roc's | -800, -1552 |
-| W6 | Trailer Row | Window | Out of Phil Collins' | 448, -880 |
 | W7 | Trailer Row | Window | Out of Mrs. Peterson's | 768, -1360 |
-| W8 | Trailer Row | Window | Out of the back of Tyrone's | 832, -368 |
-| B1 | Trailer Row | Ground | South end of the lane | 176, -1696 |
-| B2 | Trailer Row | Ground | Beside Tyrone's | 944, -608 |
-| B3 | Trailer Row | Ground | North end of the lake path | 1392, 160 |
-| B4 | Trailer Row | Ground | South end of the lake path | 1424, -1696 |
+| B1 | Trailer Row | Ground | South end of the lane | -176, -1720 |
+| B2 | Trailer Row | Ground | Beside Tyrone's | 944, -544 |
+| B3 | Trailer Row | Ground | North end of the lake path | 1392, 144 |
+| B4 | Trailer Row | Ground | South end of the lake path | 1328, -1696 |
 | B5 | Trailer Row | Ground | Behind J-Roc's | -1192, -1392 |
-| B6 | Trailer Row | Ground | Yard behind Tyrone's | 736, -96 |
+| B6 | Trailer Row | Ground | Yard behind Tyrone's | 896, -64 |
 | B7 | Trailer Row | Ground | Beside J-Roc's | -528, -760 |
+| B8 | Trailer Row | Ground | Behind the half house | 176, -1160 |
+| B9 | Trailer Row | Ground | Behind Phil Collins' | 912, -1120 |
+| B10 | Trailer Row | Ground | Water's edge, on the lake path | 1400, -800 |
 | W9 | Front Gate | Window | Out of the rental trailer | -2016, 368 |
-| C1 | Front Gate | Ground | Beside the Sunnyvale sign | -2320, 896 |
-| C2 | Front Gate | Ground | East side of the lot | -1376, 912 |
+| C1 | Front Gate | Ground | Beside the Sunnyvale sign | -2320, 912 |
+| C2 | Front Gate | Ground | East side of the lot | -1440, 832 |
 | C3 | Front Gate | Ground | West side of the lot | -2240, 1400 |
-| C4 | Front Gate | Ground | Behind the burger RV | -1568, 1376 |
-| C5 | Front Gate | Ground | South side of the entrance road | -1824, 544 |
+| C4 | Front Gate | Ground | Behind the burger RV | -1472, 1280 |
+| C5 | Front Gate | Ground | South side of the entrance road | -1824, 512 |
 | W10 | Bubbles' Field | Window | Out of the back end of Sam Losco's | -1632, -240 |
 | W11 | Bubbles' Field | Window | Out of the side of Sam Losco's, onto the path | -1616, 64 |
 | D1 | Bubbles' Field | Ground | North-west corner | -2336, -416 |
-| D2 | Bubbles' Field | Ground | South-east corner | -1440, -1696 |
-| D3 | Bubbles' Field | Ground | South-west corner | -2336, -1696 |
-| D4 | Bubbles' Field | Ground | North-east corner | -1440, -480 |
-| D5 | Bubbles' Field | Ground | Among Ricky's plants | -1888, -416 |
-| D6 | Bubbles' Field | Ground | By the trees | -2336, -1056 |
+| D2 | Bubbles' Field | Ground | South-east corner | -1440, -1664 |
+| D3 | Bubbles' Field | Ground | South-west corner | -2320, -1696 |
+| D4 | Bubbles' Field | Ground | North-east corner | -1424, -480 |
+| D5 | Bubbles' Field | Ground | Behind the guest shed | -1840, -448 |
+| D6 | Bubbles' Field | Ground | By the tractor | -2256, -1040 |
 | D7 | Bubbles' Field | Ground | On the path | -1408, 240 |
-| W12 | Supervisor's Office | Window | Out of Marguerite's, onto the lane | 336, 1184 |
+| D8 | Bubbles' Field | Ground | Behind the Lake View | -1408, -1232 |
 | E1 | Supervisor's Office | Ground | Behind the office | -1120, 1760 |
-| E2 | Supervisor's Office | Ground | Behind the mattress ring | -704, 2448 |
-| E3 | Supervisor's Office | Ground | North-east corner | 672, 2336 |
-| E4 | Supervisor's Office | Ground | Beside Barb's | 672, 1952 |
-| E5 | Supervisor's Office | Ground | Yard, by Door 10 | -1136, 1312 |
-| E6 | Supervisor's Office | Ground | South end of the lane | 160, 1008 |
+| E2 | Supervisor's Office | Ground | Behind the mattress ring | -768, 2384 |
+| E3 | Supervisor's Office | Ground | North-east corner | 672, 2368 |
+| E4 | Supervisor's Office | Ground | Beside Barb's | 672, 1968 |
+| E5 | Supervisor's Office | Ground | Yard, west end | -1136, 1216 |
+| E6 | Supervisor's Office | Ground | South end of the lane | 176, 992 |
+| E7 | Supervisor's Office | Ground | Behind the fallen spruce | 0, 1792 |
+| E8 | Supervisor's Office | Ground | In front of the fallen spruce | -192, 1520 |
 | W13 | The Docks | Window | Out of Barb's | 640, 1680 |
-| W14 | The Docks | Window | Out of the back of Marguerite's | 832, 1168 |
 | F1 | The Docks | Ground | South end of the shore | 1440, 416 |
-| F2 | The Docks | Ground | Yard behind Marguerite's | 704, 880 |
+| F2 | The Docks | Ground | Yard behind Marguerite's | 928, 832 |
 | F3 | The Docks | Ground | North end of the shore | 1120, 1760 |
-| F4 | The Docks | Ground | Water's edge | 1648, 1760 |
-| F5 | The Docks | Ground | Between Barb's and Marguerite's | 448, 1440 |
-| G1 | The Dump | Ground | North-west corner | -1952, -1952 |
-| G2 | The Dump | Ground | South-west corner | -1952, -2784 |
-| G3 | The Dump | Ground | North-east corner | 928, -1952 |
-| G4 | The Dump | Ground | South-east corner | 928, -2784 |
-| G5 | The Dump | Ground | By the old headstones | -416, -2784 |
-| G6 | The Dump | Ground | North side, by the barrels | -1312, -1920 |
-| G7 | The Dump | Ground | South side | 128, -2784 |
-| S1 | Lahey's Still | Ground | South-west corner | 1184, -2784 |
-| S2 | Lahey's Still | Ground | South-east corner | 2016, -2784 |
+| F4 | The Docks | Ground | Water's edge | 1648, 1712 |
+| F5 | The Docks | Ground | Between Barb's and Marguerite's | 960, 1440 |
+| F6 | The Docks | Ground | The point | 1648, 832 |
+| W15 | Low Rent Lane | Window | Out of the trailer for rent, into the middle of the lane | -1968, -2576 |
+| W16 | Low Rent Lane | Window | Out of the trailer for rent, onto the back lane | -1808, -2608 |
+| L1 | Low Rent Lane | Ground | North-west corner | -1984, -1968 |
+| L2 | Low Rent Lane | Ground | North-east corner | -768, -1936 |
+| L3 | Low Rent Lane | Ground | Between the trailers | -1664, -2592 |
+| L4 | Low Rent Lane | Ground | Between the Ice Box and Wattie's | -1088, -2176 |
+| L5 | Low Rent Lane | Ground | South-east corner | -768, -2832 |
+| G1 | The Dump | Ground | West side, by the gate to the lane | -416, -2432 |
+| G2 | The Dump | Ground | Below High Rent | -96, -2584 |
+| G3 | The Dump | Ground | North-east corner | 928, -2080 |
+| G4 | The Dump | Ground | Behind the sleeper | 944, -2272 |
+| G5 | The Dump | Ground | South-east side of the mountain | 480, -2560 |
+| G6 | The Dump | Ground | North-west side of the mountain | -384, -2064 |
+| G7 | The Dump | Ground | Inside the Back Forty | 704, -2688 |
+| G8 | The Dump | Ground | Below the semi-trailer | 464, -2096 |
+| S1 | Lahey's Still | Ground | Beside the landing pad | 1376, -2656 |
+| S2 | Lahey's Still | Ground | South-east corner | 1920, -2720 |
 | S3 | Lahey's Still | Ground | North side | 1600, -2144 |
-| S4 | Lahey's Still | Ground | Behind the pump house | 1600, -2784 |
+| S4 | Lahey's Still | Ground | Behind the pump house | 1760, -2704 |
+| S5 | Lahey's Still | Ground | West side, by the gate | 1152, -2464 |
 | H1 | The Campground | Ground | West side, by the trees | -2352, 2144 |
 | H2 | The Campground | Ground | East side | -1360, 1936 |
 | H3 | The Campground | Ground | South-west corner | -2352, 1616 |
-| H4 | The Campground | Ground | South-east corner | -1360, 1616 |
-| H5 | The Campground | Ground | North side | -1856, 2464 |
+| H4 | The Campground | Ground | South-east corner | -1344, 1616 |
+| H5 | The Campground | Ground | North side | -1840, 2448 |
 <!-- spawns:end -->
 
 ## Perks, power and the box
@@ -248,15 +270,16 @@ Blank squares are off the map: trees, fences and back yards.
 | Quick Revive | Julian's | -600, 108 |
 | Mystery box, first spot | Julian's | -1144, 288 |
 | Mystery box spot | Trailer Row | 984, -80 |
-| Double Tap | Front Gate | -1304, 1080 |
-| Stamin-Up | Bubbles' Field | -2408, -776 |
-| Mystery box spot | Bubbles' Field | -1376, -1296 |
+| Double Tap | Trailer Row | 984, -864 |
+| Stamin-Up | Bubbles' Field | -2160, -704 |
+| Mystery box spot | Bubbles' Field | -1376, -1520 |
 | Mystery box spot | Supervisor's Office | -1000, 1568 |
-| Mule Kick | Supervisor's Office | 744, 2104 |
-| Speed Cola | The Docks | 1048, 1184 |
+| Mule Kick | Supervisor's Office | -440, 1632 |
+| Speed Cola | The Docks | 288, 1184 |
 | Mystery box spot | The Docks | 2208, 1408 |
-| Juggernog | The Dump | 1000, -2240 |
-| Mystery box spot | The Dump | -1328, -2856 |
+| Juggernog | Low Rent Lane | -1184, -2176 |
+| Mystery box spot | Low Rent Lane | -2032, -2784 |
+| Mystery box spot | The Dump | 32, -2840 |
 | Pack-a-Punch | Julian's | -388, 286 |
 | Power switch | Lahey's Still | 1736, -2464 |
 | Second Pack-a-Punch | Lahey's Still | 2064, -2464 |
@@ -307,10 +330,21 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Sam Losco's | -1728, -1536 | -320, 448 | 192 x 768 | 168 |
 | For rent | -2112, -1920 | -320, 448 | 192 x 768 | 168 |
 | For rent too | -2496, -2304 | -320, 448 | 192 x 768 | 168 |
+| The Ice Box | -1920, -1152 | -2272, -2080 | 768 x 192 | 168 |
+| Wattie's | -1024, -704 | -2272, -2080 | 320 x 192 | 168 |
+| Suds and Snacks | -1600, -832 | -2688, -2496 | 768 x 192 | 168 |
+| For rent, as is | -2048, -1728 | -2688, -2496 | 320 x 192 | 168 |
+| High Rent | -160, 224 | -2864, -2672 | 384 x 192 | 168 |
 | Julian's deck | -1024, -832 | -64, 128 | 192 x 192 | 48 |
 | Bar deck | -832, -448 | -64, 128 | 384 x 192 | 48 |
 | Guest shed floor | -2184, -1912 | -824, -616 | 272 x 208 | 16 |
 | Mattress ring | -896, -640 | 2064, 2320 | 256 x 256 | 48 |
+| Ice Box landing, north | -1856, -1760 | -2080, -1984 | 96 x 96 | 48 |
+| Ice Box landing, south | -1312, -1216 | -2368, -2272 | 96 x 96 | 48 |
+| Suds landing, north | -1008, -912 | -2496, -2400 | 96 x 96 | 48 |
+| Suds landing, south | -1520, -1424 | -2784, -2688 | 96 x 96 | 48 |
+| High Rent landing, west | -256, -160 | -2816, -2720 | 96 x 96 | 112 |
+| High Rent landing, east | 224, 320 | -2816, -2720 | 96 x 96 | 112 |
 | Bar steps | -448, -320 | -32, 64 | 128 x 96 | 48 |
 | Julian's side steps | -960, -832 | -192, -64 | 128 x 128 | 48 |
 | J-Roc's front steps | -448, -320 | -960, -832 | 128 x 128 | 48 |
@@ -321,16 +355,28 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Office back steps | -960, -832 | 1664, 1792 | 128 x 128 | 48 |
 | Ring steps, lane side | -640, -544 | 2144, 2240 | 96 x 96 | 48 |
 | Ring steps, far side | -992, -896 | 2144, 2240 | 96 x 96 | 48 |
-| Ricky's car | -672, -448 | -304, -208 | 224 x 96 | 56 |
+| Tyrone's front steps | 320, 448 | -576, -448 | 128 x 128 | 48 |
+| Tyrone's back steps | 704, 832 | -256, -128 | 128 x 128 | 48 |
+| Phil's back steps | 784, 912 | -768, -640 | 128 x 128 | 48 |
+| Phil's front steps | 336, 464 | -1088, -960 | 128 x 128 | 48 |
+| Marguerite's front steps | 400, 528 | 1280, 1408 | 128 x 128 | 48 |
+| Marguerite's back steps | 736, 864 | 960, 1088 | 128 x 128 | 48 |
+| Ice Box steps, north | -1760, -1664 | -2080, -1984 | 96 x 96 | 48 |
+| Ice Box steps, south | -1408, -1312 | -2368, -2272 | 96 x 96 | 48 |
+| Suds steps, north | -1104, -1008 | -2496, -2400 | 96 x 96 | 48 |
+| Suds steps, south | -1424, -1328 | -2784, -2688 | 96 x 96 | 48 |
+| High Rent stairs, west | -480, -256 | -2816, -2720 | 224 x 96 | 112 |
+| High Rent stairs, east | 320, 544 | -2816, -2720 | 224 x 96 | 112 |
+| Ricky's car | -736, -512 | -352, -264 | 224 x 88 | 56 |
 | Tyrone's car | 160, 256 | -256, -32 | 96 x 224 | 66 |
-| Hockey net, west | -1152, -1104 | 592, 688 | 48 x 96 | 48 |
-| Hockey net, east | -448, -400 | 592, 688 | 48 x 96 | 48 |
+| Hockey net, west | -1016, -968 | 504, 600 | 48 x 96 | 48 |
+| Hockey net, east | -464, -416 | 504, 600 | 48 x 96 | 48 |
 | Picnic table, yard | 448, 576 | 512, 576 | 128 x 64 | 32 |
-| Phil's taxi | 160, 256 | -976, -752 | 96 x 224 | 63 |
+| Phil's taxi | -172, 52 | -1608, -1512 | 224 x 96 | 63 |
 | Roc Pile van | -576, -368 | -1248, -1152 | 208 x 96 | 90 |
-| Picnic table, row | 512, 640 | -512, -448 | 128 x 64 | 32 |
+| Picnic table, row | 552, 680 | -640, -576 | 128 x 64 | 32 |
 | Boat on a trailer | 632, 888 | -1056, -960 | 256 x 96 | 70 |
-| Couch and fridge | 512, 704 | -1792, -1728 | 192 x 64 | 60 |
+| Couch and fridge | 560, 752 | -1792, -1728 | 192 x 64 | 60 |
 | Rowboat | 1376, 1472 | -1216, -992 | 96 x 224 | 30 |
 | Picnic table, lake | 1344, 1472 | -704, -640 | 128 x 64 | 32 |
 | Lumber pile | -896, -704 | -704, -640 | 192 x 64 | 40 |
@@ -341,29 +387,26 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Picnic table, burger left | -2048, -1920 | 960, 1024 | 128 x 64 | 32 |
 | Picnic table, burger right | -1856, -1728 | 960, 1024 | 128 x 64 | 32 |
 | Grease drums | -1664, -1568 | 1088, 1216 | 96 x 128 | 40 |
-| Picnic table, gate east | -1408, -1280 | 1408, 1472 | 128 x 64 | 32 |
+| Picnic table, gate east | -1376, -1280 | 1376, 1440 | 96 x 64 | 32 |
 | Picnic table, gate west | -2432, -2304 | 1408, 1472 | 128 x 64 | 32 |
 | Guest shed, west wall | -2192, -2184 | -832, -608 | 8 x 224 | 112 |
 | Guest shed, east wall | -1912, -1904 | -832, -608 | 8 x 224 | 112 |
 | Guest shed, front left | -2184, -2096 | -832, -824 | 88 x 8 | 112 |
 | Guest shed, front right | -2000, -1912 | -832, -824 | 88 x 8 | 112 |
-| Guest shed, back left | -2184, -2008 | -616, -608 | 176 x 8 | 112 |
-| Guest shed, back right | -1944, -1912 | -616, -608 | 32 x 8 | 112 |
+| Guest shed, back left | -2184, -2024 | -616, -608 | 160 x 8 | 112 |
+| Guest shed, back right | -1928, -1912 | -616, -608 | 16 x 8 | 112 |
 | Bunk bed | -2184, -2104 | -656, -616 | 80 x 40 | 76 |
 | Shelves | -1936, -1912 | -800, -704 | 24 x 96 | 76 |
 | Camp stove | -2184, -2144 | -808, -752 | 40 x 56 | 40 |
-| Shed number two | -1880, -1784 | -832, -736 | 96 x 96 | 104 |
-| Shed number three | -1880, -1784 | -712, -616 | 96 x 96 | 104 |
 | Bean fire | -2408, -2360 | -560, -512 | 48 x 48 | 24 |
-| Shopping carts | -2432, -2304 | -1008, -912 | 128 x 96 | 40 |
-| Tractor | -2432, -2336 | -1264, -1120 | 96 x 144 | 105 |
+| Shopping carts | -2432, -2304 | -912, -816 | 128 x 96 | 40 |
+| Tractor | -2432, -2336 | -1088, -944 | 96 x 144 | 105 |
 | Barb's flower bed | -224, 224 | 2016, 2304 | 448 x 288 | 24 |
-| Barb's car | 160, 256 | 1600, 1792 | 96 x 192 | 53 |
 | Boat on the shore | 1272, 1368 | 880, 1120 | 96 x 240 | 53 |
 | Second boat | 1400, 1496 | 928, 1168 | 96 x 240 | 34 |
-| Scrap cars | -2048, -1728 | -2496, -2240 | 320 x 256 | 110 |
-| Junk pile | -704, -128 | -2496, -2240 | 576 x 256 | 150 |
-| Ray's sleeper cab | 312, 584 | -2448, -2304 | 272 x 144 | 168 |
+| Crushed cars, corner | -640, -528 | -2880, -2640 | 112 x 240 | 110 |
+| Garbage mountain | -304, 336 | -2520, -2152 | 640 x 368 | 300 |
+| The Long Nap | 592, 784 | -2368, -2256 | 192 x 112 | 132 |
 | Pump house | 1472, 1728 | -2592, -2336 | 256 x 256 | 136 |
 | Fuel tank | 1920, 2048 | -2240, -2112 | 128 x 128 | 88 |
 | Motorhome | -2024, -1680 | 1984, 2112 | 344 x 128 | 121 |
@@ -371,13 +414,10 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Second tent | -1472, -1344 | 2368, 2464 | 128 x 96 | 72 |
 | Picnic table, camp | -2240, -2112 | 1632, 1696 | 128 x 64 | 32 |
 | Camp fire | -2240, -2176 | 2240, 2304 | 64 x 64 | 24 |
-| Jacob's porch | -480, -400 | -448, -400 | 80 x 48 | 48 |
+| Jacob's porch | -360, -280 | -448, -400 | 80 x 48 | 48 |
 | Donny's porch | -376, -296 | -1472, -1424 | 80 x 48 | 48 |
-| Phil Collins' porch | 560, 640 | -768, -720 | 80 x 48 | 48 |
 | Mrs. Peterson's porch | 480, 560 | -1280, -1232 | 80 x 48 | 48 |
-| Tyrone's porch | 896, 976 | -256, -208 | 80 x 48 | 48 |
 | Barb's porch | 800, 880 | 1552, 1600 | 80 x 48 | 48 |
-| Marguerite's porch | 864, 944 | 1280, 1328 | 80 x 48 | 48 |
 | Sam Losco's porch | -1536, -1488 | 200, 280 | 48 x 80 | 48 |
 | Power pole 1 | 240, 256 | -1656, -1640 | 16 x 16 | 320 |
 | Power pole 2 | 240, 256 | -1264, -1248 | 16 x 16 | 320 |
@@ -395,7 +435,7 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Dresser, start trailer | -624, -560 | 136, 160 | 64 x 24 | 40 |
 | Bed, start trailer | -320, -264 | 136, 224 | 56 x 88 | 48 |
 | Speakers, studio | -1016, -984 | -1016, -968 | 32 x 48 | 64 |
-| Sofa, studio | -512, -416 | -1008, -968 | 96 x 40 | 36 |
+| Sofa, studio | -400, -304 | -1144, -1104 | 96 x 40 | 36 |
 | Bookcase, office | -320, -280 | 1632, 1656 | 40 x 24 | 48 |
 | Bookcase, salon | -1016, -992 | 1000, 1040 | 24 x 40 | 48 |
 | Drinks machine | -480, -440 | 1432, 1472 | 40 x 40 | 80 |
@@ -404,12 +444,12 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Washing line, end of the lane | 352, 480 | 1872, 1888 | 128 x 16 | 72 |
 | Paddling pool, Julian's lot | -1016, -952 | -440, -376 | 64 x 64 | 16 |
 | Paddling pool, by the lake | 912, 976 | -1240, -1176 | 64 x 64 | 16 |
-| Grill, Julian's lot | -1064, -1040 | -360, -336 | 24 x 24 | 40 |
+| Grill, Julian's lot | -1160, -1136 | -376, -352 | 24 x 24 | 40 |
 | Bar | -792, -648 | 64, 128 | 144 x 64 | 80 |
 | Weight bench | -552, -464 | 64, 128 | 88 x 64 | 80 |
 | Heavy bag | -1016, -960 | 72, 128 | 56 x 56 | 80 |
 | Grill, end of the lane | 624, 648 | 2488, 2512 | 24 x 24 | 40 |
-| Chairs, Julian's lot | -640, -576 | -440, -400 | 64 x 40 | 36 |
+| Chairs, Julian's lot | -1208, -1144 | -96, -56 | 64 x 40 | 36 |
 | Chairs, lake path | 1400, 1464 | -320, -280 | 64 x 40 | 36 |
 | Chairs, shore | 1456, 1520 | 480, 520 | 64 x 40 | 36 |
 | Chairs, camp fire | -2168, -2104 | 2320, 2360 | 64 x 40 | 36 |
@@ -426,34 +466,31 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Mailboxes | -2184, -2088 | 456, 472 | 96 x 16 | 56 |
 | Flagpole | -248, -232 | 1400, 1416 | 16 x 16 | 288 |
 | Picnic table, end of the lane | 480, 608 | 2480, 2544 | 128 x 64 | 32 |
-| Firewood, field | -2432, -2384 | -1424, -1296 | 48 x 128 | 40 |
+| Firewood, field | -2432, -2384 | -1744, -1616 | 48 x 128 | 40 |
 | Firewood, camp | -2432, -2384 | 1760, 1856 | 48 x 96 | 40 |
 | Kayaks | 1688, 1728 | 1520, 1720 | 40 x 200 | 40 |
 | Pallets, power yard | 1856, 1984 | -2864, -2800 | 128 x 64 | 48 |
 | Drums, power yard | 1104, 1168 | -2160, -2096 | 64 x 64 | 36 |
 | Generator | 2032, 2096 | -2112, -2064 | 64 x 48 | 48 |
-| Old appliances | -816, -656 | -2872, -2832 | 160 x 40 | 40 |
-| Scrap heap, east | 640, 800 | -2872, -2776 | 160 x 96 | 72 |
-| Scrap heap, west | -1712, -1552 | -2872, -2784 | 160 x 88 | 64 |
-| Drums, dump | -976, -880 | -1920, -1864 | 96 x 56 | 36 |
-| Tires, dump | 896, 1016 | -2872, -2824 | 120 x 48 | 40 |
+| Scrap heap, east | 864, 1016 | -2000, -1864 | 152 x 136 | 72 |
+| Crushed cars, west | -640, -528 | -2256, -2016 | 112 x 240 | 110 |
 | Pickup, gate | -2424, -2328 | 1064, 1288 | 96 x 224 | 73 |
-| Wreck, dump | -1048, -824 | -2872, -2776 | 224 x 96 | 56 |
 | Little red car | -1232, -1136 | -1672, -1488 | 96 x 184 | 53 |
-| Streetlight 1 | -256, -240 | -912, -896 | 16 x 16 | 248 |
+| Streetlight 1 | -256, -240 | -736, -720 | 16 x 16 | 248 |
 | Streetlight 2 | -256, -240 | 1216, 1232 | 16 x 16 | 248 |
-| Streetlight 3 | -752, -736 | 816, 832 | 16 x 16 | 248 |
+| Streetlight 3 | -608, -592 | 816, 832 | 16 x 16 | 248 |
 | Streetlight 4 | 1456, 1472 | -432, -416 | 16 x 16 | 248 |
-| Streetlight 5 | -1296, -1280 | 960, 976 | 16 x 16 | 248 |
+| Streetlight 5 | -1296, -1280 | 1104, 1120 | 16 x 16 | 248 |
 | Streetlight 6 | 240, 256 | 232, 248 | 16 x 16 | 248 |
 | Streetlight 7 | -256, -240 | 1840, 1856 | 16 x 16 | 248 |
+| Streetlight 8 | -1168, -1152 | -2064, -2048 | 16 x 16 | 248 |
+| Streetlight 9 | -720, -704 | -2720, -2704 | 16 x 16 | 248 |
 | Yard sale, first table | 448, 560 | 264, 304 | 112 x 40 | 40 |
 | Yard sale, second table | 464, 568 | 400, 440 | 104 x 40 | 40 |
-| White chairs, row | 288, 384 | -1040, -976 | 96 x 64 | 36 |
-| White chairs, behind Marguerite's | 672, 768 | 1008, 1072 | 96 x 64 | 36 |
+| White chairs, row | 512, 608 | -1040, -976 | 96 x 64 | 36 |
+| White chairs, behind Marguerite's | 656, 752 | 784, 848 | 96 x 64 | 36 |
 | White chairs, field | -1536, -1440 | -1784, -1720 | 96 x 64 | 36 |
 | Swing set | 816, 976 | -1712, -1632 | 160 x 80 | 92 |
-| Doghouse | 936, 1000 | -512, -448 | 64 x 64 | 44 |
 | Vegetable garden | -800, -608 | -952, -904 | 192 x 48 | 24 |
 | Bean rows | -2424, -2320 | -704, -584 | 104 x 120 | 60 |
 | Ringside chairs, back | -832, -704 | 2504, 2552 | 128 x 48 | 36 |
@@ -468,6 +505,118 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Bench by the lake | 1440, 1472 | 40, 128 | 32 x 88 | 42 |
 | Bench, end of the lane | 608, 696 | 1864, 1896 | 88 x 32 | 42 |
 | Spare gas bottles | 1984, 2080 | -2872, -2832 | 96 x 40 | 44 |
+| Half a house | -256, 256 | -1056, -896 | 512 x 160 | 176 |
+| Fallen spruce | -256, 256 | 1600, 1728 | 512 x 128 | 150 |
+| Black coupe | -736, -512 | -256, -168 | 224 x 88 | 50 |
+| Bathtub kart | -1096, -1000 | -344, -288 | 96 x 56 | 44 |
+| Pickup by the bar | -256, -160 | 144, 368 | 96 x 224 | 73 |
+| Bread van | -140, 68 | 568, 664 | 208 x 96 | 90 |
+| Yellow hatchback | -76, 116 | 416, 512 | 192 x 96 | 53 |
+| Blue sedan, entrance road | -872, -648 | 736, 832 | 224 x 96 | 56 |
+| Rusty sedan, row | -42, 182 | -698, -602 | 224 x 96 | 56 |
+| Crates, row | 160, 240 | -1736, -1608 | 80 x 128 | 56 |
+| Green wagon, office lane | -172, 52 | 1032, 1128 | 224 x 96 | 66 |
+| Skip, office lane | 32, 160 | 1344, 1472 | 128 x 128 | 60 |
+| Van, gate | -2064, -1856 | 736, 832 | 208 x 96 | 90 |
+| Wagon, gate | -1744, -1520 | 736, 832 | 224 x 96 | 66 |
+| Roadblock, gate | -1888, -1760 | 576, 640 | 128 x 64 | 40 |
+| Rusty pickup, gate | -1376, -1280 | 864, 1088 | 96 x 224 | 73 |
+| Smoker, gate | -1760, -1568 | 1360, 1472 | 192 x 112 | 64 |
+| Yellow hatchback, lane | -1360, -1168 | -1952, -1856 | 192 x 96 | 53 |
+| Dead sedan, lane | -1136, -912 | -2880, -2792 | 224 x 88 | 56 |
+| Boat on a cradle | 1102, 1358 | -108, -12 | 256 x 96 | 60 |
+| Net rack, path | 1168, 1296 | -576, -448 | 128 x 128 | 84 |
+| Dinghy trailer | 1128, 1352 | -908, -812 | 224 x 96 | 60 |
+| Driftwood | 1184, 1344 | -1392, -1296 | 160 x 96 | 48 |
+| Traps, path | 1120, 1248 | -1688, -1592 | 128 x 96 | 52 |
+| Boat ribs, shore | 1168, 1328 | 480, 608 | 160 x 128 | 84 |
+| Net rack, shore | 1120, 1248 | 1360, 1488 | 128 x 128 | 84 |
+| Traps, point | 1376, 1504 | 1488, 1584 | 128 x 96 | 52 |
+| Bait stand, docks | 656, 784 | 1392, 1456 | 128 x 64 | 84 |
+| Announcer's table | -416, -320 | 2144, 2240 | 96 x 96 | 60 |
+| Bleachers | -896, -640 | 2448, 2504 | 256 x 56 | 56 |
+| Gazebo | -96, 96 | 2448, 2560 | 192 x 112 | 120 |
+| Snack camper | -600, -376 | 2440, 2544 | 224 x 104 | 103 |
+| Trampoline | 336, 480 | 2336, 2480 | 144 x 144 | 44 |
+| Potting bench | 712, 768 | 2080, 2240 | 56 x 160 | 60 |
+| Lawn ornament stand | 400, 560 | 2064, 2224 | 160 x 160 | 60 |
+| The Penthouse, S wall 1 | -2408, -2232 | -1328, -1320 | 176 x 8 | 104 |
+| The Penthouse, N wall 1 | -2408, -2232 | -1144, -1136 | 176 x 8 | 104 |
+| The Penthouse, W wall 1 | -2416, -2408 | -1328, -1136 | 8 x 192 | 104 |
+| The Penthouse, E wall 1 | -2232, -2224 | -1328, -1280 | 8 x 48 | 104 |
+| The Penthouse, E wall 2 | -2232, -2224 | -1184, -1136 | 8 x 48 | 104 |
+| The Economy, S wall 1 | -2200, -2040 | -1616, -1608 | 160 x 8 | 104 |
+| The Economy, N wall 1 | -2200, -2168 | -1464, -1456 | 32 x 8 | 104 |
+| The Economy, N wall 2 | -2072, -2040 | -1464, -1456 | 32 x 8 | 104 |
+| The Economy, W wall 1 | -2208, -2200 | -1616, -1456 | 8 x 160 | 104 |
+| The Economy, E wall 1 | -2040, -2032 | -1616, -1456 | 8 x 160 | 104 |
+| The Honeymoon, S wall 1 | -1848, -1688 | -1616, -1608 | 160 x 8 | 104 |
+| The Honeymoon, N wall 1 | -1848, -1816 | -1464, -1456 | 32 x 8 | 104 |
+| The Honeymoon, N wall 2 | -1720, -1688 | -1464, -1456 | 32 x 8 | 104 |
+| The Honeymoon, W wall 1 | -1856, -1848 | -1616, -1456 | 8 x 160 | 104 |
+| The Honeymoon, E wall 1 | -1688, -1680 | -1616, -1456 | 8 x 160 | 104 |
+| The Lake View, S wall 1 | -1624, -1464 | -1296, -1288 | 160 x 8 | 104 |
+| The Lake View, N wall 1 | -1624, -1464 | -1128, -1120 | 160 x 8 | 104 |
+| The Lake View, W wall 1 | -1632, -1624 | -1296, -1256 | 8 x 40 | 104 |
+| The Lake View, W wall 2 | -1632, -1624 | -1160, -1120 | 8 x 40 | 104 |
+| The Lake View, E wall 1 | -1464, -1456 | -1296, -1120 | 8 x 176 | 104 |
+| The Quiet One, S wall 1 | -1720, -1688 | -672, -664 | 32 x 8 | 104 |
+| The Quiet One, S wall 2 | -1592, -1560 | -672, -664 | 32 x 8 | 104 |
+| The Quiet One, N wall 1 | -1720, -1560 | -520, -512 | 160 x 8 | 104 |
+| The Quiet One, W wall 1 | -1728, -1720 | -672, -512 | 8 x 160 | 104 |
+| The Quiet One, E wall 1 | -1560, -1552 | -672, -512 | 8 x 160 | 104 |
+| Giant bean can | -2032, -1808 | -1336, -1128 | 224 x 208 | 200 |
+| Hot tub | -1776, -1632 | -1008, -864 | 144 x 144 | 44 |
+| Front desk | -2032, -1920 | -1016, -968 | 112 x 48 | 84 |
+| Penthouse bed | -2408, -2320 | -1320, -1280 | 88 x 40 | 40 |
+| Economy bed | -2200, -2112 | -1608, -1568 | 88 x 40 | 40 |
+| Honeymoon bed, his | -1848, -1808 | -1608, -1520 | 40 x 88 | 40 |
+| Honeymoon bed, hers | -1728, -1688 | -1608, -1520 | 40 x 88 | 40 |
+| Lake View bed | -1504, -1464 | -1288, -1200 | 40 x 88 | 40 |
+| Quiet One bed | -1720, -1632 | -560, -520 | 88 x 40 | 40 |
+| Back Forty fence, north left | 640, 768 | -2600, -2584 | 128 x 16 | 72 |
+| Back Forty fence, north right | 896, 1024 | -2600, -2584 | 128 x 16 | 72 |
+| Bar shack | 880, 1008 | -2872, -2808 | 128 x 64 | 100 |
+| Truck seat sofa | 688, 816 | -2872, -2824 | 128 x 48 | 40 |
+| Burn barrel | 792, 824 | -2736, -2704 | 32 x 32 | 40 |
+| Car on its nose | 560, 784 | -2456, -2368 | 224 x 88 | 96 |
+| Bags by the sleeper | 784, 848 | -2384, -2256 | 64 x 128 | 60 |
+| Dumped wagon | 592, 816 | -2256, -2160 | 224 x 96 | 66 |
+| Bags, behind High Rent west | -480, -160 | -2880, -2816 | 320 x 64 | 64 |
+| Bags, behind High Rent east | 224, 544 | -2880, -2816 | 320 x 64 | 64 |
+| Crushed cars, north | -496, -256 | -1968, -1856 | 240 x 112 | 110 |
+| Bags, west gate | -640, -560 | -2624, -2480 | 80 x 144 | 56 |
+| Wattie's porch | -904, -824 | -2320, -2272 | 80 x 48 | 48 |
+| Copper still | 1440, 1664 | -2880, -2768 | 224 x 112 | 110 |
+| Crates, power yard | 1232, 1360 | -2368, -2240 | 128 x 128 | 72 |
+| Log wall | -1760, -1568 | 1712, 1776 | 192 x 64 | 60 |
+| Camp tree 1 | -2136, -2112 | 1816, 1840 | 24 x 24 | 320 |
+| Camp tree 2 | -1520, -1496 | 1904, 1928 | 24 x 24 | 320 |
+| Camp tree 3 | -2208, -2184 | 2112, 2136 | 24 x 24 | 320 |
+| Camp tree 4 | -1848, -1824 | 2256, 2280 | 24 x 24 | 320 |
+| Camp tree 5 | -1632, -1608 | 2384, 2408 | 24 x 24 | 320 |
+| Camp tree 6 | -1448, -1424 | 1632, 1656 | 24 x 24 | 320 |
+| Goal, Ice Box | -1912, -1880 | -2208, -2144 | 32 x 64 | 44 |
+| Washing machines | -1560, -1240 | -2536, -2504 | 320 x 32 | 48 |
+| Dryers | -1312, -1056 | -2680, -2648 | 256 x 32 | 72 |
+| Snack machine, Suds | -880, -840 | -2680, -2640 | 40 x 40 | 80 |
+| Pop machine, Suds | -880, -840 | -2632, -2592 | 40 x 40 | 80 |
+| Gum machine, Suds | -880, -840 | -2584, -2544 | 40 x 40 | 80 |
+| Hammock chair, High Rent | 144, 208 | -2856, -2824 | 64 x 32 | 50 |
+| Paint cans, High Rent | -120, -56 | -2856, -2832 | 64 x 24 | 40 |
+| Sofa, Tyrone's | 480, 616 | -304, -264 | 136 x 40 | 36 |
+| Television, Tyrone's | 504, 584 | -440, -416 | 80 x 24 | 60 |
+| Bed, Tyrone's | 960, 1016 | -368, -280 | 56 x 88 | 48 |
+| Kitchen, Tyrone's | 840, 952 | -440, -400 | 112 x 40 | 40 |
+| Snack machine, Tyrone's | 280, 320 | -304, -264 | 40 x 40 | 80 |
+| Sofa, Phil's | 480, 616 | -816, -776 | 136 x 40 | 36 |
+| Kitchen, Phil's | 640, 752 | -952, -912 | 112 x 40 | 40 |
+| Fridge, Phil's | 752, 792 | -952, -912 | 40 x 40 | 82 |
+| Television, Phil's | 504, 584 | -952, -928 | 80 x 24 | 60 |
+| Sofa, Marguerite's | 632, 768 | 1232, 1272 | 136 x 40 | 36 |
+| Bookcase, Marguerite's | 640, 680 | 1096, 1120 | 40 x 24 | 48 |
+| Bed, Marguerite's | 960, 1016 | 1136, 1224 | 56 x 88 | 48 |
+| Pop machine, Marguerite's | 560, 600 | 1232, 1272 | 40 x 40 | 80 |
 <!-- sizes:end -->
 
 ## Where the sizes come from
