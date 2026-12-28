@@ -329,9 +329,12 @@ def name_on_wall(g):
 # --- Doors --------------------------------------------------------------------------------
 
 def gate(d):
-    """A bright yellow gate with its price on both sides, so nobody mistakes it for a fence."""
+    """A bright yellow gate with its price on a board in the middle of both sides, so nobody mistakes it for a fence."""
     across = d.x2 - d.x1 > d.y2 - d.y1
     long, middle = (d.x2 - d.x1, (d.y1 + d.y2) / 2) if across else (d.y2 - d.y1, (d.x1 + d.x2) / 2)
+PRICE = 30  # how tall the numbers on a gate are
+
+
     put = lambda a0, a1, z0, z1, half: ((d.x1 + a0, middle - half, z0, d.x1 + a1, middle + half, z1) if across else (middle - half, d.y1 + a0, z0, middle + half, d.y1 + a1, z1))
     name, out = f"gate {d.n}", []
     add = lambda what, box, paint: out.append(M.block(f"{name} {what}", box, paint))
@@ -346,8 +349,10 @@ def gate(d):
     rect = (d.x1, middle - 3, d.x2, middle + 3) if across else (middle - 3, d.y1, middle + 3, d.y2)
     for side in ("SN" if across else "WE"):
         wall = Wall(rect, side)
-        tall = min(34, long / braces * .24)
-        out += stencil(f"{name} price {side}", wall, str(d.cost), long / 2 if braces % 2 else long / 2 + long / braces / 2 - 2, 46 - tall / 2, tall, 1.2)
+        half = letters_long(str(d.cost), PRICE) / 2 + 9  # the board covers the brace, if there is one behind it
+        out.append(M.block(f"{name} board edge {side}", wall.box(long / 2 - half - 2.5, long / 2 + half + 2.5, 46 - PRICE / 2 - 9.5, 46 + PRICE / 2 + 9.5, 0, 3), DARK))
+        out.append(M.block(f"{name} board {side}", wall.box(long / 2 - half, long / 2 + half, 46 - PRICE / 2 - 7, 46 + PRICE / 2 + 7, 3, 4), own("paint_cream")))
+        out += stencil(f"{name} price {side}", wall, str(d.cost), long / 2, 46 - PRICE / 2, PRICE, 4.2)
     return out
 
 

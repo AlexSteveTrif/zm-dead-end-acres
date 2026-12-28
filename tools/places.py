@@ -467,7 +467,7 @@ def ring(s):
                 if rng.random() < .45:
                     s.prop(rng.choice(("clothes_hanging_02_clothesline_tank", "clothes_hanging_02_clothesline_tshirt", "clothes_hanging_02_clothesline_sweater")), p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, z + up, 0 if across else 90, .55)
     east, south = Wall(b[1:5], "E"), Wall(b[1:5], "S")
-    for w, a in ((east, 1), (south, 88)):
+    for w, a in ((east, 1), (south, 89)):
         wide = 78
         s.box(w.box(a, a + wide, .6, wide * .58 + 1.4, 3.6, 4.6), PLYWOOD)
         s.picture("sign_ring", w, a + 1, a + wide - 1, 1.2, wide * .58, 4.9, None)

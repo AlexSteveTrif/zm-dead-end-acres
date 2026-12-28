@@ -199,10 +199,9 @@ def sleeper(s, b):
     for y in (y1 + 14, y2 - 14):  # little marker lights along the brow
         s.box((x1 - .8, y - 3, 106, x1 + .8, y + 3, 109), own("paint_orange"))
     # A porthole each side, and a square hatch propped open on the south
-    for y, away in ((y1, -1), (y2, 1)):
-        x = x2 - 30
-        s.beam("y", (x, 82), *sorted((y, y + away * 1.6)), 10.6, STEEL, 16)
-        s.beam("y", (x, 82), *sorted((y, y + away * 2.0)), 8.6, "dea_glass_dark", 16)
+    for y, away, x, z in ((y1, -1, x2 - 30, 82), (y2, 1, (x1 + x2) / 2, 97)):  # the one on the north is over the sign
+        s.beam("y", (x, z), *sorted((y, y + away * 1.6)), 10.6, STEEL, 16)
+        s.beam("y", (x, z), *sorted((y, y + away * 2.0)), 8.6, "dea_glass_dark", 16)
     # Inside: a bunk made up with a quilt, shelves, a lamp that's always on, and everything he owns
     s.box((x2 - 44, y1 + 3, low + 5, x2 - 3, y2 - 3, 44), OLD_PLANKS, True)
     s.prop("dea_mattress_flower", x2 - 24, mid, 44, 90, .92, True)
@@ -240,7 +239,7 @@ def sleeper(s, b):
     s.prop("civ_sat_dish", x2 - 40, y1 + 18, 124, 210, .5)
     string_lights(s, (px + 1, y1 + 5, 88), (px + 1, y2 - 6, 88), 6)
     w = Wall((x1, y1, x2, y2), "N")
-    s.picture("sign_nap", w, 12, 62, 66, 66 + 50 * s.shape_of("sign_nap") / 100, .8)
+    s.picture("sign_nap", w, w.long / 2 - 25, w.long / 2 + 25, 56, 56 + 50 * s.shape_of("sign_nap") / 100, .8)
     s.prop("nt_2020_mailbox", px + 2, y1 - 3, 0, 180, .8)
     s.prop("dea_flamingo", px + 12, y2 + 2, 0, 160, 1)
 

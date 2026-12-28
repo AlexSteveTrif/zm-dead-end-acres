@@ -139,7 +139,9 @@ def ice_box(s):
                 s.box((a0 + 2, m[1] + 4 + 7 * v, z + 1.7, a1 - 2, m[1] + 5.4 + 7 * v, z + 2.1), DARK)
     r.words("SLIPPERY", "S", 104, 88, 9)
     r.words("OBVIOUSLY", "S", 104, 76.5, 9)
-    for side, a, wide, name in (("N", 210, 62, "ad_glove"), ("N", 330, 62, "ad_beans"), ("N", 452, 62, "ad_tow"), ("S", 116, 62, "ad_tow"), ("S", 300, 62, "ad_glove"), ("S", 420, 62, "ad_beans"), ("N", 580, 62, "ad_glove"), ("S", 210, 62, "ad_beans")):
+    for k, (side, name) in enumerate((("N", "ad_glove"), ("N", "ad_beans"), ("N", "ad_tow"), ("N", "ad_glove"), ("S", "ad_tow"), ("S", "ad_beans"), ("S", "ad_glove"), ("S", "ad_beans"))):
+        wide = 62
+        a = {"N": 160, "S": 56}[side] + 134 * (k % 4 + .5) - wide / 2  # evenly spread between the door and the corner
         rect, face = {"N": ((x1, y2 - 3, x2, y2), "S"), "S": ((x1, y1, x2, y1 + 3), "N")}[side]
         s.picture(name, Wall(rect, face), a, a + wide, z + 8.6, z + 8.6 + wide * s.shape_of(name) / 100, .3, None)
     # Frost creeping up the walls, and icicles along the top
@@ -350,8 +352,8 @@ def extras(s):
 def outside(s):
     """The signs on the outside of these trailers. They go up before the windows, so the windows fit round them."""
     boxes = {b.name: b[1:5] for b in L.TRAILERS}
-    for name, side, sign, a, wide, low in (("The Ice Box", "N", "sign_ice", 330, 128, 84), ("The Ice Box", "S", "sign_ice", 300, 128, 84), ("Suds and Snacks", "N", "sign_suds", 392, 112, 78), ("Suds and Snacks", "S", "sign_suds", 420, 112, 78),
-                                            ("High Rent", "N", "sign_high", 134, 116, 84), ("Randy's", "S", "sign_randy", 214, 88, 74), ("Randy's", "N", "sign_randy", 116, 88, 74)):
+    for name, side, sign, a, wide, low in (("The Ice Box", "N", "sign_ice", 320, 128, 84), ("The Ice Box", "S", "sign_ice", 320, 128, 84), ("Suds and Snacks", "N", "sign_suds", 328, 112, 78), ("Suds and Snacks", "S", "sign_suds", 328, 112, 78),
+                                            ("High Rent", "N", "sign_high", 134, 116, 84), ("Randy's", "S", "sign_randy", 204, 88, 74), ("Randy's", "N", "sign_randy", 116, 88, 74)):
         s.lift = L.LIFT.get(name, 0)
         s.picture(sign, Wall(boxes[name], side), a, a + wide, low, low + wide * s.shape_of(sign) / 100, 1.6, DARK_WOOD)
         s.lift = 0
