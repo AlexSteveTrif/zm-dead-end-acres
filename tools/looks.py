@@ -178,7 +178,7 @@ def turned(turn, p):
 
 # Stock props that point at a physics setting the Mod Tools don't have. The build complains about each one
 BROKEN = {"p7_" + n for n in ("crate_milk_plastic_blue", "can_metal_01", "can_metal_01_small", "can_metal_open_beans", "can_metal_open_dented", "basket_wicker_01", "bottle_glass_wine_open_01", "bowl_ceramic_dog_large",
-                             "box_cardboard_c_closed")}
+                             "box_cardboard_c_closed", "kitchen_knives_set_cleaver", "debris_trash_snack_bag_07", "toolbox_handheld_small_red", "toolbox_handheld_small_blue")}
 
 
 def on_ellipse(cx, cy, rx, ry, n, start=0.0):

@@ -174,7 +174,7 @@ def suds(s):
     for k in range(6):  # what's left on the line
         s.prop("clothes_hanging_02_clothesline_" + ("tshirt", "tank", "sweater", "sheet", "tshirt", "tank")[k], r.x1 + 60 + 26 * k + (36 if k > 3 else 0), y - 9, r.z + 97, 0, .74)
     for k in range(9):
-        s.prop(("debris_trash_paper_06", "debris_trash_snack_bag_07", "debris_trash_wrapper_01", "dea_can_flat")[k % 4], rng.uniform(r.x1 + 20, r.x2 - 60), rng.choice((r.y1 + 40, r.y2 - 42)) + rng.uniform(-6, 6), r.z + .2, rng.uniform(0, 360))
+        s.prop(("debris_trash_paper_06", "debris_trash_food_box_01", "debris_trash_wrapper_01", "dea_can_flat")[k % 4], rng.uniform(r.x1 + 20, r.x2 - 60), rng.choice((r.y1 + 40, r.y2 - 42)) + rng.uniform(-6, 6), r.z + .2, rng.uniform(0, 360))
 
 
 def vending(s, b):

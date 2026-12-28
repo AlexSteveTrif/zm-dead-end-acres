@@ -56,6 +56,18 @@ class Plot:
 
 # --- Edgings and small sets ---------------------------------------------------------------
 
+def toolbox(s, x, y, z, turn, paint):
+    """A small tin toolbox with a lid and a handle. Treyarch's own points at a physics setting that doesn't exist."""
+    c, d = cos(pi * turn / 180), sin(pi * turn / 180)
+    slab = lambda a, b, low, high, what: s.prism([(x + u * c - v * d, y + u * d + v * c) for u, v in ((-a, -b), (a, -b), (a, b), (-a, b))], "z", z + low, z + high, what)
+    slab(8.5, 3.6, 0, 5, own(paint))
+    slab(8.8, 3.9, 5, 6.2, DARK)
+    slab(7.4, 2.4, 6.2, 7.4, own(paint))
+    slab(3.4, .5, 8.8, 9.5, DARK)
+    for e in (-3, 3):
+        s.prism([(x + (e + u) * c - v * d, y + (e + u) * d + v * c) for u, v in ((-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5))], "z", z + 7.4, z + 8.8, DARK)
+
+
 def edging(p):
     """Whatever keeps the grass out: pickets, bricks, stones, or tires sunk halfway into the ground."""
     kind, v = p.rng.choice(("pickets", "bricks", "tires", "stones")), p.deep - 3
@@ -94,7 +106,7 @@ def bags(p, u, v, n, spread=20, high=True):
 def litter(p, n):
     rng = p.rng
     for _ in range(n):
-        kind = rng.choice(("dea_can_red", "dea_can_green", "dea_can_flat", "dea_bean_tin", "debris_trash_food_box_01", "debris_trash_paper_06", "debris_trash_snack_bag_07", "debris_trash_cup_red_01", "bottle_plastic_16oz_crushed_clear", "bottle_plastic_2litre_crushed_green"))
+        kind = rng.choice(("dea_can_red", "dea_can_green", "dea_can_flat", "dea_bean_tin", "debris_trash_food_box_01", "debris_trash_paper_06", "debris_trash_wrapper_01", "debris_trash_cup_red_01", "bottle_plastic_16oz_crushed_clear", "bottle_plastic_2litre_crushed_green"))
         p.prop(kind, rng.uniform(4, p.long - 4), rng.uniform(p.deep * .4, p.deep + 5), .2, rng.uniform(0, 360), 1, False)
 
 
@@ -157,7 +169,7 @@ def bikes(p):
         p.prop(kinds[k % 3], u, 10, 0, (0, 90 + rng.choice((0, 180)), 7), .95)
         if p.deep > 30:
             p.prop(kinds[(k + 1) % 3], u + rng.uniform(-9, 9), 21, 0, (0, 90 + rng.choice((0, 180)), rng.uniform(4, 9)), .92)
-    p.prop("toolbox_handheld_small_red", rng.uniform(14, p.long - 14), p.deep - 9, 0, rng.uniform(0, 360), 1)
+    toolbox(p.s, *p.at(rng.uniform(14, p.long - 14), p.deep - 9), 0, rng.uniform(0, 360), "paint_red")
     p.prop("tire_rubber_worn", rng.uniform(16, p.long - 16), p.deep - 12, 3.4, (90, 0, 0), .8)
     p.prop("farm_tools_wrench", rng.uniform(16, p.long - 16), p.deep - 6, .4, 60, 1, False)
 
@@ -329,7 +341,8 @@ def workshop(p):
     rng, u = p.rng, min(p.long / 2, 40)
     if p.deep >= 32 and p.long > 74:
         p.prop("workbench_wood_rolling_shell", u, 16, 0, 0, .9)
-        for kind, du in (("toolbox_handheld_small_blue", -16), ("farm_tools_saw", 2), ("farm_tools_wrench", 14), ("dea_can_green", 22)):
+        toolbox(p.s, *p.at(u - 16, 16), 36.4, p.out + rng.uniform(-30, 30), "paint_blue")
+        for kind, du in (("farm_tools_saw", 2), ("farm_tools_wrench", 14), ("dea_can_green", 22)):
             p.prop(kind, u + du, 16, 36.4, rng.uniform(60, 120), .9, False)
         p.prop("tool_box_rolling", u + 42, 14, 0, 0, .95)
     else:

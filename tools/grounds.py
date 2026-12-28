@@ -8,7 +8,7 @@ from clutter import soft
 from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, POOL, RUBBER, RUST, RUSTY, SHINGLES, SOIL, WHITE, Local, Wall, on_ellipse, own, patch, trap_points)
 from places import BRASS, CANVAS, ROPE, STEEL, bunting, gable, lamp, post_sign, string_lights, wire
 from setpieces import COPPER, SCRAP, effect, tilt
-from yards import BAGS, FLOWERS, GRASSES
+from yards import BAGS, FLOWERS, GRASSES, toolbox
 
 
 # --- Bed & Beans --------------------------------------------------------------------------
@@ -307,7 +307,7 @@ def smoker(s, b):
     for px in (b.x1 + 13, b.x1 + 93):
         for py in (b.y1 + 11, b.y1 + 28):
             s.box((px, py, 0, px + 3, py + 3, 28), DARK_WOOD, True)
-    for kind, dx, t in (("kitchen_knives_set_cleaver", 20, 90), ("food_sack_potato_01", 44, 80), ("bucket_plastic_small_white_dirty", 66, 0), ("diner_table_ketchup", 82, 0), ("diner_table_mustard", 87, 0)):
+    for kind, dx, t in (("farm_tools_wrench", 20, 90), ("food_sack_potato_01", 44, 80), ("bucket_plastic_small_white_dirty", 66, 0), ("diner_table_ketchup", 82, 0), ("diner_table_mustard", 87, 0)):
         s.prop(kind, b.x1 + 10 + dx, b.y1 + 21, 30.4, t, .8, True)
 
 
@@ -508,7 +508,8 @@ def boatribs(s, b):
     for (xa, ca), (xb, cb) in zip(ribs, ribs[1:]):
         s.pole((xa, y + ca[6][0], ca[6][1]), (xb, y + cb[6][0], cb[6][1]), 1.7, PLANKS, True)
     s.prop("workbench_wood_rolling_shell", b.x1 + 26, b.y2 - 20, 0, 90, .8, True)
-    for kind, dx in (("farm_tools_saw", 0), ("toolbox_handheld_small_red", 16), ("dea_can_red", -12)):
+    toolbox(s, b.x1 + 42, b.y2 - 20, 32.4, 40, "paint_red")
+    for kind, dx in (("farm_tools_saw", 0), ("dea_can_red", -12)):
         s.prop(kind, b.x1 + 26 + dx, b.y2 - 20, 32.4, 40, .8)
     for k in range(4):
         s.prop("debris_wood_board_2x8x128", (x1 + x2) / 2 + 10, b.y1 + 9 + 8 * k, 1 + k % 2 * 2, rng.uniform(-4, 4), 1)
