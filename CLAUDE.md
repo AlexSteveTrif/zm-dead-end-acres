@@ -14,6 +14,8 @@ The folder is still called `zm-last-service`. Leave that name alone.
 |---|---|---|
 | `docs/PLAN.md` | Current plan, phase by phase | When the plan changes |
 | `docs/LORE.md` | Story, characters and signs. Check every sign, line, quest step and prop against it, and flag contradictions | When the story changes |
+| `docs/LAYOUT.md` | Top-down map, sizes, doors, spawns and routes | Text only. The map and tables come from `tools/layout.py` |
+| `tools/layout.py` | Every size and position. Run `py tools/layout.py` after a change to check the layout and redraw it | Yes |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |
@@ -78,7 +80,7 @@ These match the phases in `docs/PLAN.md`.
 - [x] 0. GitHub
 - [x] 1. Project setup
 - [x] 2. Lore
-- [ ] 3. Layout
+- [ ] 3. Layout (Front Gate and Trailer Row done, other areas later)
 - [ ] 4. References
 - [ ] 5. First playable test: Front Gate, Trailer Row and one buyable door
 - [ ] 6. Rest of the park, power, perks, wall buys, mystery box
