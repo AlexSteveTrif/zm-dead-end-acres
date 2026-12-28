@@ -1,6 +1,6 @@
 # Build plan: Dead End Acres (zm_dead_end_acres)
 
-An original Zombies map for Black Ops III. Do the phases in order. Stop for my OK after each one.
+A fan-made Zombies map for Black Ops III, based on Trailer Park Boys. Do the phases in order. Stop for my OK after each one.
 At the end of every phase: show me `git status`, commit with a clear message, and push to GitHub.
 
 ## Phase 0: GitHub
@@ -28,14 +28,16 @@ At the end of every phase: show me `git status`, commit with a clear message, an
 
 Write `docs/LORE.md` as the source of truth. Check all signs, dialogue, quests and props against it, and flag contradictions.
 
-- Setting: Dead End Acres, a rundown prairie trailer park, during a blizzard.
+- Setting: Dead End Acres, a rundown trailer park in Nova Scotia, Canada, based directly on the one in Trailer Park Boys. It is the middle of a blizzard.
 - Outbreak: the park's propane co-op bought a cheap experimental "winter blend". It leaked into the ground on bingo night.
-- Dot Kowalchuk: retired school bus driver who runs bingo like a military operation.
-- Marcel Fontaine: ex-curling champion who blames one bad stone for everything.
-- Priya Nair: travelling livestock vet, stranded by the storm.
-- Wendell Oakes: night-shift welder who distrusts the propane co-op.
+- From the show: Julian, whose trailer is the start point, and Ricky, whose beat-up 1975 Chrysler New Yorker is parked in the driveway. Suggest who else to include.
+- Original characters from the first version of this plan. Ask me whether they stay as neighbours or make room for the show's cast:
+  - Dot Kowalchuk: retired school bus driver who runs bingo like a military operation.
+  - Marcel Fontaine: ex-curling champion who blames one bad stone for everything.
+  - Priya Nair: travelling livestock vet, stranded by the storm.
+  - Wendell Oakes: night-shift welder who distrusts the propane co-op.
 - Tone: dry, warm, small-town comedy played straight.
-- Keep all names, characters, dialogue, signs and logos original.
+- Characters, places and running jokes can come from the show. Write new dialogue in its style instead of copying scripts, and do not use its audio.
 
 Include a timeline, a short bio for each character, and 10 environmental storytelling ideas.
 
@@ -58,7 +60,7 @@ Propane Yard and Bingo Hall connect to Central Green.
 
 ## Phase 4: References
 
-Wait until I say the images are in. View each one, fill in the README table, and summarize useful proportions, materials, colors, clutter and lighting. Use them for general realism, not to copy a specific show's set, characters or signs.
+Wait until I say the images are in. View each one, fill in the README table, and summarize useful proportions, materials, colors, clutter and lighting. Match the look of the park in Trailer Park Boys. The first two images, Julian's trailer and the trailer density view, are already in.
 
 ## Phase 5: First playable test
 
