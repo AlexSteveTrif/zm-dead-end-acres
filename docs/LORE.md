@@ -145,3 +145,68 @@ Welds on the night shift and has never trusted the propane co-op. Wrote it eleve
 
 - **Line:** "I'm not saying I told them. The letters say I told them."
 - **On the map:** the weld on the gate, and the letters in the Propane Yard.
+
+## How the game fits the story
+
+Use these for signs and hints. The details can change as each part gets built.
+
+| In the game | In the story |
+|---|---|
+| Each round is harder | The leak keeps spreading, so more of the cemetery thaws |
+| Zombie spawns | Bare, steaming ground, and gaps in the cemetery fence |
+| Points | Bingo winnings. Dot keeps the tally |
+| Doors | Blocked with snow, furniture and shopping carts |
+| Wall buys | Julian's price list, in chalk |
+| Mystery box | The crate Julian is holding for a guy. It moves because he keeps hiding it from Mr. Lahey |
+| Perk machines | Ricky's auction pop machines, left wherever they fit |
+| Power switch | The co-op's generator. It runs on winter blend, so turning it on makes the leak worse |
+| Reviving someone | Priya's cattle stimulant |
+| Pack-a-Punch | The pool of winter blend in the Storm Cellar. A gun dipped in it comes out changed |
+
+## The quest: shut it off
+
+A draft for Phase 7. One item to carry, one code to find, one place to use them.
+
+1. Start the generator in the Propane Yard. The PA comes back on, with Dot still calling numbers.
+2. Read Wendell's letters. One has a drawing of the old drains, which all meet under the Storm Cellar.
+3. Take the curling stone from Marcel's trailer.
+4. Use the numbers Dot calls to open the Storm Cellar.
+5. Drop the stone into the drain and hold out while the ground freezes again.
+
+For the first time in sixteen years, that stone stops exactly where it's supposed to.
+
+## Ten things to find
+
+| # | Area | What players see | What it tells them |
+|---|---|---|---|
+| 1 | Front Gate | The park sign is a yellow DEAD END road sign with ACRES painted on a board bolted underneath | How the park got its name, and the budget |
+| 2 | Front Gate | A perfect weld across the gate. The mask and the torch are on this side of it | Somebody locked the park from the inside |
+| 3 | Front Gate | Plywood bolted to the front of Ricky's car, and exactly one car length of plowed driveway | How the snow contract is going |
+| 4 | Front Gate | Through Julian's front window, everything in the kitchen is knocked over except one full glass | Whose kitchen it is |
+| 5 | Trailer Row | In Marcel's trailer, a photo of the 1988 final with one stone circled in red, a diagram with forty arrows, and the stone itself on a cushion | One very old grudge, and something worth taking |
+| 6 | Laundromat | A dosage chart for cattle, horses and sheep, with DAVE added in pen. Nineteen labelled cat bowls along the warm wall | Who has been looking after everyone |
+| 7 | Central Green | A person-shaped dent in a snowbank, an empty bottle, and footprints leading in and out again | Where Mr. Lahey spent the early evening |
+| 8 | Propane Yard | Eleven letters taped to the co-op door, each shorter than the last. The final one says "Well." | Wendell warned them |
+| 9 | Bingo Hall | Tables turned on their sides in straight rows, still in number order. The board is stuck on B-9 | Dot cleared the hall without losing anyone |
+| 10 | Storm Cellar | Pickles and Christmas lights on stone shelves, each exactly as long as a person | What the cellar used to be |
+
+## Signs
+
+Ready to use, and all written for this map.
+
+| Where | Text |
+|---|---|
+| Park entrance, below the park sign | QUIET NEIGHBOURS |
+| Front Gate | JULIAN & RICKY SNOW REMOVAL AND SECURITY. WE'LL GET TO IT. |
+| Anywhere | SNOW IS NOT AN EXCUSE. J. LAHEY, WINTER SUPERVISOR |
+| Laundromat | ACRES COIN LAUNDRY. NOT RESPONSIBLE. |
+| Propane Yard | DEAD END ACRES PROPANE CO-OP. MEMBERS OWN IT. MEMBERS FIX IT. |
+| The tank | WINTER BLEND. GOOD TO -60. BARRY'S GAS & PARTY SUPPLY |
+| Bingo Hall | BINGO WEDNESDAYS. DOORS OPEN 6:30. DOORS CLOSE 6:31. |
+| Storm Cellar | STORM CELLAR. HOLDS 12. NO SMOKING. Then, added by hand: NO RICKY. |
+
+## Still open
+
+- Whether dialogue is on-screen text or recorded. We could record our own voices later.
+- Whether players can go inside Julian's trailer (Phase 3).
+- Whether the map ends or keeps going once the leak stops (Phase 7).
