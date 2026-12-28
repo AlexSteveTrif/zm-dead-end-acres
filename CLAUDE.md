@@ -16,6 +16,7 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | `docs/LORE.md` | Story, characters and signs. Check every sign, line, quest step and prop against it, and flag contradictions | When the story changes |
 | `docs/LAYOUT.md` | Top-down map, sizes, doors, spawns and routes | Text only. The map and tables come from `tools/layout.py` |
 | `tools/layout.py` | Every size and position. Run `py tools/layout.py` after a change to check the layout and redraw it | Yes |
+| `tools/walk.html` | Template for the 3D walk-through. `tools/layout.py` fills it in and saves it as `docs/start-area-3d.html` | Yes, but not the copy in `docs` |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |

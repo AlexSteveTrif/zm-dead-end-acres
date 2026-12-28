@@ -3,11 +3,12 @@
 Run from the project folder:  py tools/layout.py
 
 Every size and position lives in this file. The script checks the layout, then redraws
-docs/start-area.svg and the generated parts of docs/LAYOUT.md from it.
+docs/start-area.svg, docs/start-area-3d.html and the generated parts of docs/LAYOUT.md from it.
 
 Sizes are Radiant units (1 unit = 1 inch). X runs west to east, Y runs south to north,
 and (0, 0) is the middle of the front gate.
 """
+import json
 import re
 import sys
 from collections import deque, namedtuple
@@ -17,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SVG_FILE = ROOT / "docs" / "start-area.svg"
 DOC_FILE = ROOT / "docs" / "LAYOUT.md"
+WALK_FILE = ROOT / "docs" / "start-area-3d.html"
+WALK_TEMPLATE = ROOT / "tools" / "walk.html"
 
 Box = namedtuple("Box", "name x1 y1 x2 y2 height kind")
 Spot = namedtuple("Spot", "name x y how where")
@@ -25,6 +28,7 @@ Route = namedtuple("Route", "key name closed points")
 # --- The layout ---------------------------------------------------------------------------
 
 FLOOR = 48  # trailer floors and the deck sit this far above the ground
+CEILING, ROOF = 160, 168
 WALL = 8
 
 TRAILERS = [
@@ -587,6 +591,299 @@ def picture():
     return "\n".join(s.out) + "\n"
 
 
+# --- 3D walk-through ----------------------------------------------------------------------
+
+FLAT, SIDING, SNOW, PLANKS, STRIPES, GLOW = range(6)
+SIDINGS = {"Lot 2": "#a9b8a4", "Lot 3": "#c4b494", "Lot 4": "#9fb0bf", "Lot 6": "#d5d6d2", "Lot 7": "#a4776a", "Lot 8": "#cfc58f"}
+PANEL, SKIRT, SHINGLE, GLASS, PLY, WHITE = "#9a7650", "#8b9299", "#5d5a5c", "#1d2733", "#b58a55", "#e3eaf1"
+
+
+def scene():
+    """The layout as boxes for the 3D version: x1 y1 z1 x2 y2 z2 colour pattern solid.
+
+    solid is 0 for looks only, 1 for solid, and 2 for solid all the way up (deep snow).
+    """
+    boxes, clips, labels = [], [], []
+
+    def box(x1, y1, z1, x2, y2, z2, colour, pattern=FLAT, solid=1):
+        if x2 > x1 and y2 > y1 and z2 > z1:
+            boxes.append([x1, y1, z1, x2, y2, z2, colour, pattern, solid])
+
+    def label(words, x, y, z, size=26, colour="#ffffff"):
+        labels.append([words, x, y, z, size, colour])
+
+    # Ground
+    box(-2300, -900, -9, 1900, 3100, -4, "#b9c6d4", SNOW, 0)
+    for zone, rects in GROUND.items():
+        for x1, y1, x2, y2 in rects:
+            box(x1, y1, -4, x2, y2, 0, "#d3dbe4" if zone == "start_zone" else "#c8d5dc", SNOW, 0)
+    box(-160, -900, -4, 160, 2048, 0.3, "#a3a7aa", SNOW, 0)
+    box(-736, 256, -4, -160, 576, 0.5, "#96938e", SNOW, 0)
+    box(-2300, 2112, -8, 1900, 3100, -1, "#9dbccf", FLAT, 0)
+
+    # Deep snow: every 64-unit square that is not ground, a trailer, a door or an exit
+    taken = set()
+    for x1, y1, x2, y2 in [r for rs in GROUND.values() for r in rs] + [b[1:5] for b in TRAILERS + EXITS + [DOOR]]:
+        taken |= {(i, j) for i in range(x1 // CELL, x2 // CELL) for j in range(y1 // CELL, y2 // CELL)}
+    for j in range(1, 33):
+        for i in range(-19, 18):
+            if (i, j) in taken:
+                continue
+            w = 1
+            while i + w < 18 and (i + w, j) not in taken:
+                w += 1
+            h = 1
+            while j + h < 33 and all((i + a, j + h) not in taken for a in range(w)):
+                h += 1
+            taken |= {(i + a, j + b) for a in range(w) for b in range(h)}
+            box(i * CELL, j * CELL, 0, (i + w) * CELL, (j + h) * CELL, 50 + (i * 7 + j * 3) % 9, WHITE, SNOW, 2)
+    clips += [[-1700, -300, 0, -1216, 2500, 400], [-1700, -300, 0, 1400, 64, 400],
+              [-1700, 2112, 0, 1400, 2500, 400], [1152, -300, 0, 1400, 2500, 400]]
+
+    # Trailers
+    def wall(x1, y1, x2, y2, holes, outer, inner, faces):
+        """A wall with an outside and an inside skin. Holes are (from, to, bottom, top) along it."""
+        along_x = x2 - x1 > y2 - y1
+        pieces, at = [], x1 if along_x else y1
+        for a, b, low, high in sorted(holes):
+            pieces += [(at, a, FLOOR, CEILING), (a, b, FLOOR, low), (a, b, high, CEILING)]
+            at = b
+        pieces.append((at, x2 if along_x else y2, FLOOR, CEILING))
+        for a, b, low, high in pieces:
+            for k in (0, 1):
+                outside = (k == 1) == (faces in "ne")
+                skin = (outer, SIDING) if outside else (inner, PLANKS)
+                if along_x:
+                    box(a, y1 + 4 * k, low, b, y1 + 4 * k + 4, high, *skin)
+                else:
+                    box(x1 + 4 * k, a, low, x1 + 4 * k + 4, b, high, *skin)
+
+    def shell(b, floor):
+        box(b.x1, b.y1, 0, b.x2, b.y2, FLOOR - 4, SKIRT, SIDING)
+        box(b.x1, b.y1, FLOOR - 4, b.x2, b.y2, FLOOR, floor, PLANKS)
+        box(b.x1 + 8, b.y1 + 8, CEILING - 1, b.x2 - 8, b.y2 - 8, CEILING, "#cfc9ba", FLAT, 0)
+
+    def roof(b, colour, over=6):
+        box(b.x1 - over, b.y1 - over, CEILING, b.x2 + over, b.y2 + over, ROOF, colour)
+        box(b.x1 - over + 3, b.y1 - over + 3, ROOF, b.x2 + over - 3, b.y2 + over - 3, ROOF + 5, WHITE, SNOW)
+
+    door_top, sill = FLOOR + 96, FLOOR + 32
+    holes = {n: (x1, y1, x2, y2) for n, x1, y1, x2, y2 in DOORWAYS}
+    across = lambda n: (holes[n][0], holes[n][2], FLOOR, door_top)
+    updown = lambda n: (holes[n][1], holes[n][3], FLOOR, door_top)
+    f1, f2 = WINDOWS["F1"], WINDOWS["F2"]
+    julian, addition, marcel = TRAILERS[0], TRAILERS[1], TRAILERS[5]
+    siding, teal = "#e4e6e2", "#93bcc2"
+
+    shell(julian, "#7a5a3c")
+    wall(-1024, 576, -256, 584, [across("J1")], siding, PANEL, "s")
+    wall(-1024, 760, -256, 768, [(f1[0], f1[2], sill, door_top)], siding, PANEL, "n")
+    wall(-264, 584, -256, 760, [(FRONT_WINDOW[1], FRONT_WINDOW[3], sill, door_top)], siding, PANEL, "e")
+    wall(-1024, 584, -1016, 760, [updown("J3")], PANEL, PANEL, "w")
+    roof(julian, "#a97862")
+    shell(addition, "#6f6a62")
+    wall(-1216, 384, -1208, 768, [(f2[1], f2[3], sill, door_top)], siding, "#a9a196", "w")
+    wall(-1032, 384, -1024, 768, [updown("J2"), updown("J3")], siding, "#a9a196", "e")
+    wall(-1208, 384, -1032, 392, [], siding, "#a9a196", "s")
+    wall(-1208, 760, -1032, 768, [], siding, "#a9a196", "n")
+    roof(addition, "#7b4b40", 2)
+    shell(marcel, "#8a6b48")
+    wall(-1024, 1472, -256, 1480, [across("M1")], teal, "#a58a5c", "s")
+    wall(-1024, 1656, -256, 1664, [across("M2")], teal, "#a58a5c", "n")
+    wall(-264, 1480, -256, 1656, [(1488, 1648, sill, door_top)], teal, "#a58a5c", "e")
+    wall(-1024, 1480, -1016, 1656, [], teal, "#a58a5c", "w")
+    roof(marcel, SHINGLE)
+    for (x1, y1, x2, y2), (_, y3, _, y4) in zip(INNER_WALLS[::2], INNER_WALLS[1::2]):
+        colour = PANEL if y1 < 1000 else "#a58a5c"
+        box(x1, y1, FLOOR, x2, y2, CEILING, colour, PLANKS)
+        box(x1, y3, FLOOR, x2, y4, CEILING, colour, PLANKS)
+        box(x1, y2, door_top, x2, y3, CEILING, colour, PLANKS)
+
+    # Glass you can see through, and boards on the windows zombies use
+    for y1, y2 in ((FRONT_WINDOW[1], FRONT_WINDOW[3]), (1488, 1648)):
+        clips.append([-264, y1, sill, -256, y2, door_top])
+        for k in range(1, 3):
+            y = y1 + (y2 - y1) * k / 3
+            box(-262, y - 2, sill, -258, y + 2, door_top, "#dfe3e6", FLAT, 0)
+    clips += [[f1[0], f1[1], sill, f1[2], f1[3], door_top], [f2[0], f2[1], sill, f2[2], f2[3], door_top]]
+    for k in range(4):
+        z = sill + 3 + k * 16
+        box(f1[0] - 6, 761, z, f1[2] + 6, 764, z + 10, "#8a5f34", PLANKS, 0)
+        box(-1212, f2[1] - 6, z, -1209, f2[3] + 6, z + 10, "#8a5f34", PLANKS, 0)
+
+    for b in TRAILERS:
+        if b.kind not in ("closed", "boarded"):
+            continue
+        lot, shut = b.name.split(",")[0], b.kind == "boarded"
+        box(b.x1, b.y1, 0, b.x2, b.y2, FLOOR, SKIRT, SIDING)
+        box(b.x1, b.y1, FLOOR, b.x2, b.y2, CEILING, SIDINGS[lot], SIDING)
+        roof(b, SHINGLE)
+        pane = (PLY, PLANKS, 0) if shut else (GLASS, FLAT, 0)
+        for at in (90, 330, 610):
+            for y1, y2 in ((b.y1 - 2, b.y1), (b.y2, b.y2 + 2)):
+                box(b.x1 + at, y1, 88, b.x1 + at + 60, y2, 136, *pane)
+        for y1, y2 in ((b.y1 - 2, b.y1), (b.y2, b.y2 + 2)):
+            box(b.x1 + 220, y1, FLOOR, b.x1 + 264, y2, 136, "#efefef" if not shut else PLY, FLAT, 0)
+        x1, x2 = (b.x2, b.x2 + 2) if b.x2 < 0 else (b.x1 - 2, b.x1)
+        box(x1, b.y1 + 28, 84, x2, b.y2 - 28, 142, *pane)
+        label(lot + (", boarded up" if shut else ", closed"), x1, (b.y1 + b.y2) / 2, 196, 24, "#d5dde5")
+
+    # Deck, rails and steps
+    deck, main, side, front, back = RAISED
+    box(deck.x1, deck.y1, 0, deck.x2, deck.y2, FLOOR, "#8a6642", PLANKS)
+    for r in RAILS:
+        box(r[0], r[1], FLOOR, r[2], r[3], FLOOR + 32, "#6b4a2d", PLANKS)
+    for k in range(6):
+        near, far, high = 16 * k, 16 * k + 16, 8 * k + 8
+        box(main.x2 - far, main.y1, 0, main.x2 - near, main.y2, high, "#9b7850", PLANKS)
+        box(side.x1, side.y1 + near, 0, side.x2, side.y1 + far, high, "#9b7850", PLANKS)
+        box(front.x1, front.y1 + near, 0, front.x2, front.y1 + far, high, "#9b7850", PLANKS)
+        box(back.x1, back.y2 - far, 0, back.x2, back.y2 - near, high, "#9b7850", PLANKS)
+
+    # Vehicles: body, cabin and wheels, along whichever way the box is longer
+    def vehicle(b, paint, cabin, snowy=False):
+        along_x = b.x2 - b.x1 > b.y2 - b.y1
+        start, end = (b.x1, b.x2) if along_x else (b.y1, b.y2)
+        low, high = (b.y1, b.y2) if along_x else (b.x1, b.x2)
+
+        def part(a1, a2, c1, c2, z1, z2, colour, solid=1):
+            if along_x:
+                box(a1, c1, z1, a2, c2, z2, colour, FLAT, solid)
+            else:
+                box(c1, a1, z1, c2, a2, z2, colour, FLAT, solid)
+
+        length, hood = end - start, 36
+        c1, c2 = start + length * cabin[0], start + length * cabin[1]
+        part(start, end, low, high, 9, hood, paint)
+        part(c1, c2, low + 8, high - 8, hood, b.height - 4, GLASS)
+        part(c1 + 4, c2 - 4, low + 10, high - 10, b.height - 4, b.height, WHITE if snowy else paint)
+        if snowy:
+            part(start + 3, end - 3, low + 3, high - 3, hood, hood + 5, WHITE, 0)
+        for a in (start + length * 0.14, end - length * 0.14 - 28):
+            for c in (low - 1, high - 9):
+                part(a, a + 28, c, c + 10, 0, 26, "#15181c", 0)
+
+    for b in PROPS:
+        if b.kind == "ricky":
+            vehicle(b, "#7f7a45", (0.3, 0.74))
+            box(b.x1 - 6, b.y1 - 4, 3, b.x1, b.y2 + 4, 44, "#c9a36a", PLANKS, 0)
+            label("Ricky's car", (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, 94)
+        elif b.kind == "truck":
+            vehicle(b, "#3e5f7a", (0.24, 0.52))
+            box(b.x1 + 4, b.y1 + 156, 36, b.x2 - 4, b.y2 - 4, 82, "#d9dde0")
+            label("Priya's truck", (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, 116)
+        elif b.kind == "car":
+            vehicle(b, "#5b6975", (0.28, 0.72), True)
+        elif b.name == "Mailboxes":
+            box(b.x1, b.y1, 14, b.x2, b.y2, b.height, "#6d7a86")
+            box(b.x1 + 10, b.y1 + 8, 0, b.x1 + 20, b.y2 - 8, 14, "#3f4850")
+            for k in range(3):
+                box(b.x2, b.y1 + 8 + 40 * k, 24, b.x2 + 1, b.y1 + 40 + 40 * k, 54, "#8896a3", FLAT, 0)
+        elif b.name.startswith("Shed"):
+            box(b.x1, b.y1, 0, b.x2, b.y2, b.height - 12, "#7d5f41", PLANKS)
+            box(b.x1 - 4, b.y1 - 4, b.height - 12, b.x2 + 4, b.y2, b.height, WHITE, SNOW)
+        elif b.name.startswith("Woodpile"):
+            box(b.x1, b.y1, 0, b.x2, b.y2, b.height - 5, "#84603c", PLANKS)
+            box(b.x1, b.y1, b.height - 5, b.x2, b.y2, b.height, WHITE, SNOW)
+        else:
+            box(b.x1, b.y1 + 6, 10, b.x2, b.y2 - 6, 52, "#3f6b8a")
+            box(b.x1 + 20, b.y1 + 16, 52, b.x2 - 20, b.y2 - 16, b.height, WHITE, SNOW)
+            box(b.x1 + 40, b.y1 + 20, 0, b.x2 - 40, b.y2 - 20, 10, "#3b3f44")
+
+    # Small things that mark a spot from the lore
+    box(-440, 732, FLOOR, -300, 760, FLOOR + 36, "#c8c1b0")
+    box(-371, 743, FLOOR + 36, -366, 748, FLOOR + 43, "#c9762b", GLOW, 0)
+    box(-1204, 712, FLOOR, -1148, 756, FLOOR + 34, "#7b5a36", PLANKS)
+    box(-760, 1624, FLOOR, -734, 1650, FLOOR + 30, "#6b2f35")
+    box(-756, 1628, FLOOR + 30, -738, 1646, FLOOR + 38, "#8f979e", FLAT, 0)
+    box(-750, 1634, FLOOR + 38, -744, 1642, FLOOR + 42, "#c92a2a", FLAT, 0)
+
+    # Exits, fences, gate
+    for b, where in zip(EXITS, ("Laundromat", "Central Green")):
+        box(b.x1, b.y1, 0, b.x1 + 8, b.y2, b.height, PLY, PLANKS, 2)
+        label(f"Later: {where}", b.x1, (b.y1 + b.y2) / 2, 150, 26, "#c9b8ff")
+
+    def fence(x1, y1, x2, y2, gap=None):
+        n = max(1, round(max(x2 - x1, y2 - y1) / 80))
+        for k in range(n + 1):
+            x, y = x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n
+            box(x - 2, y - 2, 0, x + 2, y + 2, 62, "#6e5a44", FLAT, 0)
+        for z in (22, 50):
+            if x1 == x2:
+                for a, b in ([(y1, gap[0]), (gap[1], y2)] if gap else [(y1, y2)]):
+                    box(x1 - 1, a, z, x1 + 1, b, z + 5, "#8a7257", FLAT, 0)
+            else:
+                box(x1, y1 - 1, z, x2, y1 + 1, z + 5, "#8a7257", FLAT, 0)
+
+    fence(-1220, 64, -1220, 380, (92, 164))
+    fence(-1220, 1216, -1220, 1920, (1532, 1604))
+    fence(-1220, 60, -196, 60)
+    fence(196, 60, 640, 60)
+    fence(-256, 2116, 256, 2116)
+    for x in range(-192, 193, 16):
+        box(x - 1.5, 56, 4, x + 1.5, 59, 92, "#39424c", FLAT, 0)
+    for z in (8, 48, 88):
+        box(-192, 55.5, z, 192, 59.5, z + 4, "#39424c", FLAT, 0)
+    box(-4, 59, 30, 4, 62, 72, "#f4c26b", GLOW, 0)
+    label("Front gate, welded shut", 0, 58, 116)
+
+    # Door 1
+    door = [[-128, 962, 0, 128, 1022, 44, WHITE, SNOW, 0], [-112, 968, 44, 8, 1012, 68, "#7c4a3a", FLAT, 0],
+            [-112, 1002, 68, 8, 1012, 92, "#7c4a3a", FLAT, 0], [22, 970, 44, 64, 1014, 82, "#98a2ab", STRIPES, 0],
+            [72, 972, 44, 114, 1012, 94, "#98a2ab", STRIPES, 0], [-128, 957, 50, 128, 961, 64, "#e8590c", STRIPES, 0]]
+    label("Door 1", 0, 990, 128, 32, "#ffb27a")
+
+    # Outside the park
+    for k in range(26):
+        x, y = -1290 - (k * 137) % 520, 110 + (k * 211) % 1960
+        box(x, y, 0, x + 8, y + 26, 30 + (k * 5) % 16, "#87929a", FLAT, 0)
+    for k, (x, y) in enumerate([(-1900, 300), (-1840, 900), (-1950, 1500), (-1700, 2050), (1250, 330), (1330, 900), (1220, 1420),
+                                (1360, 1980), (-900, -330), (-420, -420), (420, -380), (980, -300), (1300, -120), (-1500, -300)]):
+        tall = 260 + (k * 67) % 130
+        box(x - 8, y - 8, 0, x + 8, y + 8, 60, "#3a2c20", FLAT, 0)
+        for n, wide in enumerate((78, 58, 36)):
+            z = 40 + n * tall * 0.27
+            box(x - wide, y - wide, z, x + wide, y + wide, z + tall * 0.27, "#26382f", FLAT, 0)
+    label("Cemetery", -1330, 230, 96, 30, "#b9c9bd")
+    label("Frozen lake", 0, 2260, 80, 34, "#bfe0f5")
+    label("Julian's trailer", -600, 570, 198, 32, "#ffd591")
+    label("Marcel's trailer", -384, 1466, 198, 32, "#b9e3c6")
+
+    spawns = []
+    for zone, spots in SPAWNS.items():
+        for s in spots:
+            spot = {"n": s.name, "x": s.x, "y": s.y, "zone": zone}
+            if s.how == "window":
+                x1, y1, x2, y2 = WINDOWS[s.name]
+                mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+                out, inn = ((mx, my + 44), (mx, my - 40)) if s.name == "F1" else ((mx - 44, my), (mx + 40, my))
+                spot["path"] = [[*out, 0], [mx, my, sill], [*inn, FLOOR]]
+                label(s.name, *inn, FLOOR + 84, 16, "#ff8787")
+            else:
+                boxes.append([s.x - 42, s.y - 42, -4, s.x + 42, s.y + 42, 0.8, "#43352c", FLAT, 0])
+                label(s.name, s.x, s.y, 26, 16, "#ff8787")
+            spawns.append(spot)
+
+    areas = [["Julian's trailer", *julian[1:5]], ["Julian's addition", *addition[1:5]], ["Julian's deck", *deck[1:5]],
+             ["Marcel's trailer", *marcel[1:5]], ["Driveway", -736, 256, -192, 576], ["South lane", -1024, 1216, -256, 1472],
+             ["North lane", -1024, 1664, -256, 1920], ["Back alley", -1216, 1216, -1024, 1920],
+             ["Trailer Row", -1216, 992, 640, 2176], ["Front Gate", -1216, 0, 640, 992]]
+    plan = [[*r, "#4c5a68"] for rs in GROUND.values() for r in rs]
+    plan += [[*b[1:5], {"julian": "#ffd591", "marcel": "#b9e3c6"}.get(b.kind, "#8494a3")] for b in TRAILERS]
+    plan += [[*b[1:5], "#cda67c"] for b in RAISED] + [[*b[1:5], "#2b3640"] for b in PROPS]
+    return {"boxes": boxes, "clips": clips, "door": door, "doorClip": [*DOOR[1:3], 0, *DOOR[3:5], 400], "labels": labels,
+            "spawns": spawns, "start": [STARTS[0].x, STARTS[0].y], "areas": areas, "plan": plan,
+            "roofs": [b[1:5] for b in TRAILERS]}
+
+
+def walkthrough():
+    data = json.dumps(scene(), separators=(",", ":")).replace("</", "<\\/")
+    page = WALK_TEMPLATE.read_text(encoding="utf-8")
+    if page.count("/*LAYOUT*/null") != 1:
+        sys.exit("tools/walk.html needs exactly one /*LAYOUT*/null")
+    return page.replace("/*LAYOUT*/null", data)
+
+
 # --- Run ----------------------------------------------------------------------------------
 
 def main():
@@ -604,6 +901,8 @@ def main():
 
     SVG_FILE.write_text(picture(), encoding="utf-8", newline="\n")
     print("Wrote", SVG_FILE.relative_to(ROOT))
+    WALK_FILE.write_text(walkthrough(), encoding="utf-8", newline="\n")
+    print("Wrote", WALK_FILE.relative_to(ROOT))
     if DOC_FILE.exists():
         doc = DOC_FILE.read_text(encoding="utf-8")
         for key, body in {"map": "```text\n" + text_map() + "\n```", **tables()}.items():

@@ -4,6 +4,8 @@ So far this covers **Front Gate** and **Trailer Row**, the two areas in the firs
 
 ![Map of Front Gate and Trailer Row](start-area.svg)
 
+**Walk around it:** open `docs/start-area-3d.html` in Chrome or Edge. It's the same layout in simple 3D shapes. Move with W A S D, sprint with Shift, open Door 1 with F, and let zombies out with Z.
+
 ## How to read it
 
 - **Units:** 1 unit = 1 inch in Radiant, the level editor. A player is 72 tall and 32 wide.
@@ -187,4 +189,4 @@ Leave these clear. They get filled in Phase 6 and 7.
 
 Sizes follow the [Black Ops 3 scale standards](https://www.3dmappers.com/forum/tutorials-and-helpful-information/1514-black-ops-3-scale-standards). Spawn types follow the [UGX-Mods guide](https://wiki.ugx-mods.com/Modding/Black-Ops-3-Modtools/Mapping/Adding-Zombie-Spawners-Risers-and-Window-Barriers). Both get checked against the stock files once the Mod Tools are installed.
 
-The picture, text map and tables are drawn by `tools/layout.py`, which also tests the layout. To change something, edit the numbers in that file and run `py tools/layout.py`. Don't edit those parts here by hand.
+The picture, 3D version, text map and tables are made by `tools/layout.py`, which also tests the layout. To change something, edit the numbers in that file and run `py tools/layout.py`. Don't edit those parts here by hand.

@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunnyvale: walk the start area</title>
+<!-- docs/start-area-3d.html is made from tools/walk.html by tools/layout.py. Edit those, not the copy in docs. -->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #18222f; color: #eef2f6;
+    font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .hud { position: fixed; pointer-events: none; text-shadow: 0 1px 3px #000a; }
+  #where { top: 16px; left: 18px; }
+  #where b { display: block; font-size: 22px; line-height: 1.25; }
+  #where span { font-variant-numeric: tabular-nums; opacity: .85; }
+  #plan { top: 16px; right: 16px; border-radius: 8px; background: #0f1721b8; }
+  #hint { bottom: 15%; left: 0; right: 0; text-align: center; font-size: 19px; font-weight: 600; }
+  #keys { bottom: 14px; left: 18px; font-size: 14px; opacity: .85; }
+  #cross { left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fffb; box-shadow: 0 0 2px #000; }
+  #hurt { inset: 0; background: radial-gradient(#c92a2a22, #c92a2acc); opacity: 0; }
+  kbd { display: inline-block; min-width: 26px; padding: 1px 7px; border: 1px solid #5b6b7c; border-radius: 5px; background: #243140;
+    font: 600 14px/1.5 "Segoe UI", system-ui, sans-serif; text-align: center; }
+  #menu { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: #0d141dd9; overflow: auto; }
+  #menu > div { max-width: 660px; }
+  h1 { margin: 0 0 4px; font-size: 30px; line-height: 1.2; }
+  h2 { margin: 22px 0 6px; font-size: 17px; }
+  p { margin: 0 0 8px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; align-items: center; }
+  dd { margin: 0; }
+  ul { margin: 0; padding-left: 20px; }
+  button { margin-top: 24px; padding: 11px 24px; border: 0; border-radius: 8px; background: #ffd591; color: #2b1b00;
+    font: 700 18px/1.3 "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+  button:hover { background: #ffe0ad; }
+  button:focus-visible { outline: 3px solid #74c0fc; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div class="hud" id="hurt"></div>
+<div class="hud" id="where"><b id="area"></b><span id="spot"></span></div>
+<canvas class="hud" id="plan" width="210" height="204"></canvas>
+<div class="hud" id="cross"></div>
+<div class="hud" id="hint" role="status"></div>
+<div class="hud" id="keys"></div>
+<div id="menu">
+  <div>
+    <h1>Sunnyvale: walk the start area</h1>
+    <p>Front Gate and Trailer Row at the size planned for the game. These are simple shapes, not the final look.</p>
+    <h2>Controls</h2>
+    <dl>
+      <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Move. Look around with the mouse</dd>
+      <dt><kbd>Shift</kbd> <kbd>Space</kbd></dt><dd>Sprint and jump</dd>
+      <dt><kbd>F</kbd></dt><dd>Open Door 1 when you're next to it</dd>
+      <dt><kbd>Z</kbd></dt><dd>Let zombies out, or put them away. They can't kill you</dd>
+      <dt><kbd>L</kbd> <kbd>R</kbd></dt><dd>Hide the labels, or go back to the start</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Pause</dd>
+    </dl>
+    <h2>What to check</h2>
+    <ul>
+      <li>Does Julian's trailer feel like the right size, inside and out?</li>
+      <li>Is there enough room around Ricky's car to run from zombies?</li>
+      <li>Do the lanes in Trailer Row feel tight but fair?</li>
+    </ul>
+    <p style="margin-top:8px">If a spot feels wrong, note the X and Y in the top left corner. Walking and sprinting speeds are estimates.</p>
+    <button id="go" type="button">Start walking</button>
+  </div>
+</div>
+<script>
+'use strict';
+const D = /*LAYOUT*/null;
+const $ = id => document.getElementById(id);
+if (!D) {
+  document.body.textContent = 'This is only the template. Open docs/start-area-3d.html instead.';
+  throw new Error('No layout in the template');
+}
+
+// ---- Walking around -----------------------------------------------------------------------
+const HALF = 16, TALL = 72, EYE = 60, STEP_UP = 18, SKY = 400;
+const WALK = 190, SPRINT = 285, GRAVITY = 800, JUMP = Math.sqrt(2 * GRAVITY * 39);
+const keys = new Set();
+const p = {};
+let solids = [], doorOpen = false;
+
+function setSolids() {
+  solids = D.boxes.filter(b => b[8]).map(b => [b[0], b[1], b[2], b[3], b[4], b[8] === 2 ? SKY : b[5]]);
+  solids.push(...D.clips);
+  if (!doorOpen) solids.push(D.doorClip);
+}
+
+function toStart() {
+  Object.assign(p, { x: D.start[0], y: D.start[1], z: 0, vx: 0, vy: 0, vz: 0, yaw: Math.PI, pitch: 0, grounded: true, eye: EYE });
+}
+
+// The top of whatever is in the way of a body standing here, or -1 if there is room.
+function inTheWay(x, y, z, tall = TALL, half = HALF) {
+  let top = -1;
+  for (const s of solids) {
+    if (x + half > s[0] && x - half < s[3] && y + half > s[1] && y - half < s[4] && z + tall > s[2] && z < s[5]) top = Math.max(top, s[5]);
+  }
+  return top;
+}
+
+function floorUnder(x, y, z, half = HALF) {
+  let floor = 0;
+  for (const s of solids) {
+    if (s[5] <= z + 0.01 && s[5] > floor && x + half > s[0] && x - half < s[3] && y + half > s[1] && y - half < s[4]) floor = s[5];
+  }
+  return floor;
+}
+
+function slide(dx, dy) {
+  const x = p.x + dx, y = p.y + dy, top = inTheWay(x, y, p.z);
+  if (top < 0) { p.x = x; p.y = y; return; }
+  if (p.grounded && top - p.z <= STEP_UP && inTheWay(x, y, top) < 0) { p.x = x; p.y = y; p.z = top; return; }
+  if (dx) p.vx = 0; else p.vy = 0;
+}
+
+function step(dt) {
+  const ahead = (keys.has('KeyW') || keys.has('ArrowUp')) - (keys.has('KeyS') || keys.has('ArrowDown'));
+  const right = keys.has('KeyD') - keys.has('KeyA');
+  p.yaw += (keys.has('ArrowLeft') - keys.has('ArrowRight')) * 2.4 * dt;
+  const fast = ahead > 0 && (keys.has('ShiftLeft') || keys.has('ShiftRight'));
+  const speed = (fast ? SPRINT : WALK) / (Math.hypot(ahead, right) || 1), c = Math.cos(p.yaw), s = Math.sin(p.yaw);
+  const grip = 1 - Math.exp(-dt * (p.grounded ? 14 : 3));
+  p.vx += ((c * ahead + s * right) * speed - p.vx) * grip;
+  p.vy += ((s * ahead - c * right) * speed - p.vy) * grip;
+  if (keys.has('Space') && p.grounded) { p.vz = JUMP; p.grounded = false; }
+  slide(p.vx * dt, 0);
+  slide(0, p.vy * dt);
+
+  p.vz -= GRAVITY * dt;
+  let z = p.z + p.vz * dt;
+  const floor = floorUnder(p.x, p.y, p.z);
+  if (p.vz <= 0 && (z <= floor || (p.grounded && p.z - floor <= STEP_UP))) {
+    z = floor; p.vz = 0; p.grounded = true;
+  } else {
+    p.grounded = false;
+    if (p.vz > 0 && inTheWay(p.x, p.y, z) >= 0) { z = p.z; p.vz = 0; }
+  }
+  p.z = z;
+  p.eye += (p.z + EYE - p.eye) * (1 - Math.exp(-dt * 18));
+}
+
+const nearDoor = () => !doorOpen && p.x > -150 && p.x < 150 && p.y > 860 && p.y < 1120;
+function openDoor() {
+  doorOpen = true;
+  setSolids();
+  mapPaths();
+  flash('Door 1 is open');
+}
+
+// ---- Zombies ------------------------------------------------------------------------------
+// They follow a map of distances to the player, worked out over 16-unit squares.
+const CELL = 16, X0 = -1344, NX = 152, NY = 136, MOST = 12;
+const floors = new Int16Array(NX * NY), dist = new Int32Array(NX * NY);
+const zombies = [];
+let loose = false, nextSpawn = 0, nextPath = 0, hurt = 0, hitWait = 0;
+
+function mapPaths() {
+  const low = solids.filter(s => s[5] <= 48);
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+    const x = X0 + (i + 0.5) * CELL, y = (j + 0.5) * CELL;
+    let floor = 0;
+    for (const s of low) if (x > s[0] && x < s[3] && y > s[1] && y < s[4] && s[5] > floor) floor = s[5];
+    floors[j * NX + i] = inTheWay(x, y, floor + STEP_UP + 0.5, TALL - STEP_UP - 1, 14) < 0 ? floor : -1;
+  }
+}
+
+const cellAt = (x, y) => Math.floor(y / CELL) * NX + Math.floor((x - X0) / CELL);
+const canGo = (a, b) => floors[b] >= 0 && Math.abs(floors[a] - floors[b]) <= STEP_UP;
+
+function measure() {
+  dist.fill(-1);
+  let from = cellAt(p.x, p.y);
+  if (floors[from] < 0) {
+    for (const d of [1, -1, NX, -NX, NX + 1, NX - 1, 1 - NX, -1 - NX]) if (floors[from + d] >= 0) { from += d; break; }
+  }
+  const rings = [[from]];
+  dist[from] = 0;
+  for (let d = 0; d < rings.length; d++) {
+    for (const a of rings[d] || []) {
+      if (dist[a] !== d) continue;
+      for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        const b = a + i + j * NX;
+        if (b < 0 || b >= dist.length || !canGo(a, b)) continue;
+        if (i && j && (!canGo(a, a + i) || !canGo(a, a + j * NX))) continue;
+        const cost = d + (i && j ? 14 : 10);
+        if (dist[b] < 0 || cost < dist[b]) { dist[b] = cost; (rings[cost] ||= []).push(b); }
+      }
+    }
+  }
+}
+
+function downhill(a) {
+  let best = a;
+  for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+    const b = a + i + j * NX;
+    if (dist[b] >= 0 && dist[b] < dist[best] && canGo(a, b) && (!(i && j) || (canGo(a, a + i) && canGo(a, a + j * NX)))) best = b;
+  }
+  return best;
+}
+
+function spawnZombie() {
+  const open = D.spawns.filter(s => (doorOpen || s.zone === 'start_zone') && Math.hypot(s.x - p.x, s.y - p.y) > 160);
+  open.sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y));
+  const s = open[Math.floor(Math.random() * Math.min(6, open.length))];
+  zombies.push({ x: s.x, y: s.y, z: -74, yaw: 0, path: s.path || null, age: 0, speed: 115 + Math.random() * 95, tint: Math.random(), sway: Math.random() * 6 });
+}
+
+function moveZombies(dt) {
+  hurt = Math.max(0, hurt - dt * 1.6);
+  hitWait -= dt;
+  if (!loose) return;
+  if ((nextSpawn -= dt) <= 0 && zombies.length < MOST) { spawnZombie(); nextSpawn = 1.1; }
+  if ((nextPath -= dt) <= 0) { measure(); nextPath = 0.2; }
+  for (const z of zombies) {
+    z.age += dt;
+    const near = Math.hypot(p.x - z.x, p.y - z.y);
+    if (z.path) {                                   // climbing in through a window
+      const k = Math.min(2, z.age / 1.3), a = z.path[Math.min(1, Math.floor(k))], b = z.path[Math.min(1, Math.floor(k)) + 1], f = k >= 2 ? 1 : k % 1;
+      [z.x, z.y, z.z] = a.map((v, n) => v + (b[n] - v) * f);
+      z.yaw = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      if (k >= 2) z.path = null;
+      continue;
+    }
+    const here = cellAt(z.x, z.y);
+    if (z.z < -1 && floors[here] === 0 && z.age < 1.5) { z.z = -74 + 74 * z.age / 1.5; continue; }   // climbing out of the ground
+    let tx = p.x, ty = p.y;
+    if (near > 60) {
+      const c = downhill(downhill(here));
+      if (c === here && dist[here] < 0) { z.lost = (z.lost || 0) + dt; }
+      tx = X0 + (c % NX + 0.5) * CELL; ty = (Math.floor(c / NX) + 0.5) * CELL;
+    }
+    let dx = tx - z.x, dy = ty - z.y;
+    const n = Math.hypot(dx, dy) || 1;
+    dx /= n; dy /= n;
+    for (const o of zombies) {
+      const ox = z.x - o.x, oy = z.y - o.y, d = Math.hypot(ox, oy);
+      if (o !== z && d < 34 && d > 0.1) { dx += ox / d * 0.7; dy += oy / d * 0.7; }
+    }
+    if (near > 34) {
+      const x = z.x + dx * z.speed * dt, y = z.y + dy * z.speed * dt;
+      if (canGo(here, cellAt(x, z.y))) z.x = x;
+      if (canGo(cellAt(z.x, z.y), cellAt(z.x, y))) z.y = y;
+    }
+    const floor = Math.max(0, floors[cellAt(z.x, z.y)]);
+    z.z += (floor - z.z) * Math.min(1, dt * 14);
+    const turn = Math.atan2(Math.sin(Math.atan2(dy, dx) - z.yaw), Math.cos(Math.atan2(dy, dx) - z.yaw));
+    z.yaw += turn * Math.min(1, dt * 8);
+    if (near < 40 && Math.abs(z.z - p.z) < 44 && hitWait <= 0) { hurt = 1; hitWait = 0.9; }
+  }
+  for (let i = zombies.length - 1; i >= 0; i--) if (zombies[i].lost > 1.5) zombies.splice(i, 1);
+}
+
+function toggleZombies() {
+  loose = !loose;
+  zombies.length = 0;
+  nextSpawn = 0.4;
+  nextPath = 0;
+  flash(loose ? 'Zombies are out. Press Z to put them away' : 'Zombies are gone');
+}
+
+// ---- Drawing ------------------------------------------------------------------------------
+const view = $('view');
+const gl = view.getContext('webgl2', { antialias: true });
+const FOG = [0.145, 0.195, 0.27];
+let showLabels = true, draw = () => {};
+
+function program(vs, fs) {
+  const pr = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, '#version 300 es\nprecision highp float;\n' + src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    gl.attachShader(pr, sh);
+  }
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+  const u = {};
+  for (let i = 0; i < gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS); i++) {
+    const name = gl.getActiveUniform(pr, i).name;
+    u[name.replace('[0]', '')] = gl.getUniformLocation(pr, name);
+  }
+  return { pr, u };
+}
+
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+
+function mesh(boxes) {
+  const v = [];
+  for (const [x1, y1, z1, x2, y2, z2, colour, pattern] of boxes) {
+    const c = rgb(colour);
+    const face = (n, a, b, d, e) => { for (const q of [a, b, d, a, d, e]) v.push(...q, ...n, ...c, pattern); };
+    face([0, 0, 1], [x1, y1, z2], [x2, y1, z2], [x2, y2, z2], [x1, y2, z2]);
+    face([0, 0, -1], [x1, y1, z1], [x1, y2, z1], [x2, y2, z1], [x2, y1, z1]);
+    face([0, -1, 0], [x1, y1, z1], [x2, y1, z1], [x2, y1, z2], [x1, y1, z2]);
+    face([0, 1, 0], [x2, y2, z1], [x1, y2, z1], [x1, y2, z2], [x2, y2, z2]);
+    face([-1, 0, 0], [x1, y2, z1], [x1, y1, z1], [x1, y1, z2], [x1, y2, z2]);
+    face([1, 0, 0], [x2, y1, z1], [x2, y2, z1], [x2, y2, z2], [x2, y1, z2]);
+  }
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+  [[0, 3, 0], [1, 3, 12], [2, 3, 24], [3, 1, 36]].forEach(([at, n, off]) => {
+    gl.enableVertexAttribArray(at);
+    gl.vertexAttribPointer(at, n, gl.FLOAT, false, 40, off);
+  });
+  return { vao, n: v.length / 10 };
+}
+
+function times(a, b) {
+  const m = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) m[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k];
+  return m;
+}
+
+function setUpDrawing() {
+  const solid = program(`
+    layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in vec3 aCol; layout(location=3) in float aPat;
+    uniform mat4 uView, uModel;
+    out vec3 vPos, vNor, vCol; flat out int vPat;
+    void main() {
+      vec4 w = uModel * vec4(aPos, 1.);
+      vPos = w.xyz; vNor = mat3(uModel) * aNor; vCol = aCol; vPat = int(aPat + .5);
+      gl_Position = uView * w;
+    }`, `
+    in vec3 vPos, vNor, vCol; flat in int vPat;
+    uniform vec3 uEye, uFog, uTint; uniform vec2 uWarm[10];
+    out vec4 colour;
+    float lines(float v, float every, float wide) {
+      float d = abs(fract(v / every + .5) - .5) * every;
+      return 1. - smoothstep(wide, wide + fwidth(v) * 1.5, d);
+    }
+    float hash(vec2 q) { return fract(sin(dot(q, vec2(12.99, 78.23))) * 43758.5); }
+    void main() {
+      vec3 n = normalize(vNor), c = vCol * uTint, away = uEye - vPos;
+      float d = length(away), close = 1. - smoothstep(500., 1500., d);
+      bool flatUp = abs(n.z) > .5;
+      float along = abs(n.x) > .5 ? vPos.y : vPos.x;
+      if (vPat == 5) { colour = vec4(mix(c * 1.25, uFog, 1. - exp(-pow(d / 2600., 1.5))), 1.); return; }
+      if (vPat == 1 && !flatUp) c *= 1. - .3 * close * lines(vPos.z, 8., .5);
+      if (vPat == 2 && flatUp) {
+        c *= .94 + .1 * hash(floor(vPos.xy / 8.));
+        c *= 1. - .16 * close * max(lines(vPos.x, 64., .7), lines(vPos.y, 64., .7));
+      }
+      if (vPat == 3) c *= 1. - .28 * close * lines(flatUp ? vPos.y : along, 11., .5);
+      if (vPat == 4) c = mix(c, c * .45, step(.5, fract((along + vPos.z) / 18.)));
+      float moon = max(dot(n, normalize(vec3(-.42, -.5, .76))), 0.);
+      vec3 light = vec3(.40, .46, .58) + moon * vec3(.42, .47, .56) + max(n.x, 0.) * .07;
+      light += vec3(1., .86, .66) * .7 * max(dot(n, away / d), 0.) * pow(clamp(1. - d / 640., 0., 1.), 1.4);
+      for (int i = 0; i < 10; i++) {
+        vec3 to = vec3(uWarm[i], 14.) - vPos;
+        light += vec3(.25, .62, 1.) * .75 * pow(clamp(1. - length(to) / 170., 0., 1.), 2.);
+      }
+      colour = vec4(mix(c * light, uFog, 1. - exp(-pow(d / 1900., 1.7))), 1.);
+    }`);
+
+  const sign = program(`
+    layout(location=0) in vec2 aPos;
+    uniform mat4 uView; uniform vec3 uAt, uRight; uniform vec2 uSize;
+    out vec2 vUv;
+    void main() {
+      vUv = vec2(aPos.x + .5, .5 - aPos.y);
+      gl_Position = uView * vec4(uAt + uRight * aPos.x * uSize.x + vec3(0., 0., aPos.y * uSize.y), 1.);
+    }`, `
+    in vec2 vUv; uniform sampler2D uTex; uniform float uFade; out vec4 colour;
+    void main() { colour = texture(uTex, vUv) * uFade; }`);
+
+  const flakes = program(`
+    layout(location=0) in vec3 aPos;
+    uniform mat4 uView; uniform vec3 uEye; uniform float uTime, uTall; uniform vec4 uRoof[9];
+    out float vFade;
+    void main() {
+      vec3 box = vec3(1300., 1300., 620.);
+      vec3 q = mod(aPos * box + vec3(-95., -38., -115.) * uTime - uEye, box) - box * .5 + uEye;
+      float d = distance(q, uEye);
+      vFade = 1. - smoothstep(350., 650., d);
+      for (int i = 0; i < 9; i++) if (q.x > uRoof[i].x && q.y > uRoof[i].y && q.x < uRoof[i].z && q.y < uRoof[i].w && q.z < 172.) vFade = 0.;
+      gl_Position = uView * vec4(q, 1.);
+      gl_PointSize = clamp(uTall * 1.7 / d, 2., 11.);
+      if (vFade <= 0.) gl_Position = vec4(2., 2., 2., 1.);
+    }`, `
+    in float vFade; out vec4 colour;
+    void main() { float a = smoothstep(.5, .15, length(gl_PointCoord - .5)) * vFade * .8; colour = vec4(vec3(.92, .96, 1.) * a, a); }`);
+
+  const world = mesh(D.boxes), door = mesh(D.door);
+  const body = mesh([[-6, -11, 0, 6, -2, 32, '#3b4252', 0], [-6, 2, 0, 6, 11, 32, '#3b4252', 0], [-7, -13, 32, 7, 13, 58, '#6d6257', 0],
+    [-6, -7, 58, 7, 7, 73, '#8b9c86', 0], [4, -17, 46, 30, -11, 53, '#8b9c86', 0], [4, 11, 46, 26, 17, 53, '#8b9c86', 0],
+    [7, -5, 65, 8, -2, 68, '#8fd3ff', 5], [7, 2, 65, 8, 5, 68, '#8fd3ff', 5]]);
+
+  const quad = gl.createVertexArray();
+  gl.bindVertexArray(quad);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-.5, -.5, .5, -.5, -.5, .5, .5, .5]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+  const COUNT = 4000, snow = gl.createVertexArray();
+  gl.bindVertexArray(snow);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, Float32Array.from({ length: COUNT * 3 }, Math.random), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+
+  const signs = D.labels.map(([words, x, y, z, size, colour]) => {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), font = '600 52px "Segoe UI", system-ui, sans-serif';
+    g.font = font;
+    c.width = Math.ceil(g.measureText(words).width) + 36;
+    c.height = 76;
+    g.font = font;
+    g.textBaseline = 'middle';
+    g.fillStyle = '#0f1721b0';
+    g.beginPath(); g.roundRect(0, 0, c.width, c.height, 14); g.fill();
+    g.fillStyle = colour;
+    g.fillText(words, 18, 40);
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return { at: [x, y, z], size: [size * c.width / c.height, size], tex, door: words === 'Door 1' };
+  });
+
+  const still = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  const warm = new Float32Array(20).fill(9e5);
+  D.spawns.filter(s => !s.path).forEach((s, i) => { warm[i * 2] = s.x; warm[i * 2 + 1] = s.y; });
+  const roofs = new Float32Array(D.roofs.flat());
+  gl.enable(gl.DEPTH_TEST);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  draw = time => {
+    const scale = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * scale), h = Math.round(innerHeight * scale);
+    if (view.width !== w || view.height !== h) { view.width = w; view.height = h; }
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(...FOG, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    const e = [p.x, p.y, p.eye], cy = Math.cos(p.yaw), sy = Math.sin(p.yaw), cp = Math.cos(p.pitch), sp = Math.sin(p.pitch);
+    const f = [cy * cp, sy * cp, sp], r = [sy, -cy, 0], u = [-cy * sp, -sy * sp, cp];
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const look = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -dot(r, e), -dot(u, e), dot(f, e), 1];
+    // About 55 degrees up and down, and more in a tall, narrow window so you can still see to the sides
+    const zoom = 1 / Math.min(1.5, Math.max(0.52, 0.62 * h / w)), near = 3, far = 5200;
+    const lens = [zoom * h / w, 0, 0, 0, 0, zoom, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0];
+    const cam = times(lens, look);
+
+    gl.disable(gl.BLEND);
+    gl.depthMask(true);
+    gl.useProgram(solid.pr);
+    gl.uniformMatrix4fv(solid.u.uView, false, cam);
+    gl.uniformMatrix4fv(solid.u.uModel, false, still);
+    gl.uniform3fv(solid.u.uEye, e);
+    gl.uniform3fv(solid.u.uFog, FOG);
+    gl.uniform3f(solid.u.uTint, 1, 1, 1);
+    gl.uniform2fv(solid.u.uWarm, warm);
+    gl.bindVertexArray(world.vao);
+    gl.drawArrays(gl.TRIANGLES, 0, world.n);
+    if (!doorOpen) { gl.bindVertexArray(door.vao); gl.drawArrays(gl.TRIANGLES, 0, door.n); }
+    gl.bindVertexArray(body.vao);
+    for (const z of zombies) {
+      const lean = Math.sin(time * 5 + z.sway) * 0.09, c = Math.cos(z.yaw + lean), s = Math.sin(z.yaw + lean), bob = Math.abs(Math.sin(time * 6 + z.sway)) * 2;
+      gl.uniformMatrix4fv(solid.u.uModel, false, [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, z.x, z.y, z.z + bob, 1]);
+      gl.uniform3f(solid.u.uTint, 0.75 + z.tint * 0.5, 0.8 + (1 - z.tint) * 0.35, 0.9);
+      gl.drawArrays(gl.TRIANGLES, 0, body.n);
+    }
+
+    gl.enable(gl.BLEND);
+    gl.depthMask(false);
+    if (showLabels) {
+      gl.useProgram(sign.pr);
+      gl.uniformMatrix4fv(sign.u.uView, false, cam);
+      gl.uniform3fv(sign.u.uRight, r);
+      gl.bindVertexArray(quad);
+      for (const s of signs) {
+        const d = Math.hypot(s.at[0] - e[0], s.at[1] - e[1]), reach = s.size[1] < 20 ? 700 : 1500;
+        if (d > reach || (s.door && doorOpen)) continue;
+        gl.uniform1f(sign.u.uFade, Math.min(1, (reach - d) / 300) * Math.min(1, d / 60));
+        gl.uniform3fv(sign.u.uAt, s.at);
+        const shrink = Math.min(1, d / 420);          // so labels don't fill the screen up close
+        gl.uniform2f(sign.u.uSize, s.size[0] * shrink, s.size[1] * shrink);
+        gl.bindTexture(gl.TEXTURE_2D, s.tex);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+    }
+    gl.useProgram(flakes.pr);
+    gl.uniformMatrix4fv(flakes.u.uView, false, cam);
+    gl.uniform3fv(flakes.u.uEye, e);
+    gl.uniform1f(flakes.u.uTime, time % 1000);
+    gl.uniform1f(flakes.u.uTall, h);
+    gl.uniform4fv(flakes.u.uRoof, roofs);
+    gl.bindVertexArray(snow);
+    gl.drawArrays(gl.POINTS, 0, COUNT);
+    gl.depthMask(true);
+  };
+}
+
+// ---- On-screen text and small map ---------------------------------------------------------
+const plan = $('plan'), pen = plan.getContext('2d'), paper = document.createElement('canvas');
+const mapX = x => (x + 1290) * 0.088 + 3, mapY = y => plan.height - 6 - y * 0.0905;
+paper.width = plan.width; paper.height = plan.height;
+for (const [x1, y1, x2, y2, colour] of D.plan) {
+  const g = paper.getContext('2d');
+  g.fillStyle = colour;
+  g.fillRect(mapX(x1), mapY(y2), mapX(Math.min(x2, 1040)) - mapX(x1), mapY(y1) - mapY(y2));
+}
+
+let message = '', messageUntil = 0;
+function flash(words) { message = words; messageUntil = performance.now() + 3500; }
+
+function showText(now) {
+  const here = D.areas.find(a => p.x > a[1] && p.y > a[2] && p.x < a[3] && p.y < a[4]);
+  $('area').textContent = here ? here[0] : '';
+  $('spot').textContent = `X ${Math.round(p.x)}  Y ${Math.round(p.y)}`;
+  $('hint').textContent = nearDoor() ? 'Press F to open Door 1 (750 points in the game)' : now < messageUntil ? message : '';
+  $('hurt').style.opacity = hurt;
+  pen.clearRect(0, 0, plan.width, plan.height);
+  pen.drawImage(paper, 0, 0);
+  if (!doorOpen) { pen.fillStyle = '#e8590c'; pen.fillRect(mapX(-128), mapY(1024), mapX(128) - mapX(-128), 6); }
+  pen.fillStyle = '#ff6b6b';
+  for (const z of zombies) { pen.beginPath(); pen.arc(mapX(z.x), mapY(z.y), 2.6, 0, 7); pen.fill(); }
+  pen.save();
+  pen.translate(mapX(p.x), mapY(p.y));
+  pen.rotate(-p.yaw);
+  pen.fillStyle = '#4dabf7'; pen.strokeStyle = '#fff'; pen.lineWidth = 1.4;
+  pen.beginPath(); pen.moveTo(8, 0); pen.lineTo(-5, 5); pen.lineTo(-5, -5); pen.closePath(); pen.fill(); pen.stroke();
+  pen.restore();
+}
+
+// ---- Controls -----------------------------------------------------------------------------
+let playing = false, dragging = false, locked = false;
+
+function play() {
+  playing = true;
+  $('menu').hidden = true;
+  view.focus();
+  try {
+    const wait = view.requestPointerLock();
+    if (wait && wait.catch) wait.catch(noLock);
+  } catch { noLock(); }
+}
+function noLock() { flash('Hold the left mouse button and drag to look around'); }
+function pause() { playing = false; keys.clear(); $('menu').hidden = false; $('go').textContent = 'Keep walking'; $('go').focus(); }
+
+$('go').addEventListener('click', play);
+document.addEventListener('pointerlockchange', () => {
+  const was = locked;
+  locked = document.pointerLockElement === view;
+  if (was && !locked && playing) pause();
+});
+document.addEventListener('pointerlockerror', noLock);
+view.addEventListener('mousedown', () => { dragging = true; });
+addEventListener('mouseup', () => { dragging = false; });
+addEventListener('mousemove', e => {
+  if (!playing || !(locked || dragging)) return;
+  p.yaw -= e.movementX * 0.0024;
+  p.pitch = Math.max(-1.5, Math.min(1.5, p.pitch - e.movementY * 0.0024));
+});
+addEventListener('keydown', e => {
+  if (!playing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+  keys.add(e.code);
+  if (e.repeat) return;
+  if (e.code === 'KeyF' && nearDoor()) openDoor();
+  if (e.code === 'KeyZ') toggleZombies();
+  if (e.code === 'KeyL') showLabels = !showLabels;
+  if (e.code === 'KeyR') toStart();
+  if (e.code === 'Escape' && !locked) pause();
+});
+addEventListener('keyup', e => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+$('keys').textContent = 'F door   Z zombies   L labels   R start   Esc pause';
+
+// ---- Go -----------------------------------------------------------------------------------
+toStart();
+setSolids();
+mapPaths();
+try {
+  if (!gl) throw new Error('This browser has no WebGL 2.');
+  setUpDrawing();
+} catch (err) {
+  console.error(err);
+  $('go').replaceWith("3D graphics didn't start in this browser. Try opening the file in Chrome or Edge.");
+}
+let last = performance.now();
+requestAnimationFrame(function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  if (playing) { step(dt / 2); step(dt / 2); moveZombies(dt); }
+  draw(now / 1000);
+  showText(now);
+  requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>
