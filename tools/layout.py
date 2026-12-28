@@ -838,13 +838,8 @@ class Svg:
             self.text(x, y, label, size, "#fff", weight=700)
 
 
-def picture():
-    s = Svg()
-    s.add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {VW} {VH}" font-family="{FONT}" role="img" '
-          'aria-label="Top-down map of Sunnyvale">')
-    s.add('<defs><pattern id="junk" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-          f'<rect width="60" height="60" fill="{ORANGE}"/><rect width="22" height="60" fill="#f08c4a"/></pattern></defs>')
-    s.rect(VX, VTOP - VH, VX + VW, VTOP, "#ffffff")
+def land(s):
+    """The ground, lake, woods and road, which both maps are drawn on."""
     left, right, low, high = -2944, 2432, -3008, 2688
     s.rect(left, low, right, high, "#8fb573")
     s.rect(1472, low, right, high, "#a9d3ea")
@@ -867,6 +862,16 @@ def picture():
             s.rect(*r, z.colour, more='shape-rendering="crispEdges"')
     for r in ((-160, -1856, 160, 2240), (-2432, 512, -160, 768), (-736, -192, -160, 128), (-1984, -2816, 960, -1920)):
         s.rect(*r, "#c9bfae", more='opacity="0.55"')
+
+
+def picture():
+    s = Svg()
+    s.add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {VW} {VH}" font-family="{FONT}" role="img" '
+          'aria-label="Top-down map of Sunnyvale">')
+    s.add('<defs><pattern id="junk" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+          f'<rect width="60" height="60" fill="{ORANGE}"/><rect width="22" height="60" fill="#f08c4a"/></pattern></defs>')
+    s.rect(VX, VTOP - VH, VX + VW, VTOP, "#ffffff")
+    land(s)
 
     look = {"open": ("#ffd591", "#a65f00"), "closed": ("#7f8f9e", "#4d5a66"), "burned": ("#4a4644", "#25211f")}
     for b in TRAILERS:
