@@ -5,7 +5,7 @@ iwmap 4
 "The Map" flags expanded 
 // entity 0
 {
-guid "{9F5ED18C-1415-43DE-AB41-E2B9F95C7A15}"
+guid "{9f5ed18c-1415-43de-ab41-e2b9f95c7a15}"
 "classname" "worldspawn"
 "lightingquality" "1024"
 "samplescale" "1"
@@ -14,7 +14,6 @@ guid "{9F5ED18C-1415-43DE-AB41-E2B9F95C7A15}"
 "wsi" "default_day"
 "fsi" "default"
 "gravity" "800"
-"lodbias" "default"
 "lutmaterial" "luts_t7_default"
 "numOmniShadowSlices" "24"
 "numSpotShadowSlices" "64"
@@ -27,99 +26,74 @@ guid "{9F5ED18C-1415-43DE-AB41-E2B9F95C7A15}"
 // brush 0
 {
  guid "{C29A4F45-D4E7-5819-96D0-BD1E4A02AB21}"
- ( 2848 3168 -96 ) ( -3104 3168 -96 ) ( -3104 -3488 -96 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3104 -3488 -64 ) ( -3104 3168 -64 ) ( 2848 3168 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3104 -3488 -64 ) ( 2848 -3488 -64 ) ( 2848 -3488 -96 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2848 -3488 -64 ) ( 2848 3168 -64 ) ( 2848 3168 -96 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2848 3168 -64 ) ( -3104 3168 -64 ) ( -3104 3168 -96 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3104 3168 -64 ) ( -3104 -3488 -64 ) ( -3104 -3488 -96 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3872 4192 -160 ) ( -4128 4192 -160 ) ( -4128 -4512 -160 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4128 -4512 -128 ) ( -4128 4192 -128 ) ( 3872 4192 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4128 -4512 -128 ) ( 3872 -4512 -128 ) ( 3872 -4512 -160 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3872 -4512 -128 ) ( 3872 4192 -128 ) ( 3872 4192 -160 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3872 4192 -128 ) ( -4128 4192 -128 ) ( -4128 4192 -160 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4128 4192 -128 ) ( -4128 -4512 -128 ) ( -4128 -4512 -160 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // brush 1
 {
  guid "{5A4160B3-817E-53CC-A43A-B532562DB600}"
- ( 2848 3168 1024 ) ( -3104 3168 1024 ) ( -3104 -3488 1024 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3104 -3488 1056 ) ( -3104 3168 1056 ) ( 2848 3168 1056 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3104 -3488 1056 ) ( 2848 -3488 1056 ) ( 2848 -3488 1024 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2848 -3488 1056 ) ( 2848 3168 1056 ) ( 2848 3168 1024 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2848 3168 1056 ) ( -3104 3168 1056 ) ( -3104 3168 1024 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3104 3168 1056 ) ( -3104 -3488 1056 ) ( -3104 -3488 1024 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3872 4192 1536 ) ( -4128 4192 1536 ) ( -4128 -4512 1536 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4128 -4512 1568 ) ( -4128 4192 1568 ) ( 3872 4192 1568 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4128 -4512 1568 ) ( 3872 -4512 1568 ) ( 3872 -4512 1536 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3872 -4512 1568 ) ( 3872 4192 1568 ) ( 3872 4192 1536 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3872 4192 1568 ) ( -4128 4192 1568 ) ( -4128 4192 1536 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4128 4192 1568 ) ( -4128 -4512 1568 ) ( -4128 -4512 1536 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // brush 2
 {
  guid "{5769E5B0-05D5-57B9-B571-720E3DAD8A1C}"
- ( -3072 3168 -64 ) ( -3104 3168 -64 ) ( -3104 -3488 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3104 -3488 1024 ) ( -3104 3168 1024 ) ( -3072 3168 1024 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3104 -3488 1024 ) ( -3072 -3488 1024 ) ( -3072 -3488 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3072 -3488 1024 ) ( -3072 3168 1024 ) ( -3072 3168 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3072 3168 1024 ) ( -3104 3168 1024 ) ( -3104 3168 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3104 3168 1024 ) ( -3104 -3488 1024 ) ( -3104 -3488 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4096 4192 -128 ) ( -4128 4192 -128 ) ( -4128 -4512 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4128 -4512 1536 ) ( -4128 4192 1536 ) ( -4096 4192 1536 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4128 -4512 1536 ) ( -4096 -4512 1536 ) ( -4096 -4512 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4096 -4512 1536 ) ( -4096 4192 1536 ) ( -4096 4192 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4096 4192 1536 ) ( -4128 4192 1536 ) ( -4128 4192 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4128 4192 1536 ) ( -4128 -4512 1536 ) ( -4128 -4512 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // brush 3
 {
  guid "{6A19C491-07BB-5997-AB61-DF2FB04D23E6}"
- ( 2848 3168 -64 ) ( 2816 3168 -64 ) ( 2816 -3488 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2816 -3488 1024 ) ( 2816 3168 1024 ) ( 2848 3168 1024 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2816 -3488 1024 ) ( 2848 -3488 1024 ) ( 2848 -3488 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2848 -3488 1024 ) ( 2848 3168 1024 ) ( 2848 3168 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2848 3168 1024 ) ( 2816 3168 1024 ) ( 2816 3168 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2816 3168 1024 ) ( 2816 -3488 1024 ) ( 2816 -3488 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3872 4192 -128 ) ( 3840 4192 -128 ) ( 3840 -4512 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3840 -4512 1536 ) ( 3840 4192 1536 ) ( 3872 4192 1536 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3840 -4512 1536 ) ( 3872 -4512 1536 ) ( 3872 -4512 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3872 -4512 1536 ) ( 3872 4192 1536 ) ( 3872 4192 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3872 4192 1536 ) ( 3840 4192 1536 ) ( 3840 4192 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3840 4192 1536 ) ( 3840 -4512 1536 ) ( 3840 -4512 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // brush 4
 {
  guid "{8E2F3C4B-5281-5910-9E71-1F08DA37472A}"
- ( 2816 -3456 -64 ) ( -3072 -3456 -64 ) ( -3072 -3488 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3072 -3488 1024 ) ( -3072 -3456 1024 ) ( 2816 -3456 1024 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3072 -3488 1024 ) ( 2816 -3488 1024 ) ( 2816 -3488 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2816 -3488 1024 ) ( 2816 -3456 1024 ) ( 2816 -3456 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2816 -3456 1024 ) ( -3072 -3456 1024 ) ( -3072 -3456 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3072 -3456 1024 ) ( -3072 -3488 1024 ) ( -3072 -3488 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3840 -4480 -128 ) ( -4096 -4480 -128 ) ( -4096 -4512 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4096 -4512 1536 ) ( -4096 -4480 1536 ) ( 3840 -4480 1536 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4096 -4512 1536 ) ( 3840 -4512 1536 ) ( 3840 -4512 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3840 -4512 1536 ) ( 3840 -4480 1536 ) ( 3840 -4480 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3840 -4480 1536 ) ( -4096 -4480 1536 ) ( -4096 -4480 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4096 -4480 1536 ) ( -4096 -4512 1536 ) ( -4096 -4512 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // brush 5
 {
  guid "{1259ACEB-4F63-5ACA-9A6A-D91907848BBD}"
- ( 2816 3168 -64 ) ( -3072 3168 -64 ) ( -3072 3136 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3072 3136 1024 ) ( -3072 3168 1024 ) ( 2816 3168 1024 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3072 3136 1024 ) ( 2816 3136 1024 ) ( 2816 3136 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2816 3136 1024 ) ( 2816 3168 1024 ) ( 2816 3168 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2816 3168 1024 ) ( -3072 3168 1024 ) ( -3072 3168 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -3072 3168 1024 ) ( -3072 3136 1024 ) ( -3072 3136 -64 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3840 4192 -128 ) ( -4096 4192 -128 ) ( -4096 4160 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4096 4160 1536 ) ( -4096 4192 1536 ) ( 3840 4192 1536 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4096 4160 1536 ) ( 3840 4160 1536 ) ( 3840 4160 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3840 4160 1536 ) ( 3840 4192 1536 ) ( 3840 4192 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3840 4192 1536 ) ( -4096 4192 1536 ) ( -4096 4192 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4096 4192 1536 ) ( -4096 4160 1536 ) ( -4096 4160 -128 ) sky 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
 // entity 1
 {
-guid "{A12C1B18-6A58-46E3-8D27-1C983500D57E}"
+guid "{a12c1b18-6a58-46e3-8d27-1c983500d57e}"
 "classname" "info_player_start"
 "angles" "0 180 0"
 "origin" "-480 32 40"
 }
 // entity 2
 {
-guid "{F30D1405-0446-4245-974E-1A27C174C5EB}"
-"classname" "misc_prefab"
-"angles" "0 90 0"
-"model" "_prefabs/zm/zm_core/power_switch.map"
-"origin" "-1008 1568 49"
-}
-// entity 3
-{
-guid "{826D81F7-F9AD-4FA0-AE7D-62A9D66BB40D}"
-"classname" "misc_prefab"
-"angles" "0 180 0"
-"model" "_prefabs/zm/zm_core/buyable_magic_box_start.map"
-"origin" "-1148 284 47.5"
-}
-// entity 4
-{
-guid "{14893B61-5A88-4269-8D83-B9FE7A5363E8}"
-"classname" "misc_prefab"
-"model" "_prefabs/zm/zm_core/vending_revive_struct.map"
-"origin" "-616 108 0"
-"script_string" "zclassic_perks_start_room"
-"angles" "0 0 0"
-}
-// entity 5
-{
-guid "{DA4518FD-327C-4D8D-98D0-97F4E79E5FEE}"
+guid "{da4518fd-327c-4d8d-98d0-97f4e79e5fee}"
 layer "000_Global/No Comp"
 "classname" "actor_zm_nuked_basic_01"
 "count" "9999"
@@ -131,9 +105,9 @@ layer "000_Global/No Comp"
 "script_noteworthy" "zombie_spawner"
 "spawnflags" "3"
 }
-// entity 6
+// entity 3
 {
-guid "{39EE5029-22E7-44B7-912C-5297336B2C93}"
+guid "{39ee5029-22e7-44b7-912c-5297336b2c93}"
 "classname" "script_struct"
 "angles" "0 180 0"
 "origin" "-480 0 28"
@@ -145,9 +119,9 @@ guid "{39EE5029-22E7-44B7-912C-5297336B2C93}"
 "targetname" "player_respawn_point"
 "_color" "1 0 0"
 }
-// entity 7
+// entity 4
 {
-guid "{8FF40F4A-804F-4706-8456-A5B1E6AB4FD3}"
+guid "{8ff40f4a-804f-4706-8456-a5b1e6ab4fd3}"
 "classname" "script_struct"
 "_color" "1 1 0"
 "angles" "0 180 0"
@@ -158,9 +132,9 @@ guid "{8FF40F4A-804F-4706-8456-A5B1E6AB4FD3}"
 "script_string" "zcleansed_start_room"
 "targetname" "initial_spawn_points"
 }
-// entity 8
+// entity 5
 {
-guid "{8312DB4F-BFF8-446C-A6B7-BBB4E0F17E4C}"
+guid "{8312db4f-bff8-446c-a6b7-bbb4e0f17e4c}"
 "classname" "script_struct"
 "_color" "1 0 1"
 "angles" "0 180 0"
@@ -171,9 +145,9 @@ guid "{8312DB4F-BFF8-446C-A6B7-BBB4E0F17E4C}"
 "script_string" "zcleansed_start_room"
 "targetname" "initial_spawn_points"
 }
-// entity 9
+// entity 6
 {
-guid "{C00FE154-1FFD-4D61-A2F7-7C95164622D0}"
+guid "{c00fe154-1ffd-4d61-a2f7-7c95164622d0}"
 "classname" "script_struct"
 "_color" "1 1 0"
 "angles" "0 180 0"
@@ -184,9 +158,9 @@ guid "{C00FE154-1FFD-4D61-A2F7-7C95164622D0}"
 "script_string" "zcleansed_start_room"
 "targetname" "initial_spawn_points"
 }
-// entity 10
+// entity 7
 {
-guid "{6E986A9A-2705-49BB-8893-24511DE1E6BE}"
+guid "{6e986a9a-2705-49bb-8893-24511de1e6be}"
 "classname" "script_struct"
 "_color" "1 0 1"
 "angles" "0 180 0"
@@ -197,9 +171,9 @@ guid "{6E986A9A-2705-49BB-8893-24511DE1E6BE}"
 "script_string" "zcleansed_start_room"
 "targetname" "initial_spawn_points"
 }
-// entity 11
+// entity 8
 {
-guid "{E50E12B4-ADB8-4AB9-B312-2DDDA832B07A}"
+guid "{e50e12b4-adb8-4ab9-b312-2ddda832b07a}"
 "classname" "script_struct"
 "_color" "1 1 0"
 "angles" "0 180 0"
@@ -210,9 +184,9 @@ guid "{E50E12B4-ADB8-4AB9-B312-2DDDA832B07A}"
 "script_string" "zcleansed_start_room"
 "targetname" "initial_spawn_points"
 }
-// entity 12
+// entity 9
 {
-guid "{C5A73850-BCBB-4328-ACEE-70D9B542184A}"
+guid "{c5a73850-bcbb-4328-acee-70d9b542184a}"
 "classname" "script_struct"
 "_color" "1 0 1"
 "angles" "0 180 0"
@@ -223,9 +197,9 @@ guid "{C5A73850-BCBB-4328-ACEE-70D9B542184A}"
 "script_string" "zcleansed_start_room"
 "targetname" "initial_spawn_points"
 }
-// entity 13
+// entity 10
 {
-guid "{4E9E3490-F4D5-4B26-86EE-9562296D7B1F}"
+guid "{4e9e3490-f4d5-4b26-86ee-9562296d7b1f}"
 "classname" "script_struct"
 "_color" "1 1 0"
 "angles" "0 180 0"
@@ -236,9 +210,9 @@ guid "{4E9E3490-F4D5-4B26-86EE-9562296D7B1F}"
 "script_string" "zcleansed_start_room"
 "targetname" "initial_spawn_points"
 }
-// entity 14
+// entity 11
 {
-guid "{A907B26F-2771-4937-93F7-04C9C5C80B39}"
+guid "{a907b26f-2771-4937-93f7-04c9c5c80b39}"
 "classname" "script_struct"
 "_color" "1 0 1"
 "angles" "0 180 0"
@@ -249,17 +223,17 @@ guid "{A907B26F-2771-4937-93F7-04C9C5C80B39}"
 "script_string" "zcleansed_start_room"
 "targetname" "initial_spawn_points"
 }
-// entity 15
+// entity 12
 {
-guid "{77D83913-9E97-4226-B289-BC9EB4BA13DC}"
+guid "{77d83913-9e97-4226-b289-bc9eb4ba13dc}"
 "classname" "script_struct"
 "script_noteworthy" "dog_location"
 "targetname" "start_zone_spawners"
 "_color" "1 0 0"
 }
-// entity 16
+// entity 13
 {
-guid "{B3E28E75-E30E-4CC3-B726-614AC0D98127}"
+guid "{b3e28e75-e30e-4cc3-b726-614ac0d98127}"
 "classname" "script_struct"
 "angles" "0 150 0"
 "origin" "200 -340 220"
@@ -267,100 +241,93 @@ guid "{B3E28E75-E30E-4CC3-B726-614AC0D98127}"
 "targetname" "intermission"
 "_color" "1 0 0"
 }
-// entity 17
+// entity 14
 {
-guid "{46FDD4DE-1F2D-4922-B0E3-98932373FC66}"
+guid "{46fdd4de-1f2d-4922-b0e3-98932373fc66}"
 "classname" "script_struct"
 "angles" "0 200 0"
 "origin" "200 380 220"
 "targetname" "intermission_b"
 "_color" "1 0 0"
 }
-// entity 18
+// entity 15
 {
-guid "{474CE6B6-AEF0-4A06-8DEC-27901E0C5394}"
+guid "{474ce6b6-aef0-4a06-8dec-27901e0c5394}"
 "classname" "volume_sun"
 "ssi" "default_day"
-"global_fill_color" "0 0 0"
-"global_fill_intensity" "1"
 "grid_density" "32"
-"respectLightLods" "1"
 "shadowBiasScale" "1"
 "shadowSplitDistance" "2000"
-"shadowVistaDetail" "1"
 "ssi1" "default_day"
 "streamLighting" "1"
 // brush 0
 {
  guid "{9CE24008-A0C4-5694-AB8D-853739F8712E}"
- ( 2688 3008 -64 ) ( -2944 3008 -64 ) ( -2944 -3328 -64 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2944 -3328 896 ) ( -2944 3008 896 ) ( 2688 3008 896 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2944 -3328 896 ) ( 2688 -3328 896 ) ( 2688 -3328 -64 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2688 -3328 896 ) ( 2688 3008 896 ) ( 2688 3008 -64 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2688 3008 896 ) ( -2944 3008 896 ) ( -2944 3008 -64 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2944 3008 896 ) ( -2944 -3328 896 ) ( -2944 -3328 -64 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3776 4096 -128 ) ( -4032 4096 -128 ) ( -4032 -4416 -128 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4032 -4416 1472 ) ( -4032 4096 1472 ) ( 3776 4096 1472 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4032 -4416 1472 ) ( 3776 -4416 1472 ) ( 3776 -4416 -128 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3776 -4416 1472 ) ( 3776 4096 1472 ) ( 3776 4096 -128 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3776 4096 1472 ) ( -4032 4096 1472 ) ( -4032 4096 -128 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -4032 4096 1472 ) ( -4032 -4416 1472 ) ( -4032 -4416 -128 ) sun_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 19
+// entity 16
 {
-guid "{6C4C7D49-4441-4BCC-91AF-6D6FC37702CE}"
+guid "{6c4c7d49-4441-4bcc-91af-6d6fc37702ce}"
 "classname" "umbra_volume"
 // brush 0
 {
  guid "{454B6356-7658-59FA-95F1-D361349C483A}"
- ( 2560 2880 -64 ) ( -2816 2880 -64 ) ( -2816 -3200 -64 ) umbra_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2816 -3200 832 ) ( -2816 2880 832 ) ( 2560 2880 832 ) umbra_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2816 -3200 832 ) ( 2560 -3200 832 ) ( 2560 -3200 -64 ) umbra_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2560 -3200 832 ) ( 2560 2880 832 ) ( 2560 2880 -64 ) umbra_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2560 2880 832 ) ( -2816 2880 832 ) ( -2816 2880 -64 ) umbra_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2816 2880 832 ) ( -2816 -3200 832 ) ( -2816 -3200 -64 ) umbra_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3712 4032 -128 ) ( -3968 4032 -128 ) ( -3968 -4352 -128 ) umbra_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -3968 -4352 1408 ) ( -3968 4032 1408 ) ( 3712 4032 1408 ) umbra_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -3968 -4352 1408 ) ( 3712 -4352 1408 ) ( 3712 -4352 -128 ) umbra_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3712 -4352 1408 ) ( 3712 4032 1408 ) ( 3712 4032 -128 ) umbra_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3712 4032 1408 ) ( -3968 4032 1408 ) ( -3968 4032 -128 ) umbra_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -3968 4032 1408 ) ( -3968 -4352 1408 ) ( -3968 -4352 -128 ) umbra_volume 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 20
+// entity 17
 {
-guid "{5FCDCEFF-764B-4BD9-A3C1-1734194187E6}"
+guid "{5fcdceff-764b-4bd9-a3c1-1734194187e6}"
 "classname" "volume_fpstool"
 // brush 0
 {
  guid "{4E56918C-3842-5052-BA69-B9AD276A335A}"
- ( 2432 2752 -64 ) ( -2688 2752 -64 ) ( -2688 -3072 -64 ) volume_fpstool 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2688 -3072 768 ) ( -2688 2752 768 ) ( 2432 2752 768 ) volume_fpstool 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2688 -3072 768 ) ( 2432 -3072 768 ) ( 2432 -3072 -64 ) volume_fpstool 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2432 -3072 768 ) ( 2432 2752 768 ) ( 2432 2752 -64 ) volume_fpstool 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2432 2752 768 ) ( -2688 2752 768 ) ( -2688 2752 -64 ) volume_fpstool 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( -2688 2752 768 ) ( -2688 -3072 768 ) ( -2688 -3072 -64 ) volume_fpstool 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3648 3968 -128 ) ( -3904 3968 -128 ) ( -3904 -4288 -128 ) volume_fpstool 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -3904 -4288 1344 ) ( -3904 3968 1344 ) ( 3648 3968 1344 ) volume_fpstool 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -3904 -4288 1344 ) ( 3648 -4288 1344 ) ( 3648 -4288 -128 ) volume_fpstool 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3648 -4288 1344 ) ( 3648 3968 1344 ) ( 3648 3968 -128 ) volume_fpstool 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 3648 3968 1344 ) ( -3904 3968 1344 ) ( -3904 3968 -128 ) volume_fpstool 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -3904 3968 1344 ) ( -3904 -4288 1344 ) ( -3904 -4288 -128 ) volume_fpstool 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 21
+// entity 18
 {
-guid "{E64C9E74-FA9F-4CE4-A16D-20FB01CACCF2}"
+guid "{e64c9e74-fa9f-4ce4-a16d-20fb01caccf2}"
 "classname" "reflection_probe"
-"ao_power" "2"
-"ao_range" "16"
-"exploderFade" "1"
-"grid_density" "0"
 "origin" "4 4 132"
 "radius" "2048"
-"resolution" "3x"
-"adaptive_quality_boost" "Off"
+"ao_power" "2"
+"ao_range" "16"
 "ao_strength" "1"
-"ao_strength_double_sided" "0.200000002980232"
 "blend_maxs" "3 3 3"
 "blend_mins" "3 3 3"
 "box" "1"
 "client_server" "ClientSide"
 "debugColor" "1 1 1"
+"debug_render_index_x" "64"
+"exploderFade" "1"
+"grid_density" "16"
 "high_detail" "1"
 "in_play_space" "1"
-"inpaint_occluded_rays" "1"
 "name" "probe"
 "placement_offset" "72"
 "size_max" "72 72 72"
 "size_min" "72 72 72"
 }
-// entity 22
+// entity 19
 {
-guid "{68426E55-385C-4708-89B5-9746D6B69F0E}"
+guid "{68426e55-385c-4708-89b5-9746d6b69f0e}"
 "classname" "actor_spawner_zm_factory_zombie"
 "ALERTONSPAWN" "0"
 "MAKEROOM" "1"
@@ -382,43 +349,7 @@ guid "{68426E55-385C-4708-89B5-9746D6B69F0E}"
 "sm_active_count_min" "3"
 "spawnflags" "19"
 }
-// entity 23
-{
-guid "{B31B07BE-C530-40D7-84C2-3E3B69AD88F5}"
-"classname" "misc_prefab"
-"angles" "0 270 0"
-"model" "_prefabs/zm/zm_core/vending_juggernaut_struct.map"
-"origin" "1000 -2240 0"
-"script_string" "zclassic_perks_start_room"
-}
-// entity 24
-{
-guid "{D5E23345-74D8-44D5-8D50-D7C781210470}"
-"classname" "misc_prefab"
-"angles" "0 90 0"
-"model" "_prefabs/zm/zm_core/vending_sleight_struct.map"
-"origin" "1048 1184 0"
-"script_string" "zclassic_perks_start_room"
-}
-// entity 25
-{
-guid "{FBAE4CA8-C1DD-472A-AFF0-2DF9358401A9}"
-"classname" "misc_prefab"
-"angles" "0 270 0"
-"model" "_prefabs/zm/zm_core/vending_doubletap_struct.map"
-"origin" "-1304 1080 0"
-"script_string" "zclassic_perks_start_room"
-}
-// entity 26
-{
-guid "{4CACB47A-26DA-4D11-8505-1B9A25C86934}"
-"classname" "misc_prefab"
-"angles" "0 0 0"
-"model" "_prefabs/zm/zm_core/vending_weapon_upgrade_spawnable.map"
-"origin" "1424 -2464 0"
-"script_string" "zclassic_perks_start_room"
-}
-// entity 27
+// entity 20
 {
 guid "{98338E17-BBCC-5BC1-8D01-97886A26123D}"
 "classname" "misc_prefab"
