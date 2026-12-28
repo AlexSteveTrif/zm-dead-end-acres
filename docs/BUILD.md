@@ -23,7 +23,7 @@ This is what you're building first. Mappers call it a greybox: the real sizes, d
 ## 1. Install the Mod Tools (You)
 
 1. In Steam, open your Library and click the button above the search bar. Tick **Software**.
-2. Find **Call of Duty: Black Ops III Mod Tools** and install it to `H:`.
+2. Find **Call of Duty: Black Ops III – Mod Tools** and install it to `H:`. It's a 25 GB download and takes up about 28 GB.
 3. When it has finished, check that this project can find it:
 
 ```powershell
@@ -31,6 +31,8 @@ powershell -ExecutionPolicy Bypass -File sync.ps1 where
 ```
 
 You should see a folder, or "inside the game folder", next to `Mod Tools:`.
+
+Steam also has an extra pack called **Additional Assets**, with more building pieces from the game's own maps. It's another 98 GB download. The first tests shouldn't need it, but it should help when we add detail in Phase 8. To add it, right-click the Mod Tools in your Library, choose **Properties**, then **DLC**, and tick it.
 
 ## 2. Create the map (You)
 
@@ -44,7 +46,7 @@ You should see a folder, or "inside the game folder", next to `Mod Tools:`.
 This proves the tools work on your PC before any of our work is involved.
 
 1. In the Launcher, select `zm_dead_end_acres`.
-2. Tick **Compile**, **Light** and **Link**. Set Compile to **Full**. A low Light setting is fine for testing.
+2. Tick **Compile**, **Light** and **Link**. Set Compile to **Full**. A low Light setting is fine for testing. Leave **Run** unticked: on new installs it [can't find the game](https://steamcommunity.com/app/455130/discussions/0/796716542888891348/), so you start the game yourself in step 5.
 3. Press **Build** and wait. The text at the bottom ends with `Linking` and `done`.
 4. Copy the built map to the game. If the Mod Tools are inside the game folder, this just says there is nothing to do:
 
