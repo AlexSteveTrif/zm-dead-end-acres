@@ -1,10 +1,12 @@
-# Lore: Dead End Acres
+# Lore: Sunnyvale
 
 The source of truth for the story. Check every sign, line of dialogue, quest step and prop against this file, and flag anything that does not fit before building it.
 
+This is our version of Sunnyvale. The park and the main characters come from Trailer Park Boys. The map, the neighbours and this story are ours. Where the show and this file disagree, this file wins.
+
 ## The short version
 
-It is the night of Wednesday, February 18, 2004, and a record blizzard is burying Nova Scotia. Dead End Acres is a trailer park outside Dartmouth, a few minutes from Sunnyvale, at the end of a road nobody plows. Its propane co-op has just switched to a cheap "winter blend" made to keep gas lines from freezing. It turns out the blend can't tell a gas line from a person.
+It is the night of Wednesday, February 18, 2004, and a record blizzard is burying Nova Scotia. Sunnyvale Trailer Park sits at the end of a Dartmouth road nobody plows. Its propane co-op has just switched to a cheap "winter blend" made to keep gas lines from freezing. It turns out the blend can't tell a gas line from a person.
 
 It has leaked into the ground, the ground has thawed, and the cemetery next door is awake. Julian, Ricky, Bubbles and Mr. Lahey are locked in with it until morning.
 
@@ -13,11 +15,11 @@ It has leaked into the ground, the ground has thawed, and the cemetery next door
 Everything on the map has to agree with these.
 
 1. **When:** the night of February 18 to 19, 2004. It is always dark and always snowing. No sign or prop is newer than that. The game's own weapons are the one exception.
-2. **Where:** outside Dartmouth, Nova Scotia. One road in, a cemetery along two sides, a lake behind.
+2. **Where:** Sunnyvale Trailer Park, Dartmouth, Nova Scotia. One road in, a cemetery along two sides, a lake behind.
 3. **It's Canada:** Celsius, kilometres, Canadian spelling, Nova Scotia flags, hockey nets, curling, road salt.
 4. **The winter blend** burns pale blue, smells of peppermint, and stops whatever it soaks into from freezing. Bare, steaming ground in the snow means the blend is underneath.
 5. **Why nobody noticed the leak:** propane normally has a rotten-egg smell added so people notice it. The supplier had run out and used peppermint flavouring.
-6. **Who sold it:** Barry's Gas & Party Supply. The buyer was the Dead End Acres Propane Co-op.
+6. **Who sold it:** Barry's Gas & Party Supply. The buyer was the Sunnyvale Propane Co-op.
 7. **The dead** come from the cemetery and from every era. Their clothes never have to match, so we can use the game's stock zombies.
 8. **The front gate** is welded shut from the inside.
 9. **The neighbours** are alive and never seen. All 43 are behind a locked door at the back of the Bingo Hall. Players find what they left behind, and hear Dot on the PA once the power is on.
@@ -29,7 +31,7 @@ Everything on the map has to agree with these.
 |---|---|---|
 | Front Gate | The only way in. Julian's trailer is Lot 1, and players can go inside. Lots 2 and 4 are boarded up because their owners are in Florida | The gate is welded. Ricky's car, Priya's truck and the mailboxes are disappearing under snow |
 | Trailer Row | The oldest trailers in the park, close enough to pass sugar between windows | Marcel, at Lot 5, ran out at 6:29 to make bingo and the door is still open |
-| Laundromat | Acres Coin Laundry. It lost its roof in Hurricane Juan and still has the tarp | The warmest room in the park, for reasons nobody has looked into. Priya's clinic and Bubbles' cats are in here |
+| Laundromat | Sunnyvale Coin Laundry. It lost its roof in Hurricane Juan and still has the tarp | The warmest room in the park, for reasons nobody has looked into. Priya's clinic and Bubbles' cats are in here |
 | Central Green | Playground in summer, skating rink in winter. Bubbles' shed is at the edge | The slide is solid ice. One side of the rink has melted and is steaming |
 | Propane Yard | The co-op's tank, pumps and generator | Where the leak started |
 | Bingo Hall | The biggest building in the park, and the only one with a maintenance budget | Barricaded, tidy, and locked at the back |
@@ -40,12 +42,12 @@ Everything on the map has to agree with these.
 | When | What happened |
 |---|---|
 | 1880s | Three churches build a stone vault to hold the winter dead until the ground thaws |
-| 1969 | The land sells cheap because of the cemetery. There is already a DEAD END sign at the road, so the new owner bolts a board that says ACRES underneath |
+| 1969 | The land sells cheap because of the cemetery. The new owner sees it once, in July, and names it Sunnyvale |
 | 1988 | Marcel's team loses the provincial curling final by one stone |
 | 2001 | Residents start the propane co-op to save money |
 | September 29, 2003 | Hurricane Juan takes the roof off the Laundromat. Residents turn the old vault into a storm cellar. Nobody reads the plaque |
-| October 2003 | The park supervisor leaves for Florida. Mr. Lahey comes over from Sunnyvale to cover the winter |
-| November 2003 | Julian wins the snow contract, which comes with a free trailer. Nobody asks if he owns a plow. Ricky bolts plywood to the front of his car. Bubbles brings his shed |
+| October 2003 | Mr. Lahey, the park supervisor, writes a winter plan. It is one page, and most of it is about Ricky |
+| November 2003 | Julian wins the park's snow contract. Nobody asks if he owns a plow. Ricky bolts plywood to the front of his car |
 | December 2003 | First snowfall. Ricky plows one car length of Julian's driveway and the car dies |
 | January 2004 | A cold snap. The co-op votes 14 to 13 to buy winter blend. Wendell votes against it twice and starts writing letters |
 | Tuesday, February 17 | Barry delivers the blend. Mr. Lahey signs for it without reading the form |
@@ -76,7 +78,7 @@ The four players, all from the show. Their lines here are new and set the voice 
 
 ### Julian
 
-The one with the plan. Black T-shirt, and a glass of rum and Coke that has never spilled. He took the snow contract because it came with a free trailer and he figured it wouldn't snow much. He feels responsible for everyone inside the gate and won't admit it.
+The one with the plan. Black T-shirt, and a glass of rum and Coke that has never spilled. He took the park's snow contract because he figured it wouldn't snow much. He feels responsible for everyone inside the gate and won't admit it.
 
 - **Wants:** everyone safe by morning, and to still get paid.
 - **Sounds like:** calm and certain, even when the plan is thirty seconds old.
@@ -103,7 +105,7 @@ Lives in a shed with his cats, and fixes up and sells shopping carts. He loves s
 
 ### Mr. Lahey
 
-The supervisor at Sunnyvale, covering Dead End Acres for the winter. A former police officer and a serious drinker. He signed for the winter blend without reading the form. He knows it, and he's hoping nobody finds the clipboard.
+The park supervisor. A former police officer and a serious drinker. He signed for the winter blend without reading the form. He knows it, and he's hoping nobody finds the clipboard.
 
 - **Wants:** for this not to be his fault.
 - **Sounds like:** a weather warning built around one swear word.
@@ -179,7 +181,7 @@ For the first time in sixteen years, that stone stops exactly where it's suppose
 
 | # | Area | What players see | What it tells them |
 |---|---|---|---|
-| 1 | Front Gate | The park sign is a yellow DEAD END road sign with ACRES painted on a board bolted underneath | How the park got its name, and the budget |
+| 1 | Front Gate | The SUNNYVALE sign has a smiling sun on it, buried in snow up to the eyes | Where you are, and how the night is going |
 | 2 | Front Gate | A perfect weld across the gate. The mask and the torch are on this side of it | Somebody locked the park from the inside |
 | 3 | Front Gate | Plywood bolted to the front of Ricky's car, and exactly one car length of plowed driveway | How the snow contract is going |
 | 4 | Front Gate | Through Julian's front window, everything in the kitchen is knocked over except one full glass | Whose kitchen it is |
@@ -196,11 +198,11 @@ Ready to use, and all written for this map.
 
 | Where | Text |
 |---|---|
-| Park entrance, below the park sign | QUIET NEIGHBOURS |
+| Park entrance | SUNNYVALE TRAILER PARK. QUIET NEIGHBOURS. |
 | Front Gate | JULIAN & RICKY SNOW REMOVAL AND SECURITY. WE'LL GET TO IT. |
-| Anywhere | SNOW IS NOT AN EXCUSE. J. LAHEY, WINTER SUPERVISOR |
-| Laundromat | ACRES COIN LAUNDRY. NOT RESPONSIBLE. |
-| Propane Yard | DEAD END ACRES PROPANE CO-OP. MEMBERS OWN IT. MEMBERS FIX IT. |
+| Anywhere | SNOW IS NOT AN EXCUSE. J. LAHEY, PARK SUPERVISOR |
+| Laundromat | SUNNYVALE COIN LAUNDRY. NOT RESPONSIBLE. |
+| Propane Yard | SUNNYVALE PROPANE CO-OP. MEMBERS OWN IT. MEMBERS FIX IT. |
 | The tank | WINTER BLEND. GOOD TO -60. BARRY'S GAS & PARTY SUPPLY |
 | Bingo Hall | BINGO WEDNESDAYS. DOORS OPEN 6:30. DOORS CLOSE 6:31. |
 | Storm Cellar | STORM CELLAR. HOLDS 12. NO SMOKING. Then, added by hand: NO RICKY. |
