@@ -47,7 +47,10 @@ The .map is edited in Radiant: always run `from-game` before touching it here.
 ## Workflow
 
 - One feature at a time: edit, run `to-game`, I build and test in game, then commit.
+- Commit each specific change separately. Push them together after every working step.
+- Commits are in my name only: no co-author or "Generated with" lines.
 - You cannot see the game. End each change with exact steps for me to test and what I should see.
+- This is my first map. Say what each step does and why, and explain new terms the first time they come up.
 - When I paste a compile error, find the first real error. Later ones are often knock-on errors.
 - Say whether a change needs a full Compile + Light + Link or only a Link. Script-only changes normally need only a Link.
 
