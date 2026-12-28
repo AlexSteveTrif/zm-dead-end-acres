@@ -105,7 +105,7 @@ def bar(s, b):
     for a in (22, 58, 94, 126):
         p.prop("barstool_modern_02_red", a, 9, 0, 180 + rng.uniform(-35, 35), .92)
     top = 39.8
-    for kind, a, c, turn in (("p6_bar_beer_glass", 20, 26, 0), ("p6_bar_beer_glass", 29, 24, 40), ("p6_bar_beer_glass", 88, 27, 0), ("p6_wine_bottle", 98, 33, 0), ("bottle_glass_wine_open_01", 12, 40, 0), ("glassware_whiskey_01", 64, 25, 0),
+    for kind, a, c, turn in (("p6_bar_beer_glass", 20, 26, 0), ("p6_bar_beer_glass", 29, 24, 40), ("p6_bar_beer_glass", 88, 27, 0), ("p6_wine_bottle", 98, 33, 0), ("p6_wine_bottle", 12, 40, 0), ("glassware_whiskey_01", 64, 25, 0),
                              ("glassware_whiskey_01", 124, 27, 0), ("playing_cards_dealer_pile_04", 57, 26, 25), ("playing_cards_single_as", 71, 24, 70), ("food_jar_jam_lrg_01", 116, 42, 0), ("food_jar_jam_lrg_02", 106, 44, 0),
                              ("diner_table_napkin", 40, 40, 90), ("bottle_glass_whiskey_broken_02", 132, 30, 0), ("diner_table_paper_napkin", 80, 25, 60)):
         p.prop(kind, a, c, top, turn)
@@ -198,7 +198,7 @@ def deck_dressing(s):
     # Hanging off the rail and tucked under it, out of the way
     s.prop("sin_wool_blanket_folded_01_red", -590, y, z + 33, 0, .6)
     for x in (-812, -700, -610):
-        s.prop("bottle_glass_wine_open_01", x, y, z + 32, 0, .8)
+        s.prop("p6_wine_bottle", x, y, z + 32, 0, .8)
     for x in (-804, -676):
         s.prop("planters_box_small_ceramic", x, d.y1 - 8, 0, 0, .55)
         s.prop("foliage_grass_flowers", x, d.y1 - 8, 24, s.rng.uniform(0, 360), .5)
@@ -306,7 +306,7 @@ def shelves(s, b):
         s.box((x1, y, z, x2, y + 3, z + 74), OLD_PLANKS, True)
     things = (["food_jar_jam_lrg_01", "food_jar_jam_lrg_02", "food_jar_jam_lrg_03", "food_jar_jam_lrg_01", "food_jar_jam_lrg_02", "food_jar_jam_lrg_03", "food_jar_jam_sml_01", "food_jar_jam_lrg_02"],
               ["nt_2020_books_row03", "nt_2020_books_row02", "food_jar_pepper_01_closed", "food_jar_pepper_02_closed", "light_lamp_vintage_02", "nt_2020_books_row03"],
-              ["basket_wicker_01", "food_sack_short_burlap", "basket_wood_round_01", "food_jar_jam_lrg_03"], ["box_cardboard_c_closed", "farm_tools_wateringcan", "bucket_plastic_small_white_dirty"])
+              ["basket_wicker_03", "food_sack_short_burlap", "basket_wood_round_01", "food_jar_jam_lrg_03"], ["box_cardboard_food_01", "farm_tools_wateringcan", "bucket_plastic_small_white_dirty"])
     for k, row in enumerate(things):
         low = z + (52, 34, 14, 1)[k]
         s.box((x1, y1 + 3, low - 2, x2, y2 - 3, low), OLD_PLANKS, True)

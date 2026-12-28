@@ -60,6 +60,8 @@ class Mesh:
     def __init__(self, picture=None):
         self.tris, self.picture, self.group = [], picture, 0
         self.marks = {}  # where the doors, arches and gaps are, for tools/paint.html
+        self.car = self.bed = None  # what the hit shapes need to know
+        self.panes, self.blocks = [], []
 
     def tri(self, paint, a, b, c, view=None, uv=None):
         n = cross(add(b, a, -1), add(c, a, -1))
@@ -198,7 +200,9 @@ class Picture:
         self.size = max(long + 8, 2 * tall + wide)
 
     def place(self, corners, n, view=None):
-        view = view or ("top" if n[2] > .72 else "front" if n[0] > .72 else "back" if n[0] < -.72 else "side")
+        if view is None:  # whichever side it faces most
+            k = max(range(3), key=lambda i: abs(n[i]))
+            view = "top" if k == 2 else "side" if k == 1 else "front" if n[0] > 0 else "back"
         if view == "side":
             spots = [(c[0] + 4 + self.half, self.tall - c[2]) for c in corners]
         elif view == "top":
@@ -271,7 +275,7 @@ def shell(m, c, bed=None, crown=1.3, end=4.0):
     """The lower body of a car: one smooth skin with round wheel arches cut out of it."""
     half, w = c.long / 2, c.wide / 2
     belt = max(z for _, z in c.top)
-    r = c.arch
+    r, m.bed = c.arch, bed
 
     def side_y(z, x):
         t = (z - c.line) / ((c.line - c.sill) if z < c.line else (belt - c.line + 1e-6))
@@ -337,9 +341,8 @@ def shell(m, c, bed=None, crown=1.3, end=4.0):
         for part in lead:
             m.grid(BODY, part, lambda q: (q[0], 0, (c.sill + belt) / 2 - 4), view)
         skin = inside
-        m.grid(BODY, [r[:a + 1] for r in skin], lambda q: (q[0], 0, 20), "side")
-        m.grid(BODY, [r[-a - 1:] for r in skin], lambda q: (q[0], 0, 20), "side")
-        m.grid(BODY, [r[a:a + 2] for r in skin], lambda q: (q[0], 0, 99), "side", True) if False else None
+        m.grid(BODY, [r[:a + 1] for r in skin], lambda q: (q[0], 0, 20), lambda k: "side" if k < sides else "top")
+        m.grid(BODY, [r[-a - 1:] for r in skin], lambda q: (q[0], 0, 20), lambda k: "side" if k >= a - sides else "top")
         for r_ in (slice(a, a + 2), slice(-a - 2, -a)):
             m.grid(RUSTY, [r[r_] for r in skin], lambda q: (q[0], q[1] * 2, q[2]))
         m.grid(RUSTY, [r[a + 1:-a - 1] for r in skin], lambda q: (q[0], q[1], -50))
@@ -376,6 +379,7 @@ def exp(v):
 
 def marks(m, c, side, top=()):
     """Note where the painter should put gaps between panels: lines on the side, then lines seen from above."""
+    m.car = c
     m.marks = dict(sill=c.sill, belt=max(z for _, z in c.top), arches=[*c.wheels, c.tire, c.arch], side=side, top=list(top))
 
 
@@ -817,6 +821,8 @@ def flat_side(m, ring, w, holes=(), paint=BODY):
 
 def flat_pane(m, s, w, x0, z0, x1, z1, frame=CHROME, glass=GLASS, edge=1.4):
     """A square window on the side of a van or trailer."""
+    if glass == GLASS:
+        m.panes.append((s, w, x0, z0, x1, z1))
     pane(m, [(x0, s * w, z0), (x1, s * w, z0)], [(x0, s * w, z1), (x1, s * w, z1)], (0, 0, (z0 + z1) / 2), frame, glass, edge, .7, -.25)
 
 
@@ -831,7 +837,7 @@ def camper(look):
     flat_side(m, ring, w)
     for s in (-1, 1):
         if s > 0:
-            m.box(BODY, -14, w - .4, 24, 14, w + 1.0, 86, .5, "side")
+            m.box(BODY, -14, w - .4, 24, 14, w + 1.0, 86, .5)
             flat_pane(m, s, w + 1.0, -8, 62, 8, 78)
             m.box(CHROME, 9.5, w + 1, 52, 12, w + 2.4, 57, .4)
         for x0, x1 in ((-70, -34), (26, 62)) if s > 0 else ((-68, -34), (-14, 22), (36, 64)):
@@ -846,7 +852,9 @@ def camper(look):
     m.box(DARK, half + 30, -3, 15, half + 42, 3, 20, 1)
     for y_ in (-7.4, 7.4):
         m.lathe(WHITE, (half + 12, y_, 20), [(0, 5), (2, 6.6), (18, 6.6), (22, 4.4), (24, 2), (24, 0)], 14, "z")
-    for x, y_ in ((half - 14, 30), (half - 14, -30), (-half + 14, 30), (-half + 14, -30)):  # standing on blocks
+    m.wide, m.line, m.axles, m.tread = w, line, (-11.5, 11.5), 12
+    m.blocks = [(half - 14, 30), (half - 14, -30), (-half + 14, 30), (-half + 14, -30)]
+    for x, y_ in m.blocks:  # standing on blocks
         for k in range(2):
             m.box("t7_concrete_bare_weathered_01", x - 8, y_ - 4, k * 8, x + 8, y_ + 4, k * 8 + 7.7, .4)
         m.box(WOOD, x - 9, y_ - 5, 16, x + 9, y_ + 5, 22, .3)
@@ -861,7 +869,8 @@ def rv(look):
     m = Mesh(Picture(2 * half, 116, 100))
     m.marks = dict(sill=18, belt=111, arches=[104, -78, 14, 20], side=[(-108, 24, -108, 46), (-108, 46, -92, 46), (-92, 24, -92, 46), (20, 24, 20, 44), (48, 24, 48, 44), (20, 44, 48, 44)], top=[(x, -46, x, 46) for x in (-120, -60, 0, 60)])
     ring, _ = slab_body(m, line, w, 7)
-    hole = (-1, -72, 54, 36, 94)
+    hole = m.hole = (-1, -72, 54, 36, 94)
+    m.wide, m.line, m.axles, m.tread = w, line, (104, -78), 15.5
     flat_side(m, ring, w, [hole] if look.hatch else [])
     core = lambda q: (max(min(q[0], half - 40), 40 - half), 0, 60)
     # Two big panes of windscreen, wrapping back a little
@@ -906,14 +915,15 @@ def rv(look):
         lean = radians(20)  # the flap that covers it at night, swung up out of the way
         long = z1 - z0
         up = [(y - .6, z1 + 2), (y - .6 - long * cos(lean), z1 + 2 + long * sin(lean))]
-        for dz, facing in ((0, 200), (1.4, -200)):
-            m.grid(BODY if dz else WHITE, [[(x, up[0][0], up[0][1] + dz) for x in (x0, x1)], [(x, up[1][0], up[1][1] + dz) for x in (x0, x1)]], (0, -60, facing), "side" if dz else None)
+        m.grid(WHITE, [[(x, *up[0]) for x in (x0, x1)], [(x, *up[1]) for x in (x0, x1)]], (0, -60, 200))
+        shut = [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)]  # its paint matches the wall it was cut from
+        m.quad(BODY, (x0, up[1][0], up[1][1] + 1.4), (x1, up[1][0], up[1][1] + 1.4), (x1, up[0][0], up[0][1] + 1.4), (x0, up[0][0], up[0][1] + 1.4), uv=m.picture.place(shut, None, "side"))
         m.tube(STEEL, [(x0, up[1][0], up[1][1] + .7), (x1, up[1][0], up[1][1] + .7)], 1, 6)
         for x in (x0 + 3, x1 - 3):
             m.tube(STEEL, [(x, y - .6, z0 + 22), (x, up[1][0] + 4, up[1][1] - 1)], .6, 6)
     door = 28 if not look.hatch else -128  # a door on the other side, with a step
     s = 1
-    m.box(BODY, door, w - .4, 22, door + 27, w + 1.1, 96, .6, "side")
+    m.box(BODY, door, w - .4, 22, door + 27, w + 1.1, 96, .6)
     flat_pane(m, s, w + 1.1, door + 5, 66, door + 22, 84, RUBBER)
     m.box(CHROME, door + 22, w + 1, 54, door + 25, w + 2.6, 60, .4)
     m.box(STEEL, door + 2, w - 2, 9, door + 25, w + 11, 12, .5)
@@ -1136,6 +1146,158 @@ def buoy(look):
     return m
 
 
+def can(look):
+    """A beer can. look.crush stamps on it."""
+    m = Mesh()
+    m.lathe(CHROME, (0, 0, 0), [(0, 1.0), (.4, 1.3)], 10, "z")
+    m.lathe(look.colour, (0, 0, 0), [(.4, 1.3), (4.3, 1.3)], 10, "z")
+    m.lathe(CHROME, (0, 0, 0), [(4.3, 1.3), (4.8, 1.05), (4.6, .9), (4.6, 0)], 10, "z")
+    if look.crush:
+        m.moved(lambda p: (p[0] * (1 + .5 * sin(p[2] * 1.3)) + .5 * sin(p[2] * 2), p[1] * 1.15, p[2] * .42 + .2 * sin(p[0] * 3) * min(1, p[2])))
+    return m
+
+
+def tin(look):
+    """A tin of beans, eaten, with its lid still hanging on."""
+    m = Mesh()
+    m.lathe(CHROME, (0, 0, 0), [(0, 1.5), (0, 1.7), (.5, 1.7)], 12, "z")
+    m.lathe(look.colour, (0, 0, 0), [(.5, 1.66), (3.9, 1.66)], 12, "z")
+    m.lathe(CHROME, (0, 0, 0), [(3.9, 1.7), (4.4, 1.7), (4.4, 1.55), (1.2, 1.5), (1.2, 0)], 12, "z")
+    for out, core in ((0, -9), (.12, 9)):
+        m.grid(CHROME, [[(1.6 + out + .5 * k / 3, 1.5 * e * (1 - .25 * abs(k - 1.5)), 4.4 + 2.8 * k / 3) for e in (-1, 1)] for k in range(4)], (core, 0, 5))
+    return m
+
+
+def bowl(look):
+    m = Mesh()
+    m.lathe(look.colour, (0, 0, 0), [(0, 4.6), (2.6, 3.9), (2.8, 3.6), (1.2, 3.0), (.8, 0)], 16, "z")
+    return m
+
+
+# --- Simple shapes for bullets to hit -----------------------------------------------------
+# The game tests a shot against every triangle, so the big models get a rough copy of themselves that is never drawn.
+# Its paints are Treyarch's, and say what each part is made of
+
+METAL, PANES, TIRES, SOFT, BLOCKS = (f"bullet_collision_{n}" for n in ("metalcar", "glasscar", "rubber", "cushion", "concrete"))
+
+
+def extrude(m, paint, outline, y0, y1):
+    """A side outline of (x, z) points without dents, as thick as y0 to y1."""
+    mid = (sum(p[0] for p in outline) / len(outline), (y0 + y1) / 2, sum(p[1] for p in outline) / len(outline))
+    m.grid(paint, [[(x, y, z) for x, z in [*outline, outline[0]]] for y in (y0, y1)], mid)
+    for y in (y0, y1):
+        m.grid(paint, [[(x, y, z) for x, z in [*outline, outline[0]]], [(mid[0], y, mid[2])] * (len(outline) + 1)], mid)
+
+
+def tires(m, spots, r, y0, y1):
+    for x in spots:
+        for s in (-1, 1):
+            m.plank(TIRES, x - r * .9, min(s * y0, s * y1), 0, x + r * .9, max(s * y0, s * y1), r * 1.95)
+
+
+def car_hit(model, look):
+    m, c, bed = Mesh(), model.car, model.bed
+    half, w, front = c.long / 2, c.wide / 2, c.house[0]
+    glass = lambda name: look.glass(name) == GLASS
+
+    def body(x0, x1):
+        rows = []
+        for x in sorted({x0, x1, *(x for x, _ in c.top if x0 < x < x1)}):
+            top, near = along(c.top, x), .93 if abs(x) > half - 1 else 1
+            half_ring = [(w * .96 * near, c.sill), (w * near, c.line), (w * .97 * near, top)]
+            rows.append([(x, y, z) for y, z in [*half_ring, *((-y, z) for y, z in half_ring[::-1]), half_ring[0]]])
+        core = ((x0 + x1) / 2, 0, (c.sill + c.line) / 2)
+        m.grid(METAL, rows, lambda q: (q[0], 0, core[2]))
+        for row in (rows[0], rows[-1]):
+            m.grid(METAL, [row, [(row[0][0], 0, core[2])] * len(row)], core)
+    if bed:
+        body(bed[1], half)
+        top = along(c.top, bed[0])
+        m.plank(METAL, bed[0], -w, c.sill, bed[1], w, bed[2])
+        m.plank(METAL, -half, -w * .96, c.sill, bed[0], w * .96, top)
+        for s in (-1, 1):
+            m.plank(METAL, bed[0], min(s * w, s * (w - 4)), bed[2], bed[1], max(s * w, s * (w - 4)), top)
+    else:
+        body(-half, half)
+    x0, x3, x1, x2, w0, w1 = c.house
+    z0, z3 = along(c.top, x0) - .8, along(c.top, x3) - .8
+    at = lambda x_low, x_high, y, t, z_low: (mix(x_low, x_high, t), mix(y * w0, y * w1, t), mix(z_low, c.roof, t))
+    core = ((x1 + x2) / 2, 0, (z0 + c.roof) / 2 - 4)
+    ring = lambda t: [at(x0, x1, -1, t, z0), at(x0, x1, 1, t, z0), at(x3, x2, 1, t, z3), at(x3, x2, -1, t, z3), at(x0, x1, -1, t, z0)]
+    m.grid(METAL, [ring(0), ring(1)], core)
+    m.grid(METAL, [ring(1), [(core[0], 0, c.roof + 1)] * 5], core)
+
+    def window(name, corners):
+        if glass(name):
+            n = unit(cross(add(corners[1], corners[0], -1), add(corners[3], corners[0], -1)))
+            n = n if dot(n, add(corners[0], core, -1)) > 0 else tuple(-v for v in n)
+            a, b, c_, d = (add(p, n, .5) for p in corners)
+            m.grid(PANES, [[a, b], [d, c_]], core)
+    for name, x_low, x_high, z_low in (("front", x0, x1, z0), ("back", x3, x2, z3)):
+        window(name, [at(x_low, x_high, y * .88, t, z_low) for y, t in ((-1, .08), (1, .08), (1, .9), (-1, .9))])
+    for n, (a0, a1, b0, b1) in enumerate(c.stops):
+        for s in (-1, 1):
+            window(f"side{n}", [(mix(p, q, t), s * mix(w0, w1, t), mix(z0, c.roof - 2, t)) for p, q, t in ((a0, a1, .07), (b0, b1, .07), (b0, b1, .9), (a0, a1, .9))])
+    tires(m, c.wheels, c.tire, w - 9, w - 1)
+    return m
+
+
+def home_hit(model, look):
+    """The camper and the RVs: their outline, with a real hole where the hatch is."""
+    m, w, line = Mesh(), model.wide, model.line
+    if look.hatch:
+        _, x0, z0, x1, z1 = model.hole
+        low, high = min(z for _, z in line), max(z for _, z in line)
+        extrude(m, METAL, hull_of([p for p in line if p[0] < x0] + [(x0, low), (x0, high)]), -w, w)
+        extrude(m, METAL, hull_of([p for p in line if p[0] > x1] + [(x1, low), (x1, high)]), -w, w)
+        m.plank(METAL, x0, -w, low, x1, w, z0)
+        m.plank(METAL, x0, -w, z1, x1, w, high)
+        m.plank(METAL, x0, -w + 44, z0, x1, w, z1)
+        m.plank(METAL, x0 - 4, -w - 13, z0 - 2.4, x1 + 4, -w, z0)
+    else:
+        extrude(m, METAL, line, -w, w)
+    for s, y, x0, z0, x1, z1 in model.panes:
+        m.grid(PANES, [[(x0, s * (y + 1), z0), (x1, s * (y + 1), z0)], [(x0, s * (y + 1), z1), (x1, s * (y + 1), z1)]], (0, 0, 50))
+    tires(m, model.axles, model.tread, w - 12, w - 1)
+    for x, y in model.blocks:
+        m.plank(BLOCKS, x - 8, y - 4, 0, x + 8, y + 4, 22)
+    return m
+
+
+def hull_of(points):
+    """The outline round some (x, z) points, in order."""
+    mid = (sum(p[0] for p in points) / len(points), sum(p[1] for p in points) / len(points))
+    return sorted(points, key=lambda p: atan2(p[1] - mid[1], p[0] - mid[0]))
+
+
+def boat_hit(model, look):
+    m, up = Mesh(), 20 if look.trailer else 3
+    rows = []
+    for t, y, low, high in ((0, 33, 1, 14), (.42, 37, 1, 14), (.58, 34, 1, 14), (.6, 33.5, 1, 31), (.8, 22, 8, 33), (1, 1, 27, 35)):
+        ring = [(y, up + high), (y * .82, up + low + 7), (0, up + low), (-y * .82, up + low + 7), (-y, up + high), (y, up + high)]
+        rows.append([(-92 + 184 * t, a, b) for a, b in ring])
+    m.grid(METAL, rows, lambda q: (q[0], 0, up + 12 + max(0, q[0]) * .15))
+    m.grid(METAL, [rows[0], [(-92, 0, up + 8)] * 6], (0, 0, up + 8))
+    for s in (-1, 1):
+        m.plank(METAL, -92, min(s * 33, s * 36.5), up + 14, 15, max(s * 33, s * 36.5), up + 29)
+    for x in (-62, -22):
+        m.plank(SOFT, x - 3, -30, up + 14, x + 16, 30, up + 24)
+    m.plank(METAL, -110, -6, up + 26, -92, 6, up + 48)
+    if look.trailer:
+        tires(m, (-22,), 11, 32, 38)
+        m.plank(METAL, -78, -21, 13, 120, 21, 17)
+    return m
+
+
+def mattress_hit(model, look):
+    m = Mesh()
+    m.plank(SOFT, -37.5, -look.wide / 2, 0, 37.5, look.wide / 2, 7)
+    return m
+
+
+HITS = {sedan: car_hit, wagon: car_hit, hatch: car_hit, pickup: car_hit, van: car_hit, camper: home_hit, rv: home_hit, boat: boat_hit, mattress: mattress_hit}
+
+
 # --- What each one looks like -------------------------------------------------------------
 
 class Look:
@@ -1179,6 +1341,8 @@ LOOKS = {
     "mattress_stripe": Look(mattress, dict(paint="#d8cdb8", second="#6f8aa3", pattern=0, seed=2)),
     "mattress_flower": Look(mattress, dict(paint="#d9c9b4", second="#b9707a", pattern=1, seed=5), wide=54, sag=2.2, seed=3),
     "chair_white": Look(lawn_chair, colour="dea_plastic_white"), "chair_green": Look(lawn_chair, colour="dea_plastic_green"),
+    "can_red": Look(can, colour="dea_paint_red"), "can_green": Look(can, colour="dea_paint_green"), "can_flat": Look(can, colour="dea_paint_blue", crush=1),
+    "bean_tin": Look(tin, colour="dea_paint_orange"), "dog_bowl": Look(bowl, colour="dea_paint_blue"),
     "flamingo": Look(flamingo), "gnome": Look(gnome), "lobster_trap": Look(lobster_trap),
     "buoy_orange": Look(buoy, colour="dea_paint_orange", other="dea_plastic_white"), "buoy_green": Look(buoy, colour="dea_plastic_white", other="dea_paint_green"),
     "mattress_plain": Look(mattress, dict(paint="#cbb994", second="#cbb994", pattern=2, seed=9), sag=2.6, seed=6),
@@ -1189,6 +1353,18 @@ def build(name):
     """A finished model, and what tools/paint.html needs to know to paint it."""
     look = LOOKS[name]
     m = look.shape(look)
-    if look.crush:
+    if look.crush and m.car:
         crushed(m, look.crush)
     return m, look
+
+
+def build_hit(name):
+    """The rough copy that bullets hit, or None if the model is simple enough without one."""
+    look = LOOKS[name]
+    if look.shape not in HITS:
+        return None
+    m = HITS[look.shape](look.shape(look), look)
+    if look.crush:
+        crushed(m, look.crush, wheels=True)
+        m.tris = [t for t in m.tris if t[0] != TIRES]
+    return m

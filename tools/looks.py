@@ -151,6 +151,11 @@ def turned(turn, p):
     return (cp * cy * x + (sr * sp * cy - cr * sy) * y + (cr * sp * cy + sr * sy) * z, cp * sy * x + (sr * sp * sy + cr * cy) * y + (cr * sp * sy - sr * cy) * z, -sp * x + sr * cp * y + cr * cp * z)
 
 
+# Stock props that point at a physics setting the Mod Tools don't have. The build complains about each one
+BROKEN = {"p7_" + n for n in ("crate_milk_plastic_blue", "can_metal_01", "can_metal_01_small", "can_metal_open_beans", "can_metal_open_dented", "basket_wicker_01", "bottle_glass_wine_open_01", "bowl_ceramic_dog_large",
+                             "box_cardboard_c_closed")}
+
+
 def on_ellipse(cx, cy, rx, ry, n, start=0.0):
     return [(cx + rx * cos(start + 2 * pi * k / n), cy + ry * sin(start + 2 * pi * k / n)) for k in range(n)]
 
@@ -222,6 +227,7 @@ class Scene:
         if kind in MIDDLE:
             x, y, z = (v - scale * m for v, m in zip((x, y, z), turned(turn, (*MIDDLE[kind], 0))))
         kind = kind if kind.startswith(("veh_", "vehicle_", "p6_", "nt_", "dea_")) else "p7_" + kind
+        assert kind not in BROKEN, kind
         self.things.append(M.model(self.name("prop"), kind, (x, y, z), turn, scale, solid))
 
     @staticmethod

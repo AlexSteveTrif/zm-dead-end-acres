@@ -91,14 +91,18 @@ def corner(path):
 
 # --- Models -------------------------------------------------------------------------------
 
-def export(name):
-    """A model as the text file the converter reads."""
-    m, _ = models.build(name)
+def export(name, hit=False):
+    """A model as the text file the converter reads. hit gives the rough copy that bullets hit, if it has one."""
+    m = models.build_hit(name) if hit else models.build(name)[0]
+    if not m:
+        return None
     points, paints, faces = {}, {}, []
-    for paint_, tri in m.finish():
+    for paint_, tri in m.finish(1 if hit else 44):
         p = paints.setdefault(own(name) if paint_ == models.BODY else paint_, len(paints))
         corners = [(points.setdefault(tuple(round(v, 3) for v in at), len(points)), n, uv) for at, n, uv in tri]
-        if len({c[0] for c in corners}) == 3:
+        a, b, c = ([round(v, 3) for v in at] for at, *_ in tri)
+        across = models.cross(models.add(b, a, -1), models.add(c, a, -1))
+        if len({c[0] for c in corners}) == 3 and models.dot(across, across) > 1e-6:  # slivers only upset the converter
             faces.append((p, corners[0], corners[2], corners[1]))  # the game wants its corners clockwise
     out = ["MODEL", "VERSION 7", "", "NUMBONES 1", 'BONE 0 -1 "tag_origin"', "", "BONE 0", "OFFSET 0.000000 0.000000 0.000000",
            "X 1.000000 0.000000 0.000000", "Y 0.000000 1.000000 0.000000", "Z 0.000000 0.000000 1.000000", "", f"NUMVERTS {len(points)}"]
@@ -126,7 +130,7 @@ def convert(tools, texts, out):
         subprocess.run([str(Path(tools, "bin/export2bin.exe")), "*"], cwd=home, capture_output=True, timeout=120)
         for name in texts:
             made = Path(home, f"{name}.xmodel_bin")
-            if not made.exists() or made.stat().st_size < 1000:
+            if not made.exists() or made.stat().st_size < 400:
                 sys.exit(f"The Mod Tools could not convert the model {name}")
             shutil.copyfile(made, out / made.name)
 
@@ -174,7 +178,8 @@ def listing(tools, wears):
     plain = dict(colorTint="1 1 1 1", occMap="$white_ao", specColorMap="$spec_simple", tilingWidth=1024, tilingHeight=1024)
     for name, look in models.LOOKS.items():
         soft = look.shape.__name__ in SOFT
-        add(own(name), "xmodel", like["model"], filename=rf"{NAME}\\{own(name)}.xmodel_bin", materials="".join(rf"{m}\r\n" for m in wears[name]))
+        hit = dict(BulletCollisionLOD="Custom", BulletCollisionFile=rf"{NAME}\\{own(name)}_hit.xmodel_bin") if look.shape in models.HITS else {}
+        add(own(name), "xmodel", like["model"], filename=rf"{NAME}\\{own(name)}.xmodel_bin", materials="".join(rf"{m}\r\n" for m in wears[name]), **hit)
         if not look.paint:
             continue
         add(own(name), "material", like["material"], **plain, colorMap=f"i_{own(name)}_c", normalMap=f"i_{own(name)}_n", cosinePowerMap=f"i_{own(name)}_g",
@@ -207,6 +212,7 @@ def main():
     if late:
         with ProcessPoolExecutor(6) as pool:
             texts = dict(zip(map(own, late), pool.map(export, late)))
+            texts.update((own(n) + "_hit", t) for n, t in zip(late, pool.map(export, late, [True] * len(late))) if t)
         convert(tools, texts, shapes)
         wears.update({n: re.findall(r'(?m)^MATERIAL \d+ "([^"]+)"', texts[own(n)]) for n in late})
     notes.write_text(json.dumps({**{n: m for n, (_, m) in jobs.items()}, **{"model " + n: m for n, m in marks.items()}, "wears": wears}))

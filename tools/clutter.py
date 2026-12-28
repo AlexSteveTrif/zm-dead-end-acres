@@ -28,7 +28,7 @@ def sale(s, b):
             p.box(a, a + 2.4, c, c + 2.4, 0, 28, GREY)
     for a in (2, p.long - 2.4):
         p.box(a, a + .4, 4, p.wide - 4, 14, 29, CANVAS, False)
-    stuff = ["light_lamp_vintage_02", "nt_2020_books_row03", "light_lamp_desk_vintage_01", "boxing_ball", "basket_wicker_01", "food_jar_jam_lrg_02", "farm_tools_wateringcan", "diner_table_napkin", "camp_fire_pit_kettle_large", "bowl_ceramic_dog_large", "nt_2020_books_row02"]
+    stuff = ["light_lamp_vintage_02", "nt_2020_books_row03", "light_lamp_desk_vintage_01", "boxing_ball", "basket_wicker_03", "food_jar_jam_lrg_02", "farm_tools_wateringcan", "diner_table_napkin", "camp_fire_pit_kettle_large", "dea_dog_bowl", "nt_2020_books_row02"]
     rng.shuffle(stuff)
     n = round(p.long / 17)
     for k in range(n):
@@ -47,7 +47,7 @@ def seats(s, b):
         p.prop("dea_chair_white" if rng.random() < .7 else "dea_chair_green", a, p.wide * .55, 0, (60, 130)[k] + rng.uniform(-14, 14))
     p.prop("crate_milk_plastic_red", p.long / 2, p.wide * .32, 0, rng.uniform(0, 90), 1)
     p.prop("p6_bar_beer_glass", p.long / 2 - 3, p.wide * .32, 13, 0)
-    p.prop("bottle_glass_wine_open_01", p.long / 2 + 4, p.wide * .32, 13, 0, .8)
+    p.prop("p6_wine_bottle", p.long / 2 + 4, p.wide * .32, 13, 0, .8)
 
 
 def row(s, b):
@@ -59,7 +59,7 @@ def row(s, b):
         kind = kinds[(k + (b.y1 > 2200) * 2) % 5]
         p.prop(kind, 17 + (p.long - 34) * k / 3, p.wide / 2 + rng.uniform(-4, 4), 0, face + rng.uniform(-14, 14))
     for k in range(5):
-        p.prop("can_metal_01_small", rng.uniform(8, p.long - 8), rng.uniform(4, p.wide - 4), 0, rng.uniform(0, 360), 1, False)
+        p.prop("dea_can_red", rng.uniform(8, p.long - 8), rng.uniform(4, p.wide - 4), 0, rng.uniform(0, 360), 1, False)
 
 
 def swings(s, b):
@@ -91,7 +91,7 @@ def doghouse(s, b):
     w = Wall((x1, y1, x2, y2), "S")
     s.box(w.box(w.long / 2 - 9, w.long / 2 + 9, 2, 20, 0, .8), "dea_glass_dark")
     s.prism([(p, q) for p, q in ((x1 + w.long / 2 + 9 * cos(pi * k / 8), 20 + 7 * sin(pi * k / 8)) for k in range(9))], "y", y1 - .8, y1, "dea_glass_dark")
-    s.prop("bowl_ceramic_dog_large", x2 - 4, y1 - 9, 0, 0)
+    s.prop("dea_dog_bowl", x2 - 4, y1 - 9, 0, 0)
     wire(s, (x1 - 5, y1 - 5, 1.2), (x1 - 44, y1 - 34, 1), .2, .5, "t7_metal_paint_worn_grey_dk")
 
 
@@ -182,7 +182,7 @@ def campkitchen(s, b):
     for a in (10, p.long - 14):
         for c in (10, p.wide - 14):
             p.box(a, a + 3, c, c + 3, 0, 27, DARK_WOOD)
-    for kind, a, c, z in (("camp_fire_pit_hanging_pot", 26, 24, 28.6), ("camp_fire_pit_kettle_large", 48, 26, 28.6), ("can_metal_open_beans", 62, 20, 28.6), ("can_metal_open_beans", 67, 24, 28.6), ("can_metal_01", 74, 22, 28.6), ("food_bread_twist", 88, 24, 28.6), ("p6_bar_beer_glass", 102, 20, 28.6),
+    for kind, a, c, z in (("camp_fire_pit_hanging_pot", 26, 24, 28.6), ("camp_fire_pit_kettle_large", 48, 26, 28.6), ("dea_bean_tin", 62, 20, 28.6), ("dea_bean_tin", 67, 24, 28.6), ("dea_can_green", 74, 22, 28.6), ("food_bread_twist", 88, 24, 28.6), ("p6_bar_beer_glass", 102, 20, 28.6),
                           ("food_sack_short_burlap", 30, 24, 0), ("crate_milk_plastic_green", 60, 24, 0), ("bottle_plastic_2litre_cola", 82, 26, 0), ("trash_bag_small_01_white", 100, 24, 0)):
         p.prop(kind, a, c, z, 25 * a)
 
@@ -289,15 +289,15 @@ def ground(s, g):
             x, y = middle(c)
             if g.open(x, y, 10) and g.edge(x, y):
                 soft(s, rng.choice(("t7_decal_foliage_leaves_dead_blend", "t7_decal_foliage_leaves_birch_dead_blend", "t7_decal_grunge_trash_01_blend")), x, y, rng.uniform(26, 48), .5)
-    bits = ("can_metal_01", "can_metal_01_small", "bottle_plastic_16oz_crushed_clear", "bottle_plastic_2litre_crushed_green", "bottle_glass_wine_broken_01", "debris_trash_food_box_01", "can_metal_open_dented", "bottle_plastic_16oz_crushed_blue",
-            "trash_bag_small_empty_blue", "bottle_glass_whiskey_broken_02", "debris_brick_chunk_hlf_01", "can_metal_open_beans", "3arc_park_leaves_grp_sm_2", "3arc_park_leaves_grp_1", "bottle_glass_bourbon_broken_02")
+    bits = ("dea_can_green", "dea_can_red", "bottle_plastic_16oz_crushed_clear", "bottle_plastic_2litre_crushed_green", "bottle_glass_wine_broken_01", "debris_trash_food_box_01", "dea_can_flat", "bottle_plastic_16oz_crushed_blue",
+            "trash_bag_small_empty_blue", "bottle_glass_whiskey_broken_02", "debris_brick_chunk_hlf_01", "dea_bean_tin", "3arc_park_leaves_grp_sm_2", "3arc_park_leaves_grp_1", "bottle_glass_bourbon_broken_02")
     for c in spots:
         near = g.edge(*middle(c))
         if rng.random() < (.022 if near else .0009):
             x, y = middle(c)
             if g.open(x, y, 3):
                 kind = rng.choice(bits)
-                flat = kind.startswith(("can_metal_01", "can_metal_open")) and rng.random() < .7
+                flat = kind in ("dea_can_red", "dea_can_green", "dea_bean_tin") and rng.random() < .7
                 s.prop(kind, x, y, 1.6 if flat else 0, (90, rng.uniform(0, 360), 0) if flat else rng.uniform(0, 360))
     # Old wrecks leave parts of themselves around the dump
     for c in sorted(g.dusty):
@@ -498,7 +498,7 @@ def ornament(s, x, y, yaw, rng):
         s.prop("dea_gnome", x, y, 0, turn(), rng.uniform(.8, 1.1))
     elif kind == "chair":
         s.prop(rng.choice(("dea_chair_white", "dea_chair_green", "dea_chair_white")), x, y, 0, turn(40))
-        s.prop("can_metal_01_small", x + 14, y + 6, 0, 0)
+        s.prop("dea_can_red", x + 14, y + 6, 0, 0)
     elif kind == "chairs":  # stacked, or one on its side
         if rng.random() < .5:
             for k in range(3):
@@ -525,10 +525,10 @@ def ornament(s, x, y, yaw, rng):
     elif kind == "cans":
         s.prop("crate_milk_plastic_grey", x, y, 0, turn())
         for k in range(6):
-            s.prop("can_metal_01_small", x + rng.uniform(-12, 12), y + rng.uniform(-12, 12), 13 if k < 2 else 0, 0)
+            s.prop("dea_can_red", x + rng.uniform(-12, 12), y + rng.uniform(-12, 12), 13 if k < 2 else 0, 0)
     elif kind == "rug":
         s.box((x - 15, y - 10, 0, x + 15, y + 10, .7), rng.choice(("t7_cloth_carpet_backing", "dea_carpet_red")))
-        s.prop("box_cardboard_c_closed", x, y, .7, turn(), .6)
+        s.prop("box_cardboard_food_01", x, y, .7, turn(), .6)
     elif kind == "toys":
         s.prop("ball_rubber_gym_01_small_red", x, y, 5, 0, .6)
         s.prop("ball_rubber_gym_01_small", x + 15, y - 6, 4, 0, .5)
