@@ -165,4 +165,4 @@ Questions worth answering while you play: is it narrow enough now, and is it too
 
 I've also checked the template, stock pieces, textures and scripts it relies on against your installed Mod Tools. Its windows are named the way Treyarch names them in its own map, The Giant.
 
-Only the game can show the rest: how it looks and sounds, how bright the new sun is, whether real zombies find their way, whether the ice, the traps, the ring, the lander and the burger quest work, and whether it's fun. None of this version has been compiled yet.
+Only the game can show the rest: how it looks and sounds, how bright the new sun is, whether real zombies find their way, whether the ice, the traps, the ring, the lander and the burger quest work, and whether it's fun. This version built without errors on 28 December, but nobody has played it yet.
