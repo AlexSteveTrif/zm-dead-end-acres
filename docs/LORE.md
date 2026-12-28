@@ -69,3 +69,79 @@ The night of Wednesday, February 18:
 | Afterwards | 95.5 cm of snow. The province declares a state of emergency, and Halifax gets a 10 p.m. curfew for several nights. Mr. Lahey says the curfew was his idea |
 
 **What's real:** [Hurricane Juan](https://en.wikipedia.org/wiki/Hurricane_Juan), and the blizzard known as [White Juan](https://en.wikipedia.org/wiki/White_Juan), including its [5:00 p.m. start](https://www.theweathernetwork.com/ca/news/article/february-18-2004-white-juan-was-one-of-halifax-nova-scotia-east-coast-worst-blizzards), the 95.5 cm, the state of emergency and the curfew. [Winter vaults](https://en.wikipedia.org/wiki/Dead_house) were real too. Everything else is made up.
+
+## Main characters
+
+The four players, all from the show. Their lines here are new and set the voice for anything else we write.
+
+### Julian
+
+The one with the plan. Black T-shirt, and a glass of rum and Coke that has never spilled. He took the snow contract because it came with a free trailer and he figured it wouldn't snow much. He feels responsible for everyone inside the gate and won't admit it.
+
+- **Wants:** everyone safe by morning, and to still get paid.
+- **Sounds like:** calm and certain, even when the plan is thirty seconds old.
+- **Line:** "Nobody panic. We've got a contract, we've got a shovel, and we've got till morning."
+- **On the map:** Lot 1, a spare glass, and a crate he's holding for a guy.
+
+### Ricky
+
+Julian's head of plowing. He lives in his car, a 1975 Chrysler New Yorker that is now stuck in Julian's driveway with a sheet of plywood bolted to the front. He is always sure, often wrong, and gets big words almost right.
+
+- **Wants:** his car running, and some smokes.
+- **Sounds like:** fast, loud, and one word off.
+- **Line:** "It's thermal dynamite, Julian. Heat goes up, dead people go up. That's just science."
+- **On the map:** the car, the plywood plow, and the pop machines he bought at an auction.
+
+### Bubbles
+
+Lives in a shed with his cats, and fixes up and sells shopping carts. He loves space and rockets, so he is the first to work out what the winter blend does. The kindest person in the park, and the most worried.
+
+- **Wants:** his cats warm. They are.
+- **Sounds like:** gentle, anxious, and right.
+- **Line:** "There's nineteen kitties in that laundromat and every one of them's warmer than us. I did that."
+- **On the map:** his shed, the shopping carts, 19 cat bowls, and Conky, a puppet nobody likes.
+
+### Mr. Lahey
+
+The supervisor at Sunnyvale, covering Dead End Acres for the winter. A former police officer and a serious drinker. He signed for the winter blend without reading the form. He knows it, and he's hoping nobody finds the clipboard.
+
+- **Wants:** for this not to be his fault.
+- **Sounds like:** a weather warning built around one swear word.
+- **Line:** "That's a shit thaw, boys. Everything you ever buried is coming up early."
+- **On the map:** his notices, the clipboard, and a dent in a snowbank.
+
+### Randy (not seen)
+
+Mr. Lahey's assistant and partner. He went out for cheeseburgers before the snow started, with no shirt on, and hasn't been back. Burger wrappers turn up in places nobody should be able to reach. Randy is fine.
+
+## Neighbours
+
+Original to this map. Players never see them, so they need no character models. What they left behind tells their story.
+
+### Dot Kowalchuk
+
+Drove a school bus for 31 years and was late once. Runs Wednesday bingo the same way: doors open at 6:30, close at 6:31, and no talking during numbers. Has 42 people behind a locked door and is still calling the game, partly to keep everyone calm and partly because it isn't finished.
+
+- **Line:** "B-9. If you are dead, you are not eligible for the jackpot."
+- **On the map:** the PA, the Bingo Hall, and the numbers that open the Storm Cellar.
+
+### Marcel Fontaine
+
+Skip, or captain, of the team that lost the 1988 provincial curling final by one stone. Has blamed that stone for everything since, including the truck, the roof and most of the nineties. Kept it as evidence.
+
+- **Line:** "Sixteen years I say it was the stone. Sixteen years!"
+- **On the map:** the walk-through trailer in Trailer Row, set up as a case against one rock.
+
+### Priya Nair
+
+Livestock vet for every barn in the county. Got stuck at the gate on the way home from a calving. The only person in the park with medical training, all of it on animals, and nobody is complaining.
+
+- **Line:** "I've stitched up a bull in a ditch in worse weather than this. Hold still, Dave."
+- **On the map:** the truck at the gate, and the clinic in the Laundromat.
+
+### Wendell Oakes
+
+Welds on the night shift and has never trusted the propane co-op. Wrote it eleven letters about the winter blend, including one about rubber seals. Was getting ready for work when the whole park started to smell of peppermint, and went for the torch instead.
+
+- **Line:** "I'm not saying I told them. The letters say I told them."
+- **On the map:** the weld on the gate, and the letters in the Propane Yard.
