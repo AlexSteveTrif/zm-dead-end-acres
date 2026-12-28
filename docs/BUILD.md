@@ -83,7 +83,17 @@ Nothing needs changing here yet. Have a look, then close it without saving.
 
 ## 6. Play the whole park (You)
 
-Build and copy it exactly as in step 3. The first build of a new version takes longer, because every new texture and prop has to be converted once.
+Build and copy it as in step 3, or run these two instead of opening the Launcher. Close Radiant first:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File sync.ps1 build
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File sync.ps1 built-to-game
+```
+
+The first build of a new version takes longer, because every new texture and prop has to be converted once.
 
 | Try this | You should see |
 |---|---|
