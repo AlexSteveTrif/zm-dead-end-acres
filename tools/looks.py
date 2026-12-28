@@ -418,6 +418,47 @@ def window(s, w, a, wide, low, high, trim, kind):
         s.box(w.box(mid - 1, mid + 1, low, high, .7, 2), trim)
 
 
+def open_window(s, r):
+    """A window you can look and shoot out of. The glass is in a flap that is propped open above it, and nothing
+    is left in the hole but Treyarch's invisible clip, which stops people and zombies but not bullets."""
+    home, side = next((b, side) for b in L.TRAILERS for side in "SENW" if (b.name, side) not in JOINED
+                      and {"S": r[1] == b.y1, "N": r[3] == b.y2, "W": r[0] == b.x1, "E": r[2] == b.x2}[side] and b.x1 <= r[0] and r[2] <= b.x2 and b.y1 <= r[1] and r[3] <= b.y2)
+    w, trim = Wall(home[1:5], side), STYLES[home.name].trim
+    a0, a1 = (r[0] - home.x1, r[2] - home.x1) if side in "SN" else (r[1] - home.y1, r[3] - home.y1)
+    low, high = L.FLOOR + 32, L.FLOOR + 96
+    for box in ((a0 - 5, a0, low - 5, high + 5), (a1, a1 + 5, low - 5, high + 5), (a0, a1, high, high + 5)):  # the frame, outside then inside
+        s.box(w.box(*box, 0, 2.4), trim)
+        s.box(w.box(*box, -9.4, -8), DARK_WOOD)
+    s.box(w.box(a0 - 7, a1 + 7, low - 4, low, -11, 5), trim)
+    for box in ((a0, a0 + 1, low, high), (a1 - 1, a1, low, high), (a0, a1, high - 1, high)):
+        s.box(w.box(*box, -8, 0), trim)
+    # The flap leans out from its hinge at the top
+    lean, long = radians(66), 58
+    out, down = long * sin(lean), long * cos(lean)
+    flat = w.side in "SN"
+    base = {"S": home.y1, "N": home.y2, "W": home.x1, "E": home.x2}[side]
+    away = 1 if side in "NE" else -1
+    start = home.x1 if flat else home.y1
+
+    def slab(p0, p1, q0, q1, thick, paint):
+        """Part of the flap: from p0 to p1 along the wall, and from q0 to q1 of the way down it."""
+        d0, z0, d1, z1 = 3 + out * q0, high + 3 - down * q0, 3 + out * q1, high + 3 - down * q1
+        s.prism([(base + away * d0, z0), (base + away * d1, z1), (base + away * d1, z1 + thick), (base + away * d0, z0 + thick)], "x" if flat else "y", start + p0, start + p1, paint)
+    slab(a0 + 3, a1 - 3, .06, .94, .5, "t7_glass_dirty_streaks_02")
+    for box in ((a0, a1, 0, .06), (a0, a1, .94, 1), (a0, a0 + 3, .06, .94), (a1 - 3, a1, .06, .94)):
+        slab(*box, 1.8, trim)
+    for a in (a0 + 1, a1 - 2.5):  # two sticks hold it up
+        d1, z1 = 3 + out * .8, high + 3 - down * .8
+        s.prism([(base + away * 3, low + 14), (base + away * 4.4, low + 13), (base + away * (d1 + 1), z1), (base + away * d1, z1 + .6)], "x" if flat else "y", start + a, start + a + 1.5, GREY)
+    # Curtains pushed to each side, on a rail
+    cloth = s.rng.choice((own("curtain_green"), own("wall_peach"), own("curtain_blue"), own("paint_maroon")))
+    s.box(w.box(a0 - 16, a1 + 16, high + 7, high + 8.5, -12.5, -11), GREY)
+    for a, to in ((a0 - 14, a0 + 5), (a1 - 5, a1 + 14)):
+        for k in range(5):
+            p = a + (to - a) * k / 5
+            s.box(w.box(p, p + (to - a) / 5, low - 12, high + 7, -12.6 - k % 2 * 1.2, -11.4 - k % 2 * 1.2), cloth)
+
+
 def porch(s, b):
     """A little landing with steps down one side, and a front door behind it that doesn't open."""
     home, side, a = porch_door(b)
@@ -1142,10 +1183,8 @@ def inside(s):
             x, y = x1 + (x2 - x1) * (k + .5) / n, (y1 + y2) / 2
             s.box((x - 14, y - 4, L.CEILING - 4, x + 14, y + 4, L.CEILING), "t7_plastic_base_clean")
             s.things.append(M.entity(s.name("light"), {**LIGHT, "origin": f"{x:g} {y:g} {L.CEILING - 14}"}))
-    for x1, y1, x2, y2 in L.GLASS:
-        for y in (y1, (y1 + y2) / 2 - 2, y2 - 4):
-            s.box((x1, y, L.FLOOR + 32, x2, y + 4, L.FLOOR + 96), WHITE)
-        s.box((x1 + 3, y1 + 4, L.FLOOR + 32, x1 + 4, y2 - 4, L.FLOOR + 96), "t7_glass_dirty_streaks_02")
+    for r in L.GLASS:
+        open_window(s, r)
 
 
 # The same settings as the lamps and light probes in Treyarch's maps
