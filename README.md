@@ -1,8 +1,8 @@
 # Sunnyvale
 
-A custom Zombies map for **Call of Duty: Black Ops III**, set in a rundown Nova Scotia trailer park on a hot summer day. It's a personal passion project and a hands-on look at how far one person can take a full game level with AI. The map is free, fan-made and inspired by the TV show *Trailer Park Boys*.
+A custom Zombies map for **Call of Duty: Black Ops III**, set in a rundown Nova Scotia trailer park on a hot summer day. It's a personal passion project that I design and refine through playtesting, with AI to assist along the way. The map is free, fan-made and inspired by the TV show *Trailer Park Boys*.
 
-**Built with:** Python, PowerShell, GSC and CSC (the game's scripting languages), JavaScript and WebGL, the official Black Ops III Mod Tools, and Claude Code
+**Tools:** Python, PowerShell, GSC and CSC (the game's scripting languages), JavaScript and WebGL, the official Black Ops III Mod Tools, and Claude Code for AI assistance
 
 ![Four spots in the park: the bar and gym, the burger RV, the guest shed and the mattress wrestling ring](docs/park.jpg)
 
@@ -30,9 +30,9 @@ A custom Zombies map for **Call of Duty: Black Ops III**, set in a rundown Nova 
 
 ## About the project
 
-I wanted to see what I could build by pairing a clear idea with AI tools, and to learn how a game level comes together from first sketch to something you can play. This is my first map.
+I wanted to turn an idea I cared about into a level people can play, and to learn how one comes together from the first sketch onwards. This is my first map.
 
-**How AI was used.** AI did most of the hands-on building. Working in Claude Code, it wrote most of the code, and that code generates the map, the 3D models and the signs.
+**How I use AI.** I use AI, through Claude Code, to assist with the design and to help write the scripts that generate the map, the 3D models and the signs.
 
 **What I did.** I came up with the concept and set the direction, the design goals and the rules the project follows. I decide what gets built and in what order, play each version in the game, and keep refining the details until it looks and plays the way I want. After one session that reached round 25, I wrote up more than a dozen changes, from paths that felt too open to a hockey net facing the wrong way. All of them are in now.
 
@@ -451,7 +451,7 @@ The full list is in [docs/PLAN.md](docs/PLAN.md). Feedback is welcome. [Open an 
 
 ## Credits and legal
 
-- Concept, direction and playtesting by [Alex Trif](https://github.com/AlexSteveTrif). Built with AI, as described in [About the project](#about-the-project).
+- Concept, direction and playtesting by [Alex Trif](https://github.com/AlexSteveTrif). AI assisted with the design and code, as described in [About the project](#about-the-project).
 - Built with the Black Ops III Mod Tools by Treyarch and Activision. The map script, zone file and main map file started from their **ZM Mod Level** template.
 - This is an unofficial fan project. It isn't connected to or endorsed by Activision, Treyarch, or the makers of *Trailer Park Boys*. All names and trademarks belong to their owners.
 - The project doesn't include the game, its textures, models or sounds, or any video or audio from the show. The stock pieces the map uses come from your own copy of the Mod Tools when you build it.
