@@ -51,6 +51,7 @@ Include a timeline, a short bio for each character, and 10 environmental storyte
 ## Phase 3: Layout
 
 Write `docs/LAYOUT.md` with a top-down ASCII map, zone names, doors, costs, spawn points and player routes.
+Do it in parts. Front Gate and Trailer Row come first. Add each other area before building it.
 
 | Area | Zone | Role |
 |---|---|---|
@@ -78,6 +79,7 @@ Wait until I say the images are in. View each one, fill in the README table, and
 Build only Front Gate, Trailer Row and one buyable door.
 
 1. Confirm the Mod Tools are installed (they were not on 2026-12-27), and that the `zm_dead_end_acres` template exists and runs unchanged. If not, walk me through it. Then run the sync import, commit and push.
+   - Check which folder the Mod Tools went into. [One guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3737598953) shows them in their own folder next to the game, `Call of Duty Black Ops III 455130`. If so, update `sync.ps1` to use it and to copy the built map to where the game looks for it.
 2. Guide me through Radiant one step at a time, with exact dimensions and entity key/values.
 3. Verify every function and entity against the stock scripts. Do not guess.
 4. Write the zone script, sync it, and tell me which build options to tick.
