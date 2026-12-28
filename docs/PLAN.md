@@ -97,30 +97,32 @@ Pass test: zombies spawn at Julian's, the door takes points and opens, then zomb
 
 I played the full park to round 25 and liked it. These are the changes I asked for, and how each one gets built. Tick each one when it is in the map and has passed its checks.
 
+**All of it is built and has passed its checks, and is waiting for its first test in the game.** `docs/BUILD.md` has the test list. Three more came out of the building: the middle of the rink is slippery, there's a dirt trail along every loop, and the sun is lower and warmer.
+
 **The rule for all of it:** the map keeps its size. Every area keeps its outer edges. It should feel narrower, busier and more finished, closer to a big-budget game, and be harder.
 
 | | My note | How it gets built |
 |---|---|---|
-| [ ] | Too wide open and too easy | Narrower gates, parked cars, junk and yards along every wall. Paths are mostly 100 to 200 units wide, and no lane runs straight from end to end |
-| [ ] | Block parts of the road, so you go round or through a trailer | Half a house stuck across Trailer Row, and a fallen spruce across the lane by the office |
-| [ ] | More refinement | Effects, better light, fog, decals, and nothing left bare |
-| [ ] | 1. A black car, a cart and more traffic in the driveway | A black coupe, a bathtub kart, and cars that never made it out |
-| [ ] | 2. A hockey rink inside a trailer, with fish in the ice | The Ice Box, on the new lane |
-| [ ] | 3. Zombies walk through things | Fix the two trucks that sat beside their blocks. Anything taller than a knee gets a block, and a check makes sure |
-| [ ] | 4. Perks inside trailers | Five of the seven go inside |
-| [ ] | 5. More guest sheds, with open doors, like a resort | Bed & Beans grows into six sheds round a fire |
-| [ ] | 6. Zombies get stuck coming out of trailers | Two windows had furniture in front of them. Clear them, widen every doorway and add landings |
-| [ ] | 7. A ride from one side of the map to the other | The Loo-nar Lander, an outhouse with rockets |
-| [ ] | 8. One hockey net is backwards, and the pool looks bottomless | Turn the net. The pool water was a mirror, so give it a floor you can see |
-| [ ] | 9. Trailers with doors you can use, and vending machines in some | Tyrone's, Phil's and Marguerite's open up, plus two on the new lane |
-| [ ] | 10. A backyard hangout at the Dump | The Back Forty |
-| [ ] | 11. Another lane with more trailers | Low Rent Lane, in the west half of the Dump, so no edge has to move |
-| [ ] | 12. Pay 2,000 to be safe in the wrestling ring for 60 seconds | A time-out you buy at the ring. The crowd waits outside the ropes |
-| [ ] | 13. Four cheeseburgers to unlock Pack-a-Punch | After the power is on, find four hidden burgers and feed the man who has the fuse |
-| [ ] | 14. Traps in doors and around the park | Electric gateways and a grease fire, bought with points once the power is on |
-| [ ] | 15. Something big to run round in every area, like a huge pile of garbage at the Dump | A detailed garbage mountain, taller than the trailers. The other areas have cars, boats, sheds and a giant bean can |
-| [ ] | 16. A raised trailer at the Dump, packed with garbage bags and dumped cars | High Rent stands on crushed cars, with stairs at both ends. Bags and stacked cars fill the edges |
-| [ ] | 17. A truck's sleeper cab somebody lives in | The Long Nap, on an island of its own at the Dump |
+| [x] | Too wide open and too easy | Narrower gates, parked cars, junk and yards along every wall. Paths are mostly 100 to 200 units wide, and no lane runs straight from end to end |
+| [x] | Block parts of the road, so you go round or through a trailer | Half a house stuck across Trailer Row, and a fallen spruce across the lane by the office |
+| [x] | More refinement | Effects, better light, fog, decals, and nothing left bare |
+| [x] | 1. A black car, a cart and more traffic in the driveway | A black coupe, a bathtub kart, and cars that never made it out |
+| [x] | 2. A hockey rink inside a trailer, with fish in the ice | The Ice Box, on the new lane |
+| [x] | 3. Zombies walk through things | Fix the two trucks that sat beside their blocks. Anything taller than a knee gets a block, and a check makes sure |
+| [x] | 4. Perks inside trailers | Five of the seven go inside |
+| [x] | 5. More guest sheds, with open doors, like a resort | Bed & Beans grows into six sheds round a front desk, a hot tub and a giant bean can |
+| [x] | 6. Zombies get stuck coming out of trailers | Three windows had furniture or chairs in front of them. Clear them, widen every doorway and add landings |
+| [x] | 7. A ride from one side of the map to the other | The Loo-nar Lander, an outhouse with rockets |
+| [x] | 8. One hockey net is backwards, and the pool looks bottomless | Turn the net. The pool water was a mirror, so give it a floor you can see |
+| [x] | 9. Trailers with doors you can use, and vending machines in some | Tyrone's, Phil's and Marguerite's open up, plus two on the new lane |
+| [x] | 10. A backyard hangout at the Dump | The Back Forty |
+| [x] | 11. Another lane with more trailers | Low Rent Lane, in the west half of the Dump, so no edge has to move |
+| [x] | 12. Pay 2,000 to be safe in the wrestling ring for 60 seconds | A time-out you buy at the ring. The crowd waits outside the ropes |
+| [x] | 13. Four cheeseburgers to unlock Pack-a-Punch | After the power is on, find four hidden burgers and feed the man who has the fuse |
+| [x] | 14. Traps in doors and around the park | Electric gateways and a grease fire, bought with points once the power is on |
+| [x] | 15. Something big to run round in every area, like a huge pile of garbage at the Dump | A detailed garbage mountain, taller than the trailers. The other areas have cars, boats, sheds and a giant bean can |
+| [x] | 16. A raised trailer at the Dump, packed with garbage bags and dumped cars | High Rent stands on crushed cars, with stairs at both ends. Bags and stacked cars fill the edges |
+| [x] | 17. A truck's sleeper cab somebody lives in | The Long Nap, on an island of its own at the Dump |
 
 New places, cars and people in this list are our own designs, with their own names, shapes and colours.
 
