@@ -2,151 +2,103 @@
 
 The source of truth for the story. Check every sign, line of dialogue, quest step and prop against this file, and flag anything that does not fit before building it.
 
-This is our version of Sunnyvale. The park and the main characters come from Trailer Park Boys. The map, the neighbours and this story are ours. Where the show and this file disagree, this file wins.
+This is our version of Sunnyvale. The park and everyone in it come from Trailer Park Boys. The map and this story are ours. Where the show and this file disagree, this file wins.
 
 ## The short version
 
-It is the night of Wednesday, February 18, 2004, and a record blizzard is burying Nova Scotia. Sunnyvale Trailer Park sits at the end of a Dartmouth road nobody plows. Its propane co-op has just switched to a cheap "winter blend" made to keep gas lines from freezing. It turns out the blend can't tell a gas line from a person.
+It is Natal Day, a hot Monday in August 2003, and nearly everybody in Sunnyvale has gone to the parade. Ricky's plants have died three times this year, so he has bought a drum of growth formula from Sam Losco, who used to be a vet. It is made for cattle, and it is supposed to make anything you've planted come up.
 
-It has leaked into the ground, the ground has thawed, and the cemetery next door is awake. Julian, Ricky, Bubbles and Mr. Lahey are locked in with it until morning.
+It does. The field Ricky picked used to be a cemetery. Julian, Ricky, Bubbles and Mr. Lahey have to clean it up before everyone gets home.
 
 ## Fixed facts
 
 Everything on the map has to agree with these.
 
-1. **When:** the night of February 18 to 19, 2004. It is always dark and always snowing. No sign or prop is newer than that. The game's own weapons are the one exception.
-2. **Where:** Sunnyvale Trailer Park, Dartmouth, Nova Scotia. One road in, a cemetery along two sides, a lake behind.
-3. **It's Canada:** Celsius, kilometres, Canadian spelling, Nova Scotia flags, hockey nets, curling, road salt.
-4. **The winter blend** burns pale blue, smells of peppermint, and stops whatever it soaks into from freezing. Bare, steaming ground in the snow means the blend is underneath.
-5. **Why nobody noticed the leak:** propane normally has a rotten-egg smell added so people notice it. The supplier had run out and used peppermint flavouring.
-6. **Who sold it:** Barry's Gas & Party Supply. The buyer was the Sunnyvale Propane Co-op.
-7. **The dead** come from the cemetery and from every era. Their clothes never have to match, so we can use the game's stock zombies.
-8. **The front gate** is welded shut from the inside.
-9. **The neighbours** are alive and never seen. All 43 are behind a locked door at the back of the Bingo Hall. Players find what they left behind, and hear Dot on the PA once the power is on.
-10. **The cats are fine.** All 19, in every ending.
+1. **When:** the afternoon of Monday, August 4, 2003. It is always sunny and always summer. No sign or prop is newer than that. The game's own weapons are the one exception.
+2. **Where:** Sunnyvale Trailer Park, Nova Scotia. One road in, a lake down the east side, woods to the west.
+3. **It's Canada:** Celsius, kilometres, Canadian spelling, Nova Scotia flags, hockey nets, bottle returns.
+4. **The formula** is bright green, smells of hot dogs, and makes everything grow. Wherever the grass is too tall and too green, the dead are coming up.
+5. **Why hot dogs:** Sam mixed it in his hot dog pot.
+6. **The cemetery** was moved in 1974 to make room for more lots. They only moved the stones.
+7. **The dead** are from every era, so their clothes never have to match and we can use the game's stock zombies.
+8. **The front gate** is blocked. Mr. Lahey went for help and drove into it. His car is still there.
+9. **Everybody else is safe and never seen.** Most of them are at the parade. J-Roc is locked in his studio and talks on the park loudspeaker once the power is on. Donny shouts from somewhere. Nobody has ever seen Donny.
+10. **The kitties are fine.** All of them, in every ending.
 
-## Places
+## Who is on the map
 
-| Area | What it is | Tonight |
+### Players
+
+**Julian.** The one with the plan. Black T-shirt, and a rum and Coke that has never spilled.
+- Wants the mess gone before anyone gets home, and to find a way to make money from it.
+- Sounds calm and certain, even when the plan is thirty seconds old.
+- "Nobody panic. The parade's two hours, and they're slow walkers."
+
+**Ricky.** Lives in his car, a 1975 Chrysler New Yorker with no passenger door. Always sure, often wrong, and one word off.
+- Wants his plants back, and some smokes.
+- "It's called photo-sympathy, Julian. You pour it on, stuff comes up. That's just farming."
+
+**Bubbles.** Lives in a shed with his kitties. Fixes up and sells shopping carts, and loves anything to do with space. The first to work out what is going on, and the most worried about it.
+- Wants the kitties left alone.
+- "They're walking right through my tomatoes, boys. They're not even looking down."
+
+**Mr. Lahey.** The park supervisor. A former police officer and a serious drinker.
+- Wants to prove this is Ricky's fault, and for nobody to ask about the gate.
+- Every warning he gives is built around one swear word.
+- "That's a shit harvest, boys. You plant it, you water it, and it comes up with teeth."
+
+### Heard, or known by what they left behind
+
+| Who | In the show | On the map |
 |---|---|---|
-| Front Gate | The only way in. Julian's trailer is Lot 1, and players can go inside. Lots 2 and 4 are boarded up because their owners are in Florida | The gate is welded. Ricky's car, Priya's truck and the mailboxes are disappearing under snow |
-| Trailer Row | The oldest trailers in the park, close enough to pass sugar between windows | Marcel, at Lot 5, ran out at 6:29 to make bingo and the door is still open |
-| Laundromat | Sunnyvale Coin Laundry. It lost its roof in Hurricane Juan and still has the tarp | The warmest room in the park, for reasons nobody has looked into. Priya's clinic and Bubbles' cats are in here |
-| Central Green | Playground in summer, skating rink in winter. Bubbles' shed is at the edge | The slide is solid ice. One side of the rink has melted and is steaming |
-| Propane Yard | The co-op's tank, pumps and generator | Where the leak started |
-| Bingo Hall | The biggest building in the park, and the only one with a maintenance budget | Barricaded, tidy, and locked at the back |
-| Storm Cellar | A stone vault where the dead once waited for spring, because the ground was too hard to dig. Now a storm shelter | The blend runs downhill, and this is the bottom |
+| Randy | Lahey's assistant and partner. No shirt, loves cheeseburgers | Runs the Dirty Burger truck. Asleep somewhere, full. Randy is fine |
+| J-Roc | Rapper, head of the Roc Pile | The voice on the loudspeaker. His studio is the walk-through trailer |
+| Sam Losco | Former vet who hates being called a caveman | Sold Ricky the formula. His trailer backs onto the field |
+| Ray | Ricky's father. Uses a wheelchair he does not need | Lives in his old truck's sleeper cab at the Dump |
+| Lucy and Sarah | Roommates who run a hair salon from their trailer | At the parade. The salon is open inside |
+| Barb Lahey | Owns the park. Mr. Lahey's ex-wife | At the parade. Her lawn is perfect |
+| Cory and Trevor | Do whatever Ricky and Julian say | Sent for smokes hours ago |
+| Trinity | Ricky and Lucy's daughter | Her drawings are taped up in Ricky's car |
+| Donny | Shouts, never seen | Yells when things get loud |
+| Conky | Bubbles' puppet. Insults everyone | Where the mystery box's teddy bear would be |
+
+Phil Collins, Jacob Collins, Tyrone, Marguerite and Mrs. Peterson have trailers too. All closed, all at the parade.
 
 ## Timeline
 
 | When | What happened |
 |---|---|
-| 1880s | Three churches build a stone vault to hold the winter dead until the ground thaws |
-| 1969 | The land sells cheap because of the cemetery. The new owner sees it once, in July, and names it Sunnyvale |
-| 1988 | Marcel's team loses the provincial curling final by one stone |
-| 2001 | Residents start the propane co-op to save money |
-| September 29, 2003 | Hurricane Juan takes the roof off the Laundromat. Residents turn the old vault into a storm cellar. Nobody reads the plaque |
-| October 2003 | Mr. Lahey, the park supervisor, writes a winter plan. It is one page, and most of it is about Ricky |
-| November 2003 | Julian wins the park's snow contract. Nobody asks if he owns a plow. Ricky bolts plywood to the front of his car |
-| December 2003 | First snowfall. Ricky plows one car length of Julian's driveway and the car dies |
-| January 2004 | A cold snap. The co-op votes 14 to 13 to buy winter blend. Wendell votes against it twice and starts writing letters |
-| Tuesday, February 17 | Barry delivers the blend. Mr. Lahey signs for it without reading the form |
+| 1974 | The old cemetery makes way for new lots. The stones go to the back of the dump |
+| May 2003 | Ricky's plants die |
+| June 2003 | Ricky's plants die again. He blames the sun |
+| July 2003 | They die a third time. Sam Losco says he has something for that |
 
-The night of Wednesday, February 18:
+Monday, August 4:
 
 | Time | What happened |
 |---|---|
-| 4:30 p.m. | Randy goes out for cheeseburgers |
-| 5:00 p.m. | It starts to snow. Priya, on the way home from a calving, gets stuck at the gate |
-| 5:45 p.m. | Dave slips on the ice outside the Laundromat. Priya sets up a clinic on the folding tables |
-| 6:30 p.m. | The Bingo Hall doors open. At 6:31 they close, without Dave |
-| 7:15 p.m. | The hall's furnace switches over to the winter blend. Everyone says how nice the place smells |
-| 8:05 p.m. | The blend eats through a rubber seal in the Propane Yard. It runs down the old drains, under Trailer Row and the Central Green, to the Storm Cellar |
-| 8:40 p.m. | The power goes out. Dot calls the next number by flashlight |
-| 8:52 p.m. | Dot calls B-9. In the cemetery, somebody sits up |
-| 9:10 p.m. | Dot moves everyone to the back room by table number and takes attendance. Only Dave is missing. Two people go out for Dave and come back with Dave and a vet |
-| 9:40 p.m. | Wendell welds the front gate shut so the dead can't reach the road. It is a very good weld, done from the wrong side |
-| Midnight | Julian, Ricky, Bubbles and Mr. Lahey are the only ones still outside. All four are banned from bingo. **The map starts here, at Lot 1** |
-| 4:00 a.m. | The airport reports blizzard conditions. They last until 7:00 p.m. |
-| Afterwards | 95.5 cm of snow. The province declares a state of emergency, and Halifax gets a 10 p.m. curfew for several nights. Mr. Lahey says the curfew was his idea |
+| 10:00 a.m. | Barb, Lucy, Sarah, Trinity and most of the park leave for the parade |
+| 11:30 a.m. | Cory and Trevor go for smokes |
+| 1:00 p.m. | The label says one capful for each acre. Ricky pours in the whole drum, because more is faster |
+| 2:15 p.m. | The grass is up to Bubbles' knees |
+| 3:05 p.m. | One of Bubbles' carts rolls away. Something rolls it back |
+| 3:40 p.m. | Mr. Lahey goes for help and drives into the front gate |
+| 4:20 p.m. | Julian, Ricky, Bubbles and Mr. Lahey end up in Julian's driveway. **The map starts here** |
 
-**What's real:** [Hurricane Juan](https://en.wikipedia.org/wiki/Hurricane_Juan), and the blizzard known as [White Juan](https://en.wikipedia.org/wiki/White_Juan), including its [5:00 p.m. start](https://www.theweathernetwork.com/ca/news/article/february-18-2004-white-juan-was-one-of-halifax-nova-scotia-east-coast-worst-blizzards), the 95.5 cm, the state of emergency and the curfew. [Winter vaults](https://en.wikipedia.org/wiki/Dead_house) were real too. Everything else is made up.
+**What's real:** Natal Day is a real Nova Scotia holiday, on the first Monday in August. Ray's wheelchair, Sam losing his vet's licence, the salon and the Dirty Burger all come from the show. The cemetery, the formula and everything after it are made up.
 
-## Main characters
+## Places
 
-The four players, all from the show. Their lines here are new and set the voice for anything else we write.
-
-### Julian
-
-The one with the plan. Black T-shirt, and a glass of rum and Coke that has never spilled. He took the park's snow contract because he figured it wouldn't snow much. He feels responsible for everyone inside the gate and won't admit it.
-
-- **Wants:** everyone safe by morning, and to still get paid.
-- **Sounds like:** calm and certain, even when the plan is thirty seconds old.
-- **Line:** "Nobody panic. We've got a contract, we've got a shovel, and we've got till morning."
-- **On the map:** Lot 1, a spare glass, and a crate he's holding for a guy.
-
-### Ricky
-
-Julian's head of plowing. He lives in his car, a 1975 Chrysler New Yorker that is now stuck in Julian's driveway with a sheet of plywood bolted to the front. He is always sure, often wrong, and gets big words almost right.
-
-- **Wants:** his car running, and some smokes.
-- **Sounds like:** fast, loud, and one word off.
-- **Line:** "It's thermal dynamite, Julian. Heat goes up, dead people go up. That's just science."
-- **On the map:** the car, the plywood plow, and the pop machines he bought at an auction.
-
-### Bubbles
-
-Lives in a shed with his cats, and fixes up and sells shopping carts. He loves space and rockets, so he is the first to work out what the winter blend does. The kindest person in the park, and the most worried.
-
-- **Wants:** his cats warm. They are.
-- **Sounds like:** gentle, anxious, and right.
-- **Line:** "There's nineteen kitties in that laundromat and every one of them's warmer than us. I did that."
-- **On the map:** his shed, the shopping carts, 19 cat bowls, and Conky, a puppet nobody likes.
-
-### Mr. Lahey
-
-The park supervisor. A former police officer and a serious drinker. He signed for the winter blend without reading the form. He knows it, and he's hoping nobody finds the clipboard.
-
-- **Wants:** for this not to be his fault.
-- **Sounds like:** a weather warning built around one swear word.
-- **Line:** "That's a shit thaw, boys. Everything you ever buried is coming up early."
-- **On the map:** his notices, the clipboard, and a dent in a snowbank.
-
-### Randy (not seen)
-
-Mr. Lahey's assistant and partner. He went out for cheeseburgers before the snow started, with no shirt on, and hasn't been back. Burger wrappers turn up in places nobody should be able to reach. Randy is fine.
-
-## Neighbours
-
-Original to this map. Players never see them, so they need no character models. What they left behind tells their story.
-
-### Dot Kowalchuk
-
-Drove a school bus for 31 years and was late once. Runs Wednesday bingo the same way: doors open at 6:30, close at 6:31, and no talking during numbers. Has 42 people behind a locked door and is still calling the game, partly to keep everyone calm and partly because it isn't finished.
-
-- **Line:** "B-9. If you are dead, you are not eligible for the jackpot."
-- **On the map:** the PA, the Bingo Hall, and the numbers that open the Storm Cellar.
-
-### Marcel Fontaine
-
-Skip, or captain, of the team that lost the 1988 provincial curling final by one stone. Has blamed that stone for everything since, including the truck, the roof and most of the nineties. Kept it as evidence.
-
-- **Line:** "Sixteen years I say it was the stone. Sixteen years!"
-- **On the map:** the walk-through trailer in Trailer Row, set up as a case against one rock.
-
-### Priya Nair
-
-Livestock vet for every barn in the county. Got stuck at the gate on the way home from a calving. The only person in the park with medical training, all of it on animals, and nobody is complaining.
-
-- **Line:** "I've stitched up a bull in a ditch in worse weather than this. Hold still, Dave."
-- **On the map:** the truck at the gate, and the clinic in the Laundromat.
-
-### Wendell Oakes
-
-Welds on the night shift and has never trusted the propane co-op. Wrote it eleven letters about the winter blend, including one about rubber seals. Was getting ready for work when the whole park started to smell of peppermint, and went for the torch instead.
-
-- **Line:** "I'm not saying I told them. The letters say I told them."
-- **On the map:** the weld on the gate, and the letters in the Propane Yard.
+| Area | What it is | Today |
+|---|---|---|
+| Julian's | Julian's trailer, his driveway and the T-junction | Where it starts. Ricky's car is in the driveway |
+| Front Gate | The entrance, with the Sunnyvale sign and the Dirty Burger truck | Mr. Lahey's car is stuck in the gate |
+| Bubbles' Field | A big open field with Bubbles' shed in the middle | Ricky's farm. The grass has gone wild |
+| Trailer Row | The long lane by the lake. J-Roc's studio is here | Lawn chairs still out, barbecues still warm |
+| Supervisor's Office | Mr. Lahey and Randy's trailer, and Lucy and Sarah's salon across the yard | The power switch is in the office |
+| The Docks | The quiet end of the lake shore | One good dock and one that is mostly gone |
+| The Dump | The gravel turnaround, full of junk, with Ray's sleeper cab | Where the headstones ended up |
+| Lahey's Still | A shack behind the Dump that nobody is meant to know about | Enough liquor to float a boat |
 
 ## How the game fits the story
 
@@ -154,43 +106,43 @@ Use these for signs and hints. The details can change as each part gets built.
 
 | In the game | In the story |
 |---|---|
-| Each round is harder | The leak keeps spreading, so more of the cemetery thaws |
-| Zombie spawns | Bare, steaming ground, and gaps in the cemetery fence |
-| Points | Bingo winnings. Dot keeps the tally |
-| Doors | Blocked with snow, furniture and shopping carts |
-| Wall buys | Julian's price list, in chalk |
-| Mystery box | The crate Julian is holding for a guy. It moves because he keeps hiding it from Mr. Lahey |
-| Perk machines | Ricky's auction pop machines, left wherever they fit |
-| Power switch | The co-op's generator. It runs on winter blend, so turning it on makes the leak worse |
-| Reviving someone | Priya's cattle stimulant |
-| Pack-a-Punch | The pool of winter blend in the Storm Cellar. A gun dipped in it comes out changed |
+| Each round is harder | The formula keeps spreading through the ground |
+| Zombie spawns | Patches of grass that are too tall and too green |
+| Points | Empties. Every zombie is worth a few bottles at the depot |
+| Doors | Junk piled across the road |
+| Wall weapons | Julian's price list, in chalk |
+| Mystery box | A crate Julian is holding for a guy. It moves because he keeps hiding it from Mr. Lahey |
+| Perk machines | Pop machines Ricky bought at an auction and left wherever they fit |
+| Power switch | The park's breaker box, in the supervisor's office |
+| Reviving someone | Sam's cattle stimulant |
+| Pack-a-Punch | Lahey's still. A gun dipped in it comes out changed |
 
-## The quest: shut it off
+## The quest: last call
 
-A draft for Phase 7. One item to carry, one code to find, one place to use them.
+A draft for Phase 7. One thing to find, one place to use it.
 
-1. Start the generator in the Propane Yard. The PA comes back on, with Dot still calling numbers.
-2. Read Wendell's letters. One has a drawing of the old drains, which all meet under the Storm Cellar.
-3. Take the curling stone from Marcel's trailer.
-4. Use the numbers Dot calls to open the Storm Cellar.
-5. Drop the stone into the drain and hold out while the ground freezes again.
+1. Turn on the power in the supervisor's office. J-Roc comes on the loudspeaker.
+2. Read the drum outside Sam's trailer. The small print says alcohol kills the formula.
+3. Find the valve key for Lahey's still. Randy was the last one to have it.
+4. Open the still and run the liquor into the sprinklers on Bubbles' Field.
+5. Hold the field until the tank is empty.
 
-For the first time in sixteen years, that stone stops exactly where it's supposed to.
+It works. It takes every drop Mr. Lahey has, and it is the bravest thing he has ever done.
 
 ## Ten things to find
 
 | # | Area | What players see | What it tells them |
 |---|---|---|---|
-| 1 | Front Gate | The SUNNYVALE sign has a smiling sun on it, buried in snow up to the eyes | Where you are, and how the night is going |
-| 2 | Front Gate | A perfect weld across the gate. The mask and the torch are on this side of it | Somebody locked the park from the inside |
-| 3 | Front Gate | Plywood bolted to the front of Ricky's car, and exactly one car length of plowed driveway | How the snow contract is going |
-| 4 | Front Gate | Through Julian's front window, everything in the kitchen is knocked over except one full glass | Whose kitchen it is |
-| 5 | Trailer Row | In Marcel's trailer, a photo of the 1988 final with one stone circled in red, a diagram with forty arrows, and the stone itself on a cushion | One very old grudge, and something worth taking |
-| 6 | Laundromat | A dosage chart for cattle, horses and sheep, with DAVE added in pen. Nineteen labelled cat bowls along the warm wall | Who has been looking after everyone |
-| 7 | Central Green | A person-shaped dent in a snowbank, an empty bottle, and footprints leading in and out again | Where Mr. Lahey spent the early evening |
-| 8 | Propane Yard | Eleven letters taped to the co-op door, each shorter than the last. The final one says "Well." | Wendell warned them |
-| 9 | Bingo Hall | Tables turned on their sides in straight rows, still in number order. The board is stuck on B-9 | Dot cleared the hall without losing anyone |
-| 10 | Storm Cellar | Pickles and Christmas lights on stone shelves, each exactly as long as a person | What the cellar used to be |
+| 1 | Julian's | The kitchen is a mess, except for one full glass standing upright on the counter | Whose kitchen it is |
+| 2 | Julian's | A pillow and blanket on the back seat of Ricky's car, and a child's drawings taped to the dash | Where Ricky lives, and who he is doing it for |
+| 3 | Front Gate | Mr. Lahey's car folded into the gate, hazard lights blinking, with a bottle standing upright on the roof | How the call for help went |
+| 4 | Front Gate | The Dirty Burger menu, with every item crossed out and SOLD OUT written beside it | Randy has been working alone |
+| 5 | Bubbles' Field | A row of cat bowls with names on them, and a rocket drawn on the shed wall in great detail | Who lives here |
+| 6 | Trailer Row | J-Roc's recording booth, made of mattresses, with a brake light for an ON AIR sign | Where the voice comes from |
+| 7 | Supervisor's Office | A map of the park covered in pins, all labelled RICKY | What Mr. Lahey does all day |
+| 8 | Bubbles' Field | A drum marked FOR CATTLE behind Sam's trailer, with a hot dog fork in it | Where the formula came from |
+| 9 | The Dump | An empty wheelchair outside Ray's cab, and footprints walking away from it | Ray is fine |
+| 10 | The Dump | Dozens of old headstones stacked neatly behind the scrap | Where the stones went, and what was left behind |
 
 ## Signs
 
@@ -198,16 +150,25 @@ Ready to use, and all written for this map.
 
 | Where | Text |
 |---|---|
-| Park entrance | SUNNYVALE TRAILER PARK. QUIET NEIGHBOURS. |
-| Front Gate | JULIAN & RICKY SNOW REMOVAL AND SECURITY. WE'LL GET TO IT. |
-| Anywhere | SNOW IS NOT AN EXCUSE. J. LAHEY, PARK SUPERVISOR |
-| Laundromat | SUNNYVALE COIN LAUNDRY. NOT RESPONSIBLE. |
-| Propane Yard | SUNNYVALE PROPANE CO-OP. MEMBERS OWN IT. MEMBERS FIX IT. |
-| The tank | WINTER BLEND. GOOD TO -60. BARRY'S GAS & PARTY SUPPLY |
-| Bingo Hall | BINGO WEDNESDAYS. DOORS OPEN 6:30. DOORS CLOSE 6:31. |
-| Storm Cellar | STORM CELLAR. HOLDS 12. NO SMOKING. Then, added by hand: NO RICKY. |
+| Entrance | SUNNYVALE TRAILER PARK. JIM LAHEY, TRAILER PARK SUPERVISOR |
+| Supervisor's Office | PARK SUPERVISOR. RENT IS DUE |
+| Salon | LUCY & SARAH'S HAIR. WALK-INS OK. NOT YOU, RICKY |
+| Bubbles' shed | CARTS FIXED. CARTS SOLD. MIND THE KITTIES |
+| J-Roc's | ROC PILE STUDIOS. KNOCK FIRST |
+| Sam's | S. LOSCO, VET. The word VET is crossed out and HOT DOGS is painted beside it |
+| Dirty Burger | DIRTY BURGER. OPEN TILL RANDY GETS HUNGRY |
+| Bubbles' Field | RICKY'S FARM. NO TRESPASSING. NO COPS. NO LAHEY |
+| The Dump | NO DUMPING, on top of the pile |
+
+## Voice
+
+Write new lines in the show's style. Don't copy its scripts or use its audio. Swearing is fine; the game is rated M. A few more to set the tone:
+
+- **J-Roc, on the loudspeaker:** "This is J-Roc, live from the Roc Pile. The dead are in the building. Nah, for real, they are in the building."
+- **Randy:** "Mr. Lahey? They took the buns."
+- **Donny:** "Keep it down out there!"
 
 ## Still open
 
 - Whether dialogue is on-screen text or recorded. We could record our own voices later.
-- Whether the map ends or keeps going once the leak stops (Phase 7).
+- Whether the map ends or keeps going after the quest (Phase 7).
