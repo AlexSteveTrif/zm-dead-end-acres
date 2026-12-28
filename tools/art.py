@@ -55,7 +55,7 @@ def paint_job(name, look, mode):
     p, k = m.picture, m.marks
     lines = [*k["side"], *[(0, 0, 0, 0)] * 16][:16] + [*k["top"], *[(0, 0, 0, 0)] * 8][:8]
     dents = [(p.half * .5, k["belt"] * .62, 9, 1), (-p.half * .8, k["belt"] * .7, 11, 1), (p.half * .7, 9, 14, 2), (-p.half * .1, -12, 10, 2), (0, 0, 1, 0), (0, 0, 1, 0)]
-    usual = dict(second="#000000", third="#000000", odd="#000000", line=0, age=1, wood=0, fade=.5, seed=1, ribs=0, band=(0, 0, 0, 0), oddbox=(0, 0, 0, 0))
+    usual = dict(second="#000000", third="#000000", odd="#000000", line=0, age=1, wood=0, fade=.5, seed=1, ribs=0, band=(0, 0, 0, 0), oddbox=(0, 0, 0, 0), clean=0)
     small = 2 if mode == 2 else 1  # shine needs less detail
     return dict(w=SIZE // small, h=SIZE // small, what="car", set={**usual, **look.paint, "size": p.size, "across": p.half, "tall": p.tall, "wide": p.wide,
                                                                  "sill": k["sill"], "belt": k["belt"], "arches": k["arches"], "seams": lines, "dents": dents, "mode": mode})

@@ -668,6 +668,78 @@ def hatch(look):
     return m
 
 
+def coupe(look):
+    """A low, wide two-door with a long nose, shutters over the back window and lights that hide behind the grille."""
+    c = Car(210, 78, 8.6, 23.0, [(105, 30.5), (88, 33.0), (30, 36.4), (24, 37.2), (-64, 37.8), (-72, 37.0), (-105, 34.0)], 16.6, (66, -56), 13.2,
+            (24, -84, -3, -46, 34.6, 26.4), 51.5, [(15, -7, -31.4, -31.4), (-34, -34, -66, -45)])
+    m = Mesh(Picture(c.long))
+    skin, _ = shell(m, c)
+    marks(m, c, [(21, 11, 21, 36), (-32.5, 11, -32.5, 50), (21, 11, -32.5, 11), (-78, 26, -78, 32), (-78, 32, -72, 32), (-72, 32, -72, 26), (-72, 26, -78, 26)], [*lid(32, 102, 30), *lid(-103, -86, 30)])
+    glasshouse(m, c, DARK, BODY, look.glass, r=4.0, bow=2.0)
+    half = c.long / 2
+    grille(m, half + .1, 33, 20.6, 28.6, 6, paint=DARK)
+    m.box("dea_paint_teal", 34, -9, 36.2, 76, 9, 39.4, 1.6)  # a scoop off something else
+    m.box(DARK, 75.6, -7.4, 36.6, 76.4, 7.4, 38.8, .2)
+    for s in (-1, 1):
+        for y in (19, 28):
+            lamp(m, half - .2, s * y, 24.4, 7.6, 5.0, DARK if (s, y) != (1, 28) else LENS, DARK)
+        lamp(m, half - .8, s * 31, 17.8, 8, 1.8, AMBER, DARK)
+        for n in range(3):  # three upright tail lights a side
+            lamp(m, -half + .2, s * (14 + 7.6 * n), 27.4, 5.2, 7, RED, DARK)
+        mirror(m, (12, s * 34.2, 38.2), s, DARK)
+        handle(m, skin, -25, 31.4, s)
+        m.tube(CHROME, [(-half + 9, s * 21, 8.4), (-half - 1.6, s * 21.4, 7.4)], 1.5, 8, False)
+    for k in range(6):  # shutters on the back window
+        t = (k + .5) / 6
+        x, z, y = mix(-47, -82, t), mix(51.2, 38.6, t), mix(24, 30, t)
+        m.box(DARK, x - 3.6, -y, z + .6, x + 2.4, y, z + 1.7, .2)
+    bumper(m, half + .5, 36.6, 15.4, 4.6, 3.2, DARK, look.droop, guards=False)
+    bumper(m, -half - .5, 36.6, 16.2, 4.6, 3.2, DARK, guards=False)
+    trim(m, skin, [(-98, 97)], 29.8, .55, "dea_paint_teal")
+    wipers(m, c, lambda x: along(c.top, x))
+    plate(m, -half - .4, 20.4)
+    for wx in c.wheels:
+        for s in (-1, 1):
+            wheel(m, wx, s * 33.4, 13.2, 13.2, 8.6, cap=look.caps, flat=(wx > 0, s) in look.flats)
+    return m
+
+
+def kart(look):
+    """A bathtub with a mower engine. It has never been in a race it could stop in."""
+    m, tub, white = Mesh(), "dea_paint_teal", "dea_plastic_white"
+    ring = lambda a, b, z, lift=0.0: [(a * cos(2 * pi * k / 24) * (1 + .06 * cos(2 * pi * k / 24)), b * sin(2 * pi * k / 24), z + lift * max(0, -cos(2 * pi * k / 24)) ** 2) for k in range(25)]
+    m.grid(tub, [ring(*r) for r in ((17, 8, 10), (24, 12, 12), (28.5, 14.6, 18), (30.4, 15.8, 26, 3), (31.4, 16.4, 30, 5))], (0, 0, 22))
+    m.grid(white, [ring(*r) for r in ((31.4, 16.4, 30, 5), (33.2, 17.8, 30.6, 5), (33.2, 17.8, 31.8, 5), (30.6, 15.8, 32, 5), (28.4, 14, 29, 5))], lambda q: (q[0] * .95, q[1] * .9, 30.6))
+    m.grid(white, [ring(*r) for r in ((28.4, 14, 29, 5), (27, 13, 22, 2), (22, 10, 14), (0.01, 0.01, 13))], (0, 0, 60))
+    for s in (-1, 1):
+        m.tube(STEEL, [(44, s * 9, 8.5), (-54, s * 11, 8.5)], 1.6, 8)
+        for x, r in ((35, 7.6), (-33, 9.2)):
+            wheel(m, x, s * 24, r, r, 5.6, cap=False, flat=False)
+        m.tube(CHROME, [(-24, s * 15, 30), (-27, s * 15, 47), (-28, s * 9, 53), (-28, 0, 54)], 1.1, 8, False)
+        m.tube(RUSTY, [(-46, s * 5, 26), (-54, s * 7, 27), (-61, s * 7.4, 33)], 1.7, 8)
+        m.box("dea_vinyl", 43, s * 4 - 3, 6.6, 49, s * 4 + 3, 12.6, 1.2)  # bumpers cut from an old seat
+    m.tube(STEEL, [(35, -21, 7.6), (35, 21, 7.6)], 1.2, 6)
+    m.tube(STEEL, [(-33, -21, 9.2), (-33, 21, 9.2)], 1.4, 6)
+    m.box("dea_vinyl", -20, -8.6, 13.6, -7, 8.6, 18.6, 1.6)
+    m.box("dea_vinyl", -23.4, -8.6, 18, -19.4, 8.6, 36, 1.6)
+    m.tube(STEEL, [(20, 0, 15), (7, 0, 33)], .9, 6)
+    wheel_at = [(7 + 5.6 * sin(2 * pi * k / 14) * .55, 6.6 * cos(2 * pi * k / 14), 33.4 + 5.6 * sin(2 * pi * k / 14) * .84) for k in range(15)]
+    m.tube(RUBBER, wheel_at, .8, 6, False)
+    m.tube(CHROME, [wheel_at[0], (7, 0, 33.4), wheel_at[7]], .5, 5)
+    m.box(DARK, -52, -8, 12, -38, 8, 22, .8)  # the engine
+    m.lathe("dea_paint_orange", (-45, 0, 22), [(0, 8.4), (5, 8.2), (7.4, 6.4), (8, 0)], 18, "z")
+    m.lathe(DARK, (-45, 0, 30), [(0, 4.6), (1.4, 4.4), (1.5, 0)], 14, "z")
+    m.box(RUBBER, -46, -2.4, 31, -44, 2.4, 32.4, .4)
+    m.box("dea_plastic_green", -40, 9, 14, -31, 15, 23, 1.2)  # a jug for a fuel tank
+    m.lathe(LENS, (31, 0, 37), [(0, 0), (.4, 3.2)][::-1], 14, "x")
+    m.lathe(CHROME, (24, 0, 37), [(7.2, 3.6), (4, 3.5), (0, 1.6), (-2, 1.4), (-2, 0)][::1], 14, "x", back=False)
+    m.tube(STEEL, [(27, 0, 31), (27, 0, 35)], .8, 6)
+    m.tube("dea_paint_red", [(-28, 12, 50), (-31, 15, 84)], .35, 5)  # a flag, so the cars can see you
+    for off in (0, .15):
+        m.grid("dea_paint_orange", [[(-30.6 - 4.6 * k, 14.6 + off + .9 * sin(k * 1.4), 83 - k * 1.4), (-30.2 - 4.6 * k, 14.6 + off + .9 * sin(k * 1.4), 75 + k * 1.4)] for k in range(4)], (-36, 0 if not off else 40, 79))
+    return m
+
+
 def pickup(look):
     """A farm truck. The bed is open, so there is room for rubbish in it."""
     c = Car(206, 78, 13.0, 32.0, [(103, 40), (88, 42), (46, 44.6), (41, 45), (-20, 45.4), (-22, 44), (-103, 44)], 17.6, (68, -56), 14.6,
@@ -1109,6 +1181,116 @@ def gnome(look):
     return m
 
 
+def bag(look):
+    """A garbage bag, tied off and lumpy. look.sag is how badly it has slumped, and look.wide how fat it is."""
+    m, rng = Mesh(), random.Random(look.seed)
+    folds = [(rng.uniform(.03, .075), n, rng.uniform(0, 6), rng.uniform(.03, .10)) for n in (3, 5, 8, 13)]
+    wide, tall = look.wide / 2, 27 - 4.4 * look.sag
+    lean = rng.uniform(0, 6)
+    shape = ((0, .62), (.03, .86), (.14, 1.0), (.32, 1.03), (.50, .97), (.66, .82), (.79, .58), (.87, .32), (.905, .13), (.93, .10), (.965, .22), (1.0, .27))
+    rows = []
+    for h, r in shape:
+        row = []
+        for k in range(19):
+            t = 2 * pi * (k % 18) / 18
+            crease = 1 + sum(a * sin(n * t + p + 9 * h * q * n) for a, n, p, q in folds) * (1 if h < .88 else 1.6)
+            slump = 1 + .16 * look.sag * (1 - h) * cos(t - lean)
+            row.append((wide * r * crease * slump * cos(t) + 3.4 * look.sag * h * cos(lean), wide * .92 * r * crease * slump * sin(t) + 3.4 * look.sag * h * sin(lean), max(0.0, tall * h + (.8 * sin(3 * t + lean) if 0 < h < .9 else 0))))
+        rows.append(row)
+    m.grid(look.colour, rows, lambda q: (0, 0, min(q[2], tall * .6)))
+    top = tuple(sum(p[i] for p in rows[-1][:-1]) / 18 for i in range(3))
+    m.grid(look.colour, [rows[-1], [(top[0], top[1], top[2] - 2)] * 19], (top[0], top[1], top[2] - 9))
+    neck = rows[9][0]
+    m.lathe(look.other, (top[0] * .93, top[1] * .93, neck[2] - .5), [(0, wide * .135), (1, wide * .135)], 10, "z")
+    return m
+
+
+def burger(look):
+    """Four of these are hidden round the park. Somebody is very hungry."""
+    m = Mesh()
+    m.lathe("dea_bun", (0, 0, 0), [(0, 4.6), (.5, 5.2), (1.5, 5.3), (1.8, 4.9)], 22, "z")
+    m.lathe("dea_patty", (0, 0, 0), [(1.7, 5.0), (2.0, 5.5), (2.8, 5.6), (3.2, 5.1)], 22, "z")
+    for a, b in ((3.2, 0), (3.5, 40)):  # cheese, with its corners hanging over the edge
+        c, s = cos(radians(b)), sin(radians(b))
+        n = 6
+        at = lambda u, v: (u * c - v * s, u * s + v * c, a + .18 - .055 * max(0, hypot(u, v) - 5.2) ** 1.7)
+        rows = [[at(-5 + 10 * i / n, -5 + 10 * j / n) for j in range(n + 1)] for i in range(n + 1)]
+        m.grid("dea_cheese", rows, (0, 0, -50))
+        m.grid("dea_cheese", [[(x, y, z - .28) for x, y, z in row] for row in rows], (0, 0, 60))
+    edge = [(6.0 + .5 * sin(k * 2.1), 3.9 + .42 * sin(k * 1.7)) for k in range(33)]
+    leaf = [[(r * f * cos(2 * pi * (k % 32) / 32), r * f * sin(2 * pi * (k % 32) / 32), z + .5 * (1 - f)) for k, (r, z) in ((k, edge[k % 32]) for k in range(33))] for f in (.5, .82, 1)]
+    m.grid("dea_lettuce", leaf, (0, 0, -50))
+    m.grid("dea_lettuce", [[(x, y, z - .12) for x, y, z in row] for row in leaf], (0, 0, 60))
+    m.lathe("dea_paint_red", (0, 0, 0), [(4.0, 4.9), (4.7, 4.9)], 18, "z")
+    m.lathe("dea_bun", (0, 0, 0), [(4.7, 5.0), (5.1, 5.5), (6.4, 5.3), (7.7, 4.2), (8.5, 2.6), (8.8, 0)], 22, "z")
+    rng = random.Random(5)
+    for _ in range(26):
+        t, r = rng.uniform(0, 2 * pi), 4.4 * sqrt(rng.random())
+        z = 8.8 - .098 * r * r - .02 * r
+        m.box("dea_paint_cream", r * cos(t) - .3, r * sin(t) - .17, z - .1, r * cos(t) + .3, r * sin(t) + .17, z + .2, .08)
+    return m
+
+
+def lander(look):
+    """An outhouse on rockets. The door blew off on its first trip, so you can see where you're going. It opens toward x."""
+    m, wood, dark = Mesh(), OLD_WOOD, "t7_wood_worn_darker_brown"
+    for x0, x1 in ((-34, -20), (-19, -5), (-4, 10), (11, 25), (26, 34)):
+        m.box(wood, x0, -33, 15, x1, 33, 17.4, .3)
+    for k in range(5):  # walls of upright boards, with a gap here and there
+        y = -32 + 13 * k
+        m.box(wood, -34, y, 17.4, -31.6, y + 12.4, 100, .3)
+        for s in (-1, 1):
+            if (s, k) != (1, 2):
+                m.box(wood, -33.6 + 13 * k, s * 30.8, 17.4, -21.4 + 13 * k, s * 33.2, 100, .3)
+            else:  # a window with a bit of old windscreen in it
+                m.box(wood, -7.6, 30.8, 17.4, 4.6, 33.2, 52, .3)
+                m.box(wood, -7.6, 30.8, 74, 4.6, 33.2, 100, .3)
+                m.box(GLASS, -7.6, 31.6, 52, 4.6, 32.2, 74, .1)
+    for s in (-1, 1):
+        for x in (-33, 31):
+            m.box("dea_paint_orange", x - 2, s * 33 - 2, 14, x + 3, s * 33 + 2, 103, .5)
+        m.box(dark, -34, s * 34.4 - 1, 34, 33, s * 34.4 + 1, 38, .3)
+        m.box(dark, -34, s * 34.4 - 1, 82, 33, s * 34.4 + 1, 86, .3)
+    m.box("dea_paint_orange", 30, -33, 98, 34.6, 33, 104, .5)
+    m.box("dea_paint_cream", -31, -29, 17.4, -14, 29, 35, .8)  # the seat, with its lid down
+    m.lathe("dea_plastic_white", (-22, 0, 35), [(0, 8.4), (1.6, 8.2), (2.0, 0)], 18, "z")
+    m.tube(VINYL, [(-31, -10, 46), (-20, -6, 38), (-12, -11, 36)], .9, 5)
+    m.box(STEEL, 8, 24, 50, 25, 30.6, 66, .6)  # the controls: a toaster, a dial and two levers
+    for k in range(3):
+        m.lathe(("dea_paint_red", "dea_paint_cream", "dea_paint_teal")[k], (11.6 + 5 * k, 24, 61), [(1.6, 0), (1.3, 1.3), (0, 1.5)][::-1], 10, "y", -1)
+        m.tube(CHROME, [(11.6 + 5 * k, 24, 54), (11.6 + 5 * k, 20.4, 57 + k)], .45, 6)
+    # A pointed roof out of flashing, with an antenna and a wind sock
+    ring = lambda r, z: [(r * cos(2 * pi * (k + .5) / 8), r * sin(2 * pi * (k + .5) / 8), z) for k in range(9)]
+    m.grid("t7_metal_corrugated_rust", [ring(50, 100), ring(34, 118), ring(17, 140), ring(3, 158)], (0, 0, 110))
+    m.grid("dea_paint_orange", [ring(51, 98.4), ring(51, 101)], (0, 0, 100))
+    m.tube(STEEL, [(0, 0, 156), (0, 0, 186)], .7, 6)
+    for z in (166, 174, 181):
+        m.tube(STEEL, [(0, -9 + (z - 166) * .4, z), (0, 9 - (z - 166) * .4, z)], .35, 5)
+    # Two water heaters and four gas bottles do the lifting
+    for s in (-1, 1):
+        m.lathe("dea_paint_cream", (-4, s * 46, 0), [(20, 10.6), (22, 11.2), (76, 11.2), (80, 10)], 18, "z")
+        m.lathe("dea_paint_red", (-4, s * 46, 0), [(80, 10), (90, 6.4), (97, 1.6), (99, 0)], 18, "z")
+        m.lathe(RUSTY, (-4, s * 46, 0), [(4, 10.4), (12, 6.4), (20, 6.0)], 18, "z")
+        m.lathe(DARK, (-4, s * 46, 0), [(4, 10.0), (12, 6.0), (18, 0)], 18, "z", 1, True)
+        for z in (34, 66):
+            m.lathe(STEEL, (-4, s * 46, 0), [(z, 11.6), (z + 2.6, 11.6)], 18, "z")
+            m.box(STEEL, -8, s * 40 - 6, z, 0, s * 40 + 6, z + 2.6, .4)
+        for x in (-22, 14):
+            m.lathe("dea_paint_teal", (x, s * 41, 0), [(18, 5.2), (20, 6.4), (38, 6.4), (42, 4.4), (45, 2), (45, 0)], 14, "z")
+        m.tube(RUBBER, [(-22, s * 41, 45), (-14, s * 45, 51), (-6, s * 46, 50)], .7, 6)
+        # Legs made from bed frames, with hub caps for feet
+        for x in (-30, 30):
+            foot = (x * 1.75, s * 60, 2)
+            m.tube(STEEL, [(x, s * 33, 40), foot], 1.6, 8)
+            m.tube(STEEL, [(x, s * 30, 15), add(foot, (0, 0, 7))], 1.1, 6)
+            m.lathe(CHROME, (foot[0], foot[1], 0), [(0, 9), (1.4, 8.4), (2.6, 4), (3, 0)], 16, "z")
+        for off in (0, .8):  # road signs for fins
+            m.grid("dea_paint_orange", [[(-34, s * (31 + off), 30), (-34, s * (31 + off), 62)], [(-60, s * (38 + off), 16), (-54, s * (38 + off), 40)]], (-46, s * (0 if not off else 90), 38))
+    m.lathe(RUSTY, (4, 0, 0), [(3, 13), (10, 8), (15, 7)], 20, "z")
+    m.lathe(DARK, (4, 0, 0), [(3, 12.5), (10, 7.5), (14, 0)], 20, "z", 1, True)
+    return m
+
+
 def lobster_trap(look):
     """Slats over bent boughs, netting at the ends and a brick to sink it."""
     m, slat, long, wide = Mesh(), OLD_WOOD, 36, 20
@@ -1295,7 +1477,7 @@ def mattress_hit(model, look):
     return m
 
 
-HITS = {sedan: car_hit, wagon: car_hit, hatch: car_hit, pickup: car_hit, van: car_hit, camper: home_hit, rv: home_hit, boat: boat_hit, mattress: mattress_hit}
+HITS = {sedan: car_hit, coupe: car_hit, wagon: car_hit, hatch: car_hit, pickup: car_hit, van: car_hit, camper: home_hit, rv: home_hit, boat: boat_hit, mattress: mattress_hit}
 
 
 # --- What each one looks like -------------------------------------------------------------
@@ -1327,6 +1509,14 @@ LOOKS = {
     "hatch_blue": Look(hatch, dict(paint="#5b7f97", age=.84, fade=.6, seed=36), {"side1": TAPED}, caps=True),
     "pickup_two": Look(pickup, dict(paint="#4f7f8c", second="#d9d2bd", line=30, age=.90, fade=.6, seed=41), load=True, caps=True),
     "van_brown": Look(van, dict(paint="#6b4a33", second="#c98a3a", line=30, age=.84, fade=.55, seed=51), {"side1": None, "side2": None}, load=True),
+    "coupe_black": Look(coupe, dict(paint="#0c0d10", odd="#3a3e44", oddbox=(26, 9, 62, 30), age=.40, fade=.30, clean=.72, seed=14), droop=1.2),
+    "sedan_blue": Look(sedan, dict(paint="#4b6a86", second="#c8c6b8", line=24, age=.86, fade=.62, seed=17), caps=True, blind=(-1, 0)),
+    "sedan_rust": Look(sedan, dict(paint="#8d5a3b", odd="#c4beb0", oddbox=(-48, 9, -13, 39), age=1.05, fade=.7, seed=19), {"back": TAPED}, flats=((True, -1),), droop=2),
+    "wagon_green": Look(wagon, dict(paint="#54694f", second="#c9c2a6", line=30, age=.88, fade=.62, seed=24), caps=True),
+    "hatch_yellow": Look(hatch, dict(paint="#c9a23c", odd="#6c7f8a", oddbox=(25, 8, 62, 35), age=.86, fade=.62, seed=33), caps=True),
+    "pickup_rust": Look(pickup, dict(paint="#7d3b2c", second="#b9ab8c", line=31, age=1.02, fade=.68, seed=44), blind=(1, 0), droop=1.6),
+    "van_white": Look(van, dict(paint="#cfcabb", second="#7c93a0", line=27, age=.90, fade=.5, seed=54), {"side1": None, "side2": None}, blind=(-1, 0)),
+    "kart_tub": Look(kart),
     # Dead
     "sedan_wreck": Look(sedan, dict(paint="#7d8c94", age=1.25, fade=.8, seed=61), {"front": GONE, "side0": "open", "side1": GONE}, flats=((True, 1), (True, -1), (False, 1), (False, -1)), droop=6, blind=(-1, 0)),
     "sedan_flat": Look(sedan, dict(paint="#5c2f2a", age=1.2, fade=.7, seed=66), {k: GONE for k in ("front", "side0", "side1", "back")}, crush=5),
@@ -1343,7 +1533,9 @@ LOOKS = {
     "chair_white": Look(lawn_chair, colour="dea_plastic_white"), "chair_green": Look(lawn_chair, colour="dea_plastic_green"),
     "can_red": Look(can, colour="dea_paint_red"), "can_green": Look(can, colour="dea_paint_green"), "can_flat": Look(can, colour="dea_paint_blue", crush=1),
     "bean_tin": Look(tin, colour="dea_paint_orange"), "dog_bowl": Look(bowl, colour="dea_paint_blue"),
-    "flamingo": Look(flamingo), "gnome": Look(gnome), "lobster_trap": Look(lobster_trap),
+    "flamingo": Look(flamingo), "gnome": Look(gnome), "lobster_trap": Look(lobster_trap), "burger": Look(burger), "lander": Look(lander),
+    "bag_black": Look(bag, colour="dea_bag_black", other="dea_paint_cream", wide=25, sag=0.0, seed=2), "bag_slump": Look(bag, colour="dea_bag_black", other="dea_paint_orange", wide=30, sag=1.6, seed=5),
+    "bag_green": Look(bag, colour="dea_bag_green", other="dea_paint_cream", wide=27, sag=.7, seed=8),
     "buoy_orange": Look(buoy, colour="dea_paint_orange", other="dea_plastic_white"), "buoy_green": Look(buoy, colour="dea_plastic_white", other="dea_paint_green"),
     "mattress_plain": Look(mattress, dict(paint="#cbb994", second="#cbb994", pattern=2, seed=9), sag=2.6, seed=6),
 }
