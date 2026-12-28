@@ -24,10 +24,20 @@ This follows the season 3 Sunnyvale in our aerial photo: one road in, a T-juncti
 Training means running in a circle so every zombie ends up behind you in one line. For that you need room, something to run around, and a way out. So:
 
 - Every area has at least two ways out once its doors are open.
-- Every area has its own loop. Two are wide open circles. The rest go around something solid.
+- Every area has something solid to run round, from a parked car to a mountain of garbage. Nowhere is more than 170 units from a wall, a car or a pile of junk.
+- Most areas have a small loop for early rounds and a bigger one for later.
 - Six long laps link the areas together, so you can keep moving through the whole map.
 
-A test bot ran every loop for 90 seconds with 24 zombies after it, the most the 3D version lets out. In both open circles, it got all 24 into one line and wasn't hit once after the first half minute. The long lake loop and the north and south laps were nearly as good. Loops around small things, like the boats or Ricky's car, are for early rounds, because fast zombies can cut the corner. That was the plan of 27 December. The campground and power yard are newer, so the bot hasn't run those two.
+A test bot runs every loop for 90 seconds with 24 zombies after it. It never steers round anyone, so it gets hit far more than a person would. What counts is how the loops compare, in hits over the last 55 seconds:
+
+| | Loops |
+|---|---|
+| Best for training, 0 to 14 hits | Round the campground, around the mattress ring, through Tyrone's, through Phil's, round the resort, round the still, around Barb's flower bed |
+| Good, 15 to 25 | Through Suds and Snacks, through J-Roc's, around the garbage mountain, around the pile-up, around the burger RV, through the Ice Box |
+| Tight, 29 to 41 | The guest shed, Mrs. Peterson's, the sleeper, High Rent, the pump house, the boats, the motorhome, the parked cars |
+| Early rounds only, 51 to 53 | The bean can, the bar deck, the Honeymoon shed |
+
+For comparison, the same bot took 57 hits running round Ricky's car on the first version of the map.
 
 <!-- loops:start -->
 | Loop | Where | Length | Narrowest spot |
@@ -74,23 +84,25 @@ The game's own guideline is at least 160 wide for a lane you fight in, with shor
 
 ## The areas
 
-**Julian's (`start_zone`).** Players start in the driveway, facing a long raised deck with a bar and a small gym on it, and the car on their left. Steps at each end of the deck make it part of a loop. You can look and shoot out of the trailer through four windows: the bar's hatch, the bedroom, the end facing the lane, and the back, over a wire fence onto the entrance road. You can go in by the deck and out through the addition. A Pack-a-Punch waits inside, but it needs the power. No zombies come in through the trailer's own windows. Three doors lead out, all the same price, so the first choice is yours.
+**Julian's (`start_zone`).** Players start in the driveway, facing a long raised deck with a bar and a small gym on it. A black coupe is parked beside Ricky's car, and there's a bathtub kart on the lawn. On the lane, a bread van and a yellow hatchback have run into each other. Steps at each end of the deck make it part of a loop. You can look and shoot out of the trailer through four windows, and no zombies come in through them. A Pack-a-Punch waits inside, but it needs the power and a fuse. Three doors lead out, all the same price, so the first choice is yours.
 
-**Trailer Row (`row_zone`).** The long lane by the lake. The gaps between the lake-side trailers join the lane to the shore path, so you can loop around one trailer or two. J-Roc's studio is a shortcut through the middle of the west side.
+**Trailer Row (`row_zone`).** The long lane by the lake. Half a house is stuck across it, so you have to go around or through a trailer. J-Roc's, Tyrone's and Phil's all have a door at each end. The gaps between the lake-side trailers join the lane to the shore path.
 
-**Front Gate (`gate_zone`).** The entrance, with the Sunnyvale sign and Mr. Lahey's car stuck in the gate. A burger RV and its tables sit in the middle of the lot.
+**Front Gate (`gate_zone`).** The entrance, with the park sign and Mr. Lahey's car stuck in the gate. A burger RV and its tables sit in the middle of the lot, with a grease fire you can set off behind it.
 
-**Bubbles' Field (`field_zone`).** The biggest open space, and the main training spot. A guest shed in one corner has a doorway at each end, so you can run straight through it. Two smaller sheds stand beside it.
+**Bubbles' Field (`field_zone`).** A run-down resort made of six sheds, all with open doors. They stand round a front desk, a hot tub and a giant can of beans. The guest shed has a doorway at each end and Stamin-Up inside.
 
-**Supervisor's Office (`office_zone`).** Mr. Lahey's trailer has a door at each end and a mystery box spot inside. Lucy and Sarah's salon is across the yard. The lane ends in a turning circle around Barb's flower bed. Beside it is a wrestling ring made of mattresses, with steps on two sides, so you can go round it or over it.
+**Supervisor's Office (`office_zone`).** Mr. Lahey's trailer has a door at each end, a mystery box spot and Mule Kick. Lucy and Sarah's salon is across the yard. A fallen spruce blocks the lane, so the way through is past the office or through it. At the end are Barb's flower bed and the mattress ring, where you can pay for a time-out.
 
-**The Docks (`docks_zone`).** The quiet end of the shore. The narrowest loop on the map, and a dock with only one way off.
+**The Docks (`docks_zone`).** The quiet end of the shore, with nets, boats and a bait stand. You can run through Marguerite's, where Speed Cola is. The dock has only one way off.
 
-**The Dump (`dump_zone`).** A wide gravel yard. The west side is open for training. The junk pile and Ray's sleeper cab are at the east end.
+**Low Rent Lane (`lane_zone`).** The west half of the old Dump. Two trailers here are open: the Ice Box, which has a hockey rink in it and Juggernog at one end, and Suds and Snacks, a laundromat with snack machines and a lint trap that catches fire. The trailer marked for rent isn't empty. Wattie, who has the last fuse, lives behind the locked door.
 
-**The Campground (`camp_zone`).** A clearing in the woods between the gate and the end of the lane, with an old motorhome to run around.
+**The Dump (`dump_zone`).** A garbage mountain taller than the trailers, with one path round it. High Rent, a trailer up on crushed cars, has stairs at both ends and a mystery box spot inside. At the east end are a truck's sleeper cab that somebody lives in, and the Back Forty, a hangout with a bar made of doors.
 
-**Lahey's Still (`still_zone`).** A walled yard behind the Dump with the power switch on the back of the pump house, and a second Pack-a-Punch. It takes at least three doors to get here. Door 14 opens only from inside, and makes a short way back to the lake path.
+**The Campground (`camp_zone`).** A clearing in the woods between the gate and the end of the lane, with an old motorhome to run around. The Loo-nar Lander takes off from here.
+
+**Lahey's Still (`still_zone`).** A walled yard behind the Dump with the power switch on the back of the pump house, a second Pack-a-Punch and the lander's other pad. It takes at least three doors to get here on foot. Door 14 opens only from inside, and makes a short way back to the lake path.
 
 ## Doors
 
@@ -173,11 +185,12 @@ Each square is 128 x 128 units. The numbers are the south edge (Y) and west edge
 
 | Mark | Meaning | Mark | Meaning |
 |---|---|---|---|
-| `..` | Open ground | `D1` to `11` | Doors |
+| `..` | Open ground | `D1` to `15` | Doors |
 | `JJ` | Julian's trailer | `CC` | Ricky's car and Lahey's car |
-| `RR` | J-Roc's | `BB` | The small sheds and the burger RV |
+| `RR` | J-Roc's | `BB` | The burger RV and the giant bean can |
 | `LL` | Lahey and Randy's | `oo` | Junk to run around |
-| `SS` | Lucy and Sarah's salon | `##` | Closed trailer |
+| `SS` | Lucy and Sarah's salon | `##` | The other trailers |
+| `XX` | A blocked road | `%%` | Something small to run around |
 | `P*` | Player start | `~~` | Lake |
 
 Blank squares are off the map: trees, fences and back yards.
@@ -290,11 +303,58 @@ Blank squares are off the map: trees, fences and back yards.
 | Mystery box spot | The Campground | -1600, 2536 |
 <!-- items:end -->
 
-Juggernog is at the far end on purpose, so there's a reason to open up the map.
+Five of the seven perks are inside a trailer or a shed. Quick Revive is on the bar deck and Deadshot is at the campground.
+
+**Pack-a-Punch needs two things.** The power, and a fuse. Once the power is on, four cheeseburgers turn up around the park, never two in the same area. Take them to Wattie's door on Low Rent Lane and he puts the fuse in, which starts both machines. The hiding places are different every game. These are all of them:
+
+<!-- burgers:start -->
+| Area | Where |
+|---|---|
+| Julian's | On the weight bench |
+| Julian's | On a yard sale table |
+| Trailer Row | On the counter in Tyrone's |
+| Trailer Row | On the floor of the half house, by the edge |
+| Front Gate | On a picnic table by the burger RV |
+| Front Gate | On the smoker's table |
+| Bubbles' Field | On the bed in the Economy |
+| Bubbles' Field | On the front desk |
+| Supervisor's Office | On the desk in the office |
+| Supervisor's Office | On the bleachers |
+| The Docks | On the fish table |
+| The Docks | On the bait stand |
+| The Dump | On the bar in the Back Forty |
+| The Dump | On the sleeper's porch |
+| Low Rent Lane | On top of a dryer |
+| Low Rent Lane | On the laundromat floor, by the door |
+| The Campground | On the log wall |
+| The Campground | In the camp kitchen |
+| Lahey's Still | On the bricks round the still |
+| Lahey's Still | On the crates in the power yard |
+<!-- burgers:end -->
+
+## Traps, snacks and rides
+
+Every trap costs 1,000 points and needs the power. Each one has a red switch at both ends.
+
+<!-- traps:start -->
+| Trap | Type | Works once this door is open |
+|---|---|---|
+| In the gate to Trailer Row | Electric | 1 |
+| In the gate to the docks | Electric | 8 |
+| In the middle of J-Roc's studio | Electric | 1 |
+| In the gate from Low Rent Lane to the Dump | Electric | 15 |
+| A grease fire behind the burger RV | Fire | 3 |
+| The lint trap at Suds and Snacks | Fire | 7 |
+<!-- traps:end -->
+
+- **Snack machines** cost 500 points and give you something at random. There are two in Suds and Snacks and one each in Tyrone's, Marguerite's and the office.
+- **The mattress ring** sells a time-out for 2,000 points. For 60 seconds nothing can hurt anyone standing in the ring, and the zombies crowd round outside. Then it needs two minutes before the next one.
+- **The Loo-nar Lander** flies between the campground and the still. It costs 500 to ride, or 250 to call it over from the other pad, and it needs the power.
+- **The rink** is slippery down the middle. The rubber mats along both sides aren't.
 
 ## Guns on the walls
 
-Four assault rifles, three SMGs and a shotgun, spread out so every new area has one. The Still and the Dump have none: they get Pack-a-Punch and Juggernog. The mystery box can give you others. Prices are the game's own.
+Four assault rifles, three SMGs and a shotgun, spread over the first six areas you can reach. The Still, the Dump, Low Rent Lane and the Campground have none. The mystery box can give you others. Prices are the game's own.
 
 <!-- guns:start -->
 | Gun | Type | Cost | Area | Where |

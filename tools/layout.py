@@ -1311,7 +1311,10 @@ def tables(narrow):
     size = ["| What | X from, to | Y from, to | Size | Height |", "|---|---|---|---|---|"]
     for b in TRAILERS + RAISED + STEPS + PROPS:
         size.append(f"| {b.name} | {b.x1}, {b.x2} | {b.y1}, {b.y2} | {b.x2 - b.x1} x {b.y2 - b.y1} | {b.height} |")
-    return {k: "\n".join(v) for k, v in {"doors": door, "loops": loop, "spawns": spawn, "items": item, "guns": gun, "sizes": size}.items()}
+    trap = ["| Trap | Type | Works once this door is open |", "|---|---|---|"]
+    trap += [f"| {t.where} | {'Electric' if t.kind == 'electric' else 'Fire'} | {t.flag.split('_')[1]} |" for t in TRAPS]
+    burger = ["| Area | Where |", "|---|---|"] + [f"| {names[b.zone]} | {b.where} |" for b in BURGERS]
+    return {k: "\n".join(v) for k, v in {"doors": door, "loops": loop, "spawns": spawn, "items": item, "guns": gun, "traps": trap, "burgers": burger, "sizes": size}.items()}
 
 
 # --- Picture ------------------------------------------------------------------------------
