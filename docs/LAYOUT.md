@@ -36,7 +36,7 @@ A test bot ran every loop for 90 seconds with 24 zombies after it, the most the 
 | 2 | Around Julian's lot. Julian's | 2130 units, about 54 m | 120 |
 | 3 | Around Phil Collins'. Trailer Row | 2960 units, about 75 m | 208 |
 | 4 | The long lake loop. Trailer Row | 3820 units, about 97 m | 208 |
-| 5 | Around J-Roc's. Trailer Row | 3060 units, about 78 m | 192 |
+| 5 | Around J-Roc's. Trailer Row | 3060 units, about 78 m | 128 |
 | 6 | Open circle in Bubbles' Field. Bubbles' Field | 2430 units, about 62 m | 992 |
 | 7 | Around Bubbles' shed. Bubbles' Field | 2000 units, about 51 m | 208 |
 | 8 | Around the Dirty Burger. Front Gate | 2350 units, about 60 m | 240 |
@@ -320,7 +320,7 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Hockey net, east | -448, -400 | 592, 688 | 48 x 96 | 48 |
 | Picnic table, yard | 448, 576 | 512, 576 | 128 x 64 | 32 |
 | Phil's taxi | 160, 256 | -960, -768 | 96 x 192 | 60 |
-| Roc Pile van | -256, -160 | -1152, -960 | 96 x 192 | 84 |
+| Roc Pile van | -560, -368 | -1248, -1152 | 192 x 96 | 84 |
 | Picnic table, row | 512, 640 | -512, -448 | 128 x 64 | 32 |
 | Boat on a trailer | 640, 864 | -1056, -960 | 224 x 96 | 72 |
 | Couch and fridge | 512, 704 | -1792, -1728 | 192 x 64 | 60 |

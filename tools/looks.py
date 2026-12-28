@@ -99,6 +99,7 @@ INSIDE = {
     "J-Roc's": Room("dea_carpet_red", GLOOM, "t7_drywall_painted_white_01"), "Lucy and Sarah's": Room("t7_linoleum_floor_tile_square", own("wall_peach"), "t7_drywall_painted_white_01"),
     "Lahey and Randy's": Room("t7_linoleum_floor_tile_square", "t7_wood_panel_01", "t7_drywall_painted_beige_01"),
 }
+JOINED = {("Julian's", "W"), ("Julian's addition", "E")}  # the start trailer and its addition touch here
 FENCES = {"start_zone": "wood", "row_zone": "wood", "gate_zone": "chain", "field_zone": "wood", "office_zone": "wood", "docks_zone": "chain",
           "dump_zone": "metal", "still_zone": "metal", "camp_zone": "hedge"}
 FENCE_PAINT = {"wood": PLANKS, "metal": ("dea_rust_red", 64, 90)}  # the others are see-through or made of bushes, so their blocks are invisible
@@ -179,10 +180,23 @@ class Scene:
     """Collects everything looks.map will hold."""
     def __init__(self):
         self.world, self.things, self.rng, self.count = [], [], random.Random("park"), Counter()
+        self.walls = {}  # what hangs on each wall, so nothing ends up on top of something else
 
     def name(self, what):
         self.count[what] += 1
         return f"looks {what} {self.count[what]}"
+
+    def claim(self, wall, what, a0, a1, z0, z1):
+        """Note that something takes up this part of a wall. Building stops if two of these overlap."""
+        self.walls.setdefault((wall.rect, wall.side), []).append((what, a0, a1, z0, z1))
+
+    def free(self, wall, a0, a1, z0, z1):
+        return not any(a0 < q1 and p0 < a1 and z0 < s1 and r0 < z1 for _, p0, q1, r0, s1 in self.walls.get((wall.rect, wall.side), []))
+
+    def overlaps(self):
+        """Every pair of things that share a piece of wall. Must be empty."""
+        return [f"On the {side} side of {rect}: the {a[0]} and the {b[0]} overlap" for (rect, side), on in self.walls.items() for n, a in enumerate(on) for b in on[n + 1:]
+                if a[1] < b[2] and b[1] < a[2] and a[3] < b[4] and b[3] < a[4]]
 
     def box(self, box, paint, solid=False):
         x1, y1, z1, x2, y2, z2 = box
@@ -211,13 +225,21 @@ class Scene:
 
     def words(self, wall, text, a, z, tall, d=2.0, dark=True):
         """Stencil letters on a wall. a is the middle of the line and z the bottom."""
+        half = letters_long(text, tall) / 2
+        self.claim(wall, f"words {text}", a - half, a + half, z, z + tall)
         self.world += stencil(self.name("words"), wall, text, a, z, tall, d, dark)
 
 
+def letter_wide(c, tall):
+    return (GLYPHS[c][2] - GLYPHS[c][1]) * tall / (GLYPHS[c][4] - GLYPHS[c][3]) if c in GLYPHS else tall * .45
+
+
+def letters_long(text, tall):
+    return sum(letter_wide(c, tall) + tall * .14 for c in text) - tall * .14
+
+
 def stencil(name, wall, text, a, z, tall, d, dark=True):
-    size = lambda c: (GLYPHS[c][2] - GLYPHS[c][1]) * tall / (GLYPHS[c][4] - GLYPHS[c][3]) if c in GLYPHS else tall * .45
-    gap = tall * .14
-    long = sum(size(c) + gap for c in text) - gap
+    size, gap, long = (lambda c: letter_wide(c, tall)), tall * .14, letters_long(text, tall)
     back = -1 if wall.side in "NW" else 1  # these walls run right to left when you face them
     at, out = a - back * long / 2, []
     for n, c in enumerate(text):
@@ -264,31 +286,60 @@ def gate(d):
 
 # --- Trailers -----------------------------------------------------------------------------
 
-def busy_walls(scene):
-    """For each trailer's side, the stretches where a window or door can't go."""
+def porch_door(b):
+    """The trailer a porch belongs to, the side it is on, and how far along that side it starts."""
+    home = next(t for t in L.TRAILERS if b.y2 == t.y1 and t.x1 <= b.x1 < t.x2 or b.y1 == t.y2 and t.x1 <= b.x1 < t.x2 or b.x1 == t.x2 and t.y1 <= b.y1 < t.y2)
+    side = "S" if b.y2 == home.y1 else "N" if b.y1 == home.y2 else "E"
+    return home, side, b.x1 - home.x1 if side in "SN" else b.y1 - home.y1
+
+
+def busy_walls(s):
+    """Note every door, window and gun that is already on a trailer, and everything tall that stands against one.
+    Returns the stretches of each side where junk can't lean."""
     busy = {}
 
-    def mark(x1, y1, x2, y2, room):
+    def mark(what, x1, y1, x2, y2, room, low=0, high=L.ROOF):
         for b in L.TRAILERS:
             for side in "SENW":
                 w = Wall(b[1:5], side)
-                flat, low = {"S": (b.y1, x1), "N": (b.y2, x1), "W": (b.x1, y1), "E": (b.x2, y1)}[side]
+                flat = {"S": b.y1, "N": b.y2, "W": b.x1, "E": b.x2}[side]
                 lo, hi = (y1, y2) if side in "SN" else (x1, x2)
                 a0, a1 = (x1 - b.x1, x2 - b.x1) if side in "SN" else (y1 - b.y1, y2 - b.y1)
-                if lo - 2 <= flat <= hi + 2 and a1 > 0 and a0 < w.long:
+                if lo - 2 <= flat <= hi + 2 and a1 > 0 and a0 < w.long and (b.name, side) not in JOINED:
                     busy.setdefault((b.name, side), []).append((a0 - room, a1 + room))
-    for r in L.WINDOWS.values():
-        mark(*r, 20)
-    for r in [*(d[1:] for d in L.DOORWAYS), *L.GLASS]:
-        mark(*r, 16)
-    for b in L.STEPS + L.RAISED:
-        mark(*b[1:5], 0)
+                    s.claim(w, what, a0 - room, a1 + room, low, high)
+    for name, r in L.WINDOWS.items():
+        mark(f"zombie window {name}", *r, 10, 26, 114)
+    for name, *r in L.DOORWAYS:
+        mark(name, *r, 6, L.FLOOR, L.FLOOR + 98)
+    for r in L.GLASS:
+        mark("open window", *r, 6, L.FLOOR + 26, L.FLOOR + 102)
+    for g in L.GUNS:
+        away = [round(v) for v in (cos(radians(g.yaw)), sin(radians(g.yaw)))]
+        mark(g.name, g.x - 32 * abs(away[1]), g.y - 32 * abs(away[0]), g.x + 32 * abs(away[1]), g.y + 32 * abs(away[0]), 0, 36, 74)
     for b in L.PROPS:
-        if b.height > 80 and b.kind != "pole":
-            mark(*b[1:5], 0)
-    for b in L.TRAILERS:  # where two trailers touch
-        mark(*b[1:5], 0) if b.name == "Julian's addition" else None
+        if b.kind == "porch":
+            home, side, a = porch_door(b)
+            s.claim(Wall(home[1:5], side), f"door of {b.name}", a - 3, a + 47, 0, 134)
+            busy.setdefault((home.name, side), []).append((a - 3, a + 80))
+        elif b.height > 80 and b.kind != "pole":
+            mark(b.name, *b[1:5], 0, 0, b.height)
+    for b in L.STEPS + L.RAISED:
+        mark(b.name, *b[1:5], 0, 0, b.height)
+    busy[("Julian's", "W")] = busy[("Julian's addition", "E")] = [(0, 999)]  # where these two join
     return busy
+
+
+def gaps(s, w, low, high, wide, edge=14, apart=150):
+    """Where to put windows this wide: spread evenly along every stretch of the wall that has nothing on it."""
+    taken = sorted((a0, a1) for _, a0, a1, z0, z1 in s.walls.get((w.rect, w.side), []) if z0 < high and low < z1)
+    out, at = [], edge
+    for a0, a1 in [*taken, (w.long - edge, w.long)]:
+        room = a0 - at
+        n = min(int(room // (wide + 24)), max(1, round(room / apart)))
+        out += [at + room * (k + .5) / n - wide / 2 for k in range(n)]
+        at = max(at, a1)
+    return out
 
 
 def trailer(s, b, busy):
@@ -297,30 +348,26 @@ def trailer(s, b, busy):
     burned = b.kind == "burned"
     for side in "SENW":
         w = Wall(rect, side)
-        gone = [g for g in busy.get((b.name, side), [])]
-        joined = b.name == "Julian's addition" and side == "E" or b.name == "Julian's" and side == "W"
-        if joined:
+        if (b.name, side) in JOINED:
             continue
         s.box(w.box(0, w.long, 0, 26, 0, .6), look.skirt)
         s.box(w.box(-1, w.long + 1, 26, 30, 0, 1.6), look.trim)
         for a in (0, w.long - 4):
             s.box(w.box(a, a + 4, 30, 168, 0, 1.6), look.trim)
         s.box(w.box(-2, w.long + 2, 158, 168, 0, 3), look.trim)
-        # Windows, wherever there is room
-        wide = 44
-        spots = [w.long / 2 - wide / 2] if w.long < 260 else [40 + k * (w.long - 80 - wide) / (n - 1) for n in (max(2, round(w.long / 150)),) for k in range(n)]
-        for a in spots:
-            if not any(a - 6 < g1 and g0 < a + wide + 6 for g0, g1 in gone):
-                window(s, w, a, wide, 82, 122, look.trim, "burned" if burned else rng.choice(("blinds", "blinds", "dark", "curtain", "curtain", "boards")))
-                if not burned and rng.random() < .16:
-                    s.prop("ac_unit_wall_mount_01", *w.spot(a + wide / 2, 97, 1), turn=w.yaw + 90)
-        for _ in range(round(w.long / 110)):
+        for a in gaps(s, w, 78, 126, 44):
+            s.claim(w, "window", a - 4, a + 48, 78, 126)
+            window(s, w, a, 44, 82, 122, look.trim, "burned" if burned else rng.choice(("blinds", "blinds", "dark", "curtain", "curtain", "boards")))
+            if not burned and rng.random() < .2 and s.free(w, a + 2, a + 42, 48, 77):
+                s.claim(w, "air conditioner", a + 2, a + 42, 48, 77)
+                s.prop("ac_unit_wall_mount_01", *w.spot(a + 22, 62, 1), turn=w.yaw + 90)
+        for _ in range(round(w.long / 70)):
             texture, wide_, tall = rng.choice(STREAKS)
             big, a = rng.uniform(.9, 1.5), rng.uniform(6, max(7, w.long - 80))
             low = max(32, 158 - tall * big)
-            if a + wide_ * big < w.long - 5:
-                back = side in "NW"
-                s.sheet(texture, [[(*w.spot(e, z, .9), 255, u, v) for z, v in ((low, tall), (158, 0))] for e, u in ((a + wide_ * big, 0), (a, wide_)) if back or True][:: 1 if back else -1])
+            if a + wide_ * big < w.long - 5 and s.free(w, a, a + wide_ * big, low, 158):
+                rows = [[(*w.spot(e, z, .9), 255, u, v) for z, v in ((low, tall), (158, 0))] for e, u in ((a + wide_ * big, 0), (a, wide_))]
+                s.sheet(texture, rows[:: -1 if side in "NW" else 1])
         for r in L.WINDOWS.values():  # a rough frame round the ones zombies climb out of
             x1, y1, _, x2, y2, _ = w.box(0, w.long, 0, 1, -8, 0)
             if x1 <= r[0] and y1 <= r[1] and x2 >= r[2] and y2 >= r[3]:
@@ -369,11 +416,8 @@ def window(s, w, a, wide, low, high, trim, kind):
 
 def porch(s, b):
     """A little landing with steps down one side, and a front door behind it that doesn't open."""
-    home = next(t for t in L.TRAILERS if b.y2 == t.y1 and t.x1 <= b.x1 < t.x2 or b.y1 == t.y2 and t.x1 <= b.x1 < t.x2 or b.x1 == t.x2 and t.y1 <= b.y1 < t.y2)
-    look = STYLES[home.name]
-    side = "S" if b.y2 == home.y1 else "N" if b.y1 == home.y2 else "E"
-    w = Wall(home[1:5], side)
-    a = b.x1 - home.x1 if side in "SN" else b.y1 - home.y1
+    home, side, a = porch_door(b)
+    look, w = STYLES[home.name], Wall(home[1:5], side)
     deep = b.y2 - b.y1 if side in "SN" else b.x2 - b.x1
     s.box(w.box(a, a + 44, 42, 46, 0, deep), DECK, solid=True)
     for p, q in ((1, 2), (39, 2), (1, deep - 6), (39, deep - 6)):
@@ -1160,7 +1204,7 @@ def signs(s):
 def build(scene):
     """The text of looks.map, and a line saying what is in it."""
     s = Scene()
-    busy = busy_walls(scene)
+    busy = busy_walls(s)
     ground_cover(s)
     for b in L.TRAILERS:
         trailer(s, b, busy)
@@ -1186,6 +1230,9 @@ def build(scene):
     leftovers(s, busy)
     plants(s, scene)
     outside(s, scene)
+    problems = s.overlaps()
+    if problems:
+        sys.exit("PROBLEMS, so nothing was written:\n  " + "\n  ".join(problems))
     first = M.entity("looks world", {"classname": "worldspawn", "fsi": "default", "gravity": 800, "lutmaterial": "luts_t7_default"}, s.world)
     return M.document([first, *s.things]), ", ".join(f"{v} {k}s" if not k.endswith("s") else f"{v} {k}" for k, v in s.count.items())
 

@@ -148,7 +148,7 @@ PROPS = [
     Box("Hockey net, east", -448, 592, -400, 688, 48, "net"),
     Box("Picnic table, yard", 448, 512, 576, 576, 32, "table"),
     Box("Phil's taxi", 160, -960, 256, -768, 60, "taxi"),
-    Box("Roc Pile van", -256, -1152, -160, -960, 84, "van"),
+    Box("Roc Pile van", -560, -1248, -368, -1152, 84, "van"),
     Box("Picnic table, row", 512, -512, 640, -448, 32, "table"),
     Box("Boat on a trailer", 640, -1056, 864, -960, 72, "boat"),
     Box("Couch and fridge", 512, -1792, 704, -1728, 60, "couch"),
