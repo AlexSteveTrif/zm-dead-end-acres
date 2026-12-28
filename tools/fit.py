@@ -5,7 +5,8 @@
 Run it after tools/greybox.py. sync.ps1 to-game does that for you. The layout only knows the invisible block round a
 prop. This reads the real shape of every model in map/prefabs/looks.map and lists the ones that reach too far past their
 block, because zombies would walk straight through that part. Only what is between knee and head height counts.
-It also looks up every model and texture by name, because the build puts an error marker where one is missing.
+It also looks up every model and texture by name, because the build puts an error marker where one is missing, and the
+physics setting each prop points at, because some of Treyarch's own props point at one that was never shipped.
 """
 import json
 import re
@@ -26,7 +27,7 @@ KNEE, HEAD, SLACK = 20, 72, 12  # how far past its block something may reach. A 
 # Leaves and cloth are fine to brush against, and these hang on walls or overhead
 SOFT = ("foliage", "grass", "leaves", "light_string", "clothes_hanging", "lamp_old", "blinds", "sat_dish", "antenna", "hanging_lamp")
 HEAD_LINE = re.compile(r'^\s*"([^"]+)"\s*([(\[])\s*"([^"]+)"')
-KEEP = re.compile(r'\s*"(filename|scale)"\s+"([^"]*)"')
+KEEP = re.compile(r'\s*"(filename|scale|physicsPreset)"\s+"([^"]*)"')
 CORNER = re.compile(rb"(?s)(?:\x03\x8f..|\x97\xb0\x00\x00....)\x83\x93\x00\x00(.{12})")  # a numbered corner, then where it is
 
 
@@ -68,17 +69,19 @@ def corners(job):
 
 
 def files(tools):
-    """Where every model's file is, from the Mod Tools' own lists."""
-    found = {}
+    """Where every model's file is, from the Mod Tools' own lists, and the names of all their physics settings."""
+    found, physics = {}, set()
     for path in [*(tools / "model_export").rglob("*.gdt"), *(tools / "source_data").glob("*.gdt")]:
         here = None
         for line in path.read_text(encoding="latin-1").splitlines():
             m = HEAD_LINE.match(line)
             if m:
                 here = found.setdefault(m[1], {"like": m[3] if m[2] == "[" else None})
+                if m[3] == "physpreset.gdf":
+                    physics.add(m[1])
             elif here is not None and (m := KEEP.match(line)):
                 here[m[1]] = m[2]
-    return found
+    return found, physics
 
 
 def measure(tools, names):
@@ -87,7 +90,7 @@ def measure(tools, names):
     known = {n: v for n, v in (json.loads(keep.read_text()) if keep.exists() else {}).items() if not n.startswith("dea_")}
     todo = [n for n in names if n not in known and not n.startswith("dea_")]
     if todo:
-        listed, jobs = files(tools), []
+        (listed, _), jobs = files(tools), []
         for name in todo:
             entry = listed.get(name)
             while entry and not entry.get("filename") and entry.get("like"):
@@ -106,6 +109,24 @@ def measure(tools, names):
 
 NAMED = re.compile(r'(?m)^\s*"([^"]+)"\s*[(\[]\s*"')
 PAINTS = re.compile(r"(?m)^\s*\([^)]*\) \([^)]*\) \([^)]*\) (\S+) |toolFlags;\n\s+(\S+)\n")
+
+
+def loose(tools, names):
+    """Which props point at a physics setting that doesn't exist. The good ones are remembered."""
+    keep = Path(tempfile.gettempdir()) / "zm_dead_end_acres_physics.json"
+    good = set(json.loads(keep.read_text())) if keep.exists() else set()
+    todo = {n for n in names if n not in good and not n.startswith("dea_")}
+    bad = set()
+    if todo:
+        listed, physics = files(tools)
+        for name in todo:
+            entry = listed.get(name)
+            while entry and "physicsPreset" not in entry and entry.get("like"):
+                entry = listed.get(entry["like"])
+            if entry and entry.get("physicsPreset") and entry["physicsPreset"] not in physics:
+                bad.add(name)
+        keep.write_text(json.dumps(sorted(good | todo - bad)))
+    return sorted(bad)
 
 
 def absent(tools, names):
@@ -162,8 +183,11 @@ def main():
     unknown = sorted({k["model"] for k in props} - set(shapes) - set(gone))
     if unknown:
         print("  No shape found for:", ", ".join(unknown))
-    if gone and not bad:
-        sys.exit("The map asks for things that don't exist.")
+    wrong = loose(tools, {m for text in texts for m in re.findall(r'"model" "((?!_prefabs)[^"]+)"', text)} - set(gone))
+    if wrong:
+        print("  These props point at a physics setting that doesn't exist. Use something else, and add them to BROKEN in looks.py:", ", ".join(wrong))
+    if (gone or wrong) and not bad:
+        sys.exit("The build would complain about the ones listed above.")
     if bad:
         print("\n".join(f"  {name} at ({x}, {y}) reaches {out} units onto open ground" for out, name, x, y in sorted(bad, reverse=True)[:40]))
         sys.exit(f"{len(bad)} props stand where zombies can walk.")
