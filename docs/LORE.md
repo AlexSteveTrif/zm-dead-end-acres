@@ -95,7 +95,7 @@ Monday, August 4:
 | Front Gate | The entrance, with the Sunnyvale sign and the Dirty Burger truck | Mr. Lahey's car is stuck in the gate |
 | Bubbles' Field | A big open field with Bubbles' shed in one corner | Ricky's farm. The grass has gone wild |
 | Trailer Row | The long lane by the lake. J-Roc's studio is here | Lawn chairs still out, barbecues still warm |
-| Supervisor's Office | Mr. Lahey and Randy's trailer, and Lucy and Sarah's salon across the yard | The power switch is in the office |
+| Supervisor's Office | Mr. Lahey and Randy's trailer, and Lucy and Sarah's salon across the yard | A mystery box spot in the office |
 | The Docks | The quiet end of the lake shore | One good dock and one that is mostly gone |
 | The Dump | The gravel turnaround, full of junk, with Ray's sleeper cab | Where the headstones ended up |
 | Lahey's Still | A shack behind the Dump that nobody is meant to know about | Enough liquor to float a boat |
@@ -113,15 +113,15 @@ Use these for signs and hints. The details can change as each part gets built.
 | Wall weapons | Julian's price list, in chalk |
 | Mystery box | A crate Julian is holding for a guy. It moves because he keeps hiding it from Mr. Lahey |
 | Perk machines | Pop machines Ricky bought at an auction and left wherever they fit |
-| Power switch | The park's breaker box, in the supervisor's office |
+| Power switch | The park's breaker box, on the back of the old pump house behind the Dump |
 | Reviving someone | Sam's cattle stimulant |
-| Pack-a-Punch | Lahey's still. A gun dipped in it comes out changed |
+| Pack-a-Punch | Lahey's still. A gun dipped in it comes out changed. There is a second one in Julian's trailer |
 
 ## The quest: last call
 
 A draft for Phase 7. One thing to find, one place to use it.
 
-1. Turn on the power in the supervisor's office. J-Roc comes on the loudspeaker.
+1. Turn on the power at the pump house. J-Roc comes on the loudspeaker.
 2. Read the drum outside Sam's trailer. The small print says alcohol kills the formula.
 3. Find the valve key for Lahey's still. Randy was the last one to have it.
 4. Open the still and run the liquor into the sprinklers on Bubbles' Field.
@@ -169,6 +169,8 @@ Write new lines in the show's style. Don't copy its scripts or use its audio. Sw
 - **Donny:** "Keep it down out there!"
 
 ## Still open
+
+- Quest steps 3 and 4 need a new lock. The still's door is now an ordinary one you buy, because the power is behind it, so a key can't be what opens it.
 
 - Whether dialogue is on-screen text or recorded. We could record our own voices later.
 - Whether the map ends or keeps going after the quest (Phase 7).
