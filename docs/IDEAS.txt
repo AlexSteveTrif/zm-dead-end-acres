@@ -10,7 +10,8 @@ My ideas for later. Nothing on this list gets built until I say so.
        Added: 28 December 2026
 
        The idea:   An upgrade you can buy for a driveway. Zombies that walk
-                   over it slow right down to a crawl. It can be bought for
+                   over it slow right down to a crawl. It slows players down
+                   too, and never speeds anyone up. It can be bought for
                    different driveways around the park.
 
        Based on:   The hash driveway from season 5.
@@ -18,4 +19,3 @@ My ideas for later. Nothing on this list gets built until I say so.
        To decide:  - What it costs
                    - Which driveways can have it
                    - Whether it lasts forever or wears off
-                   - Whether it slows players down too
