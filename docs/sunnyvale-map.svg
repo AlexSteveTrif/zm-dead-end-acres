@@ -186,6 +186,14 @@
 <rect x="2392" y="2064" width="96" height="40" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="2400" y="1416" width="96" height="40" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="2328" y="4040" width="96" height="40" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
+<rect x="2104" y="2760" width="40" height="40" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
+<rect x="2248" y="2912" width="64" height="24" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
+<rect x="2688" y="2848" width="56" height="88" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
+<rect x="1992" y="4040" width="32" height="48" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
+<rect x="2496" y="4040" width="96" height="40" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
+<rect x="2688" y="1416" width="40" height="24" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
+<rect x="1992" y="2032" width="24" height="40" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
+<rect x="2528" y="1600" width="40" height="40" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="1808" y="3288" width="128" height="16" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="3672" y="3032" width="128" height="16" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="3360" y="1184" width="128" height="16" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
@@ -206,13 +214,13 @@
 <rect x="1728" y="4256" width="56" height="96" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="576" y="1680" width="56" height="96" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="1808" y="520" width="96" height="56" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
-<rect x="1736" y="3752" width="96" height="48" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
+<rect x="1736" y="3712" width="168" height="72" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="824" y="2600" width="96" height="16" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="2760" y="1656" width="16" height="16" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="3488" y="528" width="128" height="64" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="576" y="4368" width="48" height="128" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="576" y="1216" width="48" height="96" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
-<rect x="4696" y="1368" width="40" height="144" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
+<rect x="4696" y="1352" width="40" height="200" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="4864" y="5872" width="128" height="64" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
 <rect x="4112" y="5168" width="64" height="64" rx="14" fill="#5f6b76" stroke="#2f3b45" stroke-width="7" />
 <rect x="5040" y="5136" width="64" height="48" rx="14" fill="#75808a" stroke="#2f3b45" stroke-width="7" />
@@ -356,18 +364,18 @@
 <circle cx="2336" cy="3040" r="30" fill="#1864ab" stroke="#fff" stroke-width="8"/>
 <circle cx="2392" cy="2964" r="40" fill="#2b8a3e" stroke="#fff" stroke-width="8"/>
 <text x="2392" y="2964" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P</text>
-<circle cx="1860" cy="2784" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
-<text x="1860" y="2784" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
+<circle cx="1864" cy="2784" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
+<text x="1864" y="2784" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
 <circle cx="3992" cy="3152" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
 <text x="3992" y="3152" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
 <circle cx="1704" cy="1992" r="40" fill="#2b8a3e" stroke="#fff" stroke-width="8"/>
 <text x="1704" y="1992" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P</text>
 <circle cx="600" cy="3848" r="40" fill="#2b8a3e" stroke="#fff" stroke-width="8"/>
 <text x="600" y="3848" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P</text>
-<circle cx="1632" cy="4372" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
-<text x="1632" y="4372" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
-<circle cx="2012" cy="1504" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
-<text x="2012" y="1504" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
+<circle cx="1632" cy="4368" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
+<text x="1632" y="4368" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
+<circle cx="2008" cy="1504" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
+<text x="2008" y="1504" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
 <circle cx="3752" cy="968" r="40" fill="#2b8a3e" stroke="#fff" stroke-width="8"/>
 <text x="3752" y="968" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P</text>
 <circle cx="4056" cy="1888" r="40" fill="#2b8a3e" stroke="#fff" stroke-width="8"/>
@@ -376,8 +384,8 @@
 <text x="5216" y="1664" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
 <circle cx="4008" cy="5312" r="40" fill="#2b8a3e" stroke="#fff" stroke-width="8"/>
 <text x="4008" y="5312" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P</text>
-<circle cx="1678" cy="5928" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
-<text x="1678" y="5928" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
+<circle cx="1680" cy="5928" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
+<text x="1680" y="5928" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
 <circle cx="2620" cy="2786" r="40" fill="#6741d9" stroke="#fff" stroke-width="8"/>
 <text x="2620" y="2786" font-size="38" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">PP</text>
 <circle cx="4744" cy="5536" r="40" fill="#b08900" stroke="#fff" stroke-width="8"/>
@@ -386,8 +394,8 @@
 <text x="5072" y="5536" font-size="38" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">PP</text>
 <circle cx="600" cy="1024" r="40" fill="#2b8a3e" stroke="#fff" stroke-width="8"/>
 <text x="600" y="1024" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P</text>
-<circle cx="1408" cy="540" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
-<text x="1408" y="540" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
+<circle cx="1408" cy="536" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
+<text x="1408" y="536" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
 <circle cx="3264" cy="2400" r="40" fill="#343a40" stroke="#fff" stroke-width="8"/>
 <text x="3264" y="2400" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">G</text>
 <circle cx="2608" cy="2944" r="40" fill="#343a40" stroke="#fff" stroke-width="8"/>

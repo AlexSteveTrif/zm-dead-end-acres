@@ -32,24 +32,24 @@ A test bot ran every loop for 90 seconds with 24 zombies after it, the most the 
 <!-- loops:start -->
 | Loop | Where | Length | Narrowest spot |
 |---|---|---|---|
-| 1 | Around Ricky's car. Julian's | 1140 units, about 29 m | 208 |
+| 1 | Around Ricky's car. Julian's | 1140 units, about 29 m | 176 |
 | 2 | Around Julian's lot. Julian's | 2130 units, about 54 m | 120 |
 | 3 | Around Phil Collins'. Trailer Row | 2960 units, about 75 m | 208 |
 | 4 | The long lake loop. Trailer Row | 3820 units, about 97 m | 208 |
 | 5 | Around J-Roc's. Trailer Row | 3060 units, about 78 m | 192 |
 | 6 | Open circle in Bubbles' Field. Bubbles' Field | 2430 units, about 62 m | 992 |
-| 7 | Around Bubbles' shed. Bubbles' Field | 2000 units, about 51 m | 256 |
+| 7 | Around Bubbles' shed. Bubbles' Field | 2000 units, about 51 m | 208 |
 | 8 | Around the Dirty Burger. Front Gate | 2350 units, about 60 m | 240 |
 | 9 | Around Barb's flower bed. Supervisor's Office | 2180 units, about 55 m | 224 |
-| 10 | Around the boats. The Docks | 1980 units, about 50 m | 224 |
+| 10 | Around the boats. The Docks | 1980 units, about 50 m | 176 |
 | 11 | Around the junk pile. The Dump | 2380 units, about 61 m | 336 |
 | 12 | Open circle at the Dump. The Dump | 2430 units, about 62 m | 928 |
 | 14 | Around the pump house. Lahey's Still | 1790 units, about 46 m | 288 |
-| 15 | Around the motorhome. The Campground | 1660 units, about 42 m | 416 |
+| 15 | Around the motorhome. The Campground | 1660 units, about 42 m | 368 |
 | 13 | Through J-Roc's studio (a shortcut, not a loop). Trailer Row | 1030 units, about 26 m | 64 |
 | N | North lap. Julian's, Front Gate, Supervisor's Office | 3890 units, about 99 m | 112 |
 | W | West lap. Julian's, Trailer Row, Bubbles' Field, Front Gate | 5950 units, about 151 m | 112 |
-| E | Lake lap. Julian's, Trailer Row, The Docks, Supervisor's Office | 6470 units, about 164 m | 208 |
+| E | Lake lap. Julian's, Trailer Row, The Docks, Supervisor's Office | 6470 units, about 164 m | 176 |
 | S | South lap. Trailer Row, The Dump, Bubbles' Field | 5880 units, about 149 m | 256 |
 | C | Campground lap. Julian's, Front Gate, The Campground, Supervisor's Office | 6780 units, about 172 m | 112 |
 | P | Power lap. Trailer Row, The Dump, Lahey's Still | 6270 units, about 159 m | 192 |
@@ -243,22 +243,22 @@ Blank squares are off the map: trees, fences and back yards.
 | What | Area | X, Y |
 |---|---|---|
 | Quick Revive | Julian's | -616, 108 |
-| Mystery box, first spot | Julian's | -1148, 288 |
+| Mystery box, first spot | Julian's | -1144, 288 |
 | Mystery box spot | Trailer Row | 984, -80 |
 | Double Tap | Front Gate | -1304, 1080 |
 | Stamin-Up | Bubbles' Field | -2408, -776 |
-| Mystery box spot | Bubbles' Field | -1376, -1300 |
-| Mystery box spot | Supervisor's Office | -996, 1568 |
+| Mystery box spot | Bubbles' Field | -1376, -1296 |
+| Mystery box spot | Supervisor's Office | -1000, 1568 |
 | Mule Kick | Supervisor's Office | 744, 2104 |
 | Speed Cola | The Docks | 1048, 1184 |
 | Mystery box spot | The Docks | 2208, 1408 |
 | Juggernog | The Dump | 1000, -2240 |
-| Mystery box spot | The Dump | -1330, -2856 |
+| Mystery box spot | The Dump | -1328, -2856 |
 | Pack-a-Punch | Julian's | -388, 286 |
 | Power switch | Lahey's Still | 1736, -2464 |
 | Second Pack-a-Punch | Lahey's Still | 2064, -2464 |
 | Deadshot | The Campground | -2408, 2048 |
-| Mystery box spot | The Campground | -1600, 2532 |
+| Mystery box spot | The Campground | -1600, 2536 |
 <!-- items:end -->
 
 Juggernog is at the far end on purpose, so there's a reason to open up the map.
@@ -372,6 +372,14 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Sofa, salon | -616, -520 | 968, 1008 | 96 x 40 | 36 |
 | Desk, office | -608, -512 | 1616, 1656 | 96 x 40 | 36 |
 | Mixing desk, studio | -680, -584 | -1008, -968 | 96 x 40 | 36 |
+| Fridge, start trailer | -904, -864 | 272, 312 | 40 x 40 | 82 |
+| Dresser, start trailer | -760, -696 | 136, 160 | 64 x 24 | 40 |
+| Bed, start trailer | -320, -264 | 136, 224 | 56 x 88 | 48 |
+| Speakers, studio | -1016, -984 | -1016, -968 | 32 x 48 | 64 |
+| Sofa, studio | -512, -416 | -1008, -968 | 96 x 40 | 36 |
+| Bookcase, office | -320, -280 | 1632, 1656 | 40 x 24 | 48 |
+| Bookcase, salon | -1016, -992 | 1000, 1040 | 24 x 40 | 48 |
+| Drinks machine | -480, -440 | 1432, 1472 | 40 x 40 | 80 |
 | Washing line, Julian's lot | -1200, -1072 | -232, -216 | 128 x 16 | 72 |
 | Washing line, behind Tyrone's | 664, 792 | 24, 40 | 128 x 16 | 72 |
 | Washing line, end of the lane | 352, 480 | 1872, 1888 | 128 x 16 | 72 |
@@ -392,13 +400,13 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Dumpster, behind J-Roc's | -1280, -1224 | -1280, -1184 | 56 x 96 | 56 |
 | Dumpster, gate | -2432, -2376 | 1296, 1392 | 56 x 96 | 56 |
 | Dumpster, end of the lane | -1200, -1104 | 2496, 2552 | 96 x 56 | 56 |
-| Golf cart | -1272, -1176 | -728, -680 | 96 x 48 | 72 |
+| Golf cart | -1272, -1104 | -712, -640 | 168 x 72 | 72 |
 | Mailboxes | -2184, -2088 | 456, 472 | 96 x 16 | 56 |
 | Flagpole | -248, -232 | 1400, 1416 | 16 x 16 | 288 |
 | Picnic table, end of the lane | 480, 608 | 2480, 2544 | 128 x 64 | 32 |
 | Firewood, field | -2432, -2384 | -1424, -1296 | 48 x 128 | 40 |
 | Firewood, camp | -2432, -2384 | 1760, 1856 | 48 x 96 | 40 |
-| Kayaks | 1688, 1728 | 1560, 1704 | 40 x 144 | 40 |
+| Kayaks | 1688, 1728 | 1520, 1720 | 40 x 200 | 40 |
 | Pallets, power yard | 1856, 1984 | -2864, -2800 | 128 x 64 | 48 |
 | Drums, power yard | 1104, 1168 | -2160, -2096 | 64 x 64 | 36 |
 | Generator | 2032, 2096 | -2112, -2064 | 64 x 48 | 48 |

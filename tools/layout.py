@@ -194,6 +194,14 @@ PROPS = [
     Box("Sofa, salon", -616, 968, -520, 1008, 36, "sofa"),
     Box("Desk, office", -608, 1616, -512, 1656, 36, "desk"),
     Box("Mixing desk, studio", -680, -1008, -584, -968, 36, "desk"),
+    Box("Fridge, start trailer", -904, 272, -864, 312, 82, "fridge"),
+    Box("Dresser, start trailer", -760, 136, -696, 160, 40, "dresser"),
+    Box("Bed, start trailer", -320, 136, -264, 224, 48, "bed"),
+    Box("Speakers, studio", -1016, -1016, -984, -968, 64, "speakers"),
+    Box("Sofa, studio", -512, -1008, -416, -968, 36, "sofa"),
+    Box("Bookcase, office", -320, 1632, -280, 1656, 48, "bookcase"),
+    Box("Bookcase, salon", -1016, 1000, -992, 1040, 48, "bookcase"),
+    Box("Drinks machine", -480, 1432, -440, 1472, 80, "vending"),
     # Yard clutter
     Box("Washing line, Julian's lot", -1200, -232, -1072, -216, 72, "laundry"),
     Box("Washing line, behind Tyrone's", 664, 24, 792, 40, 72, "laundry"),
@@ -215,13 +223,13 @@ PROPS = [
     Box("Dumpster, behind J-Roc's", -1280, -1280, -1224, -1184, 56, "dumpster"),
     Box("Dumpster, gate", -2432, 1296, -2376, 1392, 56, "dumpster"),
     Box("Dumpster, end of the lane", -1200, 2496, -1104, 2552, 56, "dumpster"),
-    Box("Golf cart", -1272, -728, -1176, -680, 72, "golfcart"),
+    Box("Golf cart", -1272, -712, -1104, -640, 72, "golfcart"),
     Box("Mailboxes", -2184, 456, -2088, 472, 56, "mailboxes"),
     Box("Flagpole", -248, 1400, -232, 1416, 288, "flagpole"),
     Box("Picnic table, end of the lane", 480, 2480, 608, 2544, 32, "table"),
     Box("Firewood, field", -2432, -1424, -2384, -1296, 40, "logs"),
     Box("Firewood, camp", -2432, 1760, -2384, 1856, 40, "logs"),
-    Box("Kayaks", 1688, 1560, 1728, 1704, 40, "kayaks"),
+    Box("Kayaks", 1688, 1520, 1728, 1720, 40, "kayaks"),
     Box("Pallets, power yard", 1856, -2864, 1984, -2800, 48, "pallets"),
     Box("Drums, power yard", 1104, -2160, 1168, -2096, 36, "drums"),
     Box("Generator", 2032, -2112, 2096, -2064, 48, "generator"),
@@ -390,22 +398,22 @@ ROUTES = [
 
 ITEMS = [
     Item("Quick Revive", "perk", "start_zone", -616, 108, 270),
-    Item("Mystery box, first spot", "box", "start_zone", -1148, 288, 270),
+    Item("Mystery box, first spot", "box", "start_zone", -1144, 288, 270),
     Item("Mystery box spot", "box", "row_zone", 984, -80, 180),
     Item("Double Tap", "perk", "gate_zone", -1304, 1080, 180),
     Item("Stamin-Up", "perk", "field_zone", -2408, -776, 0),
-    Item("Mystery box spot", "box", "field_zone", -1376, -1300, 180),
-    Item("Mystery box spot", "box", "office_zone", -996, 1568, 0),
+    Item("Mystery box spot", "box", "field_zone", -1376, -1296, 180),
+    Item("Mystery box spot", "box", "office_zone", -1000, 1568, 0),
     Item("Mule Kick", "perk", "office_zone", 744, 2104, 180),
     Item("Speed Cola", "perk", "docks_zone", 1048, 1184, 0),
     Item("Mystery box spot", "box", "docks_zone", 2208, 1408, 180),
     Item("Juggernog", "perk", "dump_zone", 1000, -2240, 180),
-    Item("Mystery box spot", "box", "dump_zone", -1330, -2856, 90),
+    Item("Mystery box spot", "box", "dump_zone", -1328, -2856, 90),
     Item("Pack-a-Punch", "pap", "start_zone", -388, 286, 270),
     Item("Power switch", "power", "still_zone", 1736, -2464, 0),
     Item("Second Pack-a-Punch", "pap", "still_zone", 2064, -2464, 180),
     Item("Deadshot", "perk", "camp_zone", -2408, 2048, 0),
-    Item("Mystery box spot", "box", "camp_zone", -1600, 2532, 270),
+    Item("Mystery box spot", "box", "camp_zone", -1600, 2536, 270),
 ]
 
 # Guns to buy off the walls. Each spot is on the wall itself, and yaw is the way the gun faces. "piece" is
@@ -430,8 +438,18 @@ STEP = 8
 GX, GY, GW, GH = -2560, -2944, (2304 + 2560) // STEP, (2624 + 2944) // STEP
 
 
-def walk_grid(open_doors=()):
-    """1 where there is room to stand. Trailers, props and everything off the map are 0."""
+def footprint(i):
+    """The floor a machine takes up, or None if it is flat on a wall."""
+    half = {"perk": (24, 24), "pap": (48, 24), "box": (48, 16)}.get(i.kind)
+    if not half:
+        return None
+    a, b = half if i.yaw % 180 == 90 else half[::-1]
+    low, high = (lambda v: int(v // STEP * STEP)), (lambda v: int(-(-v // STEP) * STEP))
+    return low(i.x - a), low(i.y - b), high(i.x + a), high(i.y + b)
+
+
+def walk_grid(open_doors=(), machines=True):
+    """1 where there is room to stand. Trailers, props, machines and everything off the map are 0."""
     grid = [bytearray(GW) for _ in range(GH)]
 
     def paint(rect, value):
@@ -449,7 +467,7 @@ def walk_grid(open_doors=()):
         paint(b[1:5], 0)
     for r in ROOMS + [d[1:] for d in DOORWAYS] + [b[1:5] for b in RAISED + STEPS]:
         paint(r, 1)
-    for r in INNER_WALLS + RAILS + [p[1:5] for p in PROPS]:
+    for r in INNER_WALLS + RAILS + [p[1:5] for p in PROPS] + [footprint(i) for i in ITEMS if machines and footprint(i)]:
         paint(r, 0)
     for d in DOORS:
         paint(d[4:8], 1 if d.n in open_doors else 0)
