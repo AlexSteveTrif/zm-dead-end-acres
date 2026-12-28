@@ -1,192 +1,296 @@
 # Layout
 
-So far this covers **Front Gate** and **Trailer Row**, the two areas in the first playable test. The other areas get added later.
+The whole park, laid out like a classic Call of Duty zombies map.
 
-![Map of Front Gate and Trailer Row](start-area.svg)
+![Map of Sunnyvale](sunnyvale-map.svg)
 
-**Walk around it:** open `docs/start-area-3d.html` in Chrome or Edge. It's the same layout in simple 3D shapes. Move with W A S D, sprint with Shift, open Door 1 with F, and let zombies out with Z.
+**Walk around it:** open `docs/sunnyvale-3d.html` in Chrome or Edge.
 
 ## How to read it
 
 - **Units:** 1 unit = 1 inch in Radiant, the level editor. A player is 72 tall and 32 wide.
-- **Scale:** the game's world is built about 20% bigger than real life, because true sizes feel cramped. These trailers are 192 x 768, or 16 x 64 ft in the game.
-- **Positions:** X runs west to east, Y runs south to north. X 0, Y 0 is the middle of the front gate.
+- **Scale:** the game's world is built about 20% bigger than real life, because true sizes feel cramped. Trailers are 192 x 768, or 16 x 64 ft in the game.
+- **Positions:** X runs west to east, Y runs south to north. X 0, Y 0 is on the lane in front of Julian's trailer.
 - **Zone:** an area the game switches on when players can reach it. Zombies only spawn in zones that are on.
-- **Ground spawn:** a zombie climbs out of the ground. In the story, these are the thawed patches.
+- **Ground spawn:** a zombie climbs out of the ground. In the story, these are the patches where the grass is too tall and too green.
 - **Window spawn:** a zombie tears the boards off a window and climbs in. Players can rebuild the boards for points.
-- **Loop:** a route that comes back to where it started, so you can run zombies around without getting cornered.
+
+## Based on the real park
+
+This follows the season 3 Sunnyvale in our aerial photo: one road in, a T-junction, a lane with trailers end-on to it on both sides, a lake down one side and a turnaround at the far end. The real lane is about twice as long. Ours is shortened so nothing is a long, empty run. Bubbles' Field is where the woods are in the photo.
+
+## Built for training zombies
+
+Training means running in a circle so every zombie ends up behind you in one line. For that you need room, something to run around, and a way out. So:
+
+- Every area has at least two ways out once its doors are open. Only the Pack-a-Punch shack has one.
+- Every area has its own loop around something solid.
+- Four long laps link the areas together, so you can keep moving through the whole map.
+
+Best spots, from easiest to hardest: Bubbles' Field, the Dump, the Front Gate, Trailer Row, the end of the lane, the Docks.
+
+<!-- loops:start -->
+| Loop | Where | Length | Narrowest spot |
+|---|---|---|---|
+| 1 | Around Ricky's car. Julian's | 1140 units, about 29 m | 192 |
+| 2 | Around Julian's lot. Julian's | 2200 units, about 56 m | 120 |
+| 3 | Around Phil Collins'. Trailer Row | 3620 units, about 92 m | 224 |
+| 4 | The long lake loop. Trailer Row | 4660 units, about 118 m | 256 |
+| 5 | Around J-Roc's. Trailer Row | 3210 units, about 82 m | 192 |
+| 6 | Around Bubbles' shed. Bubbles' Field | 3230 units, about 82 m | 288 |
+| 7 | Around the Dirty Burger. Front Gate | 2530 units, about 64 m | 272 |
+| 8 | Around the flower bed. Supervisor's Office | 1820 units, about 46 m | 192 |
+| 9 | Around the boat. The Docks | 1660 units, about 42 m | 192 |
+| 10 | Around the junk pile. The Dump | 3330 units, about 85 m | 384 |
+| 11 | The whole Dump. The Dump | 6510 units, about 165 m | 384 |
+| 12 | Through J-Roc's studio (shortcut, not a loop). Trailer Row | 1030 units, about 26 m | 64 |
+| N | North lap. Julian's, Front Gate, Supervisor's Office | 3890 units, about 99 m | 128 |
+| W | West lap. Julian's, Trailer Row, Bubbles' Field, Front Gate | 5950 units, about 151 m | 128 |
+| E | Lake lap. Julian's, Trailer Row, The Docks, Supervisor's Office | 6470 units, about 164 m | 192 |
+| S | South lap. Trailer Row, The Dump, Bubbles' Field | 5880 units, about 149 m | 256 |
+<!-- loops:end -->
+
+The game's own guideline is at least 160 wide for a lane you fight in, with short pinch points down to 96.
+
+## The areas
+
+**Julian's (`start_zone`).** Players start in the driveway, facing the deck, with Ricky's car on their left. It follows your photo: the big front window faces the lane, the steps go up to a deck, and the addition is at the back. You can go in by the deck and out through the addition. Three doors lead out, all the same price, so the first choice is yours.
+
+**Trailer Row (`row_zone`).** The long lane by the lake. The gaps between the lake-side trailers join the lane to the shore path, so you can loop around one trailer or two. J-Roc's studio is a shortcut through the middle of the west side.
+
+**Front Gate (`gate_zone`).** The entrance, with the Sunnyvale sign and Mr. Lahey's car stuck in the gate. The Dirty Burger truck sits in the middle of the lot.
+
+**Bubbles' Field (`field_zone`).** The biggest open space, with Bubbles' shed in the middle. The main training spot.
+
+**Supervisor's Office (`office_zone`).** The power switch is inside Mr. Lahey's trailer, which has a door at each end. Lucy and Sarah's salon is across the yard. The lane ends in a wide turning circle.
+
+**The Docks (`docks_zone`).** The quiet end of the shore. The narrowest loop on the map, and a dock with only one way off.
+
+**The Dump (`dump_zone`).** A wide gravel yard with three piles to weave between: scrap cars, junk, and Ray's sleeper cab.
+
+**Lahey's Still (`still_zone`).** Pack-a-Punch. One way in and out.
+
+## Doors
+
+<!-- doors:start -->
+| Door | Joins | Cost |
+|---|---|---|
+| 1 | Julian's and Trailer Row | 750 points |
+| 2 | Julian's and Supervisor's Office | 750 points |
+| 3 | Julian's and Front Gate | 750 points |
+| 4 | Front Gate and Bubbles' Field | 1000 points |
+| 5 | Trailer Row and Bubbles' Field | 1000 points |
+| 6 | Trailer Row and The Dump | 1000 points |
+| 7 | Bubbles' Field and The Dump | 1000 points |
+| 8 | Supervisor's Office and The Docks | 1000 points |
+| 9 | The Docks and Trailer Row | 1000 points |
+| 10 | Front Gate and Supervisor's Office | 1000 points |
+| 11 | The Dump and Lahey's Still | Opens with the power |
+<!-- doors:end -->
+
+The prices are a starting point. Players should start with 500 points, so a 750 door takes a few kills. We'll adjust them after you've played it.
 
 ## Text map
 
-Each square is 64 x 64 units. The numbers are the south edge (Y) and west edge (X) of the squares.
+Each square is 128 x 128 units. The numbers are the south edge (Y) and west edge (X) of the squares.
 
 <!-- map:start -->
 ```text
- 2112 |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 2048 |++++      ########################....R6..........
- 1984 |++++      ########################..........................X2
- 1920 |++++      ########################......................R5..X2
- 1856 |++++..R3........oooooooo....................................X2
- 1792 |++++............oooooooo....................................X2
- 1728 |++++........////..............................    ########################
- 1664 |++++........////........oooooooo..............    ########################
- 1600 |++++......MMMMMMMMMMMMMMMMMMMMMMMM    ........    ########################
- 1536 |++++R2....MMMMMMMMMMMMMMMMMMMMMMMM    ......................
- 1472 |++++......MMMMMMMMMMMMMMMMMMMMMMMM    ..................R4..
- 1408 |++++........oooo............////............................
- 1344 |++++........oooo............////............................
- 1280 |++++..R1..........cccccc......................    ########################
- 1216 |++++..............cccccc......................    ########################
- 1152 |++++      ########################    ........    ########################
- 1088 |++++      ########################    ........
- 1024 |++++      ########################    ........
-  960 |++++                                  D1D1D1D1
-  896 |++++                              cccc............
-  832 |++++                  F1          cccc............########################
-  768 |++++                              cccc............########################
-  704 |++++JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ................########################
-  640 |++++JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ..........................X1
-  576 |F2++JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ......................F6..X1
-  512 |++++JJJJJJ======////........................................X1
-  448 |++++JJJJJJ======////P4..P3..P2..P1..........................X1
-  384 |++++JJJJJJ======////..............................########################
-  320 |++++........////....CCCCCCCCCC............TTTT....########################
-  256 |++++........////....CCCCCCCCCC............TTTT....########################
-  192 |++++..............................oo......TTTT............cccc
-  128 |++++F3............................oo..F4..TTTT........F5..cccc
-   64 |++++..............................oo......TTTT............cccc
-    0 |------------------------------------GGGGGGGGGGGG--------------------------
-    Y +|-------|-------|-------|-------|-------|-------|-------|-------|-------|
-    X  -1344   -1088   -832    -576    -320    -64     192     448     704     960
+  2304 |                    ................................            ~~~~~~~~
+  2176 |                    ..................oooo..........            ~~~~~~~~
+  2048 |                    ..................oooo..........            ~~~~~~~~
+  1920 |                    ................................            ~~~~~~~~
+  1792 |                    ................................    ........~~~~~~~~
+  1664 |                    ........................############........~~~~~~~~
+  1536 |                        LLLLLLLLLLLL........D8##########........~~~~~~~~
+  1408 |  ..................10..LLLLLLLLLLLL........D8..........................
+  1280 |  ..................10......................D8..........................
+  1152 |  ..................10......................############........~~~~~~~~
+  1024 |  ......BBBBBB......    SSSSSSSSSSSS........############..oooo..~~~~~~~~
+   896 |  ..................    SSSSSSSSSSSS........      ........oooo..~~~~~~~~
+   768 |  ..................D3..............D2D2D2D2      ..............~~~~~~~~
+   640 |  CCCC..............D3......................############........~~~~~~~~
+   512 |  ..................D3......................############........~~~~~~~~
+   384 |####..####..####D4D4D3............................      ........~~~~~~~~
+   256 |####  ####  ####....JJJJJJJJJJJJJJJJ..............      D9D9D9D9~~~~~~~~
+   128 |####  ####  ####....JJJJJJJJJJJJJJJJ........############........~~~~~~~~
+     0 |####  ####  ####....JJJJ........P*..........############........~~~~~~~~
+  -128 |####  ####  ####....JJJJ....................      ..............~~~~~~~~
+  -256 |####  ####  ####..............CCCC..........      ..............~~~~~~~~
+  -384 |####..####..####............................############........~~~~~~~~
+  -512 |  ..................    ############D1D1D1D1############........~~~~~~~~
+  -640 |  ..................    ############............................~~~~~~~~
+  -768 |  ................D5............................................~~~~~~~~
+  -896 |  ................D5........................############........~~~~~~~~
+ -1024 |  ......BBBB......D5....RRRRRRRRRRRR........######oooo##........~~~~~~~~
+ -1152 |  ......BBBB............RRRRRRRRRRRR............................~~~~~~~~
+ -1280 |  ..............................................................~~~~~~~~
+ -1408 |  ..........................................############........~~~~~~~~
+ -1536 |  ......................############........############........~~~~~~~~
+ -1664 |  ..................    ############............................~~~~~~~~
+ -1792 |  ..................                ............................~~~~~~~~
+ -1920 |        ..D7D7D7....................D6D6D6D6............
+ -2048 |        ................................................
+ -2176 |        ................................................
+ -2304 |        ........oooooo......oooooooooo..........................
+ -2432 |        ........oooooo......oooooooooo......oooooo......11......
+ -2560 |        ........oooooo......oooooooooo..................11......
+ -2688 |        ........................................................
+ -2816 |        ................................................
+ -2944 |        ................................................
+     Y +|-------|-------|-------|-------|-------|-------|-------|-------|-------|
+     X  -2560   -2048   -1536   -1024   -512    0       512     1024    1536    2048
 ```
 <!-- map:end -->
 
 | Mark | Meaning | Mark | Meaning |
 |---|---|---|---|
-| `..` | Open ground | `P1` to `P4` | Player starts |
-| `JJ` | Julian's trailer, open inside | `F1` to `F6` | Front Gate zombie spawns |
-| `MM` | Marcel's trailer, open inside | `R1` to `R6` | Trailer Row zombie spawns |
-| `##` | Closed trailer | `D1` | Door 1 |
-| `==` `//` | Deck and steps | `X1` `X2` | Later exits, blocked for now |
-| `CC` | Ricky's car | `GG` `--` | Front gate and fence |
-| `TT` | Priya's truck | `++` | Cemetery |
-| `cc` `oo` | Snowed-in car, junk | `~~` | Frozen lake |
+| `..` | Open ground | `D1` to `11` | Doors |
+| `JJ` | Julian's trailer | `CC` | Ricky's car and Lahey's car |
+| `RR` | J-Roc's | `BB` | Bubbles' shed and the Dirty Burger |
+| `LL` | Lahey and Randy's, with the power | `oo` | Junk to run around |
+| `SS` | Lucy and Sarah's salon | `##` | Closed trailer |
+| `P*` | Player start | `~~` | Lake |
 
-Blank squares are deep snow that players can't cross.
-
-## The two areas
-
-**Front Gate (`start_zone`).** Players start in Julian's driveway, facing the deck, with Ricky's car on their left. It follows your photo: the trailer's big front window faces the road, the steps lead up to a deck, and the addition is at the back. You can go in through the deck door, through the living room or the addition, and back out. The kitchen end has one way out, so it's a risky place to hold. Two trailers across the road are boarded up.
-
-**Trailer Row (`row_zone`).** Two lanes between trailers, joined by an alley along the cemetery fence. Marcel's trailer sits between them and is a shortcut through the middle. The road opens up at the north end, by the lake.
-
-The gaps between trailers are 1.3 times a trailer's width. In your aerial photo they're about 1.1 to 1.5.
-
-## Doors and exits
-
-| Name | Joins | Blocked by | Cost |
-|---|---|---|---|
-| Door 1 | Front Gate and Trailer Row | Snowbank, an old couch and shopping carts | 750 |
-| Exit 1 | Front Gate and the Laundromat | Plywood for now | Later |
-| Exit 2 | Trailer Row and Central Green | Plywood for now | Later |
-
-750 is a starting point. Players should start with 500 points, so they need a few kills before they can open it. We'll adjust it after you've played it.
+Blank squares are off the map: trees, fences and back yards.
 
 ## Zombie spawns
 
 <!-- spawns:start -->
 | Spawn | Area | Type | Where | X, Y |
 |---|---|---|---|---|
-| F1 | Front Gate | Window | Snowed-in yard behind Julian's, in through the living room window | -608, 856 |
-| F2 | Front Gate | Window | Cemetery, in through the addition's window | -1296, 576 |
-| F3 | Front Gate | Ground | Gap in the cemetery fence, west end of the lawn | -1168, 128 |
-| F4 | Front Gate | Ground | Thawed patch inside the gate | -96, 128 |
-| F5 | Front Gate | Ground | Thawed patch in the parking | 400, 144 |
-| F6 | Front Gate | Ground | Thawed patch between Lots 2 and 4 | 480, 576 |
-| R1 | Trailer Row | Ground | South end of the back alley | -1120, 1280 |
-| R2 | Trailer Row | Ground | Gap in the cemetery fence behind Marcel's | -1168, 1568 |
-| R3 | Trailer Row | Ground | North end of the back alley | -1120, 1856 |
-| R4 | Trailer Row | Ground | Thawed patch between Lots 6 and 8 | 480, 1472 |
-| R5 | Trailer Row | Ground | Thawed patch by Exit 2 | 480, 1920 |
-| R6 | Trailer Row | Ground | End of the road, by the lake | -96, 2048 |
+| A1 | Julian's | Window | Behind Julian's, in through the living room window | -608, 392 |
+| A2 | Julian's | Window | Beside the path, in through the addition's window | -1248, 128 |
+| A3 | Julian's | Ground | West end of Julian's lawn | -1144, -312 |
+| A4 | Julian's | Ground | Yard across the lane | 384, 384 |
+| A5 | Julian's | Ground | Entrance road, by Door 3 | -1144, 768 |
+| A6 | Julian's | Ground | In front of Cory and Trevor's | 176, 704 |
+| B1 | Trailer Row | Ground | South end of the lane | 176, -1696 |
+| B2 | Trailer Row | Ground | Beside Tyrone's | 832, -528 |
+| B3 | Trailer Row | Ground | North end of the lake path | 1392, 160 |
+| B4 | Trailer Row | Ground | South end of the lake path | 1392, -1696 |
+| B5 | Trailer Row | Ground | Behind J-Roc's | -1192, -1392 |
+| B6 | Trailer Row | Ground | Yard behind Tyrone's | 736, -96 |
+| B7 | Trailer Row | Ground | Beside J-Roc's | -528, -728 |
+| C1 | Front Gate | Ground | Under the Sunnyvale sign | -2336, 896 |
+| C2 | Front Gate | Ground | East side of the lot | -1376, 912 |
+| C3 | Front Gate | Ground | West side of the lot | -2336, 1248 |
+| C4 | Front Gate | Ground | Behind the Dirty Burger | -1808, 1376 |
+| C5 | Front Gate | Ground | South side of the entrance road | -1968, 528 |
+| D1 | Bubbles' Field | Ground | North-west corner | -2336, -416 |
+| D2 | Bubbles' Field | Ground | South-east corner | -1440, -1696 |
+| D3 | Bubbles' Field | Ground | South-west corner | -2336, -1696 |
+| D4 | Bubbles' Field | Ground | North-east corner | -1440, -480 |
+| D5 | Bubbles' Field | Ground | Among Ricky's plants | -1888, -416 |
+| D6 | Bubbles' Field | Ground | By the trees | -2336, -1056 |
+| D7 | Bubbles' Field | Ground | On the path | -1408, 128 |
+| E1 | Supervisor's Office | Ground | Behind the office | -1120, 1760 |
+| E2 | Supervisor's Office | Ground | North-west, by the trees | -704, 2336 |
+| E3 | Supervisor's Office | Ground | North-east corner | 672, 2336 |
+| E4 | Supervisor's Office | Ground | Beside Barb's | 672, 1952 |
+| E5 | Supervisor's Office | Ground | Yard, by Door 10 | -1136, 1312 |
+| E6 | Supervisor's Office | Ground | South end of the lane | 160, 1008 |
+| F1 | The Docks | Ground | South end of the shore | 1440, 416 |
+| F2 | The Docks | Ground | Yard behind Marguerite's | 736, 928 |
+| F3 | The Docks | Ground | North end of the shore | 1120, 1760 |
+| F4 | The Docks | Ground | Water's edge | 1440, 1760 |
+| F5 | The Docks | Ground | Between Barb's and Marguerite's | 640, 1440 |
+| G1 | The Dump | Ground | North-west corner | -1952, -1952 |
+| G2 | The Dump | Ground | South-west corner | -1952, -2784 |
+| G3 | The Dump | Ground | North-east corner | 928, -1952 |
+| G4 | The Dump | Ground | South-east corner | 928, -2784 |
+| G5 | The Dump | Ground | By the old headstones | -416, -2784 |
+| G6 | The Dump | Ground | Behind the scrap cars | -1312, -1952 |
+| G7 | The Dump | Ground | South side | 128, -2784 |
 <!-- spawns:end -->
 
-Front Gate has two window spawns so you get to board up windows right away. Trailer Row has none, because every window there faces a lane players can already walk in.
+## Perks, power and the box
 
-## Player routes
-
-<!-- routes:start -->
-| Route | Where | Length |
+<!-- items:start -->
+| What | Area | X, Y |
 |---|---|---|
-| A | Around Ricky's car (loop) | 1130 units, about 29 m |
-| B | Around Julian's lot (loop) | 2070 units, about 53 m |
-| C | Around Marcel's (loop) | 3170 units, about 80 m |
-| D | Through Marcel's trailer (shortcut) | 1000 units, about 25 m |
-<!-- routes:end -->
+| Quick Revive | Julian's | -616, 108 |
+| Mystery box, first spot | Julian's | -1176, 284 |
+| Mystery box spot | Trailer Row | 984, -80 |
+| Double Tap | Front Gate | -1304, 1080 |
+| Stamin-Up | Bubbles' Field | -2408, -776 |
+| Mystery box spot | Bubbles' Field | -1376, -1300 |
+| Power switch | Supervisor's Office | -1008, 1568 |
+| Mule Kick | Supervisor's Office | 744, 2104 |
+| Speed Cola | The Docks | 1048, 1184 |
+| Mystery box spot | The Docks | 2016, 1408 |
+| Juggernog | The Dump | 1000, -2240 |
+| Mystery box spot | The Dump | -2016, -2368 |
+| Pack-a-Punch | Lahey's Still | 1424, -2464 |
+<!-- items:end -->
 
-The game's guideline is lanes at least 160 wide for fighting, with pinch points down to 96 if they're short. These are the narrowest places:
-
-<!-- lanes:start -->
-| Lane | Clear width |
-|---|---|
-| Driveway, beside Ricky's car | 224 |
-| Lawn | 192 |
-| Trailer Row road | 256 |
-| South lane | 160, with one 128-wide pinch point 128 long |
-| North lane | 160 |
-| Back alley | 192 |
-<!-- lanes:end -->
+Juggernog is at the far end on purpose, so there's a reason to open up the map.
 
 ## Sizes
 
-Trailer floors and the deck are 48 above the ground. That's six steps, each 8 high and 16 deep. Rooms are 112 high inside, walls are 8 thick, and doorways are 64 wide and 96 high.
+Trailer floors and Julian's deck are 48 above the ground. That's six steps, each 8 high and 16 deep. Rooms are 112 high inside, walls are 8 thick, and doorways are 64 wide and 96 high.
 
 <!-- sizes:start -->
 | What | X from, to | Y from, to | Size | Height |
 |---|---|---|---|---|
-| Lot 1, Julian's trailer | -1024, -256 | 576, 768 | 768 x 192 | 168 |
-| Lot 1, side addition | -1216, -1024 | 384, 768 | 192 x 384 | 168 |
-| Lot 2, boarded up | 256, 1024 | 256, 448 | 768 x 192 | 168 |
-| Lot 3, closed | -1024, -256 | 1024, 1216 | 768 x 192 | 168 |
-| Lot 4, boarded up | 256, 1024 | 704, 896 | 768 x 192 | 168 |
-| Lot 5, Marcel's trailer | -1024, -256 | 1472, 1664 | 768 x 192 | 168 |
-| Lot 6, closed | 256, 1024 | 1152, 1344 | 768 x 192 | 168 |
-| Lot 7, closed | -1024, -256 | 1920, 2112 | 768 x 192 | 168 |
-| Lot 8, closed | 256, 1024 | 1600, 1792 | 768 x 192 | 168 |
-| Julian's deck | -1024, -832 | 384, 576 | 192 x 192 | 48 |
-| Main steps (6) | -832, -736 | 416, 544 | 96 x 128 | 48 |
-| Side steps (6) | -960, -832 | 288, 384 | 128 x 96 | 48 |
-| Marcel's front steps (6) | -448, -320 | 1376, 1472 | 128 x 96 | 48 |
-| Marcel's back steps (6) | -960, -832 | 1664, 1760 | 128 x 96 | 48 |
-| Ricky's car | -672, -384 | 256, 352 | 288 x 96 | 64 |
-| Priya's truck | 32, 128 | 64, 352 | 96 x 288 | 88 |
-| Mailboxes | -256, -224 | 96, 224 | 32 x 128 | 60 |
-| Snowed-in car, parking | 544, 640 | 64, 256 | 96 x 192 | 60 |
-| Snowed-in car, by the door | -256, -160 | 768, 960 | 96 x 192 | 60 |
-| Snowed-in car, south lane | -768, -576 | 1216, 1312 | 192 x 96 | 60 |
-| Shed, south lane | -960, -832 | 1344, 1472 | 128 x 128 | 96 |
-| Woodpile, north lane | -544, -352 | 1664, 1728 | 192 x 64 | 48 |
-| Boat, north lane | -800, -576 | 1824, 1920 | 224 x 96 | 72 |
-| Door 1 | -128, 128 | 960, 1024 | 256 x 64 | 96 |
-| Exit 1 | 576, 640 | 448, 704 | 64 x 256 | 128 |
-| Exit 2 | 576, 640 | 1792, 2048 | 64 x 256 | 128 |
+| Julian's | -1024, -256 | 128, 320 | 768 x 192 | 168 |
+| Julian's addition | -1216, -1024 | -64, 320 | 192 x 384 | 168 |
+| Jacob's | -1024, -256 | -640, -448 | 768 x 192 | 168 |
+| J-Roc's | -1024, -256 | -1152, -960 | 768 x 192 | 168 |
+| Donny's | -1024, -256 | -1664, -1472 | 768 x 192 | 168 |
+| Lucy and Sarah's | -1024, -256 | 960, 1152 | 768 x 192 | 168 |
+| Lahey and Randy's | -1024, -256 | 1472, 1664 | 768 x 192 | 168 |
+| Barb's | 256, 1024 | 1600, 1792 | 768 x 192 | 168 |
+| Marguerite's | 256, 1024 | 1088, 1280 | 768 x 192 | 168 |
+| Cory and Trevor's | 256, 1024 | 576, 768 | 768 x 192 | 168 |
+| Ray's old trailer | 256, 1024 | 64, 256 | 768 x 192 | 168 |
+| Tyrone's | 256, 1024 | -448, -256 | 768 x 192 | 168 |
+| Phil Collins' | 256, 1024 | -960, -768 | 768 x 192 | 168 |
+| Mrs. Peterson's | 256, 1024 | -1472, -1280 | 768 x 192 | 168 |
+| Sam Losco's | -1728, -1536 | -320, 448 | 192 x 768 | 168 |
+| For rent | -2112, -1920 | -320, 448 | 192 x 768 | 168 |
+| For rent too | -2496, -2304 | -320, 448 | 192 x 768 | 168 |
+| Julian's deck | -1024, -832 | -64, 128 | 192 x 192 | 48 |
+| Bubbles' platform | -2016, -1760 | -1248, -1152 | 256 x 96 | 16 |
+| Julian's front steps | -832, -736 | -32, 96 | 96 x 128 | 48 |
+| Julian's side steps | -960, -832 | -160, -64 | 128 x 96 | 48 |
+| J-Roc's front steps | -448, -320 | -960, -864 | 128 x 96 | 48 |
+| J-Roc's back steps | -960, -832 | -1248, -1152 | 128 x 96 | 48 |
+| Salon steps, lane end | -448, -320 | 1152, 1248 | 128 x 96 | 48 |
+| Salon steps, far end | -960, -832 | 1152, 1248 | 128 x 96 | 48 |
+| Office front steps | -704, -576 | 1376, 1472 | 128 x 96 | 48 |
+| Office back steps | -960, -832 | 1664, 1760 | 128 x 96 | 48 |
+| Ricky's car | -672, -384 | -192, -96 | 288 x 96 | 64 |
+| Tyrone's car | 160, 256 | -256, -32 | 96 x 224 | 60 |
+| Hockey net, west | -1152, -1104 | 576, 704 | 48 x 128 | 48 |
+| Hockey net, east | -448, -400 | 576, 704 | 48 x 128 | 48 |
+| Picnic table, yard | 448, 576 | 512, 576 | 128 x 64 | 32 |
+| Phil's taxi | 160, 256 | -960, -768 | 96 x 192 | 60 |
+| Roc Pile van | -256, -160 | -1152, -960 | 96 x 192 | 84 |
+| Picnic table, row | 512, 640 | -512, -448 | 128 x 64 | 32 |
+| Boat on a trailer | 640, 864 | -1056, -960 | 224 x 96 | 72 |
+| Couch and fridge | 512, 704 | -1792, -1728 | 192 x 64 | 60 |
+| Rowboat | 1376, 1472 | -1216, -992 | 96 x 224 | 30 |
+| Picnic table, lake | 1344, 1472 | -704, -640 | 128 x 64 | 32 |
+| Lumber pile | -896, -704 | -704, -640 | 192 x 64 | 40 |
+| Old camper | -640, -416 | -1472, -1376 | 224 x 96 | 96 |
+| Tires behind J-Roc's | -1280, -1216 | -1120, -992 | 64 x 128 | 40 |
+| Lahey's car | -2432, -2224 | 592, 704 | 208 x 112 | 60 |
+| Dirty Burger truck | -2080, -1632 | 1024, 1200 | 448 x 176 | 128 |
+| Picnic table, gate east | -1408, -1280 | 1408, 1472 | 128 x 64 | 32 |
+| Picnic table, gate west | -2432, -2304 | 1408, 1472 | 128 x 64 | 32 |
+| Bubbles' shed | -2016, -1760 | -1152, -960 | 256 x 192 | 128 |
+| Shopping carts | -1728, -1632 | -1120, -992 | 96 x 128 | 40 |
+| Barb's flower bed | -128, 128 | 2048, 2240 | 256 x 192 | 24 |
+| Barb's car | 160, 256 | 1600, 1792 | 96 x 192 | 60 |
+| Boat on the shore | 1216, 1344 | 896, 1184 | 128 x 288 | 60 |
+| Scrap cars | -1472, -1152 | -2496, -2240 | 320 x 256 | 110 |
+| Junk pile | -704, -128 | -2496, -2240 | 576 x 256 | 150 |
+| Ray's sleeper cab | 320, 576 | -2464, -2272 | 256 x 192 | 120 |
 <!-- sizes:end -->
-
-## Spots saved for later
-
-Leave these clear. They get filled in Phase 6 and 7.
-
-| What | Where |
-|---|---|
-| First mystery box | Julian's addition, since it's his crate |
-| Starter wall weapon | Outside wall of Julian's trailer, facing the driveway |
-| Revive machine | Julian's deck |
-| Second mystery box spot | North end of the road in Trailer Row |
-| Perk machine | Gap between Lots 6 and 8 |
-| Curling stone | Marcel's trailer |
 
 ## Where the sizes come from
 
 Sizes follow the [Black Ops 3 scale standards](https://www.3dmappers.com/forum/tutorials-and-helpful-information/1514-black-ops-3-scale-standards). Spawn types follow the [UGX-Mods guide](https://wiki.ugx-mods.com/Modding/Black-Ops-3-Modtools/Mapping/Adding-Zombie-Spawners-Risers-and-Window-Barriers). Both get checked against the stock files once the Mod Tools are installed.
 
-The picture, 3D version, text map and tables are made by `tools/layout.py`, which also tests the layout. To change something, edit the numbers in that file and run `py tools/layout.py`. Don't edit those parts here by hand.
+The picture, 3D version, text map and tables are made by `tools/layout.py`, which also tests the layout: every door joins the right two areas, nothing is sealed off, every loop can be run, and every spawn can reach the players. To change something, edit the numbers in that file and run `py tools/layout.py`. Don't edit those parts here by hand.
