@@ -58,6 +58,9 @@ A test bot ran every loop for 90 seconds with 24 zombies after it, the most the 
 | E | Lake lap. Julian's, Supervisor's Office, The Docks, Trailer Row | 6240 units, about 158 m | 96 |
 | S | South lap. Trailer Row, The Dump, Low Rent Lane, Bubbles' Field | 7420 units, about 188 m | 96 |
 | C | Campground lap. Julian's, Supervisor's Office, The Campground, Front Gate | 6170 units, about 157 m | 96 |
+| 28 | Round the resort. Bubbles' Field | 2440 units, about 62 m | 112 |
+| 29 | Round the campground. The Campground | 2360 units, about 60 m | 144 |
+| 30 | Round the still. Lahey's Still | 1830 units, about 46 m | 112 |
 | P | Power lap. Trailer Row, The Dump, Lahey's Still | 3980 units, about 101 m | 112 |
 | 13 | Through J-Roc's studio (a shortcut, not a loop). Trailer Row | 1030 units, about 26 m | 96 |
 | 17 | Through the guest shed (a shortcut, not a loop). Bubbles' Field | 600 units, about 15 m | 136 |
