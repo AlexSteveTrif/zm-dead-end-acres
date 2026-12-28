@@ -151,6 +151,8 @@ function fly( from, to )
 	PlayFXOnTag( level._effect[ "lander_fire" ], flame, "tag_origin" );
 	PlayFXOnTag( level._effect[ "lander_smoke" ], flame, "tag_origin" );
 	ship PlaySound( "evt_jump_pad_launch" );
+	ship PlaySound( "wpn_zmb_inlevel_fire_trap_start" );	// the same roar as the fire traps
+	ship PlayLoopSound( "wpn_zmb_inlevel_fire_trap_loop", 1 );
 	Earthquake( 0.35, 2.5, from.origin, 900 );
 	wait 1.2;
 
@@ -166,6 +168,8 @@ function fly( from, to )
 	ship waittill( "movedone" );
 
 	flame Delete();
+	ship StopLoopSound( 1.5 );
+	ship PlaySound( "wpn_zmb_inlevel_fire_trap_stop" );
 	ship.pad = to;
 
 	// Nobody may be standing in an area that isn't switched on
