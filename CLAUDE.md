@@ -17,11 +17,13 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | `docs/LAYOUT.md` | Top-down map, sizes, doors, spawns and routes | Text only. The map and tables come from `tools/layout.py` |
 | `tools/layout.py` | Every size and position. Run `py tools/layout.py` after a change to check the layout and redraw it | Yes |
 | `tools/scene.py`, `tools/walk.html` | The 3D version: what things look like, and the page you walk around in. `tools/layout.py` turns them into `docs/sunnyvale-3d.html` | Yes, but not the copy in `docs` |
+| `tools/greybox.py`, `tools/mapfile.py` | Turn the layout into plain blocks for Radiant, and check them. Run `py tools/greybox.py`, then `to-game` | Yes |
 | `tools/test/` | Tests that walk every route, try to escape the map, and train zombies on every loop. Run `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1` after changing the layout or the 3D version | Yes |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |
 | `map/zm_dead_end_acres.map` | Copy of the Radiant map source | Only when asked |
+| `map/prefabs/blocks.map` | The plain blocks, made by `tools/greybox.py`. The main map places this file, so rebuilding it never touches work done in Radiant | Never by hand |
 | Game folder, `share/raw/scripts/` | Stock Treyarch scripts, for reference | Never |
 
 `sync.ps1 where` prints the game and Mod Tools folders. If a path does not match what is on disk, trust the disk and tell me.
