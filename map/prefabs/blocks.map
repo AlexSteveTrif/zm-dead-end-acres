@@ -2406,3 +2406,35 @@ guid "{E1875C65-10BC-59F9-96E7-74990ABE5956}"
 "targetname" "row_zone_respawn"
 "_color" "1 0 0"
 }
+// entity 53
+{
+guid "{AF746CE5-8376-54CF-8AA8-9D96661235EE}"
+"classname" "misc_prefab"
+"angles" "0 90 0"
+"model" "_prefabs/zm/zm_core/spawnable_weapon_ar_marksman.map"
+"origin" "254.5 672 0"
+}
+// entity 54
+{
+guid "{F24D49CB-A6D9-56FE-9792-6035EC09C6FD}"
+"classname" "misc_prefab"
+"angles" "0 180 0"
+"model" "_prefabs/zm/zm_core/spawnable_weapon_shotgun_pump.map"
+"origin" "-400 126.5 0"
+}
+// entity 55
+{
+guid "{E2CFEBEF-E294-59BB-AB2E-17FFA115D16C}"
+"classname" "misc_prefab"
+"angles" "0 270 0"
+"model" "_prefabs/zm/zm_core/spawnable_weapon_smg_standard.map"
+"origin" "-254.5 -544 0"
+}
+// entity 56
+{
+guid "{CF8C906B-7686-561A-ACB5-BE3C919D73C7}"
+"classname" "misc_prefab"
+"angles" "0 90 0"
+"model" "_prefabs/zm/zm_core/spawnable_weapon_ar_standard.map"
+"origin" "254.5 -1376 0"
+}

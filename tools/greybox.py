@@ -8,7 +8,7 @@ Mappers call this a greybox: the real sizes, doors and spawns, with none of the 
 Both commands check their own work and write nothing if something is wrong.
 """
 import sys
-from math import atan2, degrees
+from math import atan2, cos, degrees, radians, sin
 
 import layout as L
 import mapfile as M
@@ -25,6 +25,7 @@ EDGE, EDGE_TOP, CLIP_TOP = 16, 96, 320  # the wall around the map, and how high 
 DOOR_TOP, SILL = L.FLOOR + 96, L.FLOOR + 32
 
 WINDOW_PIECE = "_prefabs/zm/zm_core/barricade_reciever_wood.map"
+GUN_PIECE = "_prefabs/zm/zm_core/spawnable_weapon_{}.map"  # it faces along its own Y, and hangs 1.5 in front of the wall
 WINDOW_LOW, WINDOW_HIGH = L.FLOOR + 35, L.FLOOR + 106  # the hole the stock window piece is made for
 # Behind each window is a platform level with the trailer floor, where zombies climb out of the ground.
 # It has to be about 112 deep. The one by A2 is where the path to the field will go, so move one of
@@ -213,6 +214,11 @@ def build():
             thing("script_struct", f"{z.key} respawn {k}", angles="0 90 0", origin=f"{home[0] + a} {home[1] + b} 28", radius=32,
                   targetname=f"{z.key}_respawn", **red)
 
+    for g in L.GUNS:
+        if g.zone in BUILT:
+            x, y = g.x + 1.5 * round(cos(radians(g.yaw))), g.y + 1.5 * round(sin(radians(g.yaw)))
+            thing("misc_prefab", g.name, angles=f"0 {(g.yaw + 270) % 360} 0", model=GUN_PIECE.format(g.piece), origin=f"{x:g} {y:g} 0")
+
     first = M.entity("world", {"classname": "worldspawn", "fsi": "default", "gravity": 800, "lutmaterial": "luts_t7_default"}, world)
     return M.document([first, *things])
 
@@ -311,6 +317,20 @@ def check(text):
             problems.append(f"With the doors {state}, a player can get outside every zone at {len(lost)} spots, such as "
                             f"({L.GX + 8 * lost[0][0]}, {L.GY + 8 * lost[0][1]})")
     for k in keys:
+        if "/spawnable_weapon_" not in k.get("model", "") or not reach.get(True):
+            continue
+        x, y, _ = map(float, k["origin"].split())
+        turn = radians(int(k["angles"].split()[1]) + 90)
+        dx, dy = round(cos(turn)), round(sin(turn))
+        for side in (-24, 0, 24):
+            px, py = x - side * dy, y + side * dx
+            behind = [b for b in solid if b[0] <= px - 2 * dx <= b[3] and b[1] <= py - 2 * dy <= b[4]]
+            hung = all(any(b[2] <= height <= b[5] for b in behind) for height in range(40, 67))
+            buried = any(b[0] < px < b[3] and b[1] < py < b[4] and b[2] < 66 and b[5] > 40 for b in solid)
+            if not hung or buried or 0 not in reach[True].get(L.cell(px + 24 * dx, py + 24 * dy), set()):
+                problems.append(f"The gun at {k['origin']} is not on a wall you can walk up to")
+                break
+    for k in keys:
         if k["classname"] != "script_struct" or not reach.get(True):
             continue
         x, y, z = map(float, k["origin"].split())
@@ -334,7 +354,6 @@ MACHINES = {
     "vending_weapon_upgrade_spawnable": ("Pack-a-Punch", 180, 0, 0), "power_switch": ("Power switch", 90, 1, 0),
     "buyable_magic_box_start": ("Mystery box, first spot", 270, -0.5, 28),
 }
-SHOTGUN = (-400, 126.5, 180)  # on the outside wall of the start trailer
 
 
 def setup(text):
@@ -365,8 +384,8 @@ def setup(text):
         elif kind in volumes:
             paint, inset, top = volumes[kind]
             e = M.with_blocks(e, [M.block(kind, (x1 + inset, y1 + inset, low, x2 - inset, y2 - inset, top), paint)])
-        elif kind == "info_volume" or k.get("script_noteworthy") == "riser_location" or model == "barricade_reciever_wood":
-            continue  # blocks.map has its own zones, spawns and windows
+        elif kind == "info_volume" or k.get("script_noteworthy") == "riser_location" or model in ("barricade_reciever_wood", "spawnable_weapon_shotgun_pump"):
+            continue  # blocks.map has its own zones, spawns, windows and guns
         elif kind == "info_player_start":
             move = middle, L.STARTS[0].y, 40, FACING
         elif k.get("targetname") == "player_respawn_point":
@@ -384,8 +403,6 @@ def setup(text):
             item = next(i for i in L.ITEMS if i.name == name)
             indoors = any(b.x1 <= item.x <= b.x2 and b.y1 <= item.y <= b.y2 for b in L.TRAILERS)
             move = item.x + east, item.y, up + (L.FLOOR if indoors else 0), (item.yaw + turn) % 360
-        elif model == "spawnable_weapon_shotgun_pump":
-            move = *SHOTGUN[:2], 0, SHOTGUN[2]
         if move:
             e = M.with_keys(e, {"origin": "{:g} {:g} {:g}".format(*move[:3]), "angles": f"0 {move[3]} 0"})
             notes.append(f"moved {model or k.get('targetname') or kind} to {move[0]:g}, {move[1]:g}")
