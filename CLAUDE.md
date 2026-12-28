@@ -1,14 +1,19 @@
 # Dead End Acres (zm_dead_end_acres)
 
 Custom Zombies map for Call of Duty: Black Ops III, built with the official Mod Tools.
-Setting: the kitchen and ballroom of an abandoned grand hotel. All names, story and layout are original.
+Setting: Dead End Acres, a rundown Nova Scotia trailer park in a blizzard. A fan-made map based on Trailer Park Boys.
+
+`docs/PLAN.md` is the current plan. Do its phases in order and stop for my OK after each one.
 
 This project folder is separate from the game. `sync.ps1` copies files between them.
+The folder is still called `zm-last-service`. Leave that name alone.
 
 ## Where things live
 
 | Path | What | Edit? |
 |---|---|---|
+| `docs/PLAN.md` | Current plan, phase by phase | When the plan changes |
+| `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |
 | `map/zm_dead_end_acres.map` | Copy of the Radiant map source | Only when asked |
@@ -48,21 +53,31 @@ The .map is edited in Radiant: always run `from-game` before touching it here.
 
 ## Layout plan
 
-| Zone | Name in scripts | Role |
+| Area | Name in scripts | Role |
 |---|---|---|
-| Kitchen | `start_zone` (from the template) | Spawn room. Tight, prep islands break up sight lines |
-| Service corridor | `corridor_zone` | Narrow link, risky to hold |
-| Ballroom | `ballroom_zone` | Large open space for training zombies |
-| Wine cellar | `cellar_zone` | Later: Pack-a-Punch |
+| Front Gate | `start_zone` (from the template) | Players start at Julian's trailer, with its deck and gravel driveway. Ricky's car is parked on one side |
+| Trailer Row | `row_zone` | Tight lanes and one walk-through trailer |
+| Laundromat | `laundry_zone` | Small interior, risky to hold |
+| Central Green | `green_zone` | Open training area with a frozen playground |
+| Propane Yard | `propane_zone` | Power switch |
+| Bingo Hall | `bingo_zone` | Large late-game interior |
+| Storm Cellar | `cellar_zone` | Later: Pack-a-Punch |
 
-Loop: kitchen > corridor > ballroom > kitchen, so players are not trapped once all doors are open.
+Main loop: Front Gate > Trailer Row > Central Green > Laundromat > Front Gate.
+Propane Yard and Bingo Hall connect to Central Green.
+Trailers are packed tightly. Some cannot be entered, but they still get detail on the outside.
 
 ## Milestones
 
-- [ ] 1. Untouched template compiles and runs
-- [ ] 2. Greybox kitchen, using template spawns
-- [ ] 3. Greybox ballroom, one buyable door, zone and spawns working
-- [ ] 4. Corridor and second door, completing the loop
-- [ ] 5. Power, perks, wall buys, mystery box
-- [ ] 6. Cellar, Pack-a-Punch, one simple quest
-- [ ] 7. Detail, lighting, sound
+These match the phases in `docs/PLAN.md`.
+
+- [x] 0. GitHub
+- [x] 1. Project setup
+- [ ] 2. Lore
+- [ ] 3. Layout
+- [ ] 4. References
+- [ ] 5. First playable test: Front Gate, Trailer Row and one buyable door
+- [ ] 6. Rest of the park, power, perks, wall buys, mystery box
+- [ ] 7. Storm Cellar, Pack-a-Punch, one simple quest
+- [ ] 8. Detail, lighting, sound
+- [ ] 9. Co-op test with a friend
