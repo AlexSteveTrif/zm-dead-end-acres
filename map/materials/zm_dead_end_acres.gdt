@@ -107,6 +107,14 @@
 	{
 		"colorTint" "0.42 0.16 0.12 1"
 	}
+	"dea_curtain_green" [ "t7_cloth_cotton_01_grey" ]
+	{
+		"colorTint" "0.42 0.5 0.26 1"
+	}
+	"dea_curtain_blue" [ "t7_cloth_cotton_01_grey" ]
+	{
+		"colorTint" "0.3 0.42 0.55 1"
+	}
 	"dea_rust_red" [ "t7_metal_corrugated_01" ]
 	{
 		"colorTint" "0.75 0.55 0.48 1"

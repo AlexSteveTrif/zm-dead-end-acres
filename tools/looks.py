@@ -44,6 +44,7 @@ TINTS = {
     "letters_dark": (LETTERS, .05, .05, .05), "numbers_dark": (NUMBERS, .05, .05, .05),
     "glass_dark": ("t7_plastic_base_clean_glossy_black", .015, .02, .025), "rubber": ("t7_plastic_base_clean_black", .018, .018, .018),
     "gravel_over": ("t7_rock_sand_crumbled_medium_blend", .40, .37, .33), "carpet_red": ("t7_cloth_carpet_cairo_01", .42, .16, .12),
+    "curtain_green": ("t7_cloth_cotton_01_grey", .42, .50, .26), "curtain_blue": ("t7_cloth_cotton_01_grey", .30, .42, .55),
     "rust_red": ("t7_metal_corrugated_01", .75, .55, .48), "ruts": ("t7_decal_tire_marks_03_sand_blend", .30, .25, .19),
 }
 
@@ -237,7 +238,8 @@ def gate(d):
     rect = (d.x1, middle - 3, d.x2, middle + 3) if across else (middle - 3, d.y1, middle + 3, d.y2)
     for side in ("SN" if across else "WE"):
         wall = Wall(rect, side)
-        out += stencil(f"{name} price {side}", wall, str(d.cost), long / 2 if braces % 2 else long / 2 + long / braces / 2, 30, 34, 1.2)
+        tall = min(34, long / braces * .24)
+        out += stencil(f"{name} price {side}", wall, str(d.cost), long / 2 if braces % 2 else long / 2 + long / braces / 2 - 2, 46 - tall / 2, tall, 1.2)
     return out
 
 
@@ -338,7 +340,7 @@ def window(s, w, a, wide, low, high, trim, kind):
         s.prop("blinds_01_wide_closed", *w.spot(mid, (low + high) / 2, 1.3), turn=w.yaw + 90, scale=wide / 80)
     elif kind == "curtain":
         for k in (0, 1):
-            s.box(w.box(a + k * wide * .62, a + wide * (.38 + k * .62), low, high, .7, 1.3), s.rng.choice(("t7_cloth_carpet_cairo_01_tan", own("wall_peach"), "t7_cloth_blinds_striped_01_opaque")))
+            s.box(w.box(a + k * wide * .62, a + wide * (.38 + k * .62), low, high, .7, 1.3), s.rng.choice((own("curtain_green"), own("wall_peach"), own("curtain_blue"), "t7_cloth_blinds_striped_01_opaque")))
     elif kind == "boards":
         for z in (low + 6, low + 22):
             s.box(w.box(a - 5, a + wide + 5, z, z + 9, 2.4, 3.6), OLD_PLANKS)
@@ -1083,6 +1085,44 @@ PROBE = {"classname": "reflection_probe", "ao_power": 2, "ao_range": 16, "explod
          "inpaint_occluded_rays": 1, "name": "probe", "placement_offset": 72}
 
 
+def rooms(s):
+    """Things on the walls indoors. All of it is shallow enough to walk past."""
+    rng, floor = s.rng, L.FLOOR
+    at = lambda r, side, x: (Wall(r, side), x - r[0])
+    home, _, studio, salon, office = L.ROOMS
+
+    def hang(r, side, x, wide, low, high, deep, paint, frame=None):
+        """side is the wall it hangs on. x is where its left end is."""
+        w, a = at(r, side, x)
+        if frame:
+            s.box(w.box(a - 2, a + wide + 2, floor + low - 2, floor + high + 2, -deep, 0), frame)
+        s.box(w.box(a, a + wide, floor + low, floor + high, -deep - .4, 0), paint)
+    for k, x in enumerate((-980, -640, -590, -470)):  # pictures at home
+        hang(home, "S" if k in (1, 2) else "N", x, 14 + 4 * (k % 2), 58, 76, 1, own(("paint_teal", "paint_orange", "wall_peach", "paint_green")[k]), DARK_WOOD)
+    for x in (-940, -850, -760):  # three places to sit at the salon
+        hang(salon, "S", x, 34, 44, 84, 1, "t7_metal_bare_chrome_brushed", own("paint_cream"))
+        hang(salon, "S", x - 2, 38, 34, 37, 13, WHITE)
+        hang(salon, "S", x, 34, 0, 34, 10, own("paint_teal"))
+        w, a = at(salon, "S", x)
+        s.prop("bucket_plastic_small_blue_dirty", *w.spot(a + 28, floor + 37, -7), scale=.5)
+    hang(salon, "N", -640, 60, 50, 80, 1, own("paint_cream"), own("paint_maroon"))
+    s.words(Wall((salon[0], salon[3], salon[2], salon[3] + 1), "S"), "HAIR", -610 - salon[0], floor + 60, 12, 2)
+    for k, x in enumerate((-840, -818, -796)):  # filing cabinets and a notice board in the office
+        hang(office, "S", x, 20, 0, 44 + 8 * (k % 2), 14, own("paint_green"))
+        for z in (6, 20, 34):
+            hang(office, "S", x + 7, 6, z, z + 2, 15, GREY)
+    hang(office, "N", -500, 64, 44, 82, 1, PLYWOOD, DARK_WOOD)
+    for _ in range(9):
+        hang(office, "N", -496 + rng.uniform(0, 48), 8, *(lambda z: (z, z + 10))(rng.uniform(46, 70)), 1.4 + rng.uniform(0, .5), rng.choice((WHITE, own("paint_cream"), own("wall_peach"))))
+    for k in range(7):  # foam squares in the studio
+        hang(studio, "S", -500 + 30 * k, 26, 44 + 4 * (k % 2), 70 + 4 * (k % 2), 2, own("rubber") if k % 2 else own("paint_maroon"))
+    # Which trailer is which, over the doors
+    names = {b.name: b[1:5] for b in L.TRAILERS}
+    for name, side, x, text in (("Lahey and Randy's", "S", -640, "OFFICE"), ("Lucy and Sarah's", "N", -384, "SALON"), ("J-Roc's", "N", -384, "STUDIO")):
+        w, a = at(names[name], side, x)
+        s.words(w, text, a, 146, 11, 1.2)
+
+
 def signs(s):
     """The board at the entrance, and a few hand-painted ones."""
     x, y1, y2 = -2424, 872, 1064
@@ -1111,6 +1151,9 @@ def build(scene):
         dress_prop(s, b)
     wires(s)
     inside(s)
+    rooms(s)
+    for pen in scene["pens"]:  # floors for the little rooms zombies climb up in
+        s.box((*pen.room[:2], 0, *pen.room[2:], .5), PLYWOOD)
     signs(s)
     for i in L.ITEMS:  # a stand for the mystery box: two crates and some boards
         if i.kind == "box":
