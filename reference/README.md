@@ -16,7 +16,17 @@ The images stay on this PC. Only this README goes to GitHub.
 | `photo ref/rickycooler.jpg` | An old metal cooler, rusty along the bottom | How rust eats metal from the bottom up. Used for the cars' paint |
 | `sound bites/` | Five sound clips | Nothing yet |
 
+The picture of a dump from our chat on 28 December isn't in this folder. What I took from it for the Dump: heaps of black and green bags, cars tipped on top of each other, a sleeper cab, and a trampled path between them. Save it in `photo ref` if you want to keep it.
+
 The pictures in `photo ref` are for ideas. What we build from them has its own names, signs, shapes and colours.
+
+## The rink in a trailer
+
+I looked for pictures of a hockey rink inside a trailer with fish in the ice, and didn't find one. The closest things, and what the Ice Box took from them:
+
+- **A real rink with fish in it.** In 2016 a theme park in Kitakyushu, Japan, froze about 5,000 dead fish into its rink, some of them laid out as an arrow and the word HELLO. It [closed after complaints](https://www.cbsnews.com/news/skating-rink-fish-floor-backlash-japan). Ours has goldfish circling the centre dot, and an arrow of them pointing at the perk machine.
+- **Backyard rinks.** Most are [plywood boards round a sheet of plastic](https://www.foxnews.com/real-estate/building-a-backyard-ice-skating-rink). Ours has painted boards with ads on them, and rubber mats to walk on.
+- **The show.** The only goldfish I found is Ricky's, in season 8, episode 4. If you remember which episode has the rink, tell me, or put a screenshot in `photo ref`.
 
 ## What Sunnyvale looks like
 
