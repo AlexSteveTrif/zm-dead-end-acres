@@ -4,11 +4,12 @@
 #   from-game      copy the Radiant .map file into this project (run after saving in Radiant)
 #   to-game        copy scripts, zone files, generated blocks and our own colours to the Mod Tools (run before building)
 #   map-to-game    copy the .map file to the Mod Tools (close Radiant first; keeps a .bak)
+#   build          the same as the Launcher's Build button: Compile (Full), Light (Low) and Link (close Radiant first)
 #   built-to-game  copy the built map to the game, ready to play (run after building)
 # Steam may put the Mod Tools in the game's folder or in a folder of their own. This finds either.
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('where', 'import', 'from-game', 'to-game', 'map-to-game', 'built-to-game')]
+    [ValidateSet('where', 'import', 'from-game', 'to-game', 'map-to-game', 'build', 'built-to-game')]
     [string]$Action
 )
 $ErrorActionPreference = 'Stop'
@@ -49,12 +50,12 @@ if (-not $Game) { throw 'Black Ops III was not found. Install it, or put its ful
 $ToolsUser = "$Tools\usermaps\$MapName"
 $ToolsMap = "$Tools\map_source\zm\$MapName.map"
 $ToolsBlocks = "$Tools\map_source\_prefabs\zm\$MapName"
-$ToolsPaints = "$Tools\source_data"  # Treyarch's lists live here too. Ours is one extra file with our map's name
+$ToolsPaints = "$Tools\source_data\$MapName.gdt"  # our own colours, one extra file beside Treyarch's
 $GameUser = "$Game\usermaps\$MapName"
 $RepoUser = "$Repo\usermap"
 $RepoMap = "$Repo\map\$MapName.map"
 $RepoBlocks = "$Repo\map\prefabs"
-$RepoPaints = "$Repo\map\materials"
+$RepoLooks = "$Repo\tools\looks.py"
 # Made by the build, so it never moves between the project and the Mod Tools
 $BuildOutput = '^(zone|english|sound\\zone|zone_source\\[^\\]+)\\'
 
@@ -105,13 +106,48 @@ switch ($Action) {
         Need $ToolsUser $hintNew
         Copy-Folder $RepoUser $ToolsUser $BuildOutput
         if (Test-Path -LiteralPath $RepoBlocks) { Copy-Folder $RepoBlocks $ToolsBlocks }
-        if (Test-Path -LiteralPath "$RepoPaints\$MapName.gdt") { Copy-Item -LiteralPath "$RepoPaints\$MapName.gdt" -Destination "$ToolsPaints\$MapName.gdt" -Force }
+        if (Test-Path -LiteralPath $RepoLooks) {
+            # Our colours are Treyarch's textures with a tint, so they are mixed here from the Mod Tools' own settings
+            & py $RepoLooks $Tools $ToolsPaints
+            if ($LASTEXITCODE) { throw 'Our colours could not be made. The message above says why.' }
+        }
     }
     'map-to-game' {
         Need $RepoMap 'Run import first.'
         Need $ToolsMap $hintNew
         Copy-Item -LiteralPath $ToolsMap -Destination "$ToolsMap.bak" -Force
         Copy-Item -LiteralPath $RepoMap -Destination $ToolsMap -Force
+    }
+    'build' {
+        Need $ToolsMap $hintNew
+        if (Get-Process radiant_modtools -ErrorAction SilentlyContinue) { throw 'Radiant is open. Save your work, close it, and run this again.' }
+        $env:TA_GAME_PATH = "$Tools\"
+        $env:TA_TOOLS_PATH = "$Tools\"
+        $env:TA_LOCAL_ASSET_CACHE = "$Tools\share\assetconvert\"
+        $log = "$Repo\build.log"
+        Set-Content -LiteralPath $log -Encoding utf8 -Value "Build started $(Get-Date)"
+        $steps = @(
+            @('List  ', 'gdtdb\gdtdb.exe', '/update'),
+            @('Compile', 'bin\cod2map64.exe', '-platform', 'pc', '-navmesh', '-navvolume', '-loadFrom', $ToolsMap, "$Tools\share\raw\maps\zm\$MapName.d3dbsp"),
+            @('Light ', 'bin\radiant_modtools.exe', '-ledSilent', '+low', '+localprobes', '+forceclean', '+recompute', $ToolsMap),
+            @('Link  ', 'bin\linker_modtools.exe', '-language', 'english', '-modsource', $MapName))
+        foreach ($s in $steps) {
+            # Each tool looks for its settings beside itself, so it has to start in its own folder
+            $exe = "$Tools\$($s[1])"
+            $with = $s[2..($s.Count - 1)] | ForEach-Object { if ($_ -match ' ') { "`"$_`"" } else { $_ } }
+            $clock = [Diagnostics.Stopwatch]::StartNew()
+            $p = Start-Process -FilePath $exe -ArgumentList $with -WorkingDirectory (Split-Path $exe) -NoNewWindow -PassThru -RedirectStandardOutput "$log.part" -RedirectStandardError "$log.err"
+            $null = $p.Handle  # without this, PowerShell forgets the exit code
+            $p.WaitForExit()
+            $said = @(Get-Content -LiteralPath "$log.part", "$log.err" -ErrorAction SilentlyContinue)
+            Add-Content -LiteralPath $log -Encoding utf8 -Value (@('', "=== $($s[0].Trim())") + $said)
+            Remove-Item -LiteralPath "$log.part", "$log.err" -ErrorAction SilentlyContinue
+            Write-Host ('{0}  {1,4:N0} s  {2}' -f $s[0], $clock.Elapsed.TotalSeconds, $(if ($p.ExitCode) { "stopped with code $($p.ExitCode)" } else { 'done' }))
+            if ($p.ExitCode) {
+                $said | Where-Object { $_ -match 'error' } | Select-Object -First 5 | ForEach-Object { Write-Host "    $_" }
+                throw "The build stopped at $($s[0].Trim()). Everything it said is in build.log."
+            }
+        }
     }
     'built-to-game' {
         if ($Tools -eq $Game) {

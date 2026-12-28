@@ -26,7 +26,6 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |
 | `map/zm_dead_end_acres.map` | Copy of the Radiant map source | Only when asked |
 | `map/prefabs/` | Made by `tools/greybox.py`. `blocks.map` is what you bump into, buy and get chased by, and `looks.map` is how it looks. The main map places them, so rebuilding never touches work done in Radiant | Never by hand |
-| `map/materials/` | Our own colours of Treyarch's textures, made by `tools/greybox.py` | Never by hand |
 | Mod Tools folder, `share/raw/scripts/` | Stock Treyarch scripts, for reference | Never |
 
 `sync.ps1 where` prints the game and Mod Tools folders. If a path does not match what is on disk, trust the disk and tell me.
@@ -42,6 +41,7 @@ Run as: `powershell -ExecutionPolicy Bypass -File sync.ps1 <action>`
 | `from-game` | After I save in Radiant, before committing or reading the .map |
 | `to-game` | After script, zone, block or look changes, before I build |
 | `map-to-game` | Only after you edited the .map and I confirm Radiant is closed |
+| `build` | Instead of the Launcher's Build button. Compile (Full), Light (Low) and Link. Radiant must be closed, and Claude asks me before running it |
 | `built-to-game` | After each build, if the Mod Tools have their own folder. Copies the built map to the game |
 
 Scripts are edited here, never in the game folder: `to-game` overwrites the game's copy.
