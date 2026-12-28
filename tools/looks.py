@@ -31,13 +31,14 @@ LINK = ("t7_metal_chainlink_worn", 32)
 GRAVEL_OVER, DIRT_OVER = "dea_gravel_over", "t7_dirt_rocky_01_blend"
 RUTS, OIL = "dea_ruts", "t7_decal_grunge_oil_stain_01"
 STREAKS = (("t7_decal_grunge_leaking_02", 32, 64), ("t7_decal_grunge_leakage_01", 64, 32), ("t7_decal_grunge_rust_01", 64, 32), ("t7_decal_grunge_leaking_01", 64, 16))
-LAKE, POOL = "t7_water_pond", "t7_water_sector_opacity_40"  # the lake ripples and flows. Both splash when they are shot
+LAKE, POOL = "t7_water_pond", "dea_pool_water"  # the lake ripples and flows. Both splash when they are shot
+NETTING = "dea_netting"
 LETTERS, NUMBERS = "t7_decal_signage_letters_upper_stencil", "t7_decal_signage_numbers_stencil"
 
 # Signs we painted ourselves: dots across and down, and how tall it is for every 100 across. tools/paint.html has what is on each one
 PAINTED = {"sign_bar": (2048, 512, 25), "sign_gym": (512, 512, 104), "sign_tab": (512, 512, 100), "sign_beans": (1024, 512, 42), "sign_burger": (1024, 512, 50), "sign_menu": (512, 512, 114), "sign_ring": (1024, 512, 58),
            "sign_park": (1024, 512, 52), "sign_out": (1024, 512, 50), "sign_slow": (512, 512, 100), "sign_sale": (512, 256, 58), "sign_lake": (512, 256, 60), "sign_lot": (512, 512, 78), "sign_dog": (512, 512, 124),
-           "sign_band": (512, 512, 124), "sign_cut": (512, 256, 50)}
+           "sign_band": (512, 512, 124), "sign_cut": (512, 256, 50), "pool_floor": (512, 512, 100)}
 
 # Our own colours of Treyarch's textures. tools/art.py turns them into something the Mod Tools can read
 LAP, UPRIGHT, PAINT = "t7_metal_wall_corrugated_panel_hor", "t7_metal_wall_corrugated", "t7_metal_painted_clean_white"
@@ -55,8 +56,10 @@ TINTS = {
     "curtain_green": ("t7_cloth_cotton_01_grey", .42, .50, .26), "curtain_blue": ("t7_cloth_cotton_01_grey", .30, .42, .55),
     "plastic_white": ("t7_plastic_base_clean", .70, .68, .62), "plastic_green": ("t7_plastic_base_clean", .10, .26, .16), "plastic_pink": ("t7_plastic_base_clean", .84, .30, .38),
     "boards_yellow": ("t7_wood_worn_painted_white", .78, .56, .24), "boards_red": ("t7_wood_worn_painted_white", .50, .13, .10),
-    "vinyl": ("t7_cloth_leather_black", .035, .032, .03), "plastic_sheet": ("t7_plastic_tarp_flat", .52, .56, .56), "rust_red": ("t7_metal_corrugated_01", .75, .55, .48), "ruts": ("t7_decal_tire_marks_03_sand_blend", .30, .25, .19),
+    "vinyl": ("t7_cloth_leather_black", .035, .032, .03), "plastic_sheet": ("t7_plastic_tarp_flat", .52, .56, .56), "rust_red": ("t7_metal_corrugated_01", .75, .55, .48), "ruts": ("t7_decal_tire_marks_03_sand_blend", .30, .25, .19), "pool_water": ("t7_water_sector_opacity_40", .74, .92, 1), "netting": ("t7_metal_chainlink_worn", 1, 1, .95),
 }
+# Other settings to change in a few of them. Treyarch's pool water shines like polished metal, so all you see in it is the sky
+CHANGES = {"pool_water": dict(specColorTint="0.05 0.05 0.05 1", glossRangeMin=4, glossRangeMax=12, reflectionProbeAmount=.2)}
 
 
 def own(name):
@@ -796,6 +799,26 @@ class Local:
         return Wall(self.b[1:5], side)
 
 
+def net(s, x, y, z, yaw, wide, deep, tall):
+    """A hockey net. yaw is the way its mouth faces."""
+    dx, dy, half, shelf = cos(radians(yaw)), sin(radians(yaw)), wide / 2, deep * .42
+    at = lambda back, side, up: (x + dx * (deep / 2 - back) - dy * side, y + dy * (deep / 2 - back) + dx * side, z + up)
+    red, r = own("paint_red"), 1.3
+    frame = [((1.5, -half, tall - r), (1.5, half, tall - r)), ((shelf, -half, tall - r), (shelf, half, tall - r)), ((deep - 1, -half * .9, r), (deep - 1, half * .9, r)), ((1.5, 0, tall - r), (deep - 1, 0, r))]
+    for e in (-half, half):
+        frame += [((1.5, e, 0), (1.5, e, tall)), ((1.5, e, tall - r), (shelf, e, tall - r)), ((1.5, e, r), (deep - 1, e * .9, r)), ((shelf, e, tall - r), (deep - 1, e * .9, r))]
+    for n, (p, q) in enumerate(frame):
+        s.pole(at(*p), at(*q), r if n != 3 else .8, red)
+    n = 6
+    panels = [[[(shelf, half * e, tall - 2), (deep * .8, half * e * (.95 + .02 * abs(e)), tall * .42), (deep - 2, half * e * .9, 1)] for e in (k / n * 2 - 1 for k in range(n + 1))],  # the back sags
+              [[(2, half * e, tall - 2), (shelf, half * e, tall - 2)] for e in (-1, 1)]]
+    panels += [[[(back, e * (1 - .1 * back / deep), 0), (back, e * (1 - .1 * back / deep), top)] for back, top in ((2, tall - 2), (shelf, tall - 2), (deep * .8, tall * .42), (deep - 2, 1))] for e in (-half, half)]
+    for rows in panels:
+        rows = [[(*at(*p), 255, p[1] + p[0], -p[2] - p[0]) for p in row] for row in rows]
+        s.sheet(NETTING, rows, .4)
+        s.sheet(NETTING, rows[::-1], .4)
+
+
 def table(p):
     n, w = p.long, p.wide
     for c in (w * .5 - 14, w * .5 - 4.5, w * .5 + 5):
@@ -838,12 +861,7 @@ def dress_prop(s, b):
     elif kind == "table":
         table(p)
     elif kind == "net":
-        for a in (0, n - 3):
-            p.box(a, a + 3, 0, 3, 0, h, own("paint_red"))
-            p.box(a, a + 3, 0, w, 0, 3, own("paint_red"))
-        p.box(0, n, 0, 3, h - 3, h, own("paint_red"))
-        p.box(0, n, w - 3, w, 0, 3, own("paint_red"))
-        p.side([(0, 0)] and [(1, 3), (n - 1, 3), (n - 1, h - 3), (1, h - 3)], 3, 3.6, LINK, False)
+        net(s, (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, 0, b.turn, n - 4, w - 4, h)
     elif kind == "couch":
         p.prop("couch_modern_leather_dirty", 70, w * .5, 0, 180)
         p.box(n - 42, n - 6, 14, w - 14, 0, h, WHITE)
@@ -944,9 +962,11 @@ def dress_prop(s, b):
         for k in range(16):
             q = (k + 1) % 16
             s.prism([rim[k], rim[q], bed[q], bed[k]], "z", 0, 13 + k % 2 * .6, own("paint_blue"), True)
-        s.prism(on_ellipse(x, y, 28, 28, 16), "z", 2, 3, own("paint_teal"), True)
-        s.water(POOL, [[(x + side * (28.5 ** 2 - (28.5 * k / 6) ** 2) ** .5, y + 28.5 * k / 6, 11, 255, 28 * side, -28 * k / 6) for k in range(-6, 7)] for side in (-1, 1)])
-        s.prop("ball_rubber_gym_01_small_red", x + 9, y - 7, 18, 0, .5)
+        s.prism(on_ellipse(x, y, 28, 28, 16), "z", 2, 5, own("paint_teal"), True)
+        disc = lambda r, z, across, down: [[(x + side * (r * r - (r * k / 6) ** 2) ** .5, y + r * k / 6, z, 255, across * (1 + side * (1 - (k / 6) ** 2) ** .5) / 2, down * (1 - k / 6) / 2) for k in range(-6, 7)] for side in (-1, 1)]
+        s.sheet("dea_pool_floor", disc(28.3, 5.3, 32, 32))  # a printed floor, close under the water, so you can see how shallow it is
+        s.water(POOL, disc(28.5, 10, 56, 56))
+        s.prop("ball_rubber_gym_01_small_red", x + 9, y - 7, 16, 0, .5)
     elif kind == "grill":
         x, y = b.x1 + n / 2, b.y1 + w / 2
         for k in range(3):

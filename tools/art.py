@@ -77,6 +77,15 @@ def paint(job, out):
     sys.exit(f"{out.name} could not be painted")
 
 
+def recipe(job):
+    """The part of tools/paint.html that draws this picture, so a new sign doesn't mean painting everything again."""
+    cars, signs = PAGE.read_text(encoding="utf-8").split("// --- Signs", 1)
+    if job["what"] != "sign":
+        return cars
+    own_line = re.compile(r"    (\w+)\(\) \{")  # each sign is drawn by one line
+    return "\n".join(line for line in signs.splitlines() if not (m := own_line.match(line)) or m[1] == job["set"]["name"])
+
+
 def corner(path):
     """A picture's size, and whether its first dot is anything but the magenta that means it failed."""
     data = path.read_bytes()
@@ -172,7 +181,7 @@ def listing(tools, wears):
         rows = {**base, **changes}
         out.append(f'\t"{name}" ( "{kind}.gdf" )\n\t{{\n' + "".join(f'\t\t"{k}" "{v}"\n' for k, v in rows.items()) + "\t}\n")
     for name, (base, *rgb) in looks.TINTS.items():
-        add(own(name), "material", entry(base), colorTint=" ".join(f"{v:g}" for v in rgb) + " 1")
+        add(own(name), "material", entry(base), colorTint=" ".join(f"{v:g}" for v in rgb) + " 1", **looks.CHANGES.get(name, {}))
     for name in pictures():
         add("i_" + own(name), "image", like[name[-1]], baseImage=rf"texture_assets\\{NAME}\\{name}.png")
     plain = dict(colorTint="1 1 1 1", occMap="$white_ao", specColorMap="$spec_simple", tilingWidth=1024, tilingHeight=1024)
@@ -185,7 +194,7 @@ def listing(tools, wears):
         add(own(name), "material", like["material"], **plain, colorMap=f"i_{own(name)}_c", normalMap=f"i_{own(name)}_n", cosinePowerMap=f"i_{own(name)}_g",
             glossRangeMin=0, glossRangeMax=6 if soft else 12, surfaceType="cloth" if soft else "metal", usage="<not in editor>")
     for name in looks.PAINTED:
-        add(own(name), "material", like["material"], **plain, colorMap=f"i_{own(name)}_c", normalMap="$normal", cosinePowerMap="$gloss", glossRangeMin=0, glossRangeMax=5, surfaceType="wood")
+        add(own(name), "material", like["material"], **plain, colorMap=f"i_{own(name)}_c", normalMap="$normal", cosinePowerMap="$gloss", glossRangeMin=0, glossRangeMax=5, surfaceType="plastic" if name.startswith("pool") else "wood")
     return "{\n" + "".join(out) + "}\n"
 
 
@@ -200,8 +209,7 @@ def main():
     notes = paints / "made.json"  # what each file was made from, to tell what has changed
     made = json.loads(notes.read_text()) if notes.exists() else {}
     mark = lambda *parts: hashlib.sha1("|".join(map(str, parts)).encode()).hexdigest()
-    page = PAGE.read_text(encoding="utf-8")
-    jobs = {n: (j, mark(page, json.dumps(j))) for n, j in pictures().items()}
+    jobs = {n: (j, mark(recipe(j), json.dumps(j))) for n, j in pictures().items()}
     todo = {n: j for n, (j, m) in jobs.items() if made.get(n) != m or not (paints / f"{n}.png").exists()}
     with ThreadPoolExecutor(6) as pool:
         list(pool.map(lambda n: paint(todo[n], paints / f"{n}.png"), todo))
