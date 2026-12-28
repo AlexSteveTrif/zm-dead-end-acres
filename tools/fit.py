@@ -1,10 +1,11 @@
-"""Check that nothing solid-looking stands where zombies and players can walk.
+"""Check that nothing solid-looking stands where zombies and players can walk, and that everything the map uses exists.
 
   py tools/fit.py <Mod Tools folder>
 
 Run it after tools/greybox.py. sync.ps1 to-game does that for you. The layout only knows the invisible block round a
 prop. This reads the real shape of every model in map/prefabs/looks.map and lists the ones that reach too far past their
 block, because zombies would walk straight through that part. Only what is between knee and head height counts.
+It also looks up every model and texture by name, because the build puts an error marker where one is missing.
 """
 import json
 import re
@@ -20,7 +21,7 @@ import looks as K
 import mapfile as M
 import models
 
-LOOKS = L.ROOT / "map" / "prefabs" / "looks.map"
+BLOCKS, LOOKS = (L.ROOT / "map" / "prefabs" / f"{n}.map" for n in ("blocks", "looks"))
 KNEE, HEAD, SLACK = 20, 72, 12  # how far past its block something may reach. A zombie's middle never gets closer than 15
 # Leaves and cloth are fine to brush against, and these hang on walls or overhead
 SOFT = ("foliage", "grass", "leaves", "light_string", "clothes_hanging", "lamp_old", "blinds", "sat_dish", "antenna", "hanging_lamp")
@@ -103,6 +104,26 @@ def measure(tools, names):
     return known
 
 
+NAMED = re.compile(r'(?m)^\s*"([^"]+)"\s*[(\[]\s*"')
+PAINTS = re.compile(r"(?m)^\s*\([^)]*\) \([^)]*\) \([^)]*\) (\S+) |toolFlags;\n\s+(\S+)\n")
+
+
+def absent(tools, names):
+    """Which of these the Mod Tools don't have. What has been found once is remembered."""
+    keep = Path(tempfile.gettempdir()) / "zm_dead_end_acres_names.json"
+    there = set(json.loads(keep.read_text())) if keep.exists() else set()
+    ours = {"dea_" + n for group in (K.TINTS, K.PAINTED, K.SUN, models.LOOKS) for n in group}
+    if todo := names - there - ours:
+        for path in [*(tools / "texture_assets").glob("*.gdt"), *(tools / "source_data").glob("*.gdt"), *(tools / "model_export").rglob("*.gdt"), *(tools / "art_assets").rglob("*.gdt")]:
+            if not todo:
+                break
+            found = todo & set(NAMED.findall(path.read_text(encoding="latin-1")))
+            there |= found
+            todo -= found
+        keep.write_text(json.dumps(sorted(n for n in there if not n.startswith("dea_"))))
+    return sorted(names - there - ours)
+
+
 def past(grid, x, y, most=40):
     """How far a spot is from the nearest square that nobody can walk on."""
     i, j = L.cell(x, y)
@@ -133,13 +154,20 @@ def main():
                 out = max(out, past(grid, x, y))
         if out > SLACK:
             bad.append((round(out), k["model"], round(at[0]), round(at[1])))
-    missing = sorted({k["model"] for k in props} - set(shapes))
-    if missing:
-        print("  No shape found for:", ", ".join(missing))
+    texts = [path.read_text(encoding="utf-8") for path in (BLOCKS, LOOKS)]
+    names = {a or b for text in texts for a, b in PAINTS.findall(text)} | {m for text in texts for m in re.findall(r'"model" "((?!_prefabs)[^"]+)"', text)}
+    gone = absent(tools, names)
+    if gone:
+        print("  The Mod Tools don't have:", ", ".join(gone))
+    unknown = sorted({k["model"] for k in props} - set(shapes) - set(gone))
+    if unknown:
+        print("  No shape found for:", ", ".join(unknown))
+    if gone and not bad:
+        sys.exit("The map asks for things that don't exist.")
     if bad:
         print("\n".join(f"  {name} at ({x}, {y}) reaches {out} units onto open ground" for out, name, x, y in sorted(bad, reverse=True)[:40]))
         sys.exit(f"{len(bad)} props stand where zombies can walk.")
-    print(f"Checked {len(props)} props. None of them stand where zombies can walk.")
+    print(f"Checked {len(props)} props and {len(names)} names. Nothing is missing, and nothing stands where zombies can walk.")
 
 
 if __name__ == "__main__":

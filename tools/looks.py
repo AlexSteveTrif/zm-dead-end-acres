@@ -259,7 +259,7 @@ class Scene:
     def prop(self, kind, x, y, z=0, turn=0, scale=1, solid=False):
         if kind in MIDDLE:
             x, y, z = (v - scale * m for v, m in zip((x, y, z), turned(turn, (*MIDDLE[kind], 0))))
-        kind = kind if kind.startswith(("veh_", "vehicle_", "p6_", "nt_", "dea_")) else "p7_" + kind
+        kind = kind if kind.startswith(("veh_", "vehicle_", "p6_", "nt_", "dea_", "aml_")) else "p7_" + kind
         assert kind not in BROKEN, kind
         self.things.append(M.model(self.name("prop"), kind, (x, y, z + self.lift), turn, scale, solid))
 

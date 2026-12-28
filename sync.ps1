@@ -2,7 +2,7 @@
 #   where          show the folders it found, and change nothing
 #   import         first time only: copy the new template map into this project
 #   from-game      copy the Radiant .map file into this project (run after saving in Radiant)
-#   to-game        copy scripts, zone files, generated blocks and our own art to the Mod Tools (run before building)
+#   to-game        check, then copy scripts, zone files, generated blocks and our own art to the Mod Tools (run before building)
 #   map-to-game    copy the .map file to the Mod Tools (close Radiant first; keeps a .bak)
 #   build          the same as the Launcher's Build button: Compile (Full), Light (Low) and Link (close Radiant first)
 #   built-to-game  copy the built map to the game, ready to play (run after building)
@@ -103,6 +103,11 @@ switch ($Action) {
     'to-game' {
         Need $RepoUser 'Run import first.'
         Need $ToolsUser $hintNew
+        # Check first, so nothing broken is sent
+        & py "$Repo\tools\check_scripts.py" $Tools
+        if ($LASTEXITCODE) { throw 'A script asks for something the game does not have, so nothing was sent. The message above says where.' }
+        & py "$Repo\tools\fit.py" $Tools
+        if ($LASTEXITCODE) { throw 'Zombies could walk through the things listed above, so nothing was sent.' }
         Copy-Folder $RepoUser $ToolsUser $BuildOutput
         if (Test-Path -LiteralPath $RepoBlocks) { Copy-Folder $RepoBlocks $ToolsBlocks }
         if (Test-Path -LiteralPath $RepoArt) {
