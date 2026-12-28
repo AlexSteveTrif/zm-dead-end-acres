@@ -27,8 +27,8 @@ Everything on the map has to agree with these.
 
 | Area | What it is | Tonight |
 |---|---|---|
-| Front Gate | The only way in. Julian's trailer is Lot 1. Two others are boarded up because their owners are in Florida | The gate is welded. Ricky's car, Priya's truck and the mailboxes are disappearing under snow |
-| Trailer Row | The oldest trailers in the park, close enough to pass sugar between windows | Marcel ran out at 6:29 to make bingo and the door is still open |
+| Front Gate | The only way in. Julian's trailer is Lot 1, and players can go inside. Lots 2 and 4 are boarded up because their owners are in Florida | The gate is welded. Ricky's car, Priya's truck and the mailboxes are disappearing under snow |
+| Trailer Row | The oldest trailers in the park, close enough to pass sugar between windows | Marcel, at Lot 5, ran out at 6:29 to make bingo and the door is still open |
 | Laundromat | Acres Coin Laundry. It lost its roof in Hurricane Juan and still has the tarp | The warmest room in the park, for reasons nobody has looked into. Priya's clinic and Bubbles' cats are in here |
 | Central Green | Playground in summer, skating rink in winter. Bubbles' shed is at the edge | The slide is solid ice. One side of the rink has melted and is steaming |
 | Propane Yard | The co-op's tank, pumps and generator | Where the leak started |
@@ -208,5 +208,4 @@ Ready to use, and all written for this map.
 ## Still open
 
 - Whether dialogue is on-screen text or recorded. We could record our own voices later.
-- Whether players can go inside Julian's trailer (Phase 3).
 - Whether the map ends or keeps going once the leak stops (Phase 7).
