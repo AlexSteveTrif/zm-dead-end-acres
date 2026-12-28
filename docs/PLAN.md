@@ -1,7 +1,14 @@
 # Build plan: Dead End Acres (zm_dead_end_acres)
 
 A fan-made Zombies map for Black Ops III, based on Trailer Park Boys. Do the phases in order. Stop for my OK after each one.
-At the end of every phase: show me `git status`, commit with a clear message, and push to GitHub.
+Commit each specific change separately, with a clear message. At the end of every phase, show me `git status` and push all the commits to GitHub together.
+
+## Goals
+
+- Look and feel like a real Canadian trailer park, packed with detail.
+- Run on my PC at every stage, so I can test often and give feedback.
+- Work in co-op with a friend.
+- Teach me as we go. This is my first map, so explain each step and each new term in plain language.
 
 ## Phase 0: GitHub
 
@@ -18,7 +25,7 @@ At the end of every phase: show me `git status`, commit with a clear message, an
 - Check whether anything was already imported or created as `zm_last_service`. If so, tell me before changing it. Never delete game files.
 - Change the map name to `zm_dead_end_acres` in CLAUDE.md and sync.ps1. Leave this folder's own name alone.
 - Replace the hotel theme, layout and milestones in CLAUDE.md with this plan. Keep the hard rules and sync workflow.
-- Add to CLAUDE.md: commit and push after every working step.
+- Add to CLAUDE.md: commit each specific change, and push after every working step.
 - Create `reference/layout`, `reference/trailers`, `reference/props`, `reference/lighting`, `reference/textures`. Keep any reference folders and images I already made.
 - Create `reference/README.md` with a table: filename, what it shows, what to use it for.
 - Add image files under `reference/` to .gitignore, but track the README.
@@ -70,9 +77,26 @@ Wait until I say the images are in. View each one, fill in the README table, and
 
 Build only Front Gate, Trailer Row and one buyable door.
 
-1. Confirm the `zm_dead_end_acres` template exists and runs unchanged. If not, walk me through creating it. Then run the sync import, commit and push.
+1. Confirm the Mod Tools are installed (they were not on 2026-12-27), and that the `zm_dead_end_acres` template exists and runs unchanged. If not, walk me through it. Then run the sync import, commit and push.
 2. Guide me through Radiant one step at a time, with exact dimensions and entity key/values.
 3. Verify every function and entity against the stock scripts. Do not guess.
 4. Write the zone script, sync it, and tell me which build options to tick.
 
+Test points. I play the map after each one and give feedback before we go on:
+
+1. The unchanged template loads.
+2. I can walk around a plain-block version of Julian's trailer and driveway, and the size feels right.
+3. Zombies spawn at Front Gate.
+4. The door takes points and opens.
+5. Zombies spawn in Trailer Row.
+
 Pass test: zombies spawn at Front Gate, the door takes points and opens, then zombies spawn in Trailer Row and can path through both areas.
+
+## Later phases
+
+Agree the details of each one with me when we get there.
+
+- Phase 6: the rest of the park, with power, perks, wall buys and the mystery box.
+- Phase 7: Storm Cellar, Pack-a-Punch and one simple quest.
+- Phase 8: full detail pass on props, trailer interiors, snow, lighting and sound.
+- Phase 9: co-op test with a friend. Check then how to share an unfinished map with them.
