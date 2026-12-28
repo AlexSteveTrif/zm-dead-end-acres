@@ -179,7 +179,7 @@ def listing(tools, wears):
     for name, look in models.LOOKS.items():
         soft = look.shape.__name__ in SOFT
         hit = dict(BulletCollisionLOD="Custom", BulletCollisionFile=rf"{NAME}\\{own(name)}_hit.xmodel_bin") if look.shape in models.HITS else {}
-        add(own(name), "xmodel", like["model"], filename=rf"{NAME}\\{own(name)}.xmodel_bin", materials="".join(rf"{m}\r\n" for m in wears[name]), **hit)
+        add(own(name), "xmodel", like["model"], filename=rf"{NAME}\\{own(name)}.xmodel_bin", materials="".join(rf"{m}\r\n" for m in wears[name]), physicsPreset="", **hit)  # the stock entry points at a physics setting that doesn't exist
         if not look.paint:
             continue
         add(own(name), "material", like["material"], **plain, colorMap=f"i_{own(name)}_c", normalMap=f"i_{own(name)}_n", cosinePowerMap=f"i_{own(name)}_g",
