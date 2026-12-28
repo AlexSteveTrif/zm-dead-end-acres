@@ -552,7 +552,7 @@ def picture():
     s.text(56, 1560, "TRAILER ROW", 54, "#2b7a4b", weight=700, turn=-90)
 
     # Title, compass, scale
-    s.text(VX + 40, 2352, "Dead End Acres: Front Gate and Trailer Row", 76, INK, "start", 700)
+    s.text(VX + 40, 2352, "Sunnyvale: Front Gate and Trailer Row", 76, INK, "start", 700)
     s.text(VX + 40, 2282, "Seen from above. 1 unit = 1 inch.", 44, "#52606d", "start")
     s.path([(1000, 2272), (1000, 2370)], INK, 10)
     s.add(f'<path d="M{1000 - VX} {VTOP - 2396} l-26 44 h52 Z" fill="{INK}"/>')
