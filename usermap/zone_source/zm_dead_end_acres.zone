@@ -14,5 +14,13 @@ sound,zm_dead_end_acres
 scriptparsetree,scripts/zm/zm_dead_end_acres.gsc
 scriptparsetree,scripts/zm/zm_dead_end_acres.csc
 
+// Ours: the burger quest, the lander, the ring and the snack machines
+scriptparsetree,scripts/zm/dea_burgers.gsc
+scriptparsetree,scripts/zm/dea_lander.gsc
+scriptparsetree,scripts/zm/dea_ring.gsc
+scriptparsetree,scripts/zm/dea_snacks.gsc
+xmodel,dea_burger
+xmodel,dea_lander
+
 	
 	

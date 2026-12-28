@@ -33,11 +33,19 @@
 
 //Traps
 #using scripts\zm\_zm_trap_electric;
+#using scripts\zm\_zm_trap_fire;
 
 #using scripts\zm\zm_usermap;
 
+#precache( "client_fx", "zombie/fx_elec_gen_idle_zmb" );
+#precache( "client_fx", "fire/fx_fire_ground_rubble_50x50" );
+
 function main()
 {
+	// What the traps look like while they are on
+	level._effect[ "zapper" ] = "zombie/fx_elec_gen_idle_zmb";
+	level._effect[ "fire_trap" ] = "fire/fx_fire_ground_rubble_50x50";
+
 	zm_usermap::main();
 
 	include_weapons();

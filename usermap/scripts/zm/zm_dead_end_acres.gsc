@@ -49,8 +49,15 @@
 
 //Traps
 #using scripts\zm\_zm_trap_electric;
+#using scripts\zm\_zm_trap_fire;
 
 #using scripts\zm\zm_usermap;
+
+//Ours
+#using scripts\zm\dea_burgers;
+#using scripts\zm\dea_lander;
+#using scripts\zm\dea_ring;
+#using scripts\zm\dea_snacks;
 
 //*****************************************************************************
 // MAIN
@@ -72,6 +79,11 @@ function main()
 	level thread zm_zonemgr::manage_zones( init_zones );
 
 	level.pathdist_type = PATHDIST_ORIGINAL;
+
+	level thread dea_burgers::start();	// four cheeseburgers buy the fuse for Pack-a-Punch
+	level thread dea_ring::start();		// a time-out in the mattress ring
+	level thread dea_lander::start();	// the ride between the campground and the power yard
+	level thread dea_snacks::start();	// snack machines
 }
 
 function usermap_test_zone_init()
@@ -86,7 +98,7 @@ function usermap_test_zone_init()
 	zm_zonemgr::add_adjacent_zone( "gate_zone", "field_zone", "door_4_open" );
 	zm_zonemgr::add_adjacent_zone( "row_zone", "field_zone", "door_5_open" );
 	zm_zonemgr::add_adjacent_zone( "row_zone", "dump_zone", "door_6_open" );
-	zm_zonemgr::add_adjacent_zone( "field_zone", "dump_zone", "door_7_open" );
+	zm_zonemgr::add_adjacent_zone( "field_zone", "lane_zone", "door_7_open" );
 	zm_zonemgr::add_adjacent_zone( "office_zone", "docks_zone", "door_8_open" );
 	zm_zonemgr::add_adjacent_zone( "docks_zone", "row_zone", "door_9_open" );
 	zm_zonemgr::add_adjacent_zone( "gate_zone", "office_zone", "door_10_open" );
@@ -94,6 +106,7 @@ function usermap_test_zone_init()
 	zm_zonemgr::add_adjacent_zone( "gate_zone", "camp_zone", "door_12_open" );
 	zm_zonemgr::add_adjacent_zone( "camp_zone", "office_zone", "door_13_open" );
 	zm_zonemgr::add_adjacent_zone( "row_zone", "still_zone", "door_14_open" );
+	zm_zonemgr::add_adjacent_zone( "lane_zone", "dump_zone", "door_15_open" );
 }	
 
 function custom_add_weapons()
