@@ -5,7 +5,7 @@ iwmap 4
 "The Map" flags expanded 
 // entity 0
 {
-guid "{9f5ed18c-1415-43de-ab41-e2b9f95c7a15}"
+guid "{9F5ED18C-1415-43DE-AB41-E2B9F95C7A15}"
 "classname" "worldspawn"
 "lightingquality" "1024"
 "samplescale" "1"
@@ -14,6 +14,7 @@ guid "{9f5ed18c-1415-43de-ab41-e2b9f95c7a15}"
 "wsi" "default_day"
 "fsi" "default"
 "gravity" "800"
+"lodbias" "default"
 "lutmaterial" "luts_t7_default"
 "numOmniShadowSlices" "24"
 "numSpotShadowSlices" "64"
@@ -86,14 +87,14 @@ guid "{9f5ed18c-1415-43de-ab41-e2b9f95c7a15}"
 }
 // entity 1
 {
-guid "{a12c1b18-6a58-46e3-8d27-1c983500d57e}"
+guid "{A12C1B18-6A58-46E3-8D27-1C983500D57E}"
 "classname" "info_player_start"
 "angles" "0 180 0"
 "origin" "-480 32 40"
 }
 // entity 2
 {
-guid "{f30d1405-0446-4245-974e-1a27c174c5eb}"
+guid "{F30D1405-0446-4245-974E-1A27C174C5EB}"
 "classname" "misc_prefab"
 "angles" "0 90 0"
 "model" "_prefabs/zm/zm_core/power_switch.map"
@@ -101,7 +102,7 @@ guid "{f30d1405-0446-4245-974e-1a27c174c5eb}"
 }
 // entity 3
 {
-guid "{826d81f7-f9ad-4fa0-ae7d-62a9d66bb40d}"
+guid "{826D81F7-F9AD-4FA0-AE7D-62A9D66BB40D}"
 "classname" "misc_prefab"
 "angles" "0 180 0"
 "model" "_prefabs/zm/zm_core/buyable_magic_box_start.map"
@@ -109,7 +110,7 @@ guid "{826d81f7-f9ad-4fa0-ae7d-62a9d66bb40d}"
 }
 // entity 4
 {
-guid "{14893b61-5a88-4269-8d83-b9fe7a5363e8}"
+guid "{14893B61-5A88-4269-8D83-B9FE7A5363E8}"
 "classname" "misc_prefab"
 "model" "_prefabs/zm/zm_core/vending_revive_struct.map"
 "origin" "-616 108 0"
@@ -118,7 +119,7 @@ guid "{14893b61-5a88-4269-8d83-b9fe7a5363e8}"
 }
 // entity 5
 {
-guid "{da4518fd-327c-4d8d-98d0-97f4e79e5fee}"
+guid "{DA4518FD-327C-4D8D-98D0-97F4E79E5FEE}"
 layer "000_Global/No Comp"
 "classname" "actor_zm_nuked_basic_01"
 "count" "9999"
@@ -132,7 +133,7 @@ layer "000_Global/No Comp"
 }
 // entity 6
 {
-guid "{39ee5029-22e7-44b7-912c-5297336b2c93}"
+guid "{39EE5029-22E7-44B7-912C-5297336B2C93}"
 "classname" "script_struct"
 "angles" "0 180 0"
 "origin" "-480 0 28"
@@ -146,7 +147,7 @@ guid "{39ee5029-22e7-44b7-912c-5297336b2c93}"
 }
 // entity 7
 {
-guid "{8ff40f4a-804f-4706-8456-a5b1e6ab4fd3}"
+guid "{8FF40F4A-804F-4706-8456-A5B1E6AB4FD3}"
 "classname" "script_struct"
 "_color" "1 1 0"
 "angles" "0 180 0"
@@ -159,7 +160,7 @@ guid "{8ff40f4a-804f-4706-8456-a5b1e6ab4fd3}"
 }
 // entity 8
 {
-guid "{8312db4f-bff8-446c-a6b7-bbb4e0f17e4c}"
+guid "{8312DB4F-BFF8-446C-A6B7-BBB4E0F17E4C}"
 "classname" "script_struct"
 "_color" "1 0 1"
 "angles" "0 180 0"
@@ -172,7 +173,7 @@ guid "{8312db4f-bff8-446c-a6b7-bbb4e0f17e4c}"
 }
 // entity 9
 {
-guid "{c00fe154-1ffd-4d61-a2f7-7c95164622d0}"
+guid "{C00FE154-1FFD-4D61-A2F7-7C95164622D0}"
 "classname" "script_struct"
 "_color" "1 1 0"
 "angles" "0 180 0"
@@ -185,7 +186,7 @@ guid "{c00fe154-1ffd-4d61-a2f7-7c95164622d0}"
 }
 // entity 10
 {
-guid "{6e986a9a-2705-49bb-8893-24511de1e6be}"
+guid "{6E986A9A-2705-49BB-8893-24511DE1E6BE}"
 "classname" "script_struct"
 "_color" "1 0 1"
 "angles" "0 180 0"
@@ -198,7 +199,7 @@ guid "{6e986a9a-2705-49bb-8893-24511de1e6be}"
 }
 // entity 11
 {
-guid "{e50e12b4-adb8-4ab9-b312-2ddda832b07a}"
+guid "{E50E12B4-ADB8-4AB9-B312-2DDDA832B07A}"
 "classname" "script_struct"
 "_color" "1 1 0"
 "angles" "0 180 0"
@@ -211,7 +212,7 @@ guid "{e50e12b4-adb8-4ab9-b312-2ddda832b07a}"
 }
 // entity 12
 {
-guid "{c5a73850-bcbb-4328-acee-70d9b542184a}"
+guid "{C5A73850-BCBB-4328-ACEE-70D9B542184A}"
 "classname" "script_struct"
 "_color" "1 0 1"
 "angles" "0 180 0"
@@ -224,7 +225,7 @@ guid "{c5a73850-bcbb-4328-acee-70d9b542184a}"
 }
 // entity 13
 {
-guid "{4e9e3490-f4d5-4b26-86ee-9562296d7b1f}"
+guid "{4E9E3490-F4D5-4B26-86EE-9562296D7B1F}"
 "classname" "script_struct"
 "_color" "1 1 0"
 "angles" "0 180 0"
@@ -237,7 +238,7 @@ guid "{4e9e3490-f4d5-4b26-86ee-9562296d7b1f}"
 }
 // entity 14
 {
-guid "{a907b26f-2771-4937-93f7-04c9c5c80b39}"
+guid "{A907B26F-2771-4937-93F7-04C9C5C80B39}"
 "classname" "script_struct"
 "_color" "1 0 1"
 "angles" "0 180 0"
@@ -250,7 +251,7 @@ guid "{a907b26f-2771-4937-93f7-04c9c5c80b39}"
 }
 // entity 15
 {
-guid "{77d83913-9e97-4226-b289-bc9eb4ba13dc}"
+guid "{77D83913-9E97-4226-B289-BC9EB4BA13DC}"
 "classname" "script_struct"
 "script_noteworthy" "dog_location"
 "targetname" "start_zone_spawners"
@@ -258,7 +259,7 @@ guid "{77d83913-9e97-4226-b289-bc9eb4ba13dc}"
 }
 // entity 16
 {
-guid "{b3e28e75-e30e-4cc3-b726-614ac0d98127}"
+guid "{B3E28E75-E30E-4CC3-B726-614AC0D98127}"
 "classname" "script_struct"
 "angles" "0 150 0"
 "origin" "200 -340 220"
@@ -268,7 +269,7 @@ guid "{b3e28e75-e30e-4cc3-b726-614ac0d98127}"
 }
 // entity 17
 {
-guid "{46fdd4de-1f2d-4922-b0e3-98932373fc66}"
+guid "{46FDD4DE-1F2D-4922-B0E3-98932373FC66}"
 "classname" "script_struct"
 "angles" "0 200 0"
 "origin" "200 380 220"
@@ -277,12 +278,16 @@ guid "{46fdd4de-1f2d-4922-b0e3-98932373fc66}"
 }
 // entity 18
 {
-guid "{474ce6b6-aef0-4a06-8dec-27901e0c5394}"
+guid "{474CE6B6-AEF0-4A06-8DEC-27901E0C5394}"
 "classname" "volume_sun"
 "ssi" "default_day"
+"global_fill_color" "0 0 0"
+"global_fill_intensity" "1"
 "grid_density" "32"
+"respectLightLods" "1"
 "shadowBiasScale" "1"
 "shadowSplitDistance" "2000"
+"shadowVistaDetail" "1"
 "ssi1" "default_day"
 "streamLighting" "1"
 // brush 0
@@ -298,7 +303,7 @@ guid "{474ce6b6-aef0-4a06-8dec-27901e0c5394}"
 }
 // entity 19
 {
-guid "{6c4c7d49-4441-4bcc-91af-6d6fc37702ce}"
+guid "{6C4C7D49-4441-4BCC-91AF-6D6FC37702CE}"
 "classname" "umbra_volume"
 // brush 0
 {
@@ -313,7 +318,7 @@ guid "{6c4c7d49-4441-4bcc-91af-6d6fc37702ce}"
 }
 // entity 20
 {
-guid "{5fcdceff-764b-4bd9-a3c1-1734194187e6}"
+guid "{5FCDCEFF-764B-4BD9-A3C1-1734194187E6}"
 "classname" "volume_fpstool"
 // brush 0
 {
@@ -328,23 +333,26 @@ guid "{5fcdceff-764b-4bd9-a3c1-1734194187e6}"
 }
 // entity 21
 {
-guid "{e64c9e74-fa9f-4ce4-a16d-20fb01caccf2}"
+guid "{E64C9E74-FA9F-4CE4-A16D-20FB01CACCF2}"
 "classname" "reflection_probe"
-"origin" "4 4 132"
-"radius" "2048"
 "ao_power" "2"
 "ao_range" "16"
+"exploderFade" "1"
+"grid_density" "0"
+"origin" "4 4 132"
+"radius" "2048"
+"resolution" "3x"
+"adaptive_quality_boost" "Off"
 "ao_strength" "1"
+"ao_strength_double_sided" "0.200000002980232"
 "blend_maxs" "3 3 3"
 "blend_mins" "3 3 3"
 "box" "1"
 "client_server" "ClientSide"
 "debugColor" "1 1 1"
-"debug_render_index_x" "64"
-"exploderFade" "1"
-"grid_density" "16"
 "high_detail" "1"
 "in_play_space" "1"
+"inpaint_occluded_rays" "1"
 "name" "probe"
 "placement_offset" "72"
 "size_max" "72 72 72"
@@ -352,7 +360,7 @@ guid "{e64c9e74-fa9f-4ce4-a16d-20fb01caccf2}"
 }
 // entity 22
 {
-guid "{68426e55-385c-4708-89b5-9746d6b69f0e}"
+guid "{68426E55-385C-4708-89B5-9746D6B69F0E}"
 "classname" "actor_spawner_zm_factory_zombie"
 "ALERTONSPAWN" "0"
 "MAKEROOM" "1"
@@ -376,49 +384,41 @@ guid "{68426e55-385c-4708-89b5-9746d6b69f0e}"
 }
 // entity 23
 {
-guid "{7cbcd171-284b-4ded-8525-95335aa98142}"
-"classname" "misc_prefab"
-"angles" "0 180 0"
-"model" "_prefabs/zm/zm_core/spawnable_weapon_shotgun_pump.map"
-"origin" "-400 126.5 0"
-}
-// entity 24
-{
-guid "{b31b07be-c530-40d7-84c2-3e3b69ad88f5}"
+guid "{B31B07BE-C530-40D7-84C2-3E3B69AD88F5}"
 "classname" "misc_prefab"
 "angles" "0 270 0"
 "model" "_prefabs/zm/zm_core/vending_juggernaut_struct.map"
 "origin" "1000 -2240 0"
 "script_string" "zclassic_perks_start_room"
 }
-// entity 25
+// entity 24
 {
-guid "{d5e23345-74d8-44d5-8d50-d7c781210470}"
+guid "{D5E23345-74D8-44D5-8D50-D7C781210470}"
 "classname" "misc_prefab"
 "angles" "0 90 0"
 "model" "_prefabs/zm/zm_core/vending_sleight_struct.map"
 "origin" "1048 1184 0"
 "script_string" "zclassic_perks_start_room"
 }
-// entity 26
+// entity 25
 {
-guid "{fbae4ca8-c1dd-472a-aff0-2df9358401a9}"
+guid "{FBAE4CA8-C1DD-472A-AFF0-2DF9358401A9}"
 "classname" "misc_prefab"
 "angles" "0 270 0"
 "model" "_prefabs/zm/zm_core/vending_doubletap_struct.map"
 "origin" "-1304 1080 0"
 "script_string" "zclassic_perks_start_room"
 }
-// entity 27
+// entity 26
 {
-guid "{4cacb47a-26da-4d11-8505-1b9a25c86934}"
+guid "{4CACB47A-26DA-4D11-8505-1B9A25C86934}"
 "classname" "misc_prefab"
 "angles" "0 0 0"
 "model" "_prefabs/zm/zm_core/vending_weapon_upgrade_spawnable.map"
 "origin" "1424 -2464 0"
 "script_string" "zclassic_perks_start_room"
 }
-// entity 28
+// entity 27
 {
 guid "{98338E17-BBCC-5BC1-8D01-97886A26123D}"
 "classname" "misc_prefab"
