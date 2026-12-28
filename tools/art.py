@@ -3,7 +3,8 @@
   py tools/art.py <Mod Tools folder>            puts everything in the Mod Tools. sync.ps1 to-game runs this
   py tools/art.py <Mod Tools folder> <folder>   puts it in another folder, to look at first
 
-The pictures come from tools/paint.html, the shapes from tools/models.py and the colours from tools/looks.py.
+The pictures come from tools/paint.html, the shapes from tools/models.py, the colours from tools/looks.py and the lander's
+flames from tools/effects.py.
 Only what changed since last time is made again. None of the results are stored in the project, because every
 entry also needs a stock entry's settings, and those are read from the Mod Tools on this PC.
 """
@@ -20,6 +21,7 @@ import zlib
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
+import effects
 import looks
 import models
 
@@ -205,8 +207,8 @@ def listing(tools, wears):
 def main():
     tools = Path(sys.argv[1])
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else tools
-    paints, shapes, lists = out / "texture_assets" / NAME, out / "model_export" / NAME, out / "source_data"
-    for folder in (paints, shapes, lists):
+    paints, shapes, lists, flames = out / "texture_assets" / NAME, out / "model_export" / NAME, out / "source_data", out / "share" / "raw" / "fx" / NAME
+    for folder in (paints, shapes, lists, flames):
         folder.mkdir(parents=True, exist_ok=True)
     notes = paints / "made.json"  # what each file was made from, to tell what has changed
     made = json.loads(notes.read_text()) if notes.exists() else {}
@@ -227,7 +229,9 @@ def main():
         wears.update({n: re.findall(r'(?m)^MATERIAL \d+ "([^"]+)"', texts[own(n)]) for n in late})
     notes.write_text(json.dumps({**{n: m for n, (_, m) in jobs.items()}, **{"model " + n: m for n, m in marks.items()}, "wears": wears}))
     (lists / f"{NAME}.gdt").write_text(listing(tools, wears), encoding="latin-1", newline="\r\n")
-    print(f"Our own art: {len(looks.TINTS)} colours, {len(jobs)} pictures ({len(todo)} new) and {len(marks)} models ({len(late)} new)")
+    for name in effects.EFFECTS:
+        (flames / f"{name}.efx").write_text(effects.written(name), encoding="latin-1", newline="\r\n")
+    print(f"Our own art: {len(looks.TINTS)} colours, {len(jobs)} pictures ({len(todo)} new), {len(marks)} models ({len(late)} new) and {len(effects.EFFECTS)} effects")
 
 
 if __name__ == "__main__":

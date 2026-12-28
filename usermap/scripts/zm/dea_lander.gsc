@@ -22,19 +22,21 @@
 #namespace dea_lander;
 
 #precache( "model", "dea_lander" );
-#precache( "fx", "fire/fx_fire_barrel_30x30" );
-#precache( "fx", "smoke/fx_smk_barrel_30x30" );
+#precache( "fx", "zm_dead_end_acres/brown_flame" );
+#precache( "fx", "zm_dead_end_acres/brown_splat" );
+#precache( "fx", "zm_dead_end_acres/brown_fumes" );
 
 #define FARE 500
 #define CALL_FARE 250
 #define FLY_HEIGHT 640		// high enough to clear the trees by the pads
-#define REST 15				// seconds on the ground before it can leave again
+#define REST 15				// seconds it takes to fill up again
 #define FLOOR_HEIGHT 18
 
 function start()
 {
-	level._effect[ "lander_fire" ] = "fire/fx_fire_barrel_30x30";
-	level._effect[ "lander_smoke" ] = "smoke/fx_smk_barrel_30x30";
+	level._effect[ "lander_flame" ] = "zm_dead_end_acres/brown_flame";
+	level._effect[ "lander_splat" ] = "zm_dead_end_acres/brown_splat";
+	level._effect[ "lander_fumes" ] = "zm_dead_end_acres/brown_fumes";
 
 	pads = struct::get_array( "lander_pad", "targetname" );
 	level.lander_pads = pads;
@@ -42,6 +44,7 @@ function start()
 	level.lander = util::spawn_model( "dea_lander", pads[ 0 ].origin, pads[ 0 ].angles );
 	level.lander.pad = pads[ 0 ];
 	level.lander.busy = false;
+	level.lander.filling = false;
 
 	// The game kills players it finds outside every area. This tells it to leave passengers alone
 	level.player_out_of_playable_area_monitor_callback = &not_flying;
@@ -98,9 +101,13 @@ function keep_hint_current( pad )
 {
 	while ( true )
 	{
-		if ( level.lander.busy )
+		if ( level.lander.filling )
 		{
-			self SetHintString( "The lander is busy" );
+			self SetHintString( "Hang on. It's filling up full of shit" );
+		}
+		else if ( level.lander.busy )
+		{
+			self SetHintString( "It's in the air. Don't look up" );
 		}
 		else if ( level.lander.pad == pad )
 		{
@@ -145,11 +152,22 @@ function fly( from, to )
 		}
 	}
 
-	// The fire and smoke ride along on something small that can be thrown away afterwards
-	flame = util::spawn_model( "tag_origin", ship.origin + ( 0, 0, 6 ), ( 0, 0, 0 ) );
-	flame LinkTo( ship );
-	PlayFXOnTag( level._effect[ "lander_fire" ], flame, "tag_origin" );
-	PlayFXOnTag( level._effect[ "lander_smoke" ], flame, "tag_origin" );
+	// Brown flames out of all three boosters. Each one rides along on something small that can be thrown away afterwards
+	nozzles = [];
+	nozzles[ 0 ] = ( 4, 0, 5 );
+	nozzles[ 1 ] = ( -4, 46, 6 );
+	nozzles[ 2 ] = ( -4, -46, 6 );
+	flames = [];
+
+	foreach ( nozzle in nozzles )
+	{
+		flame = util::spawn_model( "tag_origin", ship.origin + RotatePoint( nozzle, ship.angles ), ( 0, 0, 0 ) );
+		flame LinkTo( ship );
+		PlayFXOnTag( level._effect[ "lander_flame" ], flame, "tag_origin" );
+		flames[ flames.size ] = flame;
+	}
+
+	from thread splat();
 	ship PlaySound( "evt_jump_pad_launch" );
 	ship PlaySound( "wpn_zmb_inlevel_fire_trap_start" );	// the same roar as the fire traps
 	ship PlayLoopSound( "wpn_zmb_inlevel_fire_trap_loop", 1 );
@@ -165,9 +183,14 @@ function fly( from, to )
 	wait 2.6;
 	clear_pad( to );
 	Earthquake( 0.3, 1.5, to.origin, 700 );
+	to thread splat();
 	ship waittill( "movedone" );
 
-	flame Delete();
+	foreach ( flame in flames )
+	{
+		flame Delete();
+	}
+
 	ship StopLoopSound( 1.5 );
 	ship PlaySound( "wpn_zmb_inlevel_fire_trap_stop" );
 	ship.pad = to;
@@ -183,9 +206,32 @@ function fly( from, to )
 		}
 	}
 
-	wait REST;
+	ship fill_up();
 	ship.busy = false;
 	level notify( "lander_changed" );
+}
+
+// self = the lander. It runs on what you'd expect, and it has to wait for some more
+function fill_up()
+{
+	self.filling = true;
+	level notify( "lander_changed" );
+
+	vent = util::spawn_model( "tag_origin", self.origin + ( 0, 0, 150 ), ( 0, 0, 0 ) );
+	PlayFXOnTag( level._effect[ "lander_fumes" ], vent, "tag_origin" );
+	wait REST;
+	vent Delete();
+
+	self.filling = false;
+}
+
+// self = a landing pad. What the boosters kick up when it leaves, and again when it lands
+function splat()
+{
+	mess = util::spawn_model( "tag_origin", self.origin + ( 0, 0, 5 ), ( 0, 0, 0 ) );
+	PlayFXOnTag( level._effect[ "lander_splat" ], mess, "tag_origin" );
+	wait 4;
+	mess Delete();
 }
 
 // self = a player

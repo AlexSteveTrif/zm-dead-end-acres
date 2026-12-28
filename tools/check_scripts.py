@@ -16,6 +16,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import effects
+
 ROOT = Path(__file__).resolve().parent.parent
 OURS = ROOT / "usermap" / "scripts" / "zm"
 ZONE = ROOT / "usermap" / "zone_source" / "zm_dead_end_acres.zone"
@@ -131,7 +133,7 @@ def main():
                 if f"xmodel,{model.lower()}" not in there_at_load:
                     problems.append(f"{name} uses the model {model}, which isn't in the game or the zone file")
             for effect in {*re.findall(r'#precache\(\s*"(?:client_)?fx",\s*"([^"]+)"', raw), *re.findall(r'level\._effect\[\s*"[^"]+"\s*\]\s*=\s*"([^"]+)"', raw)}:
-                if not (stock.parent / "fx" / f"{effect}.efx").exists():
+                if not (stock.parent / "fx" / f"{effect}.efx").exists() and effect not in {f"{ZONE.stem}/{n}" for n in effects.EFFECTS}:  # tools/art.py makes ours
                     problems.append(f"{name} uses the effect {effect}, which the Mod Tools don't have")
                 elif f"fx,{effect.lower()}" not in there_at_load:
                     problems.append(f"{name} uses the effect {effect}, which isn't in the game or the zone file. Add this line to the zone file:  fx,{effect}")
