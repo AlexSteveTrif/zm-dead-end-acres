@@ -142,8 +142,15 @@ switch ($Action) {
             $said = @(Get-Content -LiteralPath "$log.part", "$log.err" -ErrorAction SilentlyContinue)
             Add-Content -LiteralPath $log -Encoding utf8 -Value (@('', "=== $($s[0].Trim())") + $said)
             Remove-Item -LiteralPath "$log.part", "$log.err" -ErrorAction SilentlyContinue
-            Write-Host ('{0}  {1,4:N0} s  {2}' -f $s[0], $clock.Elapsed.TotalSeconds, $(if ($p.ExitCode) { "stopped with code $($p.ExitCode)" } else { 'done' }))
-            if ($p.ExitCode) {
+            $failed = $p.ExitCode
+            if ($s[0] -eq 'Link  ') {
+                # Link ends with a harmless complaint when the folder has spaces in its name. What counts is whether it made the map
+                $made = Get-Item -LiteralPath "$ToolsUser\zone\$MapName.ff" -ErrorAction SilentlyContinue
+                $failed = -not ($made -and $made.LastWriteTime -gt (Get-Date).Subtract($clock.Elapsed))
+            }
+            Write-Host ('{0}  {1,4:N0} s  {2}' -f $s[0], $clock.Elapsed.TotalSeconds, $(if ($failed) { "stopped with code $($p.ExitCode)" } else { 'done' }))
+            $said | Where-Object { $_ -match '^\^1' } | Select-Object -Unique -First 8 | ForEach-Object { Write-Host "    $_" }
+            if ($failed) {
                 $said | Where-Object { $_ -match 'error' } | Select-Object -First 5 | ForEach-Object { Write-Host "    $_" }
                 throw "The build stopped at $($s[0].Trim()). Everything it said is in build.log."
             }
