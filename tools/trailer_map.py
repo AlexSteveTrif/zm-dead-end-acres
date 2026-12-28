@@ -24,9 +24,10 @@ GROUPS = [  # the side each group's fronts are on, then number: trailer
     ("West side of the lane", "E", {"1": "Lahey and Randy's", "3": "Lucy and Sarah's", "5": "Julian's", "5A": "Julian's addition", "7": "Jacob's", "9": "J-Roc's", "11": "Donny's"}),
     ("Lake side of the lane", "W", {"2": "Barb's", "4": "Marguerite's", "6": "Cory and Trevor's", "8": "Ray's old trailer", "10": "Tyrone's", "12": "Phil Collins'", "14": "Mrs. Peterson's"}),
     ("Entrance road", "N", {"15": "Sam Losco's", "16": "For rent", "17": "For rent too"}),
+    ("Low Rent Lane and the Dump", "E", {"18": "The Ice Box", "19": "Wattie's", "20": "Suds and Snacks", "21": "For rent, as is", "22": "High Rent"}),
 ]
 ADDRESS = {name: (number, "S" if number == "5A" else front) for _, front, group in GROUPS for number, name in group.items()}
-SHORT = {"Julian's addition": "Addition", "For rent too": "For rent"}
+SHORT = {"Julian's addition": "Addition", "For rent too": "For rent", "For rent, as is": "For rent"}
 PLAIN = {"Julian's addition": ("bare plywood", "#c29a68"), "For rent": ("bare metal", "#a3a9ad")}
 WIDE, TALL = 8400, 6016
 TOP, BOTTOM = 2880, 2880 - TALL
@@ -54,6 +55,10 @@ def address(s, b):
     at, name = {"E": ((b.x2 - 108, y), (x - 90, y)), "W": ((b.x1 + 108, y), (x + 90, y)),
                 "N": ((x, b.y2 - 96), (x, y - 80)), "S": ((x, b.y1 + 96), (x, y + 80))}[front]
     size = 38 if number == "5A" else 60 if len(b.name) > 14 else 72
+    if front in "EW" and b.x2 - b.x1 < 500:  # half a trailer, so everything on it is smaller
+        plate(s, b.x2 - 76, y, number, 124, 106)
+        s.text((b.x1 + b.x2 - 138) / 2, y, SHORT.get(b.name, b.name), 42, ink, weight=700)
+        return
     plate(s, *at, number)
     s.text(*name, SHORT.get(b.name, b.name), size, ink, weight=700, turn=-90 if front in "NS" else 0)
 
@@ -84,7 +89,7 @@ def picture():
     for b in L.TRAILERS:
         address(s, b)
     for z, x, y, turn in (("start_zone", 0, 330, -90), ("row_zone", 0, -1130, -90), ("gate_zone", -1856, 850, 0), ("field_zone", -1888, -1350, 0), ("office_zone", -800, 1960, 0),
-                          ("docks_zone", 1380, 1500, 0), ("dump_zone", -900, -2150, 0), ("still_zone", 1600, -2720, 0), ("camp_zone", -1856, 2330, 0)):
+                          ("docks_zone", 1380, 1500, 0), ("lane_zone", -1500, -2412, 0), ("dump_zone", 24, -2068, 0), ("still_zone", 1600, -2720, 0), ("camp_zone", -1856, 2330, 0)):
         zone = next(q for q in L.ZONES if q.key == z)
         s.text(x, y, zone.name, 80, "#52606d", weight=600, turn=turn, halo=zone.colour)
 
