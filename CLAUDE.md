@@ -13,6 +13,7 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | Path | What | Edit? |
 |---|---|---|
 | `docs/PLAN.md` | Current plan, phase by phase | When the plan changes |
+| `docs/IDEAS.txt` | My ideas for later. Add each new one here. Don't build any of them until I say so | When I give a new idea |
 | `docs/BUILD.md` | Step by step: installing the tools, building, and what to test | When a step changes |
 | `docs/LORE.md` | Story, characters and signs. Check every sign, line, quest step and prop against it, and flag contradictions | When the story changes |
 | `docs/LAYOUT.md` | Top-down map, sizes, doors, spawns and routes | Text only. The map and tables come from `tools/layout.py` |

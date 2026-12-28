@@ -1,0 +1,21 @@
+IDEAS FOR THE MAP
+=================
+
+My ideas for later. Nothing on this list gets built until I say so.
+
+[ ] = not started     [x] = in the map
+
+
+[ ] 1. Hash driveway
+       Added: 28 December 2026
+
+       The idea:   An upgrade you can buy for a driveway. Zombies that walk
+                   over it slow right down to a crawl. It can be bought for
+                   different driveways around the park.
+
+       Based on:   The hash driveway from season 5.
+
+       To decide:  - What it costs
+                   - Which driveways can have it
+                   - Whether it lasts forever or wears off
+                   - Whether it slows players down too
