@@ -97,7 +97,7 @@ Pass test: zombies spawn at Julian's, the door takes points and opens, then zomb
 
 Agree the details of each one with me when we get there.
 
-- Phase 6: the rest of the park, with power, perks, wall buys and the mystery box. First make room behind the start trailer's west window: zombies need about 112 units there, and the path to `field_zone` is in the way. The wall buys are chosen in `docs/LAYOUT.md`, and the first four are already in. The HVK-30's chalk outline isn't in the basic Mod Tools, so check for it in the Additional Assets pack or pick another gun.
+- Phase 6: the rest of the park, with power, perks, wall buys and the mystery box. **Built on 28 December, waiting for its first test in the game.** After the first test I asked for a bigger, more ambitious park, no zombies through the start trailer's windows, a Pack-a-Punch in there, and the power at least three doors away.
 - Phase 7: Lahey's Still, Pack-a-Punch and one simple quest.
-- Phase 8: full detail pass on junk, grass, trailer interiors, lighting and sound.
+- Phase 8: full detail pass on junk, grass, trailer interiors, lighting and sound. **Started early, on 28 December:** textures, roofs, woods, junk and furniture are in. Still to do: sound, lighting and more inside the trailers.
 - Phase 9: online co-op test. Publish the map to the Steam Workshop, where it [starts out hidden](https://steamcommunity.com/sharedfiles/filedetails/?id=3737598953). We both subscribe to it, one of us hosts a private game, and the other joins.

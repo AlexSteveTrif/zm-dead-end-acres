@@ -1,10 +1,8 @@
 # Building the map, step by step
 
-This covers Phase 5: getting the first area into the game so you can walk around it. Steps marked **You** need the Mod Tools or the game. Steps marked **Claude** happen in this project: just say you're ready.
+This covers getting the map into the game so you can play it. Steps marked **You** need the Mod Tools or the game. Steps marked **Claude** happen in this project: just say you're ready.
 
-![The first test area as plain blocks](blocks.png)
-
-This is what you're building first. Mappers call it a greybox: the real sizes, doors and zombie spawns, with none of the looks yet. You test how it plays before anyone spends time making it pretty. Grey is walls. Tan is ground and doors.
+The first builds were a greybox: the real sizes, doors and zombie spawns as plain blocks. Now the whole park is in, with textures and props.
 
 ## Words you'll meet
 
@@ -32,7 +30,7 @@ powershell -ExecutionPolicy Bypass -File sync.ps1 where
 
 You should see a folder, or "inside the game folder", next to `Mod Tools:`.
 
-Steam also has an extra pack called **Additional Assets**, with more building pieces from the game's own maps. It's another 98 GB download. The first tests shouldn't need it, but it should help when we add detail in Phase 8. To add it, right-click the Mod Tools in your Library, choose **Properties**, then **DLC**, and tick **BOIII Mod Tools - Additional Assets**. Do it when you've finished testing for the day: it takes a while, and Steam usually won't open the Mod Tools until it's done.
+Steam also has an extra pack called **Additional Assets**, with more building pieces from the game's own maps. It's another 98 GB download. The map now uses it, so it has to be installed before you build. To add it, right-click the Mod Tools in your Library, choose **Properties**, then **DLC**, and tick **BOIII Mod Tools - Additional Assets**. Do it when you've finished testing for the day: it takes a while, and Steam usually won't open the Mod Tools until it's done.
 
 ## 2. Create the map (You)
 
@@ -63,37 +61,40 @@ What to look for:
 - Zombies climb in through the boarded-up window. Ours are built the same way, so tell me if they don't.
 - Stop by round 4. The template has dog rounds switched on but no dogs in it, so its first dog round never ends. Our version switches them off.
 
-## 4. Swap in our blocks (Claude)
+## 4. Send our map over (Claude)
 
-Close Radiant, then tell me the template worked. I will:
+Close Radiant, then say you're ready. I will:
 
-1. Copy the new map into this project and commit it (`sync.ps1 import`).
-2. Clear out the template's test room, build a bigger sky, and place our blocks (`py tools/greybox.py setup`).
-3. Add the script lines at the bottom of this page.
-4. Send it all to the Mod Tools (`sync.ps1 to-game` and `map-to-game`).
+1. Rebuild the map from the layout and check it (`py tools/greybox.py`).
+2. Send the blocks, looks, colours and scripts to the Mod Tools (`sync.ps1 to-game`).
+3. If the main map file changed, send that too (`sync.ps1 map-to-game`). I'll always ask first, because Radiant must be closed.
+
+This version needs the **Additional Assets** pack from step 1. The trees, fridges, bikes and a lot of the junk come from it.
 
 ## 5. Look around in Radiant (You)
 
 1. In the Launcher, select the map and press the button with the big **R**, labelled Level Editor.
 2. The top left is the 3D view. Hold the right mouse button and drag to turn and to move forwards and back. Hold Ctrl as well to slide up, down and sideways, or Ctrl and Shift to look around. If it moves differently for you, the choices are under **View**, **Camera**, **Camera Movement Mode**.
 3. The top right is the same place from above.
-4. Hold Shift and click a block to select it. All our blocks light up together, because they are one prefab. That way I can rebuild them after your feedback without touching anything you add yourself.
+4. Hold Shift and click a block to select it. Everything of ours lights up together, because it is one prefab. That way I can rebuild it after your feedback without touching anything you add yourself.
 5. Press **N** to show the window with an entity's settings.
 
 Nothing needs changing here yet. Have a look, then close it without saving.
 
-## 6. Tests 2 to 5: play our version (You)
+## 6. Play the whole park (You)
 
-Build and copy it exactly as in step 3. Then:
+Build and copy it exactly as in step 3. The first build of a new version takes longer, because every new texture and prop has to be converted once.
 
-| Test | Do this | You should see |
-|---|---|---|
-| 2 | Walk around the start trailer, its deck and the car. Go in through both doors | It feels the right size. You can get everywhere, and never fall out |
-| 2 | Stand still in a few corners, inside and out, for ten seconds each | Nothing happens. If you die, note where you were |
-| 3 | Play a round | Zombies climb out of the ground in the yard and the road, and come through two windows |
-| 3 | Buy a gun from a wall. White outlines show where they are | A prompt with the price. Press the use key: the points come off and you're holding it |
-| 4 | Get 750 points. From where you start, turn around, walk to the wide lane and turn right. Door 1 is the tan wall at the end | A prompt with the price. Press the use key: the wall goes and the points come off |
-| 5 | Go through and play another round | Zombies come up on the far side too, and follow you both ways through the gap |
+| Try this | You should see |
+|---|---|
+| Look around when you start | A mint green trailer on your right, a teal car on your left, and a deck in front |
+| Go inside the start trailer | A Pack-a-Punch in the back bedroom, asking for power. A mystery box at the other end. No zombies coming through its windows |
+| Play a round | Zombies climb out of the boarded-up windows of the closed trailers, and out of the ground |
+| Turn around, walk to the lane and turn right | Door 1: a big yellow gate that says 750. Every door in the park looks like this |
+| Find the power | Go through Door 1, down the lane, through the gate into the dump (1000), then east through the next gate (1250). The switch is on the far side of the brick pump house |
+| Use the Pack-a-Punch after that | It works. So do the perk machines |
+
+![The park, in Claude's own preview. The game's lighting will look different](park.jpg)
 
 Where the guns are:
 
@@ -103,12 +104,12 @@ Where the guns are:
 | Sheiva | Assault rifle | 500 | Turn around, walk to the wide lane and turn left. It's on the end of the second trailer on your right |
 | Kuda | SMG | 1250 | Through Door 1, on the end of the first trailer on your right |
 | KN-44 | Assault rifle | 1400 | Through Door 1 and down the lane, on the end of the second trailer on your left |
+| Vesper | SMG | 1250 | The front gate, on the end of a trailer beside the yellow gate to the field |
+| M8A7 | Assault rifle | 1500 | The field, on the back end of the middle trailer |
+| VMP | SMG | 1300 | The office yard, on the front of the white trailer with green trim |
+| HVK-30 | Assault rifle | 1600 | The docks, on the lilac trailer |
 
-The Vesper, VMP, M8A7 and HVK-30 come with the later areas. The full list is in [LAYOUT.md](LAYOUT.md).
-
-There are five other tan walls: two in the start area and three past Door 1. Those are doors for later, and they don't open yet.
-
-Questions worth answering while you play: is the lane wide enough to run a line of zombies? Is anything too cramped, or too empty? Does the trailer feel too big or too small?
+Questions worth answering while you play: is there room to run a line of zombies in each area? Does anything look wrong, like a purple and black pattern, a floating prop or a missing texture? Is it too bright or too dark inside the trailers? Which area needs more to look at?
 
 ## If something goes wrong
 
@@ -118,30 +119,11 @@ Questions worth answering while you play: is the lane wide enough to run a line 
 | The map isn't in the game's list | Run `sync.ps1 built-to-game` again. It has to run after every build |
 | You start in empty space, or fall | Tell me, and don't change anything. The blocks file probably isn't where the map expects it |
 | Zombies stand still | Note where they are and where you were |
-
-## The script lines
-
-These go in `usermap/scripts/zm/zm_dead_end_acres.gsc`. I've checked both against the scripts in your own Mod Tools.
-
-At the top of `main()`, before `zm_usermap::main();`:
-
-```c
-// The template has no dogs in it, so its first dog round would never end
-level.dog_rounds_allowed = false;
-```
-
-At the end of `usermap_test_zone_init()`:
-
-```c
-// Buying Door 1 lets zombies use the lane beyond it
-zm_zonemgr::add_adjacent_zone( "start_zone", "row_zone", "door_1_open" );
-```
-
-Neither the script nor the zone file needs a new entry, because both lines go in a file that is already listed.
+| Something has a purple and black pattern | That texture didn't make it into the build. Tell me what it is on, or send a screenshot |
 
 ## What has been checked, and what hasn't
 
-`tools/greybox.py` reads its own file back and walks around in it. It checks that every block is closed and none overlap, that you can reach everywhere in the layout and nowhere else, that you can't jump out, that every spot is inside a zone, and that every spawn is in a sensible place.
+`tools/greybox.py` reads its own file back and walks around in it. It checks that every block is closed and none overlap, that you can reach everywhere in the layout and nowhere else, that shut doors keep you in, that you can't jump out, that every spot is inside a zone, that every spawn is in a sensible place, that you can walk up to every gun and machine, and that the map script joins every door.
 
 I've also checked the template, stock pieces, textures and scripts it relies on against your installed Mod Tools. Its windows are named the way Treyarch names them in its own map, The Giant.
 
