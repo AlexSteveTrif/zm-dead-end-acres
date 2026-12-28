@@ -58,6 +58,9 @@
 
 function main()
 {
+	// The template has no dogs in it, so its first dog round would never end
+	level.dog_rounds_allowed = false;
+
 	zm_usermap::main();
 	
 	level._zombie_custom_add_weapons =&custom_add_weapons;
@@ -75,6 +78,9 @@ function usermap_test_zone_init()
 {
 	level flag::init( "always_on" );
 	level flag::set( "always_on" );
+
+	// Buying Door 1 lets zombies use the lane beyond it
+	zm_zonemgr::add_adjacent_zone( "start_zone", "row_zone", "door_1_open" );
 }	
 
 function custom_add_weapons()
