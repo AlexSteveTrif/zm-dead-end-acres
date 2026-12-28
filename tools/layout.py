@@ -878,6 +878,8 @@ BURGERS = [  # four of these get used in each game, never two in one area
     Burger(1500, -2776, 17, "still_zone", "On the bricks round the still"), Burger(1296, -2256, 40, "still_zone", "On the crates in the power yard"),
 ]
 SNACKS = [(-908, -2660), (-908, -2612), (300, -332), (580, 1204), (-460, 1400)]  # the spot in front of each machine
+# Slippery ice: down the middle of the rink only, so you can always walk along the mats beside it instead
+SLICK = [(-1744, -2216, -1328, -2136)]
 WATTIE = -872, -2336  # where you stand to talk to him through the door
 
 ROOMY = 136  # how much clear path is left in front of a yard

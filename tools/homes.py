@@ -87,6 +87,14 @@ def ice_box(s):
             s.box(w.box(a, b, z + 34, z + 37, -3.4, 0), own("paint_blue"))
             for q in range(int(a) + 40, int(b) - 10, 56):
                 s.box(w.box(q, q + 1.4, z + 37, z + 74, -1.8, -.4), STEEL)
+    for low, high in ((y1 + 3.2, y1 + 35), (y2 - 35, y2 - 3.2)):  # mats along both sides. They grip, and the ice doesn't
+        for k in range(12):
+            a, b = x1 + 34 + (x2 - x1 - 40) * k / 12, x1 + 34 + (x2 - x1 - 40) * (k + 1) / 12
+            s.box((a + .4, low + rng.uniform(-.6, .6), z + .3, b - .4, high + rng.uniform(-.6, .6), z + 1), own("rubber"))
+            for q in range(5):
+                s.box((a + 2, low + 3.4 + 6 * q, z + 1, b - 2, low + 4.6 + 6 * q, z + 1.35), DARK)
+    r.words("SLIPPERY", "S", 104, 66, 9)
+    r.words("OBVIOUSLY", "S", 104, 54, 9)
     for side, a, wide, name in (("N", 210, 62, "ad_glove"), ("N", 330, 62, "ad_beans"), ("N", 452, 62, "ad_tow"), ("S", 116, 62, "ad_tow"), ("S", 300, 62, "ad_glove"), ("S", 420, 62, "ad_beans")):
         w = r.wall(side)
         if s.free(w, a, a + wide, z + 8, z + 33):

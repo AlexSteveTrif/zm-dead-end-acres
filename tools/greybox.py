@@ -197,6 +197,10 @@ def build():
             up = L.LIFT.get(home(r).name, 0)
             add("glass", r, up + bottom, up + top, CLIP)
 
+    for r in L.SLICK:  # Treyarch's slippery clip, one unit thick, on top of the floor
+        z = int(L.floor_at(r[0] + 8, r[1] + 8))
+        add("slippery ice", r, z, z + 1, "clip_slick")
+
     # Decks, steps and rails
     for b in L.RAISED:
         add("deck", b[1:5], 0, b.height, K.SOFT if b.kind == "ring" else K.DECK)
