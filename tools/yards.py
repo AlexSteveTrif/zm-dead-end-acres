@@ -649,9 +649,13 @@ def lounge(q):
     q.plank(-n + 6, n - 6, -n + 10, n - 10, 0, .8, "dea_carpet_red")
     couch, turn, scale = q.rng.choice((("couch_modern_leather_dirty", 180, .8), ("couch_victorian_velvet_01_green_worn", 90, .86))) if n > 52 else ("patio_sofa_loveseat_grey_dirty", 90, 1)
     q.prop(couch, 0, -n + 26, .8, turn, scale)
-    q.prop("coffee_table_round_wood_01_worn", 0, 6, .8, 0, .9)
-    for kind, a, c in (("dea_can_red", -5, 8), ("debris_trash_food_box_02", 4, 3), ("dea_can_green", 8, 11)):
-        q.prop(kind, a, c, 18.8, q.rng.uniform(0, 360))
+    if n > 52:
+        q.prop("coffee_table_round_wood_01_worn", 0, 9, .8, 0, .9)
+        for kind, a, c in (("dea_can_red", -5, 11), ("debris_trash_food_box_02", 4, 6), ("dea_can_green", 8, 14)):
+            q.prop(kind, a, c, 18.8, q.rng.uniform(0, 360))
+    else:
+        q.prop("dea_can_red", n - 12, 4, 0, 30)
+        q.prop("dea_can_flat", -n + 14, 7, 0, 70)
     q.plank(-17, 17, n - 26, n - 8, 0, 16, OLD_PLANKS)
     q.plank(-14, 14, n - 25, n - 10, 16, 38, "t7_wood_panel_01")
     q.plank(-11, 6, n - 25.8, n - 25, 19, 35, "dea_glass_dark")
@@ -778,7 +782,7 @@ def bag_heap(q):
 
 
 def tire_tower(q):
-    for k, (a, c) in enumerate([(0, 0)] + q.ring(5 if q.r > 34 else 3, q.r - 15)):
+    for k, (a, c) in enumerate([(0, 0)] + q.ring(5, max(27.5, q.r - 14.5))):  # a ring of stacks that just touch the middle one
         for z in range(11 if k == 0 else q.rng.randint(3, 7)):
             q.prop("tire_rubber_worn", a + q.rng.uniform(-1.4, 1.4), c + q.rng.uniform(-1.4, 1.4), 3.7 + 6.8 * z, (90, q.rng.uniform(0, 360), 0), 1.04)
     q.s.tube(q.x, q.y, 60, 104, .9, DARK_WOOD, 6)
@@ -798,11 +802,13 @@ def fridges(q):
 
 def barrels(q):
     colours = ("barrel_metal_55gal_blue", "barrel_metal_55gal_green_drk", "barrel_plastic_yellow", "barrel_metal_55gal", "barrel_plastic_red", "barrel_metal_55gal_blue_lt")
-    for k, (a, c) in enumerate([(0, 0)] + q.ring(6 if q.r > 38 else 4, q.r - 14)):
+    around = q.ring(6, q.r - 13) if q.r > 38 else q.ring(4, q.r - 13) if q.r > 28 else q.ring(3, 12.6)
+    for k, (a, c) in enumerate(around + ([(0, 0)] if q.r > 38 else [])):
         q.prop(q.rng.choice(colours), a, c, 0, q.rng.uniform(0, 360), .95)
-        if k in (0, 2):
+        if k == 2:
             q.prop(q.rng.choice(colours[:2]), a * .5, c * .5, 33, q.rng.uniform(0, 360), .95)
-    q.prop("pallet_wood_damaged", q.r * .2, -q.r * .2, 36, (18, 40, 8), .8)
+    if q.r > 38:
+        q.prop("pallet_wood_damaged", q.r * .2, -q.r * .2, 36, (18, 40, 8), .8)
 
 
 def trap_heap(q):

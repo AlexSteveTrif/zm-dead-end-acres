@@ -54,8 +54,8 @@ A test bot ran every loop for 90 seconds with 24 zombies after it, the most the 
 | 14 | Around the pump house. Lahey's Still | 1390 units, about 35 m | 112 |
 | 15 | Around the motorhome. The Campground | 1270 units, about 32 m | 136 |
 | N | North lap. Julian's, Front Gate, Supervisor's Office | 4000 units, about 102 m | 128 |
-| W | West lap. Julian's, Trailer Row, Bubbles' Field, Front Gate | 5290 units, about 134 m | 144 |
-| E | Lake lap. Julian's, Supervisor's Office, The Docks, Trailer Row | 6230 units, about 158 m | 96 |
+| W | West lap. Julian's, Trailer Row, Bubbles' Field, Front Gate | 5300 units, about 135 m | 144 |
+| E | Lake lap. Julian's, Supervisor's Office, The Docks, Trailer Row | 6240 units, about 158 m | 96 |
 | S | South lap. Trailer Row, The Dump, Low Rent Lane, Bubbles' Field | 7420 units, about 188 m | 96 |
 | C | Campground lap. Julian's, Supervisor's Office, The Campground, Front Gate | 6170 units, about 157 m | 96 |
 | P | Power lap. Trailer Row, The Dump, Lahey's Still | 3980 units, about 101 m | 112 |

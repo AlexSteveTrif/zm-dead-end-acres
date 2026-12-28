@@ -602,8 +602,8 @@ ROUTES = [  # found by a path finder: every one is at least 96 wide
     Route("14", "Around the pump house", "still_zone", True, [(1424, -2464), (1432, -2296), (1696, -2264), (1784, -2328), (1784, -2592), (1728, -2672), (1464, -2672), (1416, -2600)]),
     Route("15", "Around the motorhome", "camp_zone", True, [(-2072, 2048), (-2064, 2152), (-1816, 2176), (-1632, 2136), (-1648, 1936), (-1896, 1896), (-2072, 1952)]),
     Route("N", "North lap", "Julian's, Front Gate, Supervisor's Office", True, [(-200, 688), (80, 800), (80, 1208), (-248, 1312), (-1224, 1312), (-1448, 1216), (-1424, 744), (-1224, 640), (-248, 688)]),
-    Route("W", "West lap", "Julian's, Trailer Row, Bubbles' Field, Front Gate", True, [(-200, 600), (-152, 456), (-56, 256), (-200, -136), (-184, -816), (-1312, -800), (-1424, -728), (-1408, 600), (-384, 688)]),
-    Route("E", "Lake lap", "Julian's, Supervisor's Office, The Docks, Trailer Row", True, [(-200, 688), (72, 792), (144, 1272), (200, 1312), (224, 1392), (520, 1408), (656, 1336), (1056, 1328), (1160, 1168), (1168, 704), (1120, 616), (1120, 440), (1200, 232), (1072, -200), (1112, -472), (880, -648), (760, -656), (680, -688), (488, -680), (24, -504), (-88, -480), (-200, -80), (-40, 272), (-224, 616)]),
+    Route("W", "West lap", "Julian's, Trailer Row, Bubbles' Field, Front Gate", True, [(-200, 600), (-152, 456), (-56, 240), (-200, -120), (-168, -808), (-1392, -760), (-1440, -424), (-1408, 616), (-384, 688)]),
+    Route("E", "Lake lap", "Julian's, Supervisor's Office, The Docks, Trailer Row", True, [(-200, 688), (72, 792), (144, 1272), (200, 1312), (224, 1392), (520, 1408), (656, 1336), (1056, 1328), (1160, 1168), (1168, 704), (1120, 616), (1120, 440), (1200, 232), (1072, -200), (1112, -472), (880, -648), (760, -656), (680, -688), (488, -680), (24, -504), (-88, -480), (-200, -80), (-32, 288), (-224, 584)]),
     Route("S", "South lap", "Trailer Row, The Dump, Low Rent Lane, Bubbles' Field", True, [(128, -1824), (8, -1992), (-408, -2128), (-544, -2384), (-760, -2440), (-784, -2720), (-920, -2744), (-1448, -2752), (-1472, -2696), (-1456, -2632), (-968, -2544), (-976, -2456), (-1072, -2432), (-1096, -2408), (-1112, -2008), (-1640, -1976), (-1744, -1872), (-1680, -1688), (-1408, -1312), (-1408, -864), (-1256, -800), (-1136, -984), (-1088, -1312), (-152, -1336), (64, -1432)]),
     Route("C", "Campground lap", "Julian's, Supervisor's Office, The Campground, Front Gate", True, [(-200, 688), (72, 792), (96, 1192), (-200, 1312), (-640, 1328), (-656, 1544), (-880, 1592), (-1040, 2056), (-1248, 2224), (-1648, 2168), (-1640, 1944), (-1832, 1784), (-1920, 1416), (-1760, 1296), (-1488, 1248), (-1384, 656)]),
     Route("P", "Power lap", "Trailer Row, The Dump, Lahey's Still", True, [(128, -1824), (264, -2056), (816, -2088), (912, -2240), (952, -2464), (1392, -2416), (1392, -2200), (1328, -1984), (1304, -1576), (1192, -1528), (288, -1568), (112, -1576), (112, -1808)]),
@@ -906,11 +906,14 @@ def themes(zone, wall, x, y):
 
 ISLES = {  # what stands out in the open, to run round
     "start_zone": ("picnic", "spool", "shade tree", "grill", "lounge"), "row_zone": ("rotary line", "picnic", "spool", "shade tree", "sandbox", "flower boat", "lounge"),
-    "gate_zone": ("picnic", "shade tree", "tire garden", "spool", "grill"), "field_zone": ("haystack", "shade tree", "tire garden", "spool", "flower boat", "woodpile"),
+    "gate_zone": ("picnic", "shade tree", "tire garden", "spool", "grill", "barrels"), "field_zone": ("haystack", "shade tree", "tire garden", "spool", "flower boat", "woodpile"),
     "office_zone": ("shade tree", "tire garden", "picnic", "rotary line", "lounge", "sandbox"), "docks_zone": ("flower boat", "trap heap", "spool", "barrels", "shade tree"),
     "lane_zone": ("lounge", "bag heap", "tire tower", "rotary line", "fridges"), "dump_zone": ("bag heap", "tire tower", "fridges", "barrels", "junk heap"),
     "still_zone": ("barrels", "tire tower", "junk heap"), "camp_zone": ("shade tree", "woodpile", "boulders", "shade tree", "spool"),
 }
+
+
+ISLE_FITS = {"lounge": 40, "grill": 44, "picnic": 32, "spool": 32, "sandbox": 32, "tire garden": 40, "flower boat": 44, "boulders": 32, "tire tower": 40, "fridges": 40, "junk heap": 32}  # half as wide as each needs at least. The rest fit in 24
 
 
 def stay_clear():
@@ -981,7 +984,7 @@ def grow_islands():
         if half < small:
             continue
         zone = whose[i, j]
-        kind = rng.choice([k for k in ISLES[zone] if k != last.get(zone)])
+        kind = rng.choice([k for k in ISLES[zone] if k != last.get(zone) and ISLE_FITS.get(k, 24) <= STEP * half] or [k for k in ISLES[zone] if ISLE_FITS.get(k, 24) <= STEP * half])
         last[zone] = kind
         out.append(Yard(GX + STEP * (i - half), GY + STEP * (j - half), GX + STEP * (i + half), GY + STEP * (j + half), "O", kind, zone))
         reach = 60
