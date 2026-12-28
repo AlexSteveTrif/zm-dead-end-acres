@@ -140,6 +140,7 @@ MIDDLE = {
     "gym_equipment_bench_01": (-101, 0), "gym_equipment_plate_25": (-16, 0), "gym_equipment_plate_35_rubber_red": (-23, 0), "gym_equipment_plate_45": (-30, 0), "gym_equipment_plate_45_rubber_red": (-30, 0),
     "nt_2020_books_row02": (-49, 0), "nt_2020_books_row03": (-26, 0), "couch_victorian_velvet_01_green_worn": (-9, 0), "boat_kayak_set_mix1": (0, -5), "boat_kayak_set_green": (0, -5), "boat_kayak_set_orange": (0, -5), "cai_dumpster_small_blue": (0, -3),
     "cai_dumpster_small": (0, -3), "bicycle_red_dirty": (3, 0), "bicycle_blue_dirty": (3, 0), "bicycle_yellow_dirty": (3, 0), "couch_cloth_modern_01": (0, 3), "kitchen_cabinets_modern": (84, 83),
+    "veh_t6_civ_18wheeler_trailer": (-104, 0), "veh_t7_civ_truck_semi_cab_dead": (68, 0),
 }
 
 

@@ -305,7 +305,8 @@ def ground(s, g):
             x, y = middle(c)
             if g.open(x, y, 8) and (g.edge(x, y) or rng.random() < .16):
                 kind = rng.choice(("debris_junkyard_scrap_bit_01", "debris_junkyard_scrap_bit_02", "debris_junkyard_scrap_bit_03", "debris_junkyard_scrap_bit_08", "tire_rubber_worn", "debris_brick_pile_01_sml_red", "debris_cardboard_flat_05", "corrugated_sheet_metal_rust_02"))
-                s.prop(kind, x, y, 3.5 if "tire" in kind else .4, (90, rng.uniform(0, 360), 0) if "tire" in kind else rng.uniform(0, 360), rng.uniform(.5, .85))
+                flat = "tire" in kind or "sheet" in kind  # these are made standing up, so lay them down
+                s.prop(kind, x, y, 3.5 if "tire" in kind else .8, (90, rng.uniform(0, 360), 0) if flat else rng.uniform(0, 360), rng.uniform(.5, .85))
 
 
 # --- Fences -------------------------------------------------------------------------------
