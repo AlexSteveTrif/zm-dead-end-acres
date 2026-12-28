@@ -487,8 +487,8 @@ def leave(s, w, a, rng):
             put("tire_rubber_worn", 14 + rng.uniform(-1, 1), 3.5 + 6.4 * k, (90, rng.uniform(0, 360), 0))
     elif kind == "crates":
         for k in range(rng.randint(1, 3)):
-            put(f"crate_milk_plastic_{rng.choice(('blue', 'red', 'green', 'grey'))}", 10, 13 * k, rng.uniform(-12, 12))
-        put("crate_milk_plastic_blue", 10, 0, rng.uniform(-20, 20), 1, 20)
+            put(f"crate_milk_plastic_{rng.choice(('red', 'green', 'grey'))}", 10, 13 * k, rng.uniform(-12, 12))
+        put("crate_milk_plastic_green", 10, 0, rng.uniform(-20, 20), 1, 20)
     elif kind == "bucket":
         put("bucket_plastic_small_white_dirty", 9, 0, rng.uniform(0, 360))
         put("bucket_plastic_small_blue_dirty", 10, 0, rng.uniform(0, 360), 1, 17)
@@ -1045,7 +1045,7 @@ def junk(p, count):
         p.s.prism(hull(ring), "z", 0 if k == 0 else h * (.10, .26)[k - 1] - 2, h * top, [SOIL] * (len(hull(ring)) + 2), True)
     kinds = ("tire_rubber_worn", "corrugated_sheet_metal_rust_04", "pallet_wood_damaged", "barrel_metal_55gal_blue", "barrel_plastic_crushed", "crate_wood_01", "debris_junkyard_scrap_bit_01",
              "debris_clothing_piles_01", "bed_mattress_barrack", "wood_plank_rustic01_2x12x96", "corrugated_sheet_metal_rust_02", "tire_rubber_worn", "wheel_barrow_street_vendor", "debris_junkyard_scrap_bit_02",
-             "debris_junkyard_scrap_bit_03", "debris_junkyard_scrap_bit_08", "bathtub_clawfoot_01", "bicycle_blue_dirty", "barrel_keg_beer_metal_rusty", "crate_milk_plastic_blue", "chair_folding", "furniture_refrigerator_closed_dirty")
+             "debris_junkyard_scrap_bit_03", "debris_junkyard_scrap_bit_08", "bathtub_clawfoot_01", "bicycle_blue_dirty", "barrel_keg_beer_metal_rusty", "crate_milk_plastic_red", "chair_folding", "furniture_refrigerator_closed_dirty")
     for _ in range(count):
         t, r = rng.uniform(0, 2 * pi), rng.uniform(.1, .96) ** .7
         a, c = n / 2 + (n / 2 - 24) * r * cos(t), w / 2 + (w / 2 - 24) * r * sin(t)
