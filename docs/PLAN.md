@@ -47,7 +47,7 @@ Write `docs/LAYOUT.md` with a top-down ASCII map, zone names, doors, costs, spaw
 
 | Area | Zone | Role |
 |---|---|---|
-| Front Gate | `start_zone` | Mailboxes, snowed-in cars, two boarded trailers |
+| Front Gate | `start_zone` | Players start at Julian's trailer, with its deck and gravel driveway. Ricky's car is parked on one side of the driveway. Mailboxes, snowed-in cars, two boarded trailers |
 | Trailer Row | `row_zone` | Tight lanes and one walk-through trailer |
 | Laundromat | `laundry_zone` | Small interior, risky to hold |
 | Central Green | `green_zone` | Open training area with a frozen playground |
@@ -57,6 +57,10 @@ Write `docs/LAYOUT.md` with a top-down ASCII map, zone names, doors, costs, spaw
 
 Main loop: Front Gate > Trailer Row > Central Green > Laundromat > Front Gate.
 Propane Yard and Bingo Hall connect to Central Green.
+
+- Pack the trailers about as tightly as in `reference/layout/trailer-row-density.webp`, but keep the layout simple.
+- Some trailers cannot be entered. They still get detail on the outside.
+- Suggest landmarks from the show worth adding, such as Bubbles' shed.
 
 ## Phase 4: References
 
