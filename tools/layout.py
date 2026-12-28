@@ -9,10 +9,12 @@ docs/sunnyvale-3d.html as well.
 Sizes are Radiant units (1 unit = 1 inch). X runs west to east, Y runs south to north,
 and (0, 0) is on the lane in front of Julian's trailer.
 """
+import json
 import random
 import re
 import sys
 from collections import deque, namedtuple
+from itertools import combinations
 from math import cos, hypot, pi, radians, sin
 from pathlib import Path
 
@@ -24,7 +26,7 @@ WALK_TEMPLATE = ROOT / "tools" / "walk.html"
 
 Zone = namedtuple("Zone", "key name colour ground")
 Box = namedtuple("Box", "name x1 y1 x2 y2 height kind turn", defaults=(0,))  # turn: the way it faces, or how far it is turned
-Door = namedtuple("Door", "n a b cost x1 y1 x2 y2 only", defaults=("",))  # only: the one area it can be bought from
+Door = namedtuple("Door", "n a b cost x1 y1 x2 y2")
 Spot = namedtuple("Spot", "name x y how where")
 Route = namedtuple("Route", "key name zone closed points")
 Item = namedtuple("Item", "name kind zone x y yaw")
@@ -115,7 +117,7 @@ DOORS = [
     Door(11, "dump_zone", "still_zone", 1250, 1024, -2560, 1088, -2368),
     Door(12, "gate_zone", "camp_zone", 1000, -2000, 1472, -1840, 1536),
     Door(13, "camp_zone", "office_zone", 1000, -1280, 2144, -1216, 2304),
-    Door(14, "row_zone", "still_zone", 750, 1216, -1856, 1408, -1792, "still_zone"),
+    Door(14, "row_zone", "still_zone", 750, 1216, -1856, 1408, -1792),
     Door(15, "lane_zone", "dump_zone", 1000, -704, -2464, -640, -2304),
 ]
 
@@ -139,7 +141,7 @@ TRAILERS = [
     Box("For rent", -2112, -320, -1920, 448, 168, "closed"),
     Box("For rent too", -2496, -320, -2304, 448, 168, "closed"),
     Box("The Ice Box", -1920, -2272, -1152, -2080, 168, "open"),
-    Box("Wattie's", -1024, -2272, -704, -2080, 168, "closed"),
+    Box("Randy's", -1024, -2272, -704, -2080, 168, "closed"),
     Box("Suds and Snacks", -1600, -2688, -832, -2496, 168, "open"),
     Box("For rent, as is", -2048, -2688, -1728, -2496, 168, "closed"),
     Box("High Rent", -160, -2864, 224, -2672, 168, "open"),
@@ -395,7 +397,7 @@ PROPS = [
     Box("Crushed cars, north", -496, -1968, -256, -1856, 110, "carstack"),
     Box("Bags, west gate", -640, -2624, -560, -2480, 56, "bags"),
     # Low Rent Lane and the power yard
-    Box("Wattie's porch", -904, -2320, -824, -2272, FLOOR, "porch"),
+    Box("Randy's porch", -904, -2320, -824, -2272, FLOOR, "porch"),
     Box("Copper still", 1440, -2880, 1664, -2768, 110, "copperstill"),
     Box("Crates, power yard", 1232, -2368, 1360, -2240, 72, "stack"),
     # The camp
@@ -548,7 +550,7 @@ SPAWNS = {
         Spot("L1", -1984, -1968, "ground", "North-west corner"),
         Spot("L2", -768, -1936, "ground", "North-east corner"),
         Spot("L3", -1664, -2592, "ground", "Between the trailers"),
-        Spot("L4", -1088, -2176, "ground", "Between the Ice Box and Wattie's"),
+        Spot("L4", -1088, -2176, "ground", "Between the Ice Box and Randy's"),
         Spot("L5", -768, -2832, "ground", "South-east corner"),
     ],
     "dump_zone": [
@@ -633,7 +635,6 @@ ITEMS = [
     Item("Mystery box spot", "box", "lane_zone", -2032, -2784, 0),
     Item("Mystery box spot", "box", "dump_zone", 32, -2840, 90),
     Item("Pack-a-Punch", "pap", "start_zone", -388, 286, 270),
-    Item("Power switch", "power", "still_zone", 1736, -2464, 0),
     Item("Second Pack-a-Punch", "pap", "still_zone", 2064, -2464, 180),
     Item("Deadshot", "perk", "camp_zone", -2408, 2048, 0),
     Item("Mystery box spot", "box", "camp_zone", -1600, 2536, 270),
@@ -661,6 +662,27 @@ DOORWAY, LANDING = 96, 112  # how wide a doorway is, and how much clear ground a
 STEP = 8
 GX, GY, GW, GH = -2560, -2944, (2304 + 2560) // STEP, (2624 + 2944) // STEP
 YARDS = []  # filled in below, once everything else has its place
+
+# The rink. The ice fills the Ice Box from wall to wall, with round corners like a real one, and all of it is slippery except
+# the mats inside the two doors
+RINK, ROUND = (-1912, -2264, -1160, -2088), 56
+MATS = [(-1856, -2120, -1760, -2088), (-1312, -2264, -1216, -2232)]
+
+
+def corners_of(r, q):
+    """A stack of small blocks that fills each corner of a rectangle up to a curve of radius q."""
+    out = []
+    for k in range(q // STEP):
+        up = STEP * k + STEP / 2
+        wide = round((q - (q * q - (q - up) ** 2) ** .5) / STEP) * STEP
+        if wide:
+            for x in (r[0], r[2] - wide):
+                for y in (r[1] + STEP * k, r[3] - STEP * (k + 1)):
+                    out.append((x, y, x + wide, y + STEP))
+    return out
+
+
+BEHIND_BOARDS = corners_of(RINK, ROUND)
 
 
 def outline(b):
@@ -701,6 +723,11 @@ def footprint(i):
     return low(i.x - a), low(i.y - b), high(i.x + a), high(i.y + b)
 
 
+def zone_at(x, y):
+    """The area a spot is in."""
+    return next((z.key for z in ZONES for r in z.ground if r[0] <= x < r[2] and r[1] <= y < r[3]), "")
+
+
 def floor_at(x, y):
     """How high the floor is here: inside a trailer, on a deck, or on the ground."""
     for b in TRAILERS:
@@ -737,7 +764,7 @@ def walk_grid(open_doors=(), machines=True, yards=True):
         paint(b[1:5], 0)
     for r in ROOMS + [d[1:] for d in DOORWAYS] + [b[1:5] for b in RAISED + STEPS]:
         paint(r, 1)
-    for r in INNER_WALLS + [r[:4] for r in RAILS] + ROPES + [footprint(i) for i in ITEMS if machines and footprint(i)] + [y[:4] for y in YARDS if yards]:
+    for r in INNER_WALLS + [r[:4] for r in RAILS] + ROPES + BEHIND_BOARDS + [footprint(i) for i in ITEMS if machines and footprint(i)] + [y[:4] for y in YARDS if yards]:
         paint(r, 0)
     for p in PROPS:
         if p.turn:
@@ -881,9 +908,30 @@ BURGERS = [  # four of these get used in each game, never two in one area
     Burger(1500, -2776, 17, "still_zone", "On the bricks round the still"), Burger(1296, -2256, 40, "still_zone", "On the crates in the power yard"),
 ]
 SNACKS = [(-908, -2660), (-908, -2612), (300, -332), (580, 1204), (-460, 1400)]  # the spot in front of each machine
-# Slippery ice: down the middle of the rink only, so you can always walk along the mats beside it instead
-SLICK = [(-1744, -2216, -1328, -2136)]
-WATTIE = -872, -2336  # where you stand to talk to him through the door
+RANDY = -872, -2336  # where you stand to talk to him through the door
+AREAS = {"start_zone": "Julian's", "row_zone": "Trailer Row", "gate_zone": "the front gate", "field_zone": "Bubbles' Kittyland", "office_zone": "the supervisor's office", "docks_zone": "the docks",
+         "lane_zone": "Low Rent Lane", "dump_zone": "the Dump", "still_zone": "Lahey's still", "camp_zone": "the campground"}  # what the hints call each one
+MOST_DOORS = 5  # as many as you ever have to buy to find all four burgers and take them to Randy
+
+
+def doors_for(areas):
+    """The fewest doors that get you from the start into every one of these areas."""
+    want, joined = {*areas, "start_zone"}, {frozenset((d.a, d.b)) for d in DOORS}
+    others = [z.key for z in ZONES if z.key not in want]
+    for n in range(len(others) + 1):
+        for more in combinations(others, n):  # areas you only pass through
+            here, seen, todo = want | set(more), {"start_zone"}, ["start_zone"]
+            while todo:
+                a = todo.pop()
+                for b in here - seen:
+                    if frozenset((a, b)) in joined:
+                        seen.add(b)
+                        todo.append(b)
+            if seen == here:
+                return len(here) - 1
+
+
+PLANS = [c for c in combinations(sorted({b.zone for b in BURGERS}), 4) if doors_for({*c, zone_at(*RANDY)}) <= MOST_DOORS]
 
 ROOMY = 136  # how much clear path is left in front of a yard
 PADS = [("camp_zone", -1584, 2144, -1424, 2304), ("still_zone", 1152, -2800, 1312, -2640)]  # where the lander sets down
@@ -937,7 +985,7 @@ def stay_clear():
         for x, y, yaw in t.switches:
             dx, dy = round(cos(yaw * pi / 180)), round(sin(yaw * pi / 180))
             keep.update(square(min(x, x + 96 * dx) - 20 * abs(dy), min(y, y + 96 * dy) - 20 * abs(dx), max(x, x + 96 * dx) + 20 * abs(dy), max(y, y + 96 * dy) + 20 * abs(dx)))
-    for x, y in [WATTIE] + [q[:2] for q in BURGERS]:
+    for x, y in [RANDY] + [q[:2] for q in BURGERS]:
         keep.update(square(x - 56, y - 56, x + 56, y + 56))
     for g in GUNS + ITEMS:
         dx, dy = round(cos(g.yaw * pi / 180)), round(sin(g.yaw * pi / 180))
@@ -953,15 +1001,15 @@ def stay_clear():
     return keep
 
 
-def grow_islands():
-    """Wherever you could stand a long way from everything, put something there, and leave a path right round it."""
-    rng, keep, out, last = random.Random("islands"), stay_clear(), [], {}
+def grow_islands(only):
+    """Wherever you could stand a long way from everything in one area, put something there, and leave a path right round it."""
+    rng, keep, out, last = random.Random("islands " + only), stay_clear(), [], {}
     grid = walk_grid([d.n for d in DOORS])
     whose = {}
     for z in ZONES:
-        for x1, y1, x2, y2 in z.ground:
+        for x1, y1, x2, y2 in z.ground if z.key == only else ():
             whose.update((((x - GX) // STEP, (y - GY) // STEP), z.key) for x in range(x1, x2, STEP) for y in range(y1, y2, STEP))
-    for b in RAISED + STEPS:
+    for b in RAISED + STEPS + [t for t in TRAILERS if t.kind == "open"]:
         for i in range((b.x1 - GX) // STEP, (b.x2 - GX) // STEP):
             for j in range((b.y1 - GY) // STEP, (b.y2 - GY) // STEP):
                 grid[j][i] = 0
@@ -1000,17 +1048,17 @@ def grow_islands():
     return out
 
 
-def grow_yards():
-    """Walk along every wall and fence, and put a yard wherever there is room for one and nothing has to stay clear."""
-    rng, grid = random.Random("yards"), walk_grid([d.n for d in DOORS], yards=False)
+def grow_yards(only):
+    """Walk along every wall and fence of one area, and put a yard wherever there is room for one and nothing has to stay clear."""
+    rng, grid = random.Random("yards " + only), walk_grid([d.n for d in DOORS], yards=False)
     whose, body, out = {}, {}, []
     square = lambda x1, y1, x2, y2: ((i, j) for i in range(int((x1 - GX) // STEP), int(-((GX - x2) // STEP))) for j in range(int((y1 - GY) // STEP), int(-((GY - y2) // STEP))))
     for z in ZONES:
-        for r in z.ground:
+        for r in z.ground if z.key == only else ():
             whose.update((c, z.key) for c in square(*r))
     for b in TRAILERS:
         body.update((c, b.name) for c in square(*b[1:5]))
-    for b in RAISED + STEPS:
+    for b in RAISED + STEPS + [t for t in TRAILERS if t.kind == "open"]:  # nothing grows on a raised floor, or under one
         for i, j in square(*b[1:5]):
             grid[j][i] = 0
     keep = stay_clear()
@@ -1082,9 +1130,23 @@ def fill_pockets():
     return out
 
 
-YARDS += grow_yards()
-YARDS += grow_islands()
-YARDS += fill_pockets()
+# What grew where is kept in a file, so changing one area doesn't move the junk in all the others.
+# py tools/layout.py grow field_zone  clears an area and grows it again
+YARD_FILE = ROOT / "tools" / "yards.json"
+
+
+def grow(areas):
+    YARDS[:] = [y for y in YARDS if zone_at((y.x1 + y.x2) / 2, (y.y1 + y.y2) / 2) not in areas]
+    for key in areas:
+        YARDS.extend(grow_yards(key))
+        YARDS.extend(grow_islands(key))
+    YARDS.extend(fill_pockets())
+    YARD_FILE.write_text("[\n" + ",\n".join(json.dumps(list(y)) for y in YARDS) + "\n]\n", encoding="utf-8", newline="\n")
+
+
+YARDS += [Yard(*y) for y in json.loads(YARD_FILE.read_text(encoding="utf-8"))]
+if "grow" in sys.argv:
+    grow(sys.argv[sys.argv.index("grow") + 1:])
 
 
 def in_reach(seen, x, y, how):
@@ -1126,18 +1188,19 @@ def check():
         if ways < 2:
             problems.append(f"{z.name} has only {ways} way out")
 
-    # You have to buy at least three doors to reach the power
+    # You have to buy at least three doors to reach Randy, who turns the power on
     away, near = {"start_zone": 0}, ["start_zone"]
     while near:
         here = near.pop(0)
         for d in DOORS:
             for a, b in ((d.a, d.b), (d.b, d.a)):
-                if a == here and b not in away and d.only in ("", a):
+                if a == here and b not in away:
                     away[b] = away[a] + 1
                     near.append(b)
-    power = next(i for i in ITEMS if i.kind == "power")
-    if away[power.zone] < 3:
-        problems.append(f"The power is only {away[power.zone]} doors from the start")
+    if away[zone_at(*RANDY)] < 3:
+        problems.append(f"Randy is only {away[zone_at(*RANDY)]} doors from the start")
+    if len(PLANS) < 20 or {k for c in PLANS for k in c} != {z.key for z in ZONES}:
+        problems.append(f"Only {len(PLANS)} sets of areas work for the burgers, or some area never gets one")
 
     for name, r in WINDOWS.items():
         if not any(b.kind != "open" and b.x1 <= r[0] and r[2] <= b.x2 and b.y1 <= r[1] and r[3] <= b.y2 for b in TRAILERS):
@@ -1207,7 +1270,7 @@ def check():
             problems.append(f"The burger {b.where[0].lower() + b.where[1:]} is not in {names[b.zone]}")
     if len({b.zone for b in BURGERS}) < 6:
         problems.append("The burgers should be spread over more areas")
-    for x, y in [*SNACKS, WATTIE]:
+    for x, y in [*SNACKS, RANDY]:
         if not in_reach(everywhere, x, y, 24):
             problems.append(f"Nobody can stand at ({x}, {y}) to use what is there")
     for t in TRAPS:
@@ -1228,6 +1291,9 @@ def check():
             if ax1 < bx2 and bx1 < ax2 and ay1 < by2 and by1 < ay2 and not standing and (not (a.turn or b.turn) or cells_in(outline(a)) & cells_in(outline(b))):
                 problems.append(f"{a.name} overlaps {b.name}")
     for y in YARDS:
+        for b in [t for t in TRAILERS if t.kind == "open"] + RAISED + STEPS:
+            if y.x1 < b.x2 and b.x1 < y.x2 and y.y1 < b.y2 and b.y1 < y.y2:
+                problems.append(f"The {y.theme} yard at {y[:4]} is inside {b.name}, where it would be an invisible wall")
         for b in boxes:
             x1, y1, x2, y2 = box_round(b)
             if y.x1 < x2 and x1 < y.x2 and y.y1 < y2 and y1 < y.y2 and cells_in(outline(b)) & cells_in([(y.x1, y.y1), (y.x2, y.y1), (y.x2, y.y2), (y.x1, y.y2)]):
@@ -1294,7 +1360,7 @@ def tables(narrow):
     names = {z.key: z.name for z in ZONES}
     door = ["| Door | Joins | Cost |", "|---|---|---|"]
     for d in DOORS:
-        door.append(f"| {d.n} | {names[d.a]} and {names[d.b]} | {d.cost} points{f', only from {names[d.only]}' if d.only else ''} |")
+        door.append(f"| {d.n} | {names[d.a]} and {names[d.b]} | {d.cost} points |")
     loop = ["| Loop | Where | Length | Narrowest spot |", "|---|---|---|---|"]
     for r in ROUTES:
         n = route_length(r)
@@ -1459,7 +1525,7 @@ def picture():
     items = [
         [("door", ORANGE, "1", "Door you buy"), ("dash", TEAL, "", "Loop for training zombies"), ("dots", TEAL, "", "Shortcut")],
         [("dot", RED, "", "Zombies come up here"), ("dot", BLUE, "", "Players start here"), ("door", "#2b8a3e", "P", "Perk machine")],
-        [("door", "#8a5a00", "?", "Mystery box spot"), ("door", "#b08900", "!", "Power switch"), ("door", PURPLE, "PP", "Pack-a-Punch"),
+        [("door", "#8a5a00", "?", "Mystery box spot"), ("door", "#b08900", "!", "Randy, who turns the power on"), ("door", PURPLE, "PP", "Pack-a-Punch"),
          ("door", "#343a40", "G", "Gun on a wall")],
         [("fill", "#ffd591", "", "Trailer you can enter"), ("fill", "#7f8f9e", "", "Closed trailer"), ("fill", "#4a4644", "", "Burned-out trailer")],
     ]

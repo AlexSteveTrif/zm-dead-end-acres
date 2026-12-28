@@ -2,7 +2,7 @@
 
 Furniture sits in invisible blocks from tools/layout.py. Everything else here hangs on a wall, lies flat, or is overhead.
 """
-from math import cos, pi, sin
+from math import cos, hypot, pi, radians, sin
 
 import layout as L
 from looks import (BLACK, CONCRETE, DARK, DARK_WOOD, GREY, OLD_PLANKS, PLANKS, PLYWOOD, RUST, RUSTY, WHITE, Local, Wall, on_ellipse, own)
@@ -72,34 +72,76 @@ def free_runs(room, side):
 
 # --- The Ice Box --------------------------------------------------------------------------
 
+def round_rim(r, q, inset, n=8):
+    """The outline of a rink: a rectangle with corners of radius q, pulled in by inset. Always the same number of points."""
+    x1, y1, x2, y2 = r
+    out = []
+    for cx, cy, start in ((x2 - q, y1 + q, -90), (x2 - q, y2 - q, 0), (x1 + q, y2 - q, 90), (x1 + q, y1 + q, 180)):
+        out += [(cx + (q - inset) * cos(radians(start + 90 * k / n)), cy + (q - inset) * sin(radians(start + 90 * k / n))) for k in range(n + 1)]
+    return out
+
+
 def ice_box(s):
     """Somebody flooded a trailer in January and never let it thaw. There are fish in the ice, and nobody asks how."""
     r = Room(s, "The Ice Box")
     x1, y1, x2, y2, z, rng = r.x1, r.y1, r.x2, r.y2, r.z, s.rng
-    # The ice, with its lines and everything that froze into it, is one long painted sheet
+    # The ice, with its lines and everything that froze into it, is one long painted sheet. It lies just over the slippery clip
     n = 12
-    s.sheet("dea_ice_rink", [[(x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * j / 4, z + .35, 255, 128 * i / n, 32 * (1 - j / 4)) for j in range(5)] for i in range(n + 1)])
-    for side in "SN":  # boards, kick plates and glass along both sides
-        w = r.wall(side)
-        for a, b in free_runs(r, side):
-            s.box(w.box(a, b, z, z + 34, -2.4, 0), WHITE)
-            s.box(w.box(a, b, z, z + 7, -2.9, -2.4), own("boards_yellow"))
-            s.box(w.box(a, b, z + 34, z + 37, -3.4, 0), own("paint_blue"))
-            for q in range(int(a) + 40, int(b) - 10, 56):
-                s.box(w.box(q, q + 1.4, z + 37, z + 74, -1.8, -.4), STEEL)
-    for low, high in ((y1 + 3.2, y1 + 35), (y2 - 35, y2 - 3.2)):  # mats along both sides. They grip, and the ice doesn't
-        for k in range(12):
-            a, b = x1 + 34 + (x2 - x1 - 40) * k / 12, x1 + 34 + (x2 - x1 - 40) * (k + 1) / 12
-            s.box((a + .4, low + rng.uniform(-.6, .6), z + .3, b - .4, high + rng.uniform(-.6, .6), z + 1), own("rubber"))
-            for q in range(5):
-                s.box((a + 2, low + 3.4 + 6 * q, z + 1, b - 2, low + 4.6 + 6 * q, z + 1.35), DARK)
-    r.words("SLIPPERY", "S", 104, 66, 9)
-    r.words("OBVIOUSLY", "S", 104, 54, 9)
-    for side, a, wide, name in (("N", 210, 62, "ad_glove"), ("N", 330, 62, "ad_beans"), ("N", 452, 62, "ad_tow"), ("S", 116, 62, "ad_tow"), ("S", 300, 62, "ad_glove"), ("S", 420, 62, "ad_beans")):
-        w = r.wall(side)
-        if s.free(w, a, a + wide, z + 8, z + 33):
-            rect, face = {"N": ((x1, y2 - 2.4, x2, y2), "S"), "S": ((x1, y1, x2, y1 + 2.4), "N")}[side]
-            s.picture(name, Wall(rect, face), a, a + wide, z + 8.4, z + 8.4 + wide * s.shape_of(name) / 100, .3, None)
+    s.sheet("dea_ice_rink", [[(x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * j / 4, z + 1.15, 255, 128 * i / n, 32 * (1 - j / 4)) for j in range(5)] for i in range(n + 1)])
+    gates = [(m[0], m[2], (m[1] + m[3]) / 2 > (y1 + y2) / 2) for m in L.MATS]  # from, to, and whether it is on the north side
+
+    def rim(inside, outside, low, high, paint, solid=False):
+        """One layer of the boards, all the way round, with gaps where the doors are."""
+        a, b = round_rim(L.RINK, L.ROUND, outside), round_rim(L.RINK, L.ROUND, inside)
+        for k in range(len(a)):
+            q = (k + 1) % len(a)
+            pieces = [(0, 1)]
+            if abs(a[k][1] - a[q][1]) < .01 and abs(a[k][0] - a[q][0]) > 100:  # a long side: cut the gates out of it
+                north, lo, hi = a[k][1] > (y1 + y2) / 2, min(a[k][0], a[q][0]), max(a[k][0], a[q][0])
+                at, pieces = lo, []
+                for g0, g1, side in sorted(gates):
+                    if side == north:
+                        pieces.append((at, g0))
+                        at = g1
+                pieces = [((p - a[k][0]) / (a[q][0] - a[k][0]), (e - a[k][0]) / (a[q][0] - a[k][0])) for p, e in [*pieces, (at, hi)] if e - p > 2]
+            on = lambda u, v, f: (u[0] + (v[0] - u[0]) * f, u[1] + (v[1] - u[1]) * f)
+            for f0, f1 in pieces:
+                f0, f1 = min(f0, f1), max(f0, f1)
+                s.prism([on(a[k], a[q], f0), on(a[k], a[q], f1), on(b[k], b[q], f1), on(b[k], b[q], f0)], "z", z + low, z + high, paint, solid)
+    rim(3.4, 0, 0, 7, own("boards_yellow"))   # kick plate, boards, cap rail, and the rail over the glass
+    rim(3, 0, 7, 34, WHITE)
+    rim(4.2, 0, 34, 37, own("paint_blue"))
+    rim(2.6, 1, 73, 75, STEEL)
+    line = round_rim(L.RINK, L.ROUND, 1.8)
+    posts = []
+    for k in range(len(line)):
+        (ax, ay), (bx, by) = line[k], line[(k + 1) % len(line)]
+        m = max(1, round(hypot(bx - ax, by - ay) / 52))
+        posts += [(ax + (bx - ax) * j / m, ay + (by - ay) * j / m) for j in range(m)] if m > 1 else [(ax, ay)] if k % 3 == 0 else []
+    for x, y in posts:
+        if not any(g0 - 3 < x < g1 + 3 and (y > (y1 + y2) / 2) == north for g0, g1, north in gates):
+            s.tube(x, y, z + 37, z + 74, .8, STEEL, 6)
+    # The corners behind the boards are boxed in and used as shelves
+    keep = iter((("food_sack_short_burlap", 0), ("water_cooler_box", 1), ("tire_rubber_worn", 2), ("bucket_plastic_small_blue_dirty", 3)))
+    for cx, cy, sx, sy in ((x1, y1, 1, 1), (x2, y1, -1, 1), (x2, y2, -1, -1), (x1, y2, 1, -1)):
+        q = L.ROUND
+        arc = [(cx + sx * (q - q * cos(radians(90 * k / 6))), cy + sy * (q - q * sin(radians(90 * k / 6)))) for k in range(7)]
+        for u, v in zip(arc, arc[1:]):  # in wedges, because a block can't have a dent in it
+            s.prism([(cx, cy), u, v], "z", z, z + 33.6, own("boards_teal"), True)
+            s.prism([(cx, cy), u, v], "z", z + 33.6, z + 35, PLANKS, True)
+        kind, _ = next(keep)
+        s.prop(kind, cx + sx * 9, cy + sy * 9, z + (38.4 if "tire" in kind else 35), (90, 20, 0) if "tire" in kind else 30, .5)
+    for m in L.MATS:  # the only dry places in here
+        for k in range(3):
+            a0, a1 = m[0] + 32 * k, m[0] + 32 * (k + 1)
+            s.box((a0 + .5, m[1] + 1, z + .4, a1 - .5, m[3] - 1, z + 1.7), own("rubber"))
+            for v in range(4):
+                s.box((a0 + 2, m[1] + 4 + 7 * v, z + 1.7, a1 - 2, m[1] + 5.4 + 7 * v, z + 2.1), DARK)
+    r.words("SLIPPERY", "S", 104, 88, 9)
+    r.words("OBVIOUSLY", "S", 104, 76.5, 9)
+    for side, a, wide, name in (("N", 210, 62, "ad_glove"), ("N", 330, 62, "ad_beans"), ("N", 452, 62, "ad_tow"), ("S", 116, 62, "ad_tow"), ("S", 300, 62, "ad_glove"), ("S", 420, 62, "ad_beans"), ("N", 580, 62, "ad_glove"), ("S", 210, 62, "ad_beans")):
+        rect, face = {"N": ((x1, y2 - 3, x2, y2), "S"), "S": ((x1, y1, x2, y1 + 3), "N")}[side]
+        s.picture(name, Wall(rect, face), a, a + wide, z + 8.6, z + 8.6 + wide * s.shape_of(name) / 100, .3, None)
     # Frost creeping up the walls, and icicles along the top
     for side in "SENW":
         w = r.wall(side)
@@ -108,19 +150,19 @@ def ice_box(s):
             x, y, _ = w.spot(a, 0, -rng.uniform(2, 5))
             long = rng.uniform(4, 15)
             s.prism(on_ellipse(x, y, rng.uniform(.7, 1.5), rng.uniform(.7, 1.5), 5), "z", z + 112 - long, z + 112, own("ice"))
-    # The scoreboard, two lamps in cages, sticks in a rack and a row of skates
-    s.box((x1, (y1 + y2) / 2 - 36, z + 66, x1 + 4, (y1 + y2) / 2 + 36, z + 98), BLACK)
-    r.words("HOME 2", "W", 88, 86, 8, False)
-    r.words("AWAY 31", "W", 88, 72, 8, False)
+    # The scoreboard, a rack of sticks up on the wall, and two lamps in cages
+    s.box((x1, (y1 + y2) / 2 - 36, z + 78, x1 + 4, (y1 + y2) / 2 + 36, z + 108), BLACK)
+    r.words("HOME 2", "W", 88, 96, 8, False)
+    r.words("AWAY 31", "W", 88, 82, 8, False)
     for k in range(7):
         a = 500 + 9 * k
-        p, q = r.spot("N", a, 40, 3.6), r.spot("N", a + rng.uniform(-3, 5), 92, 1.6)
+        p, q = r.spot("N", a, 40, 5), r.spot("N", a + rng.uniform(-3, 5), 92, 1.6)
         s.pole(p, q, .8, own(("boards_yellow", "paint_red", "boards_teal", "paint_cream")[k % 4]))
-        s.pole(r.spot("N", a, 40, 3.6), r.spot("N", a - 8, 38, 5), .9, DARK)
-    r.hang("N", 494, 66, 76, 79, 3, OLD_PLANKS)
-    r.art("sign_ice", "E", 36, 104, 50)
+        s.pole(r.spot("N", a, 40, 5), r.spot("N", a - 8, 38, 6.4), .9, DARK)
+    r.hang("N", 494, 66, 77, 80, 3, OLD_PLANKS)
+    r.art("sign_ice", "E", 36, 104, 78)
     for k in range(5):
-        s.prop("ball_rubber_gym_01_small_red" if k == 0 else "dea_can_flat", x1 + 120 + 96 * k, y1 + rng.uniform(20, y2 - y1 - 20), z + (3 if k == 0 else .4), 0, .28 if k == 0 else 1)
+        s.prop("ball_rubber_gym_01_small_red" if k == 0 else "dea_can_flat", x1 + 120 + 96 * k, y1 + rng.uniform(34, y2 - y1 - 34), z + (4 if k == 0 else 1.4), 0, .28 if k == 0 else 1)
     for x in (x1 + 190, x1 + 420, x1 + 630):
         s.box((x - 24, (y1 + y2) / 2 - 5, z + 107, x + 24, (y1 + y2) / 2 + 5, z + 112), GREY)
         s.box((x - 22, (y1 + y2) / 2 - 3.4, z + 106, x + 22, (y1 + y2) / 2 + 3.4, z + 107), "t7_plastic_base_clean")
@@ -309,7 +351,22 @@ def outside(s):
     """The signs on the outside of these trailers. They go up before the windows, so the windows fit round them."""
     boxes = {b.name: b[1:5] for b in L.TRAILERS}
     for name, side, sign, a, wide, low in (("The Ice Box", "N", "sign_ice", 330, 128, 84), ("The Ice Box", "S", "sign_ice", 300, 128, 84), ("Suds and Snacks", "N", "sign_suds", 392, 112, 78), ("Suds and Snacks", "S", "sign_suds", 420, 112, 78),
-                                            ("High Rent", "N", "sign_high", 134, 116, 84), ("Wattie's", "S", "sign_fuse", 214, 88, 74), ("Wattie's", "N", "sign_fuse", 116, 88, 74)):
+                                            ("High Rent", "N", "sign_high", 134, 116, 84), ("Randy's", "S", "sign_randy", 214, 88, 74), ("Randy's", "N", "sign_randy", 116, 88, 74)):
         s.lift = L.LIFT.get(name, 0)
         s.picture(sign, Wall(boxes[name], side), a, a + wide, low, low + wide * s.shape_of(sign) / 100, 1.6, DARK_WOOD)
         s.lift = 0
+    # The park's breaker box. It used to be on the pump house, until Randy took it home to keep an eye on it
+    w = Wall(boxes["Randy's"], "S")
+    s.claim(w, "breaker box", 56, 100, 36, 92)
+    s.claim(w, "pipes", 66, 90, 118, 158)
+    s.box(w.box(62, 94, 44, 88, 0, 7), GREY)
+    s.box(w.box(64, 92, 46, 86, 7, 7.8), own("paint_green"))
+    for k in range(4):
+        s.box(w.box(68, 76, 54 + 7 * k, 58 + 7 * k, 7.8, 8.6), BLACK)
+        s.box(w.box(80, 88, 54 + 7 * k, 58 + 7 * k, 7.8, 8.6), own("paint_red") if k == 3 else BLACK)
+    s.box(w.box(96, 99, 58, 74, 2, 5), own("paint_red"))  # the big lever
+    s.box(w.box(94, 97, 58, 61, 1, 6), STEEL)
+    for a in (70, 78, 86):
+        x, y, _ = w.spot(a, 0, 3)
+        s.tube(x, y, 88, 156, 1.4, GREY, 6)
+    s.picture("sign_zap", w, 68, 88, 94, 94 + 20 * s.shape_of("sign_zap") / 100, 4.6, None)

@@ -24,7 +24,7 @@ GROUPS = [  # the side each group's fronts are on, then number: trailer
     ("West side of the lane", "E", {"1": "Lahey and Randy's", "3": "Lucy and Sarah's", "5": "Julian's", "5A": "Julian's addition", "7": "Jacob's", "9": "J-Roc's", "11": "Donny's"}),
     ("Lake side of the lane", "W", {"2": "Barb's", "4": "Marguerite's", "6": "Cory and Trevor's", "8": "Ray's old trailer", "10": "Tyrone's", "12": "Phil Collins'", "14": "Mrs. Peterson's"}),
     ("Entrance road", "N", {"15": "Sam Losco's", "16": "For rent", "17": "For rent too"}),
-    ("Low Rent Lane and the Dump", "E", {"18": "The Ice Box", "19": "Wattie's", "20": "Suds and Snacks", "21": "For rent, as is", "22": "High Rent"}),
+    ("Low Rent Lane and the Dump", "E", {"18": "The Ice Box", "19": "Randy's", "20": "Suds and Snacks", "21": "For rent, as is", "22": "High Rent"}),
 ]
 ADDRESS = {name: (number, "S" if number == "5A" else front) for _, front, group in GROUPS for number, name in group.items()}
 SHORT = {"Julian's addition": "Addition", "For rent too": "For rent", "For rent, as is": "For rent"}

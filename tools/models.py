@@ -1205,7 +1205,7 @@ def bag(look):
     return m
 
 
-def burger(look):
+def cheeseburger(look):
     """Four of these are hidden round the park. Somebody is very hungry."""
     m = Mesh()
     m.lathe("dea_bun", (0, 0, 0), [(0, 4.6), (.5, 5.2), (1.5, 5.3), (1.8, 4.9)], 22, "z")
@@ -1533,7 +1533,7 @@ LOOKS = {
     "chair_white": Look(lawn_chair, colour="dea_plastic_white"), "chair_green": Look(lawn_chair, colour="dea_plastic_green"),
     "can_red": Look(can, colour="dea_paint_red"), "can_green": Look(can, colour="dea_paint_green"), "can_flat": Look(can, colour="dea_paint_blue", crush=1),
     "bean_tin": Look(tin, colour="dea_paint_orange"), "dog_bowl": Look(bowl, colour="dea_paint_blue"),
-    "flamingo": Look(flamingo), "gnome": Look(gnome), "lobster_trap": Look(lobster_trap), "burger": Look(burger), "lander": Look(lander),
+    "flamingo": Look(flamingo), "gnome": Look(gnome), "lobster_trap": Look(lobster_trap), "cheeseburger": Look(cheeseburger), "lander": Look(lander),
     "bag_black": Look(bag, colour="dea_bag_black", other="dea_paint_cream", wide=25, sag=0.0, seed=2), "bag_slump": Look(bag, colour="dea_bag_black", other="dea_paint_orange", wide=30, sag=1.6, seed=5),
     "bag_green": Look(bag, colour="dea_bag_green", other="dea_paint_cream", wide=27, sag=.7, seed=8),
     "buoy_orange": Look(buoy, colour="dea_paint_orange", other="dea_plastic_white"), "buoy_green": Look(buoy, colour="dea_plastic_white", other="dea_paint_green"),

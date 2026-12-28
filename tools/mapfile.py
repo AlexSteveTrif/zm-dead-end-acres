@@ -55,9 +55,55 @@ def shape(name, sides, ghost=False):
     return f'{{\n guid "{new_id(name)}"\n' + (" contents nonColliding;\n" if ghost else "") + "".join(side(*x) for x in sides) + "}\n"
 
 
+def turn_at(a, b, c):
+    return (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+
+
+def whole_pieces(outline):
+    """Split an outline with a dent in it into pieces without one, as lists of corner numbers. A block can't have a dent."""
+    n = len(outline)
+    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(outline, outline[1:] + outline[:1]))
+    left, out = list(range(n)) if area > 0 else list(range(n))[::-1], []
+    fine = lambda ring: all(turn_at(*(outline[ring[(k + d) % len(ring)]] for d in (0, 1, 2))) > -1e-6 for k in range(len(ring)))
+    if fine(left):
+        return [list(range(n))]
+    while len(left) > 3:  # cut off one corner at a time
+        for k in range(len(left)):
+            i, j, m = left[k - 1], left[k], left[(k + 1) % len(left)]
+            a, b, c = outline[i], outline[j], outline[m]
+            if turn_at(a, b, c) > 1e-6 and not any(turn_at(a, b, p) > 1e-9 and turn_at(b, c, p) > 1e-9 and turn_at(c, a, p) > 1e-9 for q in left if q not in (i, j, m) for p in [outline[q]]):
+                out.append([i, j, m])
+                left.pop(k)
+                break
+        else:
+            raise ValueError(f"This outline crosses itself: {outline}")
+    out.append(left)
+    merged = True
+    while merged:  # and put neighbours back together wherever that makes no dent
+        merged = False
+        for a in out:
+            for b in out:
+                shared = [q for q in a if q in b]
+                if a is not b and len(shared) == 2:
+                    k = next(k for k in range(len(a)) if a[k] in shared and a[(k + 1) % len(a)] in shared)
+                    r = b.index(a[(k + 1) % len(a)])
+                    ring = a[k + 1:] + a[:k + 1] if k + 1 < len(a) else a[:]
+                    joined = ring + [q for q in b[b.index(ring[-1]) + 1:] + b[:b.index(ring[-1])] if q not in shared]
+                    if fine(joined):
+                        out = [p for p in out if p is not a and p is not b] + [joined]
+                        merged = True
+                        break
+            if merged:
+                break
+    return out
+
+
 def prism(name, outline, axis, low, high, paint, ghost=True):
     """An outline stretched along an axis, such as a roof. For axis x the outline is (y, z) points, for y it
     is (x, z), and for z it is (x, y). paint is one texture, or a list: one for each edge, then the two ends."""
+    turns = [turn_at(a, b, c) for a, b, c in zip(outline, outline[1:] + outline[:1], outline[2:] + outline[:2])]
+    if min(turns) < -1e-6 and max(turns) > 1e-6:  # its sides would cut each other away, or run off across the whole map
+        raise ValueError(f"{name} has a dent in it, so it can't be one block: {outline}")
     put = {"x": lambda p, t: (t, *p), "y": lambda p, t: (p[0], t, p[1]), "z": lambda p, t: (*p, t)}[axis]
     n = len(outline)
     paints = paint if isinstance(paint, list) else [paint] * (n + 2)

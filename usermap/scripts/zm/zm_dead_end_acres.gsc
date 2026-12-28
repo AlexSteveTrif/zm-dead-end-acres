@@ -56,6 +56,7 @@
 //Ours
 #using scripts\zm\dea_burgers;
 #using scripts\zm\dea_lander;
+#using scripts\zm\dea_rink;
 #using scripts\zm\dea_ring;
 #using scripts\zm\dea_snacks;
 
@@ -80,9 +81,10 @@ function main()
 
 	level.pathdist_type = PATHDIST_ORIGINAL;
 
-	level thread dea_burgers::start();	// four cheeseburgers buy the fuse for Pack-a-Punch
+	level thread dea_burgers::start();	// four cheeseburgers for Randy, who turns the power on
 	level thread dea_ring::start();		// a time-out in the mattress ring
 	level thread dea_lander::start();	// the ride between the campground and the power yard
+	level thread dea_rink::start();		// slippery ice
 	level thread dea_snacks::start();	// snack machines
 }
 

@@ -41,7 +41,7 @@ PAINTED = {"sign_bar": (2048, 512, 25), "sign_gym": (512, 512, 104), "sign_tab":
            "sign_band": (512, 512, 124), "sign_cut": (512, 256, 50), "pool_floor": (512, 512, 100), "ice_rink": (2048, 512, 25), "label_beans": (2048, 512, 25),
            "sign_nap": (512, 256, 50), "sign_zap": (256, 256, 90), "sign_grease": (256, 256, 90), "sign_high": (1024, 512, 42), "sign_forty": (1024, 512, 34), "sign_wide": (512, 256, 50), "sign_can": (512, 256, 56), "sign_spa": (512, 512, 104), "sign_rates": (512, 512, 104),
            "sign_desk": (1024, 256, 22), "sign_closed": (512, 256, 46), "sign_bait": (1024, 256, 26), "sign_lander": (512, 512, 96), "sign_ice": (1024, 512, 40), "sign_suds": (1024, 512, 42), "sign_lint": (512, 512, 100),
-           "sign_rent": (512, 512, 92), "sign_fuse": (1024, 512, 46), "ad_glove": (512, 256, 38), "ad_beans": (512, 256, 38), "ad_tow": (512, 256, 38)}
+           "sign_rent": (512, 512, 92), "sign_randy": (1024, 512, 46), "sign_ask": (512, 256, 50), "ad_glove": (512, 256, 38), "ad_beans": (512, 256, 38), "ad_tow": (512, 256, 38)}
 
 # Our own colours of Treyarch's textures. tools/art.py turns them into something the Mod Tools can read
 LAP, UPRIGHT, PAINT = "t7_metal_wall_corrugated_panel_hor", "t7_metal_wall_corrugated", "t7_metal_painted_clean_white"
@@ -92,7 +92,7 @@ STYLES = {
     "Phil Collins'": Style(own("siding_olive"), own("paint_cream"), SHINGLES, PLYWOOD), "Mrs. Peterson's": Style(own("siding_rose"), WHITE, ROOFING, BRICK),
     "Sam Losco's": Style(own("siding_tan"), DARK_WOOD, RUST, PLYWOOD), "For rent": Style(("t7_metal_panel_horizontal_painted", 128), GREY, RUST, UPRIGHT),
     "For rent too": Style(own("siding_sky"), GREY, ROOFING, UPRIGHT),
-    "The Ice Box": Style(own("siding_ice"), own("paint_blue"), ROOFING, UPRIGHT), "Wattie's": Style(own("siding_butter"), own("paint_maroon"), RUST, BRICK),
+    "The Ice Box": Style(own("siding_ice"), own("paint_blue"), ROOFING, UPRIGHT), "Randy's": Style(own("siding_butter"), own("paint_maroon"), RUST, BRICK),
     "Suds and Snacks": Style(own("siding_coral"), WHITE, SHINGLES, UPRIGHT), "For rent, as is": Style(own("siding_olive"), GREY, RUST, PLYWOOD),
     "High Rent": Style(own("siding_plum"), own("paint_cream"), RUST, PLYWOOD),
 }
@@ -233,7 +233,11 @@ class Scene:
             low, high = low + self.lift, high + self.lift
         elif self.lift:
             outline = [(a, z + self.lift) for a, z in outline]
-        self.world.append(M.prism(self.name("prism"), outline, axis, low, high, paint, ghost=not solid))
+        for ring in M.whole_pieces(outline):
+            n, paints = len(outline), paint
+            if isinstance(paint, list) and len(ring) < n:  # the sides where it was cut are never seen
+                paints = [paint[a] if (a + 1) % n == b else paint[b] if (b + 1) % n == a else "caulk" for a, b in zip(ring, ring[1:] + ring[:1])] + paint[n:]
+            self.world.append(M.prism(self.name("prism"), [outline[k] for k in ring], axis, low, high, paints, ghost=not solid))
 
     def tube(self, x, y, z1, z2, r, paint, sides=8, solid=False):
         self.prism(on_ellipse(x, y, r, r, sides, pi / sides), "z", z1, z2, paint, solid)
@@ -946,6 +950,10 @@ def dress_prop(s, b):
             x, yy, _ = east.spot(y, 0, 2)
             s.tube(x, yy, 0, 112, 3, GREY)
         s.words(east, "POWER", 128, 98, 9, -2.2, dark=False)
+        for k, y in enumerate((112, 121, 133, 142)):  # wires that used to go somewhere
+            x, yy, _ = east.spot(y, 0, -1.6)
+            s.pole((x, yy, 88), (x + 3 + k % 2 * 2, yy + (-1) ** k * 3, 70 - 4 * k), .5, own(("paint_red", "paint_green", "paint_blue", "paint_orange")[k]))
+        s.picture("sign_ask", east, 96, 160, 22, 22 + 64 * s.shape_of("sign_ask") / 100, -.6, None)
     elif kind == "tank":
         lo, off = (b.x1, b.y1) if p.along else (b.y1, b.x1)
         s.beam("x" if p.along else "y", (off + w / 2, 54), lo + 4, lo + n - 4, 34, WHITE, 14, True)
@@ -1274,3 +1282,5 @@ import grounds  # noqa: E402
 import homes  # noqa: E402
 
 SETS = {**setpieces.KINDS, **grounds.KINDS, **homes.KINDS}
+for _kind in {**places.PLACES, **clutter.KINDS, **SETS}:  # a model with the same name would be drawn in its place
+    assert _kind not in models.LOOKS, f"{_kind} is the name of a model and of something bigger"

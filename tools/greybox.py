@@ -23,6 +23,7 @@ SCRIPT = L.ROOT / "usermap" / "scripts" / "zm" / f"{NAME}.gsc"
 HIDDEN, CLIP = "caulk", "clip"  # "caulk" is for sides nobody sees, and "clip" is an invisible wall
 EDGE, EDGE_TOP, CLIP_TOP = 16, 96, 320  # the fence around the map, and how high its invisible part goes
 DOOR_TOP, SILL = L.FLOOR + 96, L.FLOOR + 32
+REACH = 40  # how far the button of a gate comes out on both sides
 
 CORE = "_prefabs/zm/zm_core/{}.map"  # Treyarch's own pieces
 HOLE = 35, 106  # how high the gap for their boarded-up window starts and ends
@@ -32,7 +33,7 @@ MACHINES = {
     "Quick Revive": ("vending_revive_struct", 90, 0), "Juggernog": ("vending_juggernaut_struct", 90, 0),
     "Speed Cola": ("vending_sleight_struct", 90, 0), "Double Tap": ("vending_doubletap_struct", 90, 0),
     "Stamin-Up": ("vending_marathon_struct", 90, 0), "Mule Kick": ("vending_additionalprimaryweapon_struct", 90, 0),
-    "Deadshot": ("vending_deadshot_struct", 90, 0), "Power switch": ("power_switch", 90, 1),
+    "Deadshot": ("vending_deadshot_struct", 90, 0),
     "Pack-a-Punch": ("vending_weapon_upgrade_spawnable", 180, 0), "Second Pack-a-Punch": ("vending_weapon_upgrade_spawnable", 180, 0),
 }
 UNDRAWN = {"ar_cqb": "wpn_t7_ar_talon_world"}  # wall guns whose chalk outline is missing from the Mod Tools
@@ -197,9 +198,16 @@ def build():
             up = L.LIFT.get(home(r).name, 0)
             add("glass", r, up + bottom, up + top, CLIP)
 
-    for r in L.SLICK:  # Treyarch's slippery clip, one unit thick, on top of the floor
-        z = int(L.floor_at(r[0] + 8, r[1] + 8))
-        add("slippery ice", r, z, z + 1, "clip_slick")
+    # The rink: Treyarch's slippery clip, one unit thick, on top of the floor, and something solid behind the round corners
+    behind = set().union(*map(cells, L.BEHIND_BOARDS))
+    for r in L.BEHIND_BOARDS:
+        add("behind the boards", r, L.FLOOR, L.CEILING, CLIP)
+    for r in rects(cells(L.RINK) - behind - set().union(*map(cells, L.MATS))):
+        add("slippery ice", r, L.FLOOR, L.FLOOR + 1, "clip_slick")
+    for n, (x, y) in enumerate((L.RINK[:2], L.RINK[2:])):
+        thing("script_struct", f"rink corner {n}", targetname="rink_corner", origin=f"{x} {y} {L.FLOOR}", angles="0 0 0")
+    for n, (x1, y1, x2, y2) in enumerate(L.MATS):
+        thing("script_struct", f"rink mat {n}", targetname="rink_mat", origin=f"{(x1 + x2) // 2} {(y1 + y2) // 2} {L.FLOOR}", angles="0 0 0")
 
     # Decks, steps and rails
     for b in L.RAISED:
@@ -235,16 +243,12 @@ def build():
         thing("script_brushmodel", f"{name} clip", [M.block(f"{name} clip", (*r[:2], 0, *r[2:], CLIP_TOP), CLIP)], script_noteworthy="clip", **solid)
         across = d.x2 - d.x1 > d.y2 - d.y1
         start, end = (d.x1, d.x2) if across else (d.y1, d.y2)
-        parts = max(1, round((end - start) / 160))
-        cuts = [start + round((end - start) * k / parts / 8) * 8 for k in range(parts + 1)]
-        for k, (a, b) in enumerate(((d.y1 - 64, d.y1), (d.y2, d.y2 + 64)) if across else ((d.x1 - 64, d.x1), (d.x2, d.x2 + 64))):
-            strip = cells((start, a, end, b) if across else (a, start, b, end))
-            if d.only and not strip & ground[d.only]:
-                continue  # this one only opens from the other side
-            for n, (p, q) in enumerate(zip(cuts, cuts[1:])):
-                box = (p, a, 0, q, b, EDGE_TOP) if across else (a, p, 0, b, q, EDGE_TOP)
-                thing("trigger_use", f"{name} {k} {n}", [M.block(f"{name} trigger {k} {n}", box, "trigger")], script_flag=f"{name}_open",
-                      target=name, targetname="zombie_debris", zombie_cost=d.cost, cursorhint="HINT_ACTIVATE")
+        # One button, with its middle in the middle of the gate, the way Treyarch does it. The game looks for the button you are
+        # facing, so two of them, one on each side, don't work when you stand close
+        a, b = (d.y1 - REACH, d.y2 + REACH) if across else (d.x1 - REACH, d.x2 + REACH)
+        box = (start, a, 0, end, b, EDGE_TOP) if across else (a, start, 0, b, end, EDGE_TOP)
+        thing("trigger_use", name, [M.block(f"{name} trigger", box, "trigger")], script_flag=f"{name}_open",
+              target=name, targetname="zombie_debris", zombie_cost=d.cost, cursorhint="HINT_ACTIVATE")
 
     # Zones tell the game where players may be. Anyone outside them dies after a few seconds
     red = {"_color": "1 0 0"}
@@ -272,13 +276,12 @@ def build():
             thing("script_struct", f"{z.key} respawn {k}", angles="0 90 0", origin=f"{home[0] + a} {home[1] + b} 28", radius=32,
                   targetname=f"{z.key}_respawn", **red)
 
-    # Perks, power, Pack-a-Punch, the mystery box and the guns
+    # Perks, Pack-a-Punch, the mystery box and the guns. There is no power switch: Randy turns the power on
     for i in L.ITEMS:
         z = L.floor_at(i.x, i.y)
         if i.kind != "box":
             file, turn, up = MACHINES[i.name]
-            keys = {} if i.kind == "power" else {"script_string": "zclassic_perks_start_room"}
-            piece(i.name, file, i.x, i.y, z + up, i.yaw + turn, **keys)
+            piece(i.name, file, i.x, i.y, z + up, i.yaw + turn, script_string="zclassic_perks_start_room")
             continue
         chest = "start_chest" if i.name == "Mystery box, first spot" else f"{i.zone}_chest"
         place = {"angles": f"0 {(i.yaw + 270) % 360} 0", "origin": f"{i.x} {i.y} {z + STAND}"}
@@ -313,8 +316,10 @@ def build():
 
     # The burger quest, the ring, the lander and the snack machines. Their scripts find these by name
     for n, b in enumerate(L.BURGERS):
-        thing("script_struct", f"burger {n}", targetname="burger_spot", script_noteworthy=b.zone, origin=f"{b.x} {b.y} {b.z}", angles=f"0 {n * 37 % 360} 0")
-    thing("script_struct", "burger door", targetname="burger_door", origin="{} {} 0".format(*L.WATTIE), angles="0 270 0")
+        thing("script_struct", f"burger {n}", targetname="burger_spot", script_noteworthy=b.zone, script_string=L.AREAS[b.zone], origin=f"{b.x} {b.y} {b.z}", angles=f"0 {n * 37 % 360} 0")
+    for n, plan in enumerate(L.PLANS):  # four areas you can clear without buying more than five doors
+        thing("script_struct", f"burger plan {n}", targetname="burger_plan", script_noteworthy=" ".join(plan), origin="{} {} 0".format(*L.RANDY), angles="0 0 0")
+    thing("script_struct", "burger door", targetname="burger_door", origin="{} {} 0".format(*L.RANDY), angles="0 270 0")
     for n, (x, y) in enumerate(L.SNACKS):
         thing("script_struct", f"snack machine {n}", targetname="snack_machine", origin=f"{x} {y} {L.floor_at(x, y)}", angles="0 0 0")
     for n, (zone, x1, y1, x2, y2) in enumerate(L.PADS):
@@ -478,7 +483,7 @@ def check(text):
         if not L.at(open_floor, i.x, i.y):
             problems.append(f"{i.name} in {i.zone} is inside a wall or off the map")
         dx, dy = step(i.yaw)
-        if not any(L.floor_at(i.x, i.y) in walked.get(L.cell(i.x + n * dx, i.y + n * dy), set()) for n in (40, 48, 56)):
+        if not any(abs(h - L.floor_at(i.x, i.y)) < 3 for n in (40, 48, 56) for h in walked.get(L.cell(i.x + n * dx, i.y + n * dy), ())):  # ice is a little higher than its floor
             problems.append(f"There is no room to stand in front of {i.name} in {i.zone}")
     # Every window belongs to a spawn, and the other way round
     entries = [sorted(k["script_string"] for k in keys if k.get("script_string", "").startswith("entry_") and k["classname"] == c) for c in ("misc_prefab", "script_struct")]

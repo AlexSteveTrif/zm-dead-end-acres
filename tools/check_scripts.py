@@ -4,7 +4,7 @@
 
 For every call it looks up the function in the stock scripts: that it exists, that its file is included with #using, and that
 it isn't given more settings than it takes. Functions that are part of the game itself have to be used somewhere in the stock
-scripts. Brackets have to match too.
+scripts, or be in Treyarch's guide to them. Brackets have to match too.
 
 It also checks that everything the scripts ask for will be there when the map loads. The game only comes with what is in
 Treyarch's own asset lists, and the linker doesn't add the rest: every other script, model and effect has to be in our zone
@@ -57,6 +57,18 @@ def read(paths):
     return functions, files
 
 
+def guide(tools):
+    """The game's own functions, from Treyarch's guide: {name: (fewest settings, most, "Server", "Client" or "Both")}."""
+    found = {}
+    for part in (tools / "docs_modtools" / "bo3_scriptapifunctions.htm").read_text(encoding="latin-1").split("<HR><H1>")[1:]:
+        head, _, rest = part.partition("</H1>")
+        name, side = re.search(r"(\w+)\s*\(", re.sub(r"<[^>]+>|&lt;.*?&gt;", "", head)), re.search(r"CLIENT/SERVER:\s*</B>\s*(\w+)", rest)
+        if name and side:
+            must = rest.count("[MANDATORY]")
+            found[name[1].lower()] = must, must + rest.count("[OPTIONAL]"), side[1]
+    return found
+
+
 def packed(tools):
     """Everything that is there when the map loads: what the game brings, and what our zone file adds. As "kind,name"."""
     ready = {line.strip().lower() for name in READY for line in (tools / "zone_source" / "all" / "assetlist" / f"{name}.csv").read_text(encoding="latin-1").splitlines()}
@@ -65,7 +77,7 @@ def packed(tools):
 
 def main():
     stock = Path(sys.argv[1]) / "share" / "raw" / "scripts"
-    problems, zone, there_at_load = [], ZONE.read_text(encoding="utf-8"), packed(Path(sys.argv[1]))
+    problems, zone, there_at_load, manual = [], ZONE.read_text(encoding="utf-8"), packed(Path(sys.argv[1])), guide(Path(sys.argv[1]))
     for kind in ("gsc", "csc"):
         ours, theirs = sorted(OURS.glob(f"*.{kind}")), sorted(stock.rglob(f"*.{kind}"))
         extra = [stock.parent / name for name in re.findall(rf"(?m)^scriptparsetree,(\S+\.{kind})", zone) if not (OURS / Path(name).name).exists()]  # stock scripts we pack ourselves
@@ -104,7 +116,11 @@ def main():
                     if n > here[call][1]:
                         problems.append(f"{where} is given {n} settings but takes {here[call][1]}")
                 elif call not in known:
-                    problems.append(f"{where} is never used in the stock scripts")
+                    low, high, side = manual.get(call, (0, 0, ""))
+                    if side not in ("Both", {"gsc": "Server", "csc": "Client"}[kind]):
+                        problems.append(f"{where} is never used in the stock scripts, and isn't in Treyarch's guide")
+                    elif not low <= n <= high:
+                        problems.append(f"{where} is given {n} settings but takes {low} to {high}")
             if path in ours and f"scriptparsetree,scripts/zm/{name}" not in zone:
                 problems.append(f"{name} is not in the zone file")
             for script in re.findall(r"(?m)^\s*#using\s+([\w\\/]+)", text):

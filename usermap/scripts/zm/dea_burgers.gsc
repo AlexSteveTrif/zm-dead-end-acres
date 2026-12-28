@@ -1,6 +1,8 @@
-// The burger quest. The power alone doesn't start Pack-a-Punch any more: it also needs a fuse.
-// Once the power is on, four cheeseburgers turn up around the park. Bring them to the locked trailer on
-// Low Rent Lane. Wattie eats them, puts the fuse in, and both Pack-a-Punch machines start.
+// The burger quest. The power is out when the game starts, and there is no switch to pull: only Randy can fix it.
+// Four different cheeseburgers are waiting from the first round, each in another area. Take them to the locked trailer on
+// Low Rent Lane. Randy eats them and turns the power on: perks, Pack-a-Punch, traps, the lander, everything.
+// You never need more than five doors to find all four and reach him. tools/layout.py works out which sets of areas allow
+// that, and puts each one in the map as a "burger_plan". Every game uses one of them.
 // In co-op the burgers are shared: anyone can find one, and anyone can hand them over.
 
 #using scripts\codescripts\struct;
@@ -13,61 +15,67 @@
 #insert scripts\shared\version.gsh;
 #insert scripts\zm\_zm_utility.gsh;
 
-#using scripts\zm\_zm_pack_a_punch_util;
+#using scripts\zm\_zm_perks;
 #using scripts\zm\_zm_power;
 #using scripts\zm\_zm_utility;
 
 #namespace dea_burgers;
 
-#precache( "model", "dea_burger" );
+#precache( "model", "dea_cheeseburger" );
+#precache( "fx", "zombie/fx_powerup_on_green_zmb" );
 
 #define BURGERS_NEEDED 4
 
 function start()
 {
+	level._effect[ "burger_glow" ] = "zombie/fx_powerup_on_green_zmb";
 	level.burgers_found = 0;	// picked up so far, by anybody
 	level.burgers_eaten = 0;	// handed over so far
+	level.burgers_out = [];		// the ones still waiting somewhere
 
-	level thread hold_back_pack_a_punch();
-	level thread wattie();
+	hide_burgers();
+	level thread randy();
 }
 
-// The main switch skips anything marked as local power only, so this keeps it off both machines
-function hold_back_pack_a_punch()
+// Four areas that work together, and one of the hiding places in each
+function hide_burgers()
 {
-	level flag::wait_till( "start_zombie_round_logic" );
+	kinds = [];
+	kinds[ 0 ] = "plain cheeseburger";
+	kinds[ 1 ] = "double cheeseburger";
+	kinds[ 2 ] = "bacon cheeseburger";
+	kinds[ 3 ] = "cheeseburger with everything";
 
-	foreach ( trig in zm_pap_util::get_triggers() )
+	plan = array::random( struct::get_array( "burger_plan", "targetname" ) );
+	areas = StrTok( plan.script_noteworthy, " " );
+	spots = array::randomize( struct::get_array( "burger_spot", "targetname" ) );
+
+	foreach ( area in areas )
 	{
-		trig.powered.power_sources = LOCAL_POWER_ONLY;
-	}
-
-	level flag::wait_till( "power_on" );
-
-	foreach ( trig in zm_pap_util::get_triggers() )
-	{
-		trig SetHintString( "No fuse. A man on Low Rent Lane has the last one" );
+		foreach ( spot in spots )
+		{
+			if ( spot.script_noteworthy == area )
+			{
+				n = level.burgers_out.size;
+				level.burgers_out[ n ] = spot;
+				spot.waiting = true;
+				spot thread burger( kinds[ n ], 1.3 + 0.2 * n );
+				break;
+			}
+		}
 	}
 }
 
-function wattie()
+function randy()
 {
 	spot = struct::get( "burger_door", "targetname" );
 	trig = Spawn( "trigger_radius_use", spot.origin, 0, 88, 96 );
 	trig TriggerIgnoreTeam();
 	trig SetCursorHint( "HINT_NOICON" );
-	trig SetHintString( "Locked. Somebody in there is snoring" );
-
-	level flag::wait_till( "power_on" );
-
-	level hide_burgers();
-	trig SetHintString( wattie_wants() );
+	trig SetHintString( randy_wants() );
 	trig thread keep_hint_current();
 
-	wait 5;
-	IPrintLnBold( "The power is on, but Pack-a-Punch needs a fuse" );
-	wait 4;
-	IPrintLnBold( "Wattie has the last one. He'll trade it for four cheeseburgers" );
+	level thread tell_everyone();
 
 	while ( level.burgers_eaten < BURGERS_NEEDED )
 	{
@@ -80,52 +88,95 @@ function wattie()
 
 		if ( level.burgers_found <= level.burgers_eaten )
 		{
-			IPrintLnBold( "^3Wattie:^7 I don't smell a burger" );
+			IPrintLnBold( "^3Randy:^7 No burgers, no power. That's just how electricity works" );
 			wait 2;
 			continue;
 		}
 
 		level.burgers_eaten = level.burgers_found;
-		trig SetHintString( wattie_wants() );
+		trig SetHintString( randy_wants() );
 		zm_utility::play_sound_at_pos( "purchase", trig.origin );
 
 		if ( level.burgers_eaten < BURGERS_NEEDED )
 		{
-			IPrintLnBold( "^3Wattie:^7 That's " + level.burgers_eaten + ". I said four" );
+			IPrintLnBold( "^3Randy:^7 That's " + level.burgers_eaten + ". I can't do wiring on half a lunch" );
 			wait 2;
 		}
 	}
 
 	trig notify( "fed" );
 	trig SetHintString( "" );
-	IPrintLnBold( "^3Wattie:^7 That's a good burger. That's four good burgers" );
+	IPrintLnBold( "^3Randy:^7 Four. That's a balanced meal" );
 	wait 3;
-	IPrintLnBold( "^3Wattie:^7 All right. Mind your fingers" );
-	wait 2;
+	IPrintLnBold( "^3Randy:^7 Okay, stand back. I'm pretty sure it's the red one" );
+	wait 2.5;
 
-	PlayFX( level._effect[ "switch_sparks" ], spot.origin + ( 0, 0, 72 ) );
-	PlaySoundAtPosition( "zmb_turn_on", spot.origin );
-
-	foreach ( pap in zm_pap_util::get_triggers() )
-	{
-		pap.powered zm_power::change_power( 1, pap.origin, 64 );
-	}
-
-	wait 1;
-	IPrintLnBold( "Pack-a-Punch is on" );
+	power_on( spot );
 	trig Delete();
 }
 
-function wattie_wants()
+// What the stock power switch does when somebody pulls it
+function power_on( spot )
+{
+	level thread zm_perks::perk_unpause_all_perks();
+
+	PlayFX( level._effect[ "switch_sparks" ], spot.origin + ( 0, 0, 72 ) );
+	PlaySoundAtPosition( "zmb_turn_on", spot.origin );
+	Earthquake( 0.3, 1.2, spot.origin, 700 );
+
+	level zm_power::turn_power_on_and_open_doors();
+
+	IPrintLnBold( "The power is on" );
+}
+
+// Said once, when the first round begins
+function tell_everyone()
+{
+	level flag::wait_till( "start_zombie_round_logic" );
+	wait 7;
+	IPrintLnBold( "The power is out, and only Randy can fix it. He wants four cheeseburgers" );
+	wait 5;
+	IPrintLnBold( "Look around " + where_to_look() );
+}
+
+// The areas that still have a burger in them, as in "Trailer Row, the Dump and the docks"
+function where_to_look()
+{
+	names = [];
+
+	foreach ( spot in level.burgers_out )
+	{
+		if ( IS_TRUE( spot.waiting ) )
+		{
+			names[ names.size ] = spot.script_string;
+		}
+	}
+
+	text = "";
+
+	for ( i = 0; i < names.size; i++ )
+	{
+		if ( i > 0 )
+		{
+			text += ( i == names.size - 1 ? " and " : ", " );
+		}
+
+		text += names[ i ];
+	}
+
+	return text;
+}
+
+function randy_wants()
 {
 	carrying = level.burgers_found - level.burgers_eaten;
 
 	if ( carrying > 0 )
 	{
-		return "Hold ^3[{+activate}]^7 to hand over " + carrying + " cheeseburger" + ( carrying > 1 ? "s" : "" );
+		return "Hold ^3[{+activate}]^7 to give Randy " + carrying + " cheeseburger" + ( carrying > 1 ? "s" : "" );
 	}
 
-	return "Wattie wants " + ( BURGERS_NEEDED - level.burgers_eaten ) + " more. Look around the park";
+	return "Randy wants " + ( BURGERS_NEEDED - level.burgers_eaten ) + " more. Look around " + where_to_look();
 }
 
 // self = the trigger at his door
@@ -137,44 +188,26 @@ function keep_hint_current()
 	while ( true )
 	{
 		level waittill( "burger_found" );
-		self SetHintString( wattie_wants() );
-	}
-}
-
-// Pick the hiding places. There are more than four, and no two in the same area, so every game is a different search
-function hide_burgers()
-{
-	spots = array::randomize( struct::get_array( "burger_spot", "targetname" ) );
-	used = [];
-
-	foreach ( spot in spots )
-	{
-		if ( used.size >= BURGERS_NEEDED )
-		{
-			break;
-		}
-
-		if ( isdefined( used[ spot.script_noteworthy ] ) )
-		{
-			continue;
-		}
-
-		used[ spot.script_noteworthy ] = true;
-		spot thread burger();
+		self SetHintString( randy_wants() );
 	}
 }
 
 // self = a hiding place
-function burger()
+function burger( kind, size )
 {
-	model = util::spawn_model( "dea_burger", self.origin, self.angles );
-	model SetScale( 1.5 );
+	model = util::spawn_model( "dea_cheeseburger", self.origin, self.angles );
+	model SetScale( size );
+
+	// A soft green glow, the same as the power-ups have, so it's easier to spot from across a yard
+	level flag::wait_till( "start_zombie_round_logic" );
+	glow = util::spawn_model( "tag_origin", self.origin + ( 0, 0, 5 ), ( 0, 0, 0 ) );
+	PlayFXOnTag( level._effect[ "burger_glow" ], glow, "tag_origin" );
 
 	// The trigger starts below the burger, so it works from the floor as well as from beside a table
 	trig = Spawn( "trigger_radius_use", self.origin - ( 0, 0, 44 ), 0, 64, 110 );
 	trig TriggerIgnoreTeam();
 	trig SetCursorHint( "HINT_NOICON" );
-	trig SetHintString( "Hold ^3[{+activate}]^7 to take the cheeseburger" );
+	trig SetHintString( "Hold ^3[{+activate}]^7 to take the " + kind );
 
 	while ( true )
 	{
@@ -186,21 +219,23 @@ function burger()
 		}
 	}
 
+	self.waiting = false;
 	level.burgers_found++;
 	level notify( "burger_found" );
 	zm_utility::play_sound_at_pos( "purchase", self.origin );
+
+	trig Delete();
+	glow Delete();
+	model Delete();
 
 	left = BURGERS_NEEDED - level.burgers_found;
 
 	if ( left > 0 )
 	{
-		IPrintLnBold( "Cheeseburger found. " + left + " to go" );
+		IPrintLnBold( "Found the " + kind + ". " + left + " to go: look around " + where_to_look() );
 	}
 	else
 	{
-		IPrintLnBold( "That's all four. Take them to Wattie, on Low Rent Lane" );
+		IPrintLnBold( "That's all four. Take them to Randy, on Low Rent Lane" );
 	}
-
-	trig Delete();
-	model Delete();
 }
