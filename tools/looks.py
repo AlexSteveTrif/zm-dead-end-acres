@@ -525,8 +525,13 @@ def open_window(s, r):
         s.prism([(base + away * 3, low + 14), (base + away * 4.4, low + 13), (base + away * (d1 + 1), z1), (base + away * d1, z1 + .6)], "x" if flat else "y", start + a, start + a + 1.5, GREY)
     # Curtains pushed to each side, on a rail
     cloth = s.rng.choice((own("curtain_green"), own("wall_peach"), own("curtain_blue"), own("paint_maroon")))
-    s.box(w.box(a0 - 16, a1 + 16, high + 7, high + 8.5, -12.5, -11), GREY)
-    for a, to in ((a0 - 14, a0 + 5), (a1 - 5, a1 + 14)):
+    left, right = max(9, a0 - 16), min(w.long - 9, a1 + 16)  # but not through the wall of the next room
+    s.box(w.box(left, right, high + 7, high + 8.5, -12.5, -11), GREY)
+    chests = [i for i in L.ITEMS if i.kind == "box"]
+    for a, to in ((left + 2, a0 + 5), (a1 - 5, right - 2)):
+        x, y, _ = w.spot((a + to) / 2, 0, -12)
+        if any(hypot(x - i.x, y - i.y) < 72 for i in chests):
+            continue  # it would hang in the mystery box
         for k in range(5):
             p = a + (to - a) * k / 5
             s.box(w.box(p, p + (to - a) / 5, low - 12, high + 7, -12.6 - k % 2 * 1.2, -11.4 - k % 2 * 1.2), cloth)
