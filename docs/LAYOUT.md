@@ -35,13 +35,13 @@ A test bot ran every loop for 90 seconds with 24 zombies after it, the most the 
 | 1 | Around Ricky's car. Julian's | 1140 units, about 29 m | 96 |
 | 2 | Over the bar deck and round the lot. Julian's | 2180 units, about 55 m | 96 |
 | 3 | Around Phil Collins'. Trailer Row | 2960 units, about 75 m | 208 |
-| 4 | The long lake loop. Trailer Row | 3820 units, about 97 m | 208 |
+| 4 | The long lake loop. Trailer Row | 3820 units, about 97 m | 160 |
 | 5 | Around J-Roc's. Trailer Row | 3060 units, about 78 m | 120 |
-| 6 | Open circle in Bubbles' Field. Bubbles' Field | 2430 units, about 62 m | 944 |
-| 7 | Around the guest shed. Bubbles' Field | 2000 units, about 51 m | 192 |
+| 6 | Open circle in Bubbles' Field. Bubbles' Field | 2430 units, about 62 m | 896 |
+| 7 | Around the guest shed. Bubbles' Field | 2000 units, about 51 m | 128 |
 | 8 | Around the burger RV. Front Gate | 2350 units, about 60 m | 216 |
 | 9 | Around Barb's flower bed. Supervisor's Office | 2180 units, about 55 m | 224 |
-| 16 | Around the mattress ring. Supervisor's Office | 2050 units, about 52 m | 240 |
+| 16 | Around the mattress ring. Supervisor's Office | 2050 units, about 52 m | 152 |
 | 10 | Around the boats. The Docks | 1980 units, about 50 m | 232 |
 | 11 | Around the junk pile. The Dump | 2380 units, about 61 m | 336 |
 | 12 | Open circle at the Dump. The Dump | 2430 units, about 62 m | 856 |
@@ -53,7 +53,7 @@ A test bot ran every loop for 90 seconds with 24 zombies after it, the most the 
 | N | North lap. Julian's, Front Gate, Supervisor's Office | 3890 units, about 99 m | 112 |
 | W | West lap. Julian's, Trailer Row, Bubbles' Field, Front Gate | 5950 units, about 151 m | 112 |
 | E | Lake lap. Julian's, Trailer Row, The Docks, Supervisor's Office | 6470 units, about 164 m | 208 |
-| S | South lap. Trailer Row, The Dump, Bubbles' Field | 5880 units, about 149 m | 256 |
+| S | South lap. Trailer Row, The Dump, Bubbles' Field | 5880 units, about 149 m | 200 |
 | C | Campground lap. Julian's, Front Gate, The Campground, Supervisor's Office | 6780 units, about 172 m | 112 |
 | P | Power lap. Trailer Row, The Dump, Lahey's Still | 6270 units, about 159 m | 192 |
 <!-- loops:end -->
@@ -436,10 +436,38 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Scrap heap, east | 640, 800 | -2872, -2776 | 160 x 96 | 72 |
 | Scrap heap, west | -1712, -1552 | -2872, -2784 | 160 x 88 | 64 |
 | Drums, dump | -976, -880 | -1920, -1864 | 96 x 56 | 36 |
-| Tires, dump | 448, 576 | -1920, -1872 | 128 x 48 | 40 |
+| Tires, dump | 896, 1016 | -2872, -2824 | 120 x 48 | 40 |
 | Pickup, gate | -2424, -2328 | 1064, 1288 | 96 x 224 | 73 |
 | Wreck, dump | -1048, -824 | -2872, -2776 | 224 x 96 | 56 |
 | Little red car | -1232, -1136 | -1672, -1488 | 96 x 184 | 53 |
+| Streetlight 1 | -256, -240 | -912, -896 | 16 x 16 | 248 |
+| Streetlight 2 | -256, -240 | 1216, 1232 | 16 x 16 | 248 |
+| Streetlight 3 | -752, -736 | 816, 832 | 16 x 16 | 248 |
+| Streetlight 4 | 1456, 1472 | -432, -416 | 16 x 16 | 248 |
+| Streetlight 5 | -1296, -1280 | 960, 976 | 16 x 16 | 248 |
+| Streetlight 6 | 240, 256 | 232, 248 | 16 x 16 | 248 |
+| Streetlight 7 | -256, -240 | 1840, 1856 | 16 x 16 | 248 |
+| Yard sale, first table | 448, 560 | 264, 304 | 112 x 40 | 40 |
+| Yard sale, second table | 304, 408 | 536, 576 | 104 x 40 | 40 |
+| White chairs, row | 288, 384 | -1040, -976 | 96 x 64 | 36 |
+| White chairs, behind Marguerite's | 704, 800 | 992, 1056 | 96 x 64 | 36 |
+| White chairs, field | -1536, -1440 | -1784, -1720 | 96 x 64 | 36 |
+| Swing set | 816, 976 | -1712, -1632 | 160 x 80 | 92 |
+| Doghouse | 848, 912 | -512, -448 | 64 x 64 | 44 |
+| Vegetable garden | -800, -608 | -952, -904 | 192 x 48 | 24 |
+| Bean rows | -2424, -2320 | -704, -584 | 104 x 120 | 60 |
+| Ringside chairs, back | -832, -704 | 2504, 2552 | 128 x 48 | 36 |
+| Ringside chairs, front | -832, -704 | 1864, 1912 | 128 x 48 | 36 |
+| Lobster traps, shore | 1240, 1400 | 1784, 1848 | 160 x 64 | 52 |
+| Lobster traps, dock | 1904, 1984 | 1344, 1376 | 80 x 32 | 36 |
+| Fish table | 1584, 1680 | 1800, 1840 | 96 x 40 | 40 |
+| Old semi-trailer | 320, 848 | -2008, -1856 | 528 x 152 | 222 |
+| Outhouse | -1344, -1288 | 1760, 1816 | 56 x 56 | 96 |
+| Camp kitchen | -2080, -1952 | 2496, 2544 | 128 x 48 | 40 |
+| Engine on a stand | -344, -296 | -1208, -1160 | 48 x 48 | 48 |
+| Bench by the lake | 1440, 1472 | 40, 128 | 32 x 88 | 42 |
+| Bench, end of the lane | 608, 696 | 1864, 1896 | 88 x 32 | 42 |
+| Spare gas bottles | 1984, 2080 | -2872, -2832 | 96 x 40 | 44 |
 <!-- sizes:end -->
 
 ## Where the sizes come from

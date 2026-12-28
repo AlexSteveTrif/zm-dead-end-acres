@@ -368,11 +368,7 @@ def beans(s, b):
     s.prop("camp_fire_pit_burnt_logs", x, y, 2, 0, 1)
     for k in range(3):
         t = 2 * pi * k / 3 + .4
-        px, py = x + 21 * cos(t), y + 21 * sin(t)
-        n = 7
-        for j in range(n):  # three poles leaning together
-            a, c = j / n, (j + 1) / n
-            s.tube((px + (x - px) * (a + c) / 2), (py + (y - py) * (a + c) / 2), 60 * a, 60 * c + 1, 1.1, DARK_WOOD, 6)
+        s.pole((x + 22 * cos(t), y + 22 * sin(t), 0), (x - 2 * cos(t), y - 2 * sin(t), 63), 1.1, DARK_WOOD)  # three poles leaning together
     s.tube(x, y, 26, 58, .3, DARK, 4)
     s.prop("camp_fire_pit_hanging_pot", x, y, 13, 0, .8)
 

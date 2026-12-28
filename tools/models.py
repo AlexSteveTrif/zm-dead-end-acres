@@ -13,6 +13,7 @@ GLASS, RUBBER, DARK = "dea_glass_dark", "dea_rubber", "t7_metal_bare_iron_matte"
 CHROME, STEEL, RUSTY = "t7_metal_bare_chrome_matte", "t7_metal_paint_worn_grey_dk", "t7_metal_paint_rust_brown"
 LENS, RED, AMBER = "t7_plastic_base_clean", "dea_paint_red", "dea_paint_orange"
 WHITE, WOOD, VINYL = "t7_metal_paint_worn_white", "t7_wood_planks_rustic", "dea_vinyl"
+OLD_WOOD = "t7_wood_planks_worn"
 BODY = "body"  # stands for the model's own painted picture
 
 
@@ -115,6 +116,16 @@ class Mesh:
                     face([ends[0][0], ends[1][0], ends[1][1], ends[0][1]])
         for s in ((a, b, c) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)):
             face([corner(s, 0), corner(s, 1), corner(s, 2)])
+        self.group += 1
+
+    def plank(self, paint, x0, y0, z0, x1, y1, z1):
+        """A plain box, for small parts nobody looks at closely."""
+        a, b, c, d = (x0, y0), (x1, y0), (x1, y1), (x0, y1)
+        for p, q in ((a, b), (b, c), (c, d), (d, a)):
+            self.quad(paint, (*p, z0), (*q, z0), (*q, z1), (*p, z1))
+            self.group += 1
+        self.quad(paint, (*a, z1), (*b, z1), (*c, z1), (*d, z1))
+        self.quad(paint, (*d, z0), (*c, z0), (*b, z0), (*a, z0))
         self.group += 1
 
     def lathe(self, paint, at, profile, sides=20, axis="y", out=1, back=False):
@@ -1029,6 +1040,102 @@ def mattress(look):
     return m
 
 
+# --- Small things for the yards -----------------------------------------------------------
+
+def lawn_chair(look):
+    """The white plastic chair that every yard in the world has four of. It faces forward."""
+    m, p = Mesh(), look.colour
+    for s in (-1, 1):
+        m.tube(p, [(11.5, s * 11, 0), (9.5, s * 9.6, 16)], [1.0, 1.5], 6)
+        m.tube(p, [(-11.5, s * 10, 0), (-9, s * 9, 16)], [1.0, 1.5], 6)
+        m.grid(p, [[(x, s * (10.4 + 1.6 * e), 25 + .9 * sin((x + 10) / 22 * pi) + dz) for e in (-1, 1)] for x in (-10, -4, 2, 8, 12) for dz in (0,)], (0, s * 10, -50))
+        m.grid(p, [[(x, s * (10.4 + 1.6 * e), 24 + .9 * sin((x + 10) / 22 * pi)) for e in (-1, 1)] for x in (-10, -4, 2, 8, 12)], (0, s * 10, 99))
+        m.tube(p, [(11, s * 11, 15), (12, s * 11, 25)], 1.1, 6)
+    seat = [[(x, y, 16.4 - 1.5 * (1 - (y / 11) ** 2) * (.4 + .6 * (1 - ((x - 1) / 12) ** 2))) for y in (-10.5, -7, -3.5, 0, 3.5, 7, 10.5)] for x in (-10, -6, -2, 2, 6, 10, 12.5)]
+    m.grid(p, seat, (0, 0, -90))
+    m.grid(p, [[(x, y, z - .9) for x, y, z in row] for row in seat], (0, 0, 90))
+    lean = lambda z: -9.5 - (z - 16) * .24
+    curve = lambda y: -1.6 * (1 - (y / 10.5) ** 2)
+    for k in range(6):  # slats up the back
+        y = -8.6 + 3.44 * k
+        for off, core in ((0, -99), (.8, 99)):
+            m.grid(p, [[(lean(z) + curve(y) + off, y + e, z) for e in (-1.1, 1.1)] for z in (16, 22, 28)], (core, 0, 20))
+    rim = [(y, 33.5 - 4.5 * (abs(y) / 10.5) ** 3) for y in (-10.5, -8, -4, 0, 4, 8, 10.5)]
+    for off, core in ((0, -99), (.9, 99)):
+        m.grid(p, [[(lean(28) + curve(y) + off, y, 27.5), (lean(z) + curve(y) + off, y, z)] for y, z in rim], (core, 0, 20))
+    m.tube(p, [(lean(z) + curve(y) + .4, y, z) for y, z in rim], .7, 6)
+    for s in (-1, 1):
+        m.tube(p, [(-9.5, s * 10.5, 15), (lean(29), s * 10.5, 29)], 1.0, 6)
+    return m
+
+
+def flamingo(look):
+    m, p = Mesh(), "dea_plastic_pink"
+    m.tube(p, [(-8, 0, 20), (-6, 0, 20.6), (-2, 0, 21), (2, 0, 20.8), (5, 0, 20.6), (7, 0, 21.2)], [.3, 1.7, 3.5, 3.7, 2.8, 1.2], 10)
+    m.tube(p, [(-14, 0, 22.4), (-8, 0, 21.4)], [.4, 1.6], 8)
+    neck = [(5, 0, 21), (8.6, 0, 22.4), (10.2, 0, 25.4), (8.6, 0, 28.6), (6.8, 0, 31.2), (7.4, 0, 34), (9.6, 0, 35), (11.4, 0, 34.2)]
+    m.tube(p, neck, [1.7, 1.3, 1.0, .9, .9, 1.2, 1.3, .8], 8)
+    m.tube(RUBBER, [(11.2, 0, 34.3), (13, 0, 33.4), (13.8, 0, 31.8)], [.8, .55, .15], 6)
+    for s in (-1, 1):
+        m.tube(STEEL, [(1 + s, s * .9, 0), (.4 + s * .4, s * .9, 18)], .22, 5)
+        m.box(RUBBER, 9.7, s * 1.0 - .2, 34.9, 10.3, s * 1.0 + .2, 35.5, .1)
+        m.grid(p, [[(-10, s * 1.4, 21), (-9, s * 1.8, 22.6)], [(-3, s * 3.6, 19.6), (-2, s * 3.5, 23.2)], [(3, s * 3.6, 20), (3.4, s * 3.2, 22.6)]], (0, 0, 21))
+    return m
+
+
+def gnome(look):
+    """Seen a lot, says nothing."""
+    m = Mesh()
+    m.lathe("dea_paint_brown", (0, 0, 0), [(0, 4.4), (1.4, 4.8), (2.4, 4.2)], 14, "z")
+    m.lathe("dea_paint_teal", (0, 0, 0), [(2.2, 4.4), (5, 4.9), (9, 4.3), (11.4, 3.0)], 14, "z")
+    m.lathe("dea_paint_brown", (0, 0, 0), [(5.6, 5.0), (6.6, 5.0), (6.7, 4.7)], 14, "z")
+    m.lathe("dea_wall_peach", (0, 0, 0), [(10.6, 1.4), (11.6, 2.7), (13, 3.1), (14.6, 2.8), (15.6, 1.6)], 12, "z")
+    m.lathe(LENS, (1.5, 0, 0), [(5.4, .2), (7.4, 1.6), (10, 2.7), (12.2, 2.6), (13.2, 1.8)], 10, "z")
+    m.lathe("dea_paint_maroon", (0, 0, 0), [(13.8, 3.6), (14.6, 3.5), (18.4, 2.0), (21.4, .7), (22.6, 0)], 14, "z")
+    m.box("dea_wall_peach", 2.6, -.6, 12.8, 3.9, .6, 13.9, .4)
+    for s in (-1, 1):
+        m.tube("dea_paint_teal", [(0, s * 3.6, 10.2), (2.4, s * 4.8, 8), (3.8, s * 3.2, 7)], [1.4, 1.3, 1.0], 8)
+        m.box(DARK, .4, s * 2 - 1.3, 0, 5.4, s * 2 + 1.3, 2, .7)
+    return m
+
+
+def lobster_trap(look):
+    """Slats over bent boughs, netting at the ends and a brick to sink it."""
+    m, slat, long, wide = Mesh(), OLD_WOOD, 36, 20
+    arch = [(wide / 2 * cos(pi * k / 8), 3 + 11 * sin(pi * k / 8)) for k in range(9)]
+    for x in (-long / 2 + 1, 0, long / 2 - 1):
+        m.tube(slat, [(x, y, z) for y, z in arch], .6, 5)
+        m.plank(slat, x - .8, -wide / 2, .8, x + .8, wide / 2, 2.4)
+    for k in range(9):
+        y, z = arch[k]
+        n = (cos(pi * k / 8), sin(pi * k / 8))
+        up, side = (.3, .9) if abs(n[0]) < .7 else (.9, .3)
+        m.plank(slat, -long / 2, y + n[0] * .6 - side, z + n[1] * .6 - up, long / 2, y + n[0] * .6 + side, z + n[1] * .6 + up)
+    for y in (-8, -4, 0, 4, 8):
+        m.plank(slat, -long / 2, y - 1.1, 0, long / 2, y + 1.1, .8)
+    for x in (-long / 2 + .5, long / 2 - .5):  # string netting
+        for k in range(-4, 5):
+            y = k * 2.2
+            top = 3 + 11 * sqrt(max(0, 1 - (y / (wide / 2)) ** 2))
+            m.tube("cloth_rope_tileable", [(x, y, 1), (x, y, top)], .16, 4, False)
+        for z in (4, 7, 10):
+            y = wide / 2 * sqrt(max(0, 1 - ((z - 3) / 11) ** 2))
+            m.tube("cloth_rope_tileable", [(x, -y, z), (x, y, z)], .16, 4, False)
+    m.box("t7_brick_worn_dirty_red", -5, -2, 1.4, 4, 2, 4, .3)
+    return m
+
+
+def buoy(look):
+    a, b = look.colour, look.other
+    m = Mesh()
+    m.lathe(OLD_WOOD, (0, 0, 0), [(0, .8), (5, .8)], 8, "z")
+    m.lathe(a, (0, 0, 0), [(4.6, 0), (4.8, 1.4), (7, 3.2), (10, 3.4)][1:], 14, "z")
+    m.lathe(b, (0, 0, 0), [(10, 3.45), (14, 3.45)], 14, "z")
+    m.lathe(a, (0, 0, 0), [(14, 3.4), (17, 3.1), (19, 1.4), (19.2, .8)], 14, "z")
+    m.lathe(OLD_WOOD, (0, 0, 0), [(19, .8), (27, .8), (27.4, 0)], 8, "z")
+    return m
+
+
 # --- What each one looks like -------------------------------------------------------------
 
 class Look:
@@ -1037,6 +1144,7 @@ class Look:
         self.shape, self.paint = shape, paint or {}
         self.vinyl = self.caps = self.sign = self.beacon = self.load = self.hatch = self.trailer = False
         self.blind, self.droop, self.flats, self.wide, self.sag, self.seed, self.crush = (0, 0), 0.0, (), 39, 1.6, 1, 0
+        self.colour, self.other = "", ""  # for small things that only use ordinary paints, and have no picture of their own
         self.bad = dict(bad)  # windows that aren't glass any more
         for k, v in more.items():
             assert hasattr(self, k), k
@@ -1070,6 +1178,9 @@ LOOKS = {
     "boat_green": Look(boat, dict(paint="#d5d0be", second="#2f5f4c", line=24, age=.50, fade=.6, seed=106)),
     "mattress_stripe": Look(mattress, dict(paint="#d8cdb8", second="#6f8aa3", pattern=0, seed=2)),
     "mattress_flower": Look(mattress, dict(paint="#d9c9b4", second="#b9707a", pattern=1, seed=5), wide=54, sag=2.2, seed=3),
+    "chair_white": Look(lawn_chair, colour="dea_plastic_white"), "chair_green": Look(lawn_chair, colour="dea_plastic_green"),
+    "flamingo": Look(flamingo), "gnome": Look(gnome), "lobster_trap": Look(lobster_trap),
+    "buoy_orange": Look(buoy, colour="dea_paint_orange", other="dea_plastic_white"), "buoy_green": Look(buoy, colour="dea_plastic_white", other="dea_paint_green"),
     "mattress_plain": Look(mattress, dict(paint="#cbb994", second="#cbb994", pattern=2, seed=9), sag=2.6, seed=6),
 }
 

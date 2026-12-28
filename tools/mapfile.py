@@ -71,6 +71,22 @@ def prism(name, outline, axis, low, high, paint, ghost=True):
     return shape(name, out, ghost)
 
 
+def pole(name, p, q, r, paint, ghost=True):
+    """A square pole from one point to another, at any slant."""
+    unit = lambda v: tuple(a / dot(v, v) ** .5 for a in v)
+    way = unit(minus(q, p))
+    u = unit(cross(way, (0, 0, 1) if abs(way[2]) < .9 else (1, 0, 0)))
+    v = cross(way, u)
+    ends = [[tuple(c[k] + r * (a * u[k] + b * v[k]) for k in range(3)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for c in (p, q)]
+    middle = tuple((a + b) / 2 for a, b in zip(p, q))
+    faces = [ends[0][:3], ends[1][:3], *((ends[0][k], ends[0][(k + 1) % 4], ends[1][(k + 1) % 4]) for k in range(4))]
+    out = []
+    for a, b, c in faces:  # the corners have to go round the right way, or the side faces inwards
+        away = dot(cross(minus(a, b), minus(c, b)), minus(a, middle)) > 0
+        out.append(((a, b, c) if away else (c, b, a), paint))
+    return shape(name, out, ghost)
+
+
 def sheet(name, texture, rows, scale=1, contents="nonColliding"):
     """A bendy sheet for blended ground, wires, signs and water. rows are lists of points
     (x, y, z, how solid 0 to 255, across, down). Across and down are inches along the picture. It faces the side

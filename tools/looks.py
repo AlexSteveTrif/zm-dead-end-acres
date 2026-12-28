@@ -53,6 +53,7 @@ TINTS = {
     "glass_dark": ("t7_plastic_base_clean_glossy_black", .015, .02, .025), "rubber": ("t7_plastic_base_clean_black", .018, .018, .018),
     "gravel_over": ("t7_rock_sand_crumbled_medium_blend", .40, .37, .33), "carpet_red": ("t7_cloth_carpet_cairo_01", .42, .16, .12),
     "curtain_green": ("t7_cloth_cotton_01_grey", .42, .50, .26), "curtain_blue": ("t7_cloth_cotton_01_grey", .30, .42, .55),
+    "plastic_white": ("t7_plastic_base_clean", .70, .68, .62), "plastic_green": ("t7_plastic_base_clean", .10, .26, .16), "plastic_pink": ("t7_plastic_base_clean", .84, .30, .38),
     "boards_yellow": ("t7_wood_worn_painted_white", .78, .56, .24), "boards_red": ("t7_wood_worn_painted_white", .50, .13, .10),
     "vinyl": ("t7_cloth_leather_black", .035, .032, .03), "plastic_sheet": ("t7_plastic_tarp_flat", .52, .56, .56), "rust_red": ("t7_metal_corrugated_01", .75, .55, .48), "ruts": ("t7_decal_tire_marks_03_sand_blend", .30, .25, .19),
 }
@@ -205,6 +206,10 @@ class Scene:
     def beam(self, axis, at, low, high, r, paint, sides=8, solid=False):
         """A pipe or log lying along x or y. at is the other two coordinates, sideways then up."""
         self.prism(on_ellipse(*at, r, r, sides, pi / sides), axis, low, high, paint, solid)
+
+    def pole(self, p, q, r, paint, solid=False):
+        """A square pole at any slant."""
+        self.world.append(M.pole(self.name("pole"), p, q, r, paint, not solid))
 
     def sheet(self, texture, rows, scale=1):
         self.world.append(M.sheet(self.name("sheet"), texture, rows, scale))
@@ -817,6 +822,8 @@ def dress_prop(s, b):
         s.prop("debris_clothing_piles_01", *p.at(n * .5, w * .5), 54, 30, .8) if kind == "sedan_sage" else None
     elif kind in places.PLACES:
         places.PLACES[kind](s, b)
+    elif kind in clutter.KINDS:
+        clutter.KINDS[kind](s, b)
     elif kind == "boards":
         pass  # tools/places.py draws the whole guest shed at once
     elif kind == "rowboat":
@@ -1181,6 +1188,7 @@ def build(scene):
                 low = (x1 + 4 + k * 64) if wide else (y1 + 4 + k * 64)
                 s.box((low, y1 + 3, z, low + 24, y2 - 3, z + 11) if wide else (x1 + 3, low, z, x2 - 3, low + 24, z + 11), DARK_WOOD)
     leftovers(s, busy)
+    clutter.dress(s, scene, busy, ROADS)
     plants(s, scene)
     outside(s, scene)
     problems = s.overlaps()
@@ -1190,4 +1198,5 @@ def build(scene):
     return M.document([first, *s.things]), ", ".join(f"{v} {k}s" if not k.endswith("s") else f"{v} {k}" for k, v in s.count.items())
 
 
-import places  # noqa: E402  it needs what is above, so it comes last
+import places  # noqa: E402  these two need what is above, so they come last
+import clutter  # noqa: E402

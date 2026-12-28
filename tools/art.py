@@ -41,7 +41,7 @@ def pictures():
     """Every picture to paint, as {file name: settings for tools/paint.html}."""
     out = {}
     for name, look in models.LOOKS.items():
-        for mode, end in enumerate("cng"):
+        for mode, end in enumerate("cng" if look.paint else ""):
             out[f"{name}_{end}"] = paint_job(name, look, mode)
     for name, (wide, tall, shape) in looks.PAINTED.items():
         out[f"{name}_c"] = dict(w=wide, h=tall, what="sign", set=dict(name=name, tall=shape))
@@ -158,8 +158,8 @@ def own(name):
     return "dea_" + name
 
 
-def listing(tools):
-    """The text of our .gdt file: our colours, pictures, painted materials and models."""
+def listing(tools, wears):
+    """The text of our .gdt file: our colours, pictures, painted materials and models. wears says which materials each model uses."""
     entry = stock(tools, sorted({*(p.relative_to(tools).as_posix() for p in Path(tools, "texture_assets").glob("*.gdt")), LIKE["model"][0]}))
     like = {k: entry(name) for k, (_, name) in LIKE.items()}
     out = []
@@ -174,11 +174,13 @@ def listing(tools):
     plain = dict(colorTint="1 1 1 1", occMap="$white_ao", specColorMap="$spec_simple", tilingWidth=1024, tilingHeight=1024)
     for name, look in models.LOOKS.items():
         soft = look.shape.__name__ in SOFT
+        add(own(name), "xmodel", like["model"], filename=rf"{NAME}\\{own(name)}.xmodel_bin", materials="".join(rf"{m}\r\n" for m in wears[name]))
+        if not look.paint:
+            continue
         add(own(name), "material", like["material"], **plain, colorMap=f"i_{own(name)}_c", normalMap=f"i_{own(name)}_n", cosinePowerMap=f"i_{own(name)}_g",
             glossRangeMin=0, glossRangeMax=6 if soft else 12, surfaceType="cloth" if soft else "metal", usage="<not in editor>")
-        add(own(name), "xmodel", like["model"], filename=rf"{NAME}\\{own(name)}.xmodel_bin", materials="")
     for name in looks.PAINTED:
-        add(own(name), "material", like["material"], **plain, colorMap=f"i_{own(name)}_c", normalMap="$identitynormalmap", cosinePowerMap="$gloss", glossRangeMin=0, glossRangeMax=5, surfaceType="wood")
+        add(own(name), "material", like["material"], **plain, colorMap=f"i_{own(name)}_c", normalMap="$normal", cosinePowerMap="$gloss", glossRangeMin=0, glossRangeMax=5, surfaceType="wood")
     return "{\n" + "".join(out) + "}\n"
 
 
@@ -200,12 +202,15 @@ def main():
         list(pool.map(lambda n: paint(todo[n], paints / f"{n}.png"), todo))
     code = (HERE / "models.py").read_text(encoding="utf-8")
     marks = {n: mark(code, n) for n in models.LOOKS}
-    late = [n for n in marks if made.get("model " + n) != marks[n] or not (shapes / f"{own(n)}.xmodel_bin").exists()]
+    wears = {n: v for n, v in made.get("wears", {}).items() if n in marks}
+    late = [n for n in marks if made.get("model " + n) != marks[n] or n not in wears or not (shapes / f"{own(n)}.xmodel_bin").exists()]
     if late:
         with ProcessPoolExecutor(6) as pool:
-            convert(tools, dict(zip(map(own, late), pool.map(export, late))), shapes)
-    notes.write_text(json.dumps({**{n: m for n, (_, m) in jobs.items()}, **{"model " + n: m for n, m in marks.items()}}))
-    (lists / f"{NAME}.gdt").write_text(listing(tools), encoding="latin-1", newline="\r\n")
+            texts = dict(zip(map(own, late), pool.map(export, late)))
+        convert(tools, texts, shapes)
+        wears.update({n: re.findall(r'(?m)^MATERIAL \d+ "([^"]+)"', texts[own(n)]) for n in late})
+    notes.write_text(json.dumps({**{n: m for n, (_, m) in jobs.items()}, **{"model " + n: m for n, m in marks.items()}, "wears": wears}))
+    (lists / f"{NAME}.gdt").write_text(listing(tools, wears), encoding="latin-1", newline="\r\n")
     print(f"Our own art: {len(looks.TINTS)} colours, {len(jobs)} pictures ({len(todo)} new) and {len(marks)} models ({len(late)} new)")
 
 
