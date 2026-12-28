@@ -497,7 +497,7 @@ def corners(s):
     from looks import PIER
     for k in (1, 3):
         s.prop("boat_life_preserver_dirty", PIER[0] + 24 + k * (PIER[2] - PIER[0] - 40) / 5, PIER[3] + 1, 20, 0, .85)
-    s.prop("fishing_nets_float_02", 1764, 1350, 76, 0, .8)
+    s.prop("fishing_nets_float_02", 1762, 1347, 76, 0, .8)
     for x, y in ((1786, 1462), (1892, 1460)):
         for k in range(4):
             s.prism(on_ellipse(x, y, 10 - k * 1.2, 10 - k * 1.2, 12), "z", k * 1.5, k * 1.5 + 1.5, ROPE)

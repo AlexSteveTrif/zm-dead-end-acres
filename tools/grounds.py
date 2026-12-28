@@ -626,14 +626,14 @@ def traps(s):
             side = {0: "E", 90: "N", 180: "W", 270: "S"}[yaw]
             w = Wall((x - 14 * abs(dy) - (dx > 0), y - 14 * abs(dx) - (dy > 0), x + 14 * abs(dy) + (dx < 0), y + 14 * abs(dx) + (dy < 0)), side)
             s.box(w.box(2, 26, up + 22, up + 76, 0, 1.6), PLYWOOD)
-            s.prop("zm_der_trap_control_box", x + 2 * dx, y + 2 * dy, up + 48, yaw)
-            s.prop("zm_der_trap_control_conduit", x + 3 * dx, y + 3 * dy, up + 64, yaw)
+            s.prop("zm_der_trap_control_box", x - dx, y - dy, up + 48, yaw)
+            s.prop("zm_der_trap_control_conduit", x + dx, y + dy, up + 64, yaw)
             name = "sign_zap" if t.kind == "electric" else "sign_grease"
             s.picture(name, w, 2, 26, up + 78, up + 78 + 24 * s.shape_of(name) / 100, 1.8, None)
             s.tube(x + 1.6 * dx, y + 1.6 * dy, up, up + 24, 1, GREY, 6)
             s.prop("light_led_bulb_on", x + 4 * dx, y + 4 * dy, up + 94, 0, 1)
         if t.kind == "electric":
-            ends = [(t.x1 + 5, my), (t.x2 - 5, my)] if across else [(mx, t.y1 + 5), (mx, t.y2 - 5)]
+            ends = [(t.x1 + 1, my), (t.x2 - 1, my)] if across else [(mx, t.y1 + 1), (mx, t.y2 - 1)]
             for k, (x, y) in enumerate(ends):
                 s.box((x - 3, y - 3, z, x + 3, y + 3, z + 108), DARK_WOOD)
                 for h in (22, 50, 78):  # old coils on brackets, pointing across the way through

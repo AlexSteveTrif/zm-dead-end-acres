@@ -3,8 +3,8 @@
   py tools/fit.py <Mod Tools folder>
 
 Run it after tools/greybox.py. sync.ps1 to-game does that for you. The layout only knows the invisible block round a
-prop. This reads the real shape of every model in map/prefabs/looks.map and lists the ones that reach past their block,
-because zombies would walk straight through that part. Only what is between knee and head height counts.
+prop. This reads the real shape of every model in map/prefabs/looks.map and lists the ones that reach too far past their
+block, because zombies would walk straight through that part. Only what is between knee and head height counts.
 """
 import json
 import re
@@ -12,14 +12,16 @@ import struct
 import sys
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
+from math import hypot
 from pathlib import Path
 
 import layout as L
 import looks as K
 import mapfile as M
+import models
 
 LOOKS = L.ROOT / "map" / "prefabs" / "looks.map"
-KNEE, HEAD, SLACK = 20, 72, 12  # how far past its block something may reach before it counts
+KNEE, HEAD, SLACK = 20, 72, 12  # how far past its block something may reach. A zombie's middle never gets closer than 15
 # Leaves and cloth are fine to brush against, and these hang on walls or overhead
 SOFT = ("foliage", "grass", "leaves", "light_string", "clothes_hanging", "lamp_old", "blinds", "sat_dish", "antenna", "hanging_lamp")
 HEAD_LINE = re.compile(r'^\s*"([^"]+)"\s*([(\[])\s*"([^"]+)"')
@@ -79,10 +81,10 @@ def files(tools):
 
 
 def measure(tools, names):
-    """The corners of each model. They are remembered between runs, because stock models never change."""
+    """The corners of each model. Stock ones are remembered between runs, because they never change."""
     keep = Path(tempfile.gettempdir()) / "zm_dead_end_acres_shapes.json"
-    known = json.loads(keep.read_text()) if keep.exists() else {}
-    todo = [n for n in names if n not in known or n.startswith("dea_")]
+    known = {n: v for n, v in (json.loads(keep.read_text()) if keep.exists() else {}).items() if not n.startswith("dea_")}
+    todo = [n for n in names if n not in known and not n.startswith("dea_")]
     if todo:
         listed, jobs = files(tools), []
         for name in todo:
@@ -95,7 +97,25 @@ def measure(tools, names):
         with ProcessPoolExecutor(8) as pool:
             known.update(pool.map(corners, jobs, chunksize=2))
         keep.write_text(json.dumps(known))
+    for name in names:
+        if name.startswith("dea_"):  # our own come straight from where they are designed
+            known[name] = sorted({tuple(map(round, at)) for _, _, corners, _, _ in models.build(name[4:])[0].tris for at in corners})
     return known
+
+
+def past(grid, x, y, most=40):
+    """How far a spot is from the nearest square that nobody can walk on."""
+    i, j = L.cell(x, y)
+    best = most
+    for r in range(most // 8 + 1):
+        for a in range(i - r, i + r + 1):
+            for b in range(j - r, j + r + 1):
+                if max(abs(a - i), abs(b - j)) == r and not (0 <= a < L.GW and 0 <= b < L.GH and grid[b][a]):
+                    left, low = L.GX + 8 * a, L.GY + 8 * b
+                    best = min(best, hypot(max(left - x, x - left - 8, 0), max(low - y, y - low - 8, 0)))
+        if best <= 8 * r:
+            break
+    return best
 
 
 def main():
@@ -103,23 +123,21 @@ def main():
     props = [k for k in map(M.keys_of, M.split(LOOKS.read_text(encoding="utf-8"))[1]) if k.get("classname") == "misc_model" and not any(w in k["model"] for w in SOFT)]
     shapes = measure(tools, sorted({k["model"] for k in props}))
     grid, bad = L.walk_grid([d.n for d in L.DOORS]), []
-    deep = lambda i, j, n: all(0 <= i + a < L.GW and 0 <= j + b < L.GH and grid[j + b][i + a] for a in range(-n, n + 1) for b in range(-n, n + 1))
     for k in props:
         at, turn, size = [float(v) for v in k["origin"].split()], tuple(float(v) for v in k["angles"].split()), float(k["modelscale"])
-        out = set()
+        out = 0
         for p in shapes.get(k["model"], ()):
             x, y, z = (a + b for a, b in zip(at, K.turned(turn, [v * size for v in p])))
-            if L.floor_at(x, y) + KNEE < z < L.floor_at(x, y) + HEAD:
-                i, j = L.cell(x, y)
-                if 0 <= i < L.GW and 0 <= j < L.GH and deep(i, j, SLACK // 8):
-                    out.add((i, j))
-        if len(out) > 1:
-            bad.append((len(out), k["model"], round(at[0]), round(at[1])))
+            i, j = L.cell(x, y)
+            if 0 <= i < L.GW and 0 <= j < L.GH and grid[j][i] and L.floor_at(x, y) + KNEE < z < L.floor_at(x, y) + HEAD:
+                out = max(out, past(grid, x, y))
+        if out > SLACK:
+            bad.append((round(out), k["model"], round(at[0]), round(at[1])))
     missing = sorted({k["model"] for k in props} - set(shapes))
     if missing:
         print("  No shape found for:", ", ".join(missing))
     if bad:
-        print("\n".join(f"  {name} at ({x}, {y}) reaches onto open ground" for _, name, x, y in sorted(bad, reverse=True)[:40]))
+        print("\n".join(f"  {name} at ({x}, {y}) reaches {out} units onto open ground" for out, name, x, y in sorted(bad, reverse=True)[:40]))
         sys.exit(f"{len(bad)} props stand where zombies can walk.")
     print(f"Checked {len(props)} props. None of them stand where zombies can walk.")
 

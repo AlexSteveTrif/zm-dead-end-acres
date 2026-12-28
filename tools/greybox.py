@@ -303,7 +303,7 @@ def build():
             up = L.floor_at(x + 28 * dx, y + 28 * dy)
             box = (*sorted((x - 24 * abs(dy), x + 24 * abs(dy) + 40 * dx)), *sorted((y - 24 * abs(dx), y + 24 * abs(dx) + 40 * dy)))
             thing("trigger_use", f"{t.key} switch {n}", [M.block(f"{t.key} switch {n}", (box[0], box[2], up, box[1], box[3], up + 80), "trigger")], targetname=t.key, cursorhint="HINT_ACTIVATE")
-            thing("script_model", f"{t.key} handle {n}", angles=f"0 {yaw} 180", model="p7_zm_der_trap_control_handle", origin=f"{x + 11 * dx:g} {y + 11 * dy:g} {up + 46}", script_noteworthy="switch", targetname=t.key, modelscale=1)
+            thing("script_model", f"{t.key} handle {n}", angles=f"0 {yaw} 180", model="p7_zm_der_trap_control_handle", origin=f"{x + 8 * dx:g} {y + 8 * dy:g} {up + 46}", script_noteworthy="switch", targetname=t.key, modelscale=1)
         for n, (x, y) in enumerate(K.trap_points(t)):
             thing("script_struct", f"{t.key} effect {n}", angles="-90 0 0", origin=f"{x:g} {y:g} {z + 1}", script_sound="fire_med", targetname=t.key)
 

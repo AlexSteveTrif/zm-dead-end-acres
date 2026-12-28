@@ -200,8 +200,8 @@ def deck_dressing(s):
     for x in (-812, -700, -610):
         s.prop("p6_wine_bottle", x, y, z + 32, 0, .8)
     for x in (-804, -676):
-        s.prop("planters_box_small_ceramic", x, d.y1 - 8, 0, 0, .55)
-        s.prop("foliage_grass_flowers", x, d.y1 - 8, 24, s.rng.uniform(0, 360), .5)
+        s.prop("planters_box_small_ceramic", x, d.y1 - 5, 0, 0, .5)
+        s.prop("foliage_grass_flowers", x, d.y1 - 5, 22, s.rng.uniform(0, 360), .5)
     # Lattice round the bottom of the deck, so you can't see through underneath
     for a in range(d.x1, d.x2, 24):
         s.box((a, d.y1 - 1.2, 0, a + 2.6, d.y1, z - 4), OLD_PLANKS)
