@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2624 3060" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Top-down map of Front Gate and Trailer Row">
+<defs><pattern id="boards" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="48" height="48" fill="#8494a3"/><rect width="16" height="48" fill="#74838f"/></pattern><pattern id="debris" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="40" fill="#d9480f"/><rect width="14" height="40" fill="#f08c4a"/></pattern><marker id="tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c92a2a"/></marker></defs>
+<rect x="0" y="0" width="2624" height="3060" rx="0" fill="#ffffff" stroke="none" stroke-width="0" />
+<rect x="0" y="244" width="2624" height="2176" rx="0" fill="#dde5ec" stroke="none" stroke-width="0" />
+<rect x="0" y="308" width="320" height="2112" rx="0" fill="#cdd8cf" stroke="none" stroke-width="0" />
+<path d="M56 2270 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M144 2210 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M56 2080 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M144 2020 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M56 1700 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M144 1640 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M56 1510 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M56 1130 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M144 1070 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M56 940 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M144 880 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M56 750 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M144 690 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M56 560 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M144 500 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M56 370 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<path d="M144 310 v-34 a18 18 0 0 1 36 0 v34 Z" fill="#93a398"/>
+<text x="108" y="1340" font-size="48" fill="#4c5f52" text-anchor="middle" dominant-baseline="central" font-weight="700" transform="rotate(-90 108 1340)">CEMETERY</text>
+<rect x="0" y="180" width="2624" height="128" rx="0" fill="#b5d3e7" stroke="none" stroke-width="0" />
+<text x="1296" y="242" font-size="48" fill="#2f5d7c" text-anchor="middle" dominant-baseline="central" font-weight="700">FROZEN LAKE</text>
+<rect x="1344" y="2420" width="384" height="110" rx="0" fill="#cfc8bd" stroke="none" stroke-width="0" />
+<text x="1536" y="2482" font-size="38" fill="#5f574b" text-anchor="middle" dominant-baseline="central" font-weight="400">Road out</text>
+<rect x="1280" y="1460" width="512" height="896" rx="0" fill="none" stroke="#7b6f60" stroke-width="20" />
+<rect x="320" y="1844" width="960" height="512" rx="0" fill="none" stroke="#7b6f60" stroke-width="20" />
+<rect x="1792" y="2164" width="384" height="192" rx="0" fill="none" stroke="#7b6f60" stroke-width="20" />
+<rect x="1792" y="1716" width="320" height="256" rx="0" fill="none" stroke="#7b6f60" stroke-width="20" />
+<rect x="1408" y="308" width="256" height="1088" rx="0" fill="none" stroke="#7b6f60" stroke-width="20" />
+<rect x="512" y="948" width="896" height="256" rx="0" fill="none" stroke="#7b6f60" stroke-width="20" />
+<rect x="320" y="500" width="192" height="704" rx="0" fill="none" stroke="#7b6f60" stroke-width="20" />
+<rect x="512" y="500" width="896" height="256" rx="0" fill="none" stroke="#7b6f60" stroke-width="20" />
+<rect x="1664" y="820" width="448" height="256" rx="0" fill="none" stroke="#7b6f60" stroke-width="20" />
+<rect x="1280" y="372" width="832" height="256" rx="0" fill="none" stroke="#7b6f60" stroke-width="20" />
+<rect x="1280" y="308" width="512" height="192" rx="0" fill="none" stroke="#7b6f60" stroke-width="20" />
+<rect x="1408" y="1396" width="256" height="64" rx="0" fill="none" stroke="#7b6f60" stroke-width="20" />
+<rect x="1280" y="1460" width="512" height="896" rx="0" fill="#fff4d6" stroke="none" stroke-width="0" shape-rendering="crispEdges"/>
+<rect x="320" y="1844" width="960" height="512" rx="0" fill="#fff4d6" stroke="none" stroke-width="0" shape-rendering="crispEdges"/>
+<rect x="1792" y="2164" width="384" height="192" rx="0" fill="#fff4d6" stroke="none" stroke-width="0" shape-rendering="crispEdges"/>
+<rect x="1792" y="1716" width="320" height="256" rx="0" fill="#fff4d6" stroke="none" stroke-width="0" shape-rendering="crispEdges"/>
+<rect x="1408" y="308" width="256" height="1088" rx="0" fill="#e2f3ea" stroke="none" stroke-width="0" shape-rendering="crispEdges"/>
+<rect x="512" y="948" width="896" height="256" rx="0" fill="#e2f3ea" stroke="none" stroke-width="0" shape-rendering="crispEdges"/>
+<rect x="320" y="500" width="192" height="704" rx="0" fill="#e2f3ea" stroke="none" stroke-width="0" shape-rendering="crispEdges"/>
+<rect x="512" y="500" width="896" height="256" rx="0" fill="#e2f3ea" stroke="none" stroke-width="0" shape-rendering="crispEdges"/>
+<rect x="1664" y="820" width="448" height="256" rx="0" fill="#e2f3ea" stroke="none" stroke-width="0" shape-rendering="crispEdges"/>
+<rect x="1280" y="372" width="832" height="256" rx="0" fill="#e2f3ea" stroke="none" stroke-width="0" shape-rendering="crispEdges"/>
+<rect x="1280" y="308" width="512" height="192" rx="0" fill="#e2f3ea" stroke="none" stroke-width="0" shape-rendering="crispEdges"/>
+<rect x="1280" y="1844" width="64" height="320" rx="0" fill="#e6dccb" stroke="none" stroke-width="0" />
+<rect x="800" y="1844" width="480" height="320" rx="0" fill="#e6dccb" stroke="none" stroke-width="0" />
+<rect x="1344" y="2396" width="384" height="24" rx="0" fill="#495057" stroke="none" stroke-width="0" />
+<text x="1330" y="2408" font-size="38" fill="#1f2933" text-anchor="end" dominant-baseline="central" font-weight="600">Gate, welded shut</text>
+<rect x="512" y="1652" width="768" height="192" rx="0" fill="#ffd591" stroke="#a65f00" stroke-width="12" />
+<rect x="320" y="1652" width="192" height="384" rx="0" fill="#ffd591" stroke="#a65f00" stroke-width="12" />
+<rect x="1792" y="1972" width="768" height="192" rx="0" fill="url(#boards)" stroke="#56646f" stroke-width="12" />
+<rect x="512" y="1204" width="768" height="192" rx="0" fill="#8494a3" stroke="#56646f" stroke-width="12" />
+<rect x="1792" y="1524" width="768" height="192" rx="0" fill="url(#boards)" stroke="#56646f" stroke-width="12" />
+<rect x="512" y="756" width="768" height="192" rx="0" fill="#b9e3c6" stroke="#2b7a4b" stroke-width="12" />
+<rect x="1792" y="1076" width="768" height="192" rx="0" fill="#8494a3" stroke="#56646f" stroke-width="12" />
+<rect x="512" y="308" width="768" height="192" rx="0" fill="#8494a3" stroke="#56646f" stroke-width="12" />
+<rect x="1792" y="628" width="768" height="192" rx="0" fill="#8494a3" stroke="#56646f" stroke-width="12" />
+<rect x="1926.0" y="2024.0" width="500.0" height="88.0" rx="12" fill="#8494a3" stroke="none" stroke-width="0" />
+<text x="2176.0" y="2068.0" font-size="54" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600">Lot 2: boarded up</text>
+<rect x="646.0" y="1256.0" width="500.0" height="88.0" rx="12" fill="#8494a3" stroke="none" stroke-width="0" />
+<text x="896.0" y="1300.0" font-size="54" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600">Lot 3: closed</text>
+<rect x="1926.0" y="1576.0" width="500.0" height="88.0" rx="12" fill="#8494a3" stroke="none" stroke-width="0" />
+<text x="2176.0" y="1620.0" font-size="54" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600">Lot 4: boarded up</text>
+<rect x="1926.0" y="1128.0" width="500.0" height="88.0" rx="12" fill="#8494a3" stroke="none" stroke-width="0" />
+<text x="2176.0" y="1172.0" font-size="54" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600">Lot 6: closed</text>
+<rect x="646.0" y="360.0" width="500.0" height="88.0" rx="12" fill="#8494a3" stroke="none" stroke-width="0" />
+<text x="896.0" y="404.0" font-size="54" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600">Lot 7: closed</text>
+<rect x="1926.0" y="680.0" width="500.0" height="88.0" rx="12" fill="#8494a3" stroke="none" stroke-width="0" />
+<text x="2176.0" y="724.0" font-size="54" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600">Lot 8: closed</text>
+<rect x="512" y="1844" width="192" height="192" rx="0" fill="#cda67c" stroke="#7a5230" stroke-width="6" />
+<rect x="704" y="1876" width="96" height="128" rx="0" fill="#e3c8a8" stroke="#7a5230" stroke-width="6" />
+<path d="M720 2004 L720 1876" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M736 2004 L736 1876" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M752 2004 L752 1876" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M768 2004 L768 1876" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M784 2004 L784 1876" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="576" y="2036" width="128" height="96" rx="0" fill="#e3c8a8" stroke="#7a5230" stroke-width="6" />
+<path d="M576 2116 L704 2116" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M576 2100 L704 2100" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M576 2084 L704 2084" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M576 2068 L704 2068" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M576 2052 L704 2052" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="1088" y="948" width="128" height="96" rx="0" fill="#e3c8a8" stroke="#7a5230" stroke-width="6" />
+<path d="M1088 1028 L1216 1028" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M1088 1012 L1216 1012" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M1088 996 L1216 996" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M1088 980 L1216 980" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M1088 964 L1216 964" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="576" y="660" width="128" height="96" rx="0" fill="#e3c8a8" stroke="#7a5230" stroke-width="6" />
+<path d="M576 740 L704 740" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M576 724 L704 724" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M576 708 L704 708" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M576 692 L704 692" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M576 676 L704 676" fill="none" stroke="#7a5230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="696" y="2004" width="8" height="32" rx="0" fill="#5c3a1e" stroke="none" stroke-width="0" />
+<rect x="696" y="1844" width="8" height="32" rx="0" fill="#5c3a1e" stroke="none" stroke-width="0" />
+<rect x="512" y="2028" width="64" height="8" rx="0" fill="#5c3a1e" stroke="none" stroke-width="0" />
+<rect x="608" y="1830" width="64" height="20" rx="0" fill="#ffd591" stroke="none" stroke-width="0" />
+<rect x="498" y="1908" width="20" height="64" rx="0" fill="#ffd591" stroke="none" stroke-width="0" />
+<rect x="498" y="1716" width="28" height="64" rx="0" fill="#ffd591" stroke="none" stroke-width="0" />
+<rect x="1120" y="934" width="64" height="20" rx="0" fill="#b9e3c6" stroke="none" stroke-width="0" />
+<rect x="608" y="750" width="64" height="20" rx="0" fill="#b9e3c6" stroke="none" stroke-width="0" />
+<rect x="1016" y="1796" width="8" height="40" rx="0" fill="#a65f00" stroke="none" stroke-width="0" />
+<rect x="1016" y="1660" width="8" height="40" rx="0" fill="#a65f00" stroke="none" stroke-width="0" />
+<rect x="1016" y="836" width="8" height="104" rx="0" fill="#2b7a4b" stroke="none" stroke-width="0" />
+<rect x="1016" y="764" width="8" height="8" rx="0" fill="#2b7a4b" stroke="none" stroke-width="0" />
+<rect x="760" y="932" width="8" height="8" rx="0" fill="#2b7a4b" stroke="none" stroke-width="0" />
+<rect x="760" y="764" width="8" height="104" rx="0" fill="#2b7a4b" stroke="none" stroke-width="0" />
+<rect x="1272" y="1668" width="8" height="160" rx="0" fill="#4dabf7" stroke="#1c7ed6" stroke-width="4" />
+<text x="1148" y="1748" font-size="38" fill="#6b3d00" text-anchor="middle" dominant-baseline="central" font-weight="400">Kitchen</text>
+<text x="414" y="1730" font-size="34" fill="#6b3d00" text-anchor="middle" dominant-baseline="central" font-weight="400">Addition</text>
+<text x="598" y="1872" font-size="32" fill="#4a2c12" text-anchor="middle" dominant-baseline="central" font-weight="400">Deck</text>
+<rect x="864" y="2068" width="288" height="96" rx="22" fill="#8c5a2b" stroke="#2f3b45" stroke-width="5" />
+<text x="1008.0" y="2116.0" font-size="44" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600">Ricky's car</text>
+<rect x="1568" y="2068" width="96" height="288" rx="22" fill="#4f6272" stroke="#2f3b45" stroke-width="5" />
+<text x="1616.0" y="2212.0" font-size="38" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600" transform="rotate(-90 1616.0 2212.0)">Priya's truck</text>
+<rect x="1280" y="2196" width="32" height="128" rx="0" fill="#a08c72" stroke="#2f3b45" stroke-width="5" />
+<text x="1246" y="2260" font-size="32" fill="#1f2933" text-anchor="middle" dominant-baseline="central" font-weight="400" transform="rotate(-90 1246 2260)">Mail</text>
+<rect x="2080" y="2164" width="96" height="192" rx="22" fill="#6b7c8c" stroke="#2f3b45" stroke-width="5" />
+<text x="2128.0" y="2260.0" font-size="36" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600" transform="rotate(-90 2128.0 2260.0)">Car</text>
+<rect x="1280" y="1460" width="96" height="192" rx="22" fill="#6b7c8c" stroke="#2f3b45" stroke-width="5" />
+<text x="1328.0" y="1556.0" font-size="36" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600" transform="rotate(-90 1328.0 1556.0)">Car</text>
+<rect x="768" y="1108" width="192" height="96" rx="22" fill="#6b7c8c" stroke="#2f3b45" stroke-width="5" />
+<text x="864.0" y="1156.0" font-size="36" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600">Car</text>
+<rect x="576" y="948" width="128" height="128" rx="0" fill="#a08c72" stroke="#2f3b45" stroke-width="5" />
+<text x="640.0" y="1012.0" font-size="36" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600">Shed</text>
+<rect x="992" y="692" width="192" height="64" rx="0" fill="#a08c72" stroke="#2f3b45" stroke-width="5" />
+<text x="1088.0" y="724.0" font-size="36" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600">Woodpile</text>
+<rect x="736" y="500" width="224" height="96" rx="0" fill="#a08c72" stroke="#2f3b45" stroke-width="5" />
+<text x="848.0" y="548.0" font-size="36" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="600">Boat</text>
+<path d="M828 2208 L1200 2208 L1200 2016 L828 2016 Z" fill="none" stroke="#0b7285" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="30 22" opacity="0.75"/>
+<path d="M1336 1880 L836 1880 L756 1920 L656 1940 L640 2000 L640 2280 L1196 2280 L1236 2164 L1336 2130 Z" fill="none" stroke="#0b7285" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="30 22" opacity="0.75"/>
+<path d="M1476 1090 L1076 1090 L976 1028 L756 1028 L706 1130 L556 1140 L416 1080 L416 620 L536 590 L656 590 L726 644 L1106 644 L1476 620 Z" fill="none" stroke="#0b7285" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="30 22" opacity="0.75"/>
+<path d="M1152 1080 L1152 890 L1066 804 L976 804 L806 900 L716 900 L640 830 L640 620" fill="none" stroke="#2b8a3e" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 24" opacity="0.75"/>
+<rect x="992" y="2184" width="48" height="48" rx="8" fill="#0b7285" stroke="#fff" stroke-width="5" />
+<text x="1016" y="2208" font-size="36" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">A</text>
+<rect x="952" y="2268" width="48" height="48" rx="8" fill="#0b7285" stroke="#fff" stroke-width="5" />
+<text x="976" y="2292" font-size="36" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">B</text>
+<rect x="392" y="976" width="48" height="48" rx="8" fill="#0b7285" stroke="#fff" stroke-width="5" />
+<text x="416" y="1000" font-size="36" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">C</text>
+<rect x="862" y="790" width="48" height="48" rx="8" fill="#2b8a3e" stroke="#fff" stroke-width="5" />
+<text x="886" y="814" font-size="36" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">D</text>
+<rect x="1408" y="1396" width="256" height="64" rx="0" fill="url(#debris)" stroke="#7f2d06" stroke-width="8" />
+<text x="1826" y="1396" font-size="50" fill="#d9480f" text-anchor="start" dominant-baseline="central" font-weight="700">DOOR 1: 750 points</text>
+<path d="M1676 1428 L1812 1402" fill="none" stroke="#d9480f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"  />
+<rect x="2112" y="1716" width="64" height="256" rx="0" fill="#e5dbff" stroke="#6741d9" stroke-width="8" stroke-dasharray="22 16"/>
+<text x="2200" y="1816.0" font-size="44" fill="#6741d9" text-anchor="start" dominant-baseline="central" font-weight="700">Exit 1, later</text>
+<text x="2200" y="1872.0" font-size="40" fill="#6741d9" text-anchor="start" dominant-baseline="central" font-weight="400">to the Laundromat</text>
+<rect x="2112" y="372" width="64" height="256" rx="0" fill="#e5dbff" stroke="#6741d9" stroke-width="8" stroke-dasharray="22 16"/>
+<text x="2200" y="472.0" font-size="44" fill="#6741d9" text-anchor="start" dominant-baseline="central" font-weight="700">Exit 2, later</text>
+<text x="2200" y="528.0" font-size="40" fill="#6741d9" text-anchor="start" dominant-baseline="central" font-weight="400">to Central Green</text>
+<rect x="892" y="1648" width="72" height="16" rx="0" fill="#c92a2a" stroke="none" stroke-width="0" />
+<rect x="316" y="1808" width="16" height="72" rx="0" fill="#c92a2a" stroke="none" stroke-width="0" />
+<path d="M928 1590 L928 1634" fill="none" stroke="#c92a2a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#tip)"/>
+<path d="M266 1844 L304 1844" fill="none" stroke="#c92a2a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#tip)"/>
+<circle cx="928" cy="1564" r="34" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="928" y="1564" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">F1</text>
+<circle cx="240" cy="1844" r="34" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="240" y="1844" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">F2</text>
+<circle cx="368" cy="2292" r="34" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="368" y="2292" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">F3</text>
+<circle cx="1440" cy="2292" r="34" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="1440" y="2292" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">F4</text>
+<circle cx="1936" cy="2276" r="34" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="1936" y="2276" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">F5</text>
+<circle cx="2016" cy="1844" r="34" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="2016" y="1844" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">F6</text>
+<circle cx="416" cy="1140" r="34" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="416" y="1140" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">R1</text>
+<circle cx="368" cy="852" r="34" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="368" y="852" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">R2</text>
+<circle cx="416" cy="564" r="34" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="416" y="564" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">R3</text>
+<circle cx="2016" cy="948" r="34" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="2016" y="948" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">R4</text>
+<circle cx="2016" cy="500" r="34" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="2016" y="500" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">R5</text>
+<circle cx="1440" cy="372" r="34" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="1440" y="372" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">R6</text>
+<circle cx="1248" cy="1940" r="28" fill="#1864ab" stroke="#fff" stroke-width="6"/>
+<text x="1248" y="1940" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P1</text>
+<circle cx="1120" cy="1940" r="28" fill="#1864ab" stroke="#fff" stroke-width="6"/>
+<text x="1120" y="1940" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P2</text>
+<circle cx="992" cy="1940" r="28" fill="#1864ab" stroke="#fff" stroke-width="6"/>
+<text x="992" y="1940" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P3</text>
+<circle cx="864" cy="1940" r="28" fill="#1864ab" stroke="#fff" stroke-width="6"/>
+<text x="864" y="1940" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P4</text>
+<text x="836" y="1780" font-size="54" fill="#6b3d00" text-anchor="middle" dominant-baseline="central" font-weight="700">Julian's trailer</text>
+<text x="896" y="896" font-size="50" fill="#17492c" text-anchor="middle" dominant-baseline="central" font-weight="700" stroke="#b9e3c6" stroke-width="18" stroke-linejoin="round" paint-order="stroke">Marcel's trailer</text>
+<text x="1536" y="1780" font-size="54" fill="#8a6d1f" text-anchor="middle" dominant-baseline="central" font-weight="700" transform="rotate(-90 1536 1780)">FRONT GATE</text>
+<text x="1592" y="860" font-size="54" fill="#2b7a4b" text-anchor="middle" dominant-baseline="central" font-weight="700" transform="rotate(-90 1592 860)">TRAILER ROW</text>
+<text x="40" y="68" font-size="76" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="700">Dead End Acres: Front Gate and Trailer Row</text>
+<text x="40" y="138" font-size="44" fill="#52606d" text-anchor="start" dominant-baseline="central" font-weight="400">Seen from above. 1 unit = 1 inch.</text>
+<path d="M2536 148 L2536 50" fill="none" stroke="#1f2933" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"  />
+<path d="M2536 24 l-26 44 h52 Z" fill="#1f2933"/>
+<text x="2484" y="90" font-size="56" fill="#1f2933" text-anchor="middle" dominant-baseline="central" font-weight="700">N</text>
+<path d="M40 2562 L2584 2562" fill="none" stroke="#cbd2d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  />
+<circle cx="100" cy="2640" r="30" fill="#c92a2a" stroke="#fff" stroke-width="6"/>
+<text x="100" y="2640" font-size="30" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">F1</text>
+<text x="154" y="2640" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">Zombie spawn</text>
+<rect x="70" y="2716" width="60" height="16" rx="0" fill="#c92a2a" stroke="none" stroke-width="0" />
+<text x="154" y="2724" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">Window zombies climb through</text>
+<circle cx="100" cy="2808" r="30" fill="#1864ab" stroke="#fff" stroke-width="6"/>
+<text x="100" y="2808" font-size="30" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P1</text>
+<text x="154" y="2808" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">Player start, facing the deck</text>
+<rect x="810" y="2616" width="60" height="48" rx="0" fill="#fff4d6" stroke="#7b8794" stroke-width="4" />
+<text x="894" y="2640" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">Front Gate ground</text>
+<rect x="810" y="2700" width="60" height="48" rx="0" fill="#e2f3ea" stroke="#7b8794" stroke-width="4" />
+<text x="894" y="2724" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">Trailer Row ground</text>
+<rect x="810" y="2784" width="60" height="48" rx="0" fill="#dde5ec" stroke="#7b8794" stroke-width="4" />
+<text x="894" y="2808" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">Deep snow, can't walk</text>
+<rect x="1370" y="2616" width="60" height="48" rx="0" fill="#ffd591" stroke="#7b8794" stroke-width="4" />
+<text x="1454" y="2640" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">Trailer you can enter</text>
+<rect x="1370" y="2700" width="60" height="48" rx="0" fill="#8494a3" stroke="#7b8794" stroke-width="4" />
+<text x="1454" y="2724" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">Closed trailer</text>
+<rect x="1370" y="2784" width="60" height="48" rx="0" fill="#e6dccb" stroke="#7b8794" stroke-width="4" />
+<text x="1454" y="2808" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">Gravel driveway</text>
+<path d="M1920 2640 L1982 2640" fill="none" stroke="#0b7285" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="24 18" />
+<text x="2004" y="2640" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">Loop to run zombies around</text>
+<path d="M1920 2724 L1982 2724" fill="none" stroke="#2b8a3e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 22" />
+<text x="2004" y="2724" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">Shortcut</text>
+<rect x="1920" y="2800" width="60" height="16" rx="0" fill="#1c7ed6" stroke="none" stroke-width="0" />
+<text x="2004" y="2808" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">Glass, look in only</text>
+<path d="M70 2922 L70 2940 L838 2940 L838 2922" fill="none" stroke="#1f2933" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"  />
+<text x="870" y="2934" font-size="40" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="400">768 units, the length of one trailer (64 ft, or about 20 m)</text>
+</svg>
