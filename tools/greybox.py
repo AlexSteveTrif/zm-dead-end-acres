@@ -509,6 +509,7 @@ def check_setup(text, reach):
 def main():
     text, scene = build()
     problems, blocks, reach = check(text)
+    problems += L.check()[0]
     if not problems and "setup" in sys.argv:
         if not MAIN.exists():
             sys.exit(f"{MAIN.relative_to(L.ROOT)} is not here yet. Create the map in the launcher, then run sync.ps1 import.")

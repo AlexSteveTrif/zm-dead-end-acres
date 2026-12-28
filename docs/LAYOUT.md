@@ -47,7 +47,7 @@ A test bot ran every loop for 90 seconds with 24 zombies after it, the most the 
 | 12 | Open circle at the Dump. The Dump | 2430 units, about 62 m | 856 |
 | 14 | Around the pump house. Lahey's Still | 1790 units, about 46 m | 288 |
 | 15 | Around the motorhome. The Campground | 1660 units, about 42 m | 360 |
-| 13 | Through J-Roc's studio (a shortcut, not a loop). Trailer Row | 1030 units, about 26 m | 64 |
+| 13 | Through J-Roc's studio (a shortcut, not a loop). Trailer Row | 1030 units, about 26 m | 96 |
 | 17 | Through the guest shed (a shortcut, not a loop). Bubbles' Field | 460 units, about 12 m | 64 |
 | 18 | Over the mattress ring (a shortcut, not a loop). Supervisor's Office | 610 units, about 15 m | 96 |
 | N | North lap. Julian's, Front Gate, Supervisor's Office | 3890 units, about 99 m | 112 |
@@ -311,14 +311,14 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Bar deck | -832, -448 | -64, 128 | 384 x 192 | 48 |
 | Guest shed floor | -2184, -1912 | -824, -616 | 272 x 208 | 16 |
 | Mattress ring | -896, -640 | 2064, 2320 | 256 x 256 | 48 |
-| Bar steps | -448, -352 | -32, 64 | 96 x 96 | 48 |
-| Julian's side steps | -960, -832 | -160, -64 | 128 x 96 | 48 |
-| J-Roc's front steps | -448, -320 | -960, -864 | 128 x 96 | 48 |
-| J-Roc's back steps | -960, -832 | -1248, -1152 | 128 x 96 | 48 |
-| Salon steps, lane end | -448, -320 | 1152, 1248 | 128 x 96 | 48 |
-| Salon steps, far end | -960, -832 | 1152, 1248 | 128 x 96 | 48 |
-| Office front steps | -704, -576 | 1376, 1472 | 128 x 96 | 48 |
-| Office back steps | -960, -832 | 1664, 1760 | 128 x 96 | 48 |
+| Bar steps | -448, -320 | -32, 64 | 128 x 96 | 48 |
+| Julian's side steps | -960, -832 | -192, -64 | 128 x 128 | 48 |
+| J-Roc's front steps | -448, -320 | -960, -832 | 128 x 128 | 48 |
+| J-Roc's back steps | -960, -832 | -1280, -1152 | 128 x 128 | 48 |
+| Salon steps, lane end | -448, -320 | 1152, 1280 | 128 x 128 | 48 |
+| Salon steps, far end | -960, -832 | 1152, 1280 | 128 x 128 | 48 |
+| Office front steps | -704, -576 | 1344, 1472 | 128 x 128 | 48 |
+| Office back steps | -960, -832 | 1664, 1792 | 128 x 128 | 48 |
 | Ring steps, lane side | -640, -544 | 2144, 2240 | 96 x 96 | 48 |
 | Ring steps, far side | -992, -896 | 2144, 2240 | 96 x 96 | 48 |
 | Ricky's car | -672, -448 | -304, -208 | 224 x 96 | 56 |
@@ -448,12 +448,12 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Streetlight 6 | 240, 256 | 232, 248 | 16 x 16 | 248 |
 | Streetlight 7 | -256, -240 | 1840, 1856 | 16 x 16 | 248 |
 | Yard sale, first table | 448, 560 | 264, 304 | 112 x 40 | 40 |
-| Yard sale, second table | 304, 408 | 536, 576 | 104 x 40 | 40 |
+| Yard sale, second table | 464, 568 | 400, 440 | 104 x 40 | 40 |
 | White chairs, row | 288, 384 | -1040, -976 | 96 x 64 | 36 |
-| White chairs, behind Marguerite's | 704, 800 | 992, 1056 | 96 x 64 | 36 |
+| White chairs, behind Marguerite's | 672, 768 | 1008, 1072 | 96 x 64 | 36 |
 | White chairs, field | -1536, -1440 | -1784, -1720 | 96 x 64 | 36 |
 | Swing set | 816, 976 | -1712, -1632 | 160 x 80 | 92 |
-| Doghouse | 848, 912 | -512, -448 | 64 x 64 | 44 |
+| Doghouse | 936, 1000 | -512, -448 | 64 x 64 | 44 |
 | Vegetable garden | -800, -608 | -952, -904 | 192 x 48 | 24 |
 | Bean rows | -2424, -2320 | -704, -584 | 104 x 120 | 60 |
 | Ringside chairs, back | -832, -704 | 2504, 2552 | 128 x 48 | 36 |

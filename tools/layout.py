@@ -265,7 +265,7 @@ PROPS = [
     Box("Yard sale, first table", 448, 264, 560, 304, 40, "sale"),
     Box("Yard sale, second table", 464, 400, 568, 440, 40, "sale"),
     Box("White chairs, row", 288, -1040, 384, -976, 36, "seats"),
-    Box("White chairs, behind Marguerite's", 704, 992, 800, 1056, 36, "seats"),
+    Box("White chairs, behind Marguerite's", 672, 1008, 768, 1072, 36, "seats"),
     Box("White chairs, field", -1536, -1784, -1440, -1720, 36, "seats"),
     Box("Swing set", 816, -1712, 976, -1632, 92, "swings"),
     Box("Doghouse", 936, -512, 1000, -448, 44, "doghouse"),
