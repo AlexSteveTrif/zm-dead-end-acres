@@ -208,7 +208,12 @@ def build():
     # Cars, boats, tables and the rest. The blocks are invisible, and the looks go inside them
     for b in L.PROPS:
         room = any(t.kind == "open" and t.x1 <= b.x1 < t.x2 and t.y1 <= b.y1 < t.y2 for t in L.TRAILERS)
-        add("prop", b[1:5], L.FLOOR if room else 0, L.CEILING if room else CLIP_TOP, CLIP)
+        if b.turn and b.kind != "net":
+            world.append(M.prism(f"prop {b.name}", L.outline(b), "z", 0, CLIP_TOP, CLIP, ghost=False))
+        else:
+            add("prop", b[1:5], L.FLOOR if room else 0, L.CEILING if room else CLIP_TOP, CLIP)
+    for y in L.YARDS:
+        add("yard", y[:4], 0, CLIP_TOP, CLIP)
 
     # A door is a gate you can't miss: something to see, a clip that stops everyone, and places to press the button
     for d in L.DOORS:
@@ -287,12 +292,15 @@ def build():
 # --- Checks: read the file back and walk around in it -------------------------------------
 
 def solids_of(entities, doors_open):
-    """Everything that stops a player, as boxes."""
+    """Everything that stops a player, as boxes. A block that is turned also gets its shape seen from above."""
     out = []
     for e in entities:
         kind = M.keys_of(e)["classname"]
         if kind == "worldspawn" or (kind == "script_brushmodel" and not doors_open):
-            out += [M.bounds(corners) for corners, _ in M.blocks_of(e)]
+            for corners, _ in M.blocks_of(e):
+                flat, box = {c[:2] for c in corners}, M.bounds(corners)
+                square = flat == {(x, y) for x in (box[0], box[3]) for y in (box[1], box[4])}
+                out.append(box if square else (*box, K.hull(list(flat))))
     out += [(*r[:2], 0, *r[2:], L.ROOF) for r in L.WINDOWS.values()]  # boarded up
     for i in L.ITEMS:  # Treyarch's machines bring their own invisible blocks
         r, z = L.footprint(i), L.floor_at(i.x, i.y)
@@ -304,9 +312,9 @@ def solids_of(entities, doors_open):
 class Walker:
     def __init__(self, solids):
         self.columns, self.ground, self.known = {}, set(), {}
-        for x1, y1, z1, x2, y2, z2 in solids:
-            here = {(i, j) for i in range(int(x1 - L.GX) // 8, -int(L.GX - x2) // 8) for j in range(int(y1 - L.GY) // 8, -int(L.GY - y2) // 8)
-                    if 0 <= i < L.GW and 0 <= j < L.GH}
+        for x1, y1, z1, x2, y2, z2, *shape in solids:
+            here = L.cells_in(shape[0]) if shape else {(i, j) for i in range(int(x1 - L.GX) // 8, -int(L.GX - x2) // 8) for j in range(int(y1 - L.GY) // 8, -int(L.GY - y2) // 8)
+                                                       if 0 <= i < L.GW and 0 <= j < L.GH}
             if z2 == 0:
                 self.ground |= here
             else:

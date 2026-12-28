@@ -9,10 +9,11 @@ docs/sunnyvale-3d.html as well.
 Sizes are Radiant units (1 unit = 1 inch). X runs west to east, Y runs south to north,
 and (0, 0) is on the lane in front of Julian's trailer.
 """
+import random
 import re
 import sys
 from collections import deque, namedtuple
-from math import cos, hypot, pi, sin
+from math import cos, hypot, pi, radians, sin
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,6 +28,8 @@ Door = namedtuple("Door", "n a b cost x1 y1 x2 y2 only", defaults=("",))  # only
 Spot = namedtuple("Spot", "name x y how where")
 Route = namedtuple("Route", "key name zone closed points")
 Item = namedtuple("Item", "name kind zone x y yaw")
+Shed = namedtuple("Shed", "name x1 y1 x2 y2 door at paint")  # door: the side it is on. at: where along that side it starts
+Yard = namedtuple("Yard", "x1 y1 x2 y2 back theme wall")  # a solid strip of clutter. back: the side the wall or fence is on. wall: the trailer, or the zone whose fence it is
 Gun = namedtuple("Gun", "name kind piece cost zone x y yaw where")
 
 # --- The layout ---------------------------------------------------------------------------
@@ -485,6 +488,35 @@ DOORWAY, LANDING = 96, 112  # how wide a doorway is, and how much clear ground a
 
 STEP = 8
 GX, GY, GW, GH = -2560, -2944, (2304 + 2560) // STEP, (2624 + 2944) // STEP
+YARDS = []  # filled in below, once everything else has its place
+
+
+def outline(b):
+    """The corners of a thing seen from above. Cars can be parked at any angle. A net's turn only says which way it faces."""
+    if not b.turn or b.kind == "net":
+        return [(b.x1, b.y1), (b.x2, b.y1), (b.x2, b.y2), (b.x1, b.y2)]
+    mx, my, c, s = (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, cos(radians(b.turn)), sin(radians(b.turn))
+    return [(round(mx + (x - mx) * c - (y - my) * s), round(my + (x - mx) * s + (y - my) * c)) for x, y in outline(b._replace(turn=0))]
+
+
+def box_round(b):
+    """The smallest box on the grid that holds a thing, however it is turned."""
+    xs, ys = zip(*outline(b))
+    return min(xs) // STEP * STEP, min(ys) // STEP * STEP, -(-max(xs) // STEP) * STEP, -(-max(ys) // STEP) * STEP
+
+
+def cells_in(points):
+    """Every square of the grid that a shape touches. The shape has no dents, and its corners are in order."""
+    xs, ys = zip(*points)
+    sides = [(points[k][1] - points[k - 1][1], points[k - 1][0] - points[k][0]) for k in range(len(points))]
+    reach = [(nx, ny, *(f(nx * x + ny * y for x, y in points) for f in (min, max))) for nx, ny in sides if nx or ny]
+    out = set()
+    for i in range(int((min(xs) - GX) // STEP), int(-((GX - max(xs)) // STEP))):
+        for j in range(int((min(ys) - GY) // STEP), int(-((GY - max(ys)) // STEP))):
+            square = [(GX + STEP * (i + a), GY + STEP * (j + b)) for a in (0, 1) for b in (0, 1)]
+            if all(max(nx * x + ny * y for x, y in square) > low + .02 * (abs(nx) + abs(ny)) and min(nx * x + ny * y for x, y in square) < high - .02 * (abs(nx) + abs(ny)) for nx, ny, low, high in reach):
+                out.add((i, j))
+    return out
 
 
 def footprint(i):
@@ -504,8 +536,8 @@ def floor_at(x, y):
     return max((b.height for b in RAISED if b.x1 <= x <= b.x2 and b.y1 <= y <= b.y2), default=0)
 
 
-def walk_grid(open_doors=(), machines=True):
-    """1 where there is room to stand. Trailers, props, machines and everything off the map are 0."""
+def walk_grid(open_doors=(), machines=True, yards=True):
+    """1 where there is room to stand. Trailers, props, yards, machines and everything off the map are 0."""
     grid = [bytearray(GW) for _ in range(GH)]
 
     def paint(rect, value):
@@ -523,8 +555,14 @@ def walk_grid(open_doors=(), machines=True):
         paint(b[1:5], 0)
     for r in ROOMS + [d[1:] for d in DOORWAYS] + [b[1:5] for b in RAISED + STEPS]:
         paint(r, 1)
-    for r in INNER_WALLS + RAILS + ROPES + [p[1:5] for p in PROPS] + [footprint(i) for i in ITEMS if machines and footprint(i)]:
+    for r in INNER_WALLS + RAILS + ROPES + [footprint(i) for i in ITEMS if machines and footprint(i)] + [y[:4] for y in YARDS if yards]:
         paint(r, 0)
+    for p in PROPS:
+        if p.turn:
+            for i, j in cells_in(outline(p)):
+                grid[j][i] = 0
+        else:
+            paint(p[1:5], 0)
     for d in DOORS:
         paint(d[4:8], 1 if d.n in open_doors else 0)
     return grid
@@ -740,8 +778,14 @@ def check():
     for i, a in enumerate(boxes):
         for b in boxes[i + 1:]:
             standing = b in RAISED and a not in RAISED and b.x1 <= a.x1 and a.x2 <= b.x2 and b.y1 <= a.y1 and a.y2 <= b.y2  # furniture on a deck
-            if a.x1 < b.x2 and b.x1 < a.x2 and a.y1 < b.y2 and b.y1 < a.y2 and not standing:
+            (ax1, ay1, ax2, ay2), (bx1, by1, bx2, by2) = box_round(a), box_round(b)
+            if ax1 < bx2 and bx1 < ax2 and ay1 < by2 and by1 < ay2 and not standing and (not (a.turn or b.turn) or cells_in(outline(a)) & cells_in(outline(b))):
                 problems.append(f"{a.name} overlaps {b.name}")
+    for y in YARDS:
+        for b in boxes:
+            x1, y1, x2, y2 = box_round(b)
+            if y.x1 < x2 and x1 < y.x2 and y.y1 < y2 and y1 < y.y2 and cells_in(outline(b)) & cells_in([(y.x1, y.y1), (y.x2, y.y1), (y.x2, y.y2), (y.x1, y.y2)]):
+                problems.append(f"The yard at {y[:4]} overlaps {b.name}")
     for b in TRAILERS:
         for z in ZONES:
             for x1, y1, x2, y2 in z.ground:
