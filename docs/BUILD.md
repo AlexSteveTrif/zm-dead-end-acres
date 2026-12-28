@@ -66,8 +66,8 @@ What to look for:
 Close Radiant, then say you're ready. I will:
 
 1. Rebuild the map from the layout and check it (`py tools/greybox.py`).
-2. Send the blocks, looks and scripts to the Mod Tools, and make our own signs, colours and 3D models there (`sync.ps1 to-game`).
-3. If the main map file changed, send that too (`sync.ps1 map-to-game`). I'll always ask first, because Radiant must be closed.
+2. Send the blocks, looks and scripts to the Mod Tools, and make our own signs, colours and 3D models there (`sync.ps1 to-game`). It checks everything first, and sends nothing if a script, model or texture is wrong or a prop stands where zombies walk.
+3. If the main map file changed, send that too (`sync.ps1 map-to-game`). I'll always ask first, because Radiant must be closed. This version changes it: that's where the new sun is set.
 
 This version needs the **Additional Assets** pack from step 1. The trees, fridges, bikes and a lot of the junk come from it.
 
@@ -95,23 +95,40 @@ powershell -ExecutionPolicy Bypass -File sync.ps1 built-to-game
 
 The first build of a new version takes longer, because every new texture and prop has to be converted once. This one has a lot of new ones.
 
+This version changes nearly everything, so it needs the full build: **Compile, Light and Link**. Play it in this order. The first table takes about 15 minutes, and most of what can go wrong will show there.
+
+**Before the power**
+
 | Try this | You should see |
 |---|---|
-| Look around when you start | A long deck on your right with a bar and a gym on it, under a sign that says LAST ROUND. A rusty green car with one brown door on your left |
-| Climb the deck and walk along it | A bar with stools and a striped awning, Quick Revive, a weight bench and a punching bag. You can run up one set of steps and down the other |
-| Go inside the start trailer | A Pack-a-Punch in the back bedroom, asking for power. A mystery box at the other end. No zombies coming through its windows |
-| Shoot out of its windows | There are four: the bar's hatch, the bedroom, the end facing the lane, and the back, over the wire fence onto the entrance road. Bullets go through. You and the zombies don't |
-| Shoot the lake, from the path past Door 1 | Splashes and ripples. The paddling pools should splash too |
-| Play a round | Zombies climb out of the boarded-up windows of the closed trailers, and out of the ground |
-| Turn around, walk to the lane and turn right | Door 1: a big yellow gate that says 750. Every door in the park looks like this |
-| Find the power | Go through Door 1, down the lane, through the gate into the dump (1000), then east through the next gate (1250). The switch is on the far side of the brick pump house |
-| Use the Pack-a-Punch after that | It works. So do the perk machines |
-| Front gate, through Door 3 | A teal burger RV with a kitchen inside, called The Grease Trap |
-| The field, through Door 4 or 5 | A blue shed called Bed & Beans, with bunks, that you can run straight through |
-| End of the lane, through Door 2 | A wrestling ring made of mattresses. Climb the steps and run across it. Zombies should follow you up |
-| Look at the cars | Old, curved and rusty, with no solid-coloured blocks. Shoot one: it should sound like metal |
+| Look around when you start | The bar deck on your right, under a sign that says LAST ROUND. On your left, a black coupe next to the rusty green car, and a bathtub on wheels on the lawn |
+| Look at the light | A lower, warmer sun and long shadows. Far trees a little hazy. Tell me if it's too dark, too orange or too foggy |
+| Walk to the lane | A white van and a yellow car nose to nose, with dirt trails worn into the ground around them |
+| Go through Door 1 and down the lane | Half a house parked across the road. The way past is around J-Roc's or Phil's, or straight through either one |
+| Play two or three rounds here | Zombies climb out of the closed trailers and keep coming. None should stop in a window or doorway |
+| Watch zombies near cars and junk | They walk around everything. None should walk through anything taller than your knee |
+| Open the gate into the Dump | A garbage mountain taller than the trailers, with one path round it. Run laps and see if they line up behind you |
+| Climb the stairs at the back of the Dump | High Rent, a purple trailer standing on crushed cars. You can run in one end and out the other |
+| Go west into Low Rent Lane | A pale blue trailer called The Ice Box and a coral one called Suds and Snacks, both open |
+| Run down the middle of the rink | You slide. The black mats along both sides grip like normal floor. Juggernog is at the far end |
+| Open the field | Six sheds with open doors, a hot tub and a giant can of beans |
+| Shoot a paddling pool, then look into it | It splashes, and you can see a printed floor under the water |
+| Look at the hockey nets by the entrance road | They face each other |
 
-![The park, in Claude's own preview. The game's lighting will look different](park.jpg)
+**With the power on.** It's still behind the Dump, on the far side of the brick pump house.
+
+| Try this | You should see |
+|---|---|
+| Wait a few seconds after pulling the switch | Two messages: Pack-a-Punch needs a fuse, and Wattie wants four cheeseburgers for it |
+| Try either Pack-a-Punch | It says there's no fuse. The perk machines do work |
+| Find a cheeseburger | They sit on tables, beds and counters, never two in the same area. [All the hiding places](LAYOUT.md#perks-power-and-the-box) are in the layout |
+| Take them to the yellow trailer on Low Rent Lane | Hold the use button at the teal door. After four, sparks, and both Pack-a-Punch machines start |
+| Pull a trap switch, 1,000 points | Sparks or flames between the posts. Zombies that walk in die. So can you |
+| Buy the time-out in the mattress ring, 2,000 points | The ropes close, nothing can hurt you for 60 seconds, and zombies crowd round outside |
+| Ride the lander from the campground, 500 points | It lifts off with fire and smoke, flies over the park and lands by the power. You can't be hurt on the way |
+| Try a snack machine, 500 points | Something random: speed, health, grenades, 1,500 points or nothing |
+
+![Six of the new places, in Claude's own preview. The game's lighting will look different](new-places.jpg)
 
 Where the guns are:
 
@@ -126,7 +143,7 @@ Where the guns are:
 | VMP | SMG | 1300 | The office yard, on the front of the white trailer with green trim |
 | HVK-30 | Assault rifle | 1600 | The docks, on the lilac trailer |
 
-Questions worth answering while you play: do any doors or windows still overlap? Is there room to run a line of zombies in each area? Does anything look wrong, like a purple and black pattern, a floating prop or a missing texture? Is it too bright or too dark inside the trailers? Which area needs more to look at?
+Questions worth answering while you play: is it narrow enough now, and is it too tight anywhere? Is it hard enough? Which loop is best for training? Do any zombies get stuck, and where? Does the lander make a sound? Does anything look wrong, like a purple and black pattern, a floating prop or an error sign? Which area needs more to look at?
 
 ## If something goes wrong
 
@@ -142,6 +159,10 @@ Questions worth answering while you play: do any doors or windows still overlap?
 
 `tools/greybox.py` reads its own file back and walks around in it. It checks that every block is closed and none overlap, that you can reach everywhere in the layout and nowhere else, that shut doors keep you in, that you can't jump out, that every spot is inside a zone, that every spawn is in a sensible place, that you can walk up to every gun and machine, and that the map script joins every door. The looks are checked too: building stops if a door, window, sign or patch overlaps another one on the same wall.
 
+`tools/fit.py` measures the real shape of every prop and stops if one sticks out where zombies walk. It also looks up every model and texture by name. `tools/check_scripts.py` compares every call in our scripts with Treyarch's own.
+
+`tools/test/run.ps1` plays the finished map without the game. A player runs every loop and into every trailer, jumps around at random trying to get out, and trains 24 zombies on every loop. One zombie from every spawn has to reach every area and every trailer.
+
 I've also checked the template, stock pieces, textures and scripts it relies on against your installed Mod Tools. Its windows are named the way Treyarch names them in its own map, The Giant.
 
-Only the game can show the rest: how it looks, whether zombies find their way, and whether it's fun.
+Only the game can show the rest: how it looks and sounds, how bright the new sun is, whether real zombies find their way, whether the ice, the traps, the ring, the lander and the burger quest work, and whether it's fun. None of this version has been compiled yet.
