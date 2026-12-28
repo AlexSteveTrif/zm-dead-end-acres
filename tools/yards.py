@@ -3,11 +3,13 @@
 Each theme is drawn from the wall outwards, with the tall things at the back. Nobody can walk into a yard, so these can be
 as crowded as they like. tools/looks.py calls dress() once for the whole park.
 """
-from math import cos, pi, sin
+from math import asin, cos, degrees, pi, sin
 
 import layout as L
 import mapfile as M
 from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, RUBBER, RUST, RUSTY, SOIL, WHITE, on_ellipse, own, patch)
+
+STEEL = "t7_metal_bare_chrome_brushed"
 
 BAGS = ("dea_bag_black", "dea_bag_slump", "dea_bag_black", "dea_bag_green", "dea_bag_slump", "trash_bag_large_02_green", "trash_bag_large_03_green")
 GRASSES = ("foliage_grass_tall_cluster_sml", "foliage_grass_tussock_green_2", "foliage_grass_tall_cluster_sml", "3arc_park_grass", "foliage_fern_sword_medium")
@@ -86,7 +88,7 @@ def bags(p, u, v, n, spread=20, high=True):
         up = high and k >= n * .62
         z = rng.uniform(15, 19) if up else rng.uniform(-1.5, 0)
         r = spread * (.45 if up else 1)
-        p.prop(rng.choice(BAGS), min(max(u + rng.uniform(-r, r), 10), p.long - 10), min(max(v + rng.uniform(-r, r) * .6, 9), p.deep - 9), z, (rng.uniform(-16, 16), rng.uniform(0, 360), rng.uniform(-16, 16)), rng.uniform(.78, 1.1))
+        p.prop(rng.choice(BAGS), min(max(u + rng.uniform(-r, r), 12), p.long - 12), min(max(v + rng.uniform(-r, r) * .6, 9), max(9, p.deep - 12)), z, (rng.uniform(-16, 16), rng.uniform(0, 360), rng.uniform(-16, 16)), rng.uniform(.78, 1.1))
 
 
 def litter(p, n):
@@ -356,12 +358,12 @@ def weeds(p):
     if p.long > 90 and p.y.wall not in ("dump_zone", "lane_zone", "still_zone"):
         sapling(p, rng.uniform(20, p.long - 20))
     if p.long > 60:
-        odd = rng.choice(("tire", "bike", "pot", "chair", "rock"))
+        odd = rng.choice(("tire", "bike", "pot", "chair" if p.deep > 44 else "rock", "rock"))
         u = rng.uniform(24, p.long - 24)
         if odd == "tire":
             p.prop("tire_rubber_worn", u, p.deep / 2, 10, (-24, rng.uniform(0, 360), 10))
         elif odd == "bike":
-            p.prop("bicycle_blue_dirty", u, p.deep / 2, 6, (0, 90, 74), .9)
+            p.prop("bicycle_blue_dirty", u, 5, 3, (0, 90, min(80, degrees(asin(min(.98, (p.deep - 6) / 41))))), .9)  # fallen over, as far as there is room
         elif odd == "pot":
             p.prop("inf_toilet_vintage_bowl", u, p.deep / 2, 0, rng.uniform(-40, 40))
             p.prop(FLOWERS[0], u, p.deep / 2 + 4, 16, 0, .5, False)
@@ -440,7 +442,7 @@ def drums(p):
         p.prop(rng.choice(colours), u, 13, 0, rng.uniform(0, 360), .94)
         if p.deep > 36:
             if rng.random() < .22:  # on its side
-                p.prop("barrel_metal_55gal_blue", min(u, p.long - 34), p.deep - 13, 11.4, (90, 90, 0), .94)
+                p.prop("barrel_metal_55gal_blue", max(36, min(u, p.long - 4)), p.deep - 13, 11.4, (90, 90, 0), .94)
             elif rng.random() < .75:
                 p.prop(rng.choice(colours[:4]), u + rng.uniform(-3, 3), p.deep - 13, 0, rng.uniform(0, 360), .94)
         if rng.random() < .24:
@@ -453,7 +455,7 @@ def scrap(p):
         p.prop(rng.choice(("debris_junkyard_scrap_pile_01", "debris_junkyard_scrap_pile_03", "debris_junkyard_scrap_pile_01")), u, p.deep * .45, -4, rng.choice((0, 180)) + rng.uniform(-14, 14) + (90 if k % 2 else 0), min(.8, p.deep / 74))
     for _ in range(max(3, round(p.long / 26))):
         kind = rng.choice(("debris_junkyard_scrap_bit_01", "debris_junkyard_scrap_bit_03", "debris_junkyard_scrap_bit_09", "debris_junkyard_scrap_bit_12", "tire_rubber_worn", "barrel_plastic_crushed", "debris_wood_board_cluster_01"))
-        p.prop(kind, rng.uniform(18, p.long - 18), rng.uniform(12, p.deep - 13), rng.uniform(4, 26), (rng.uniform(-30, 30), rng.uniform(0, 360), rng.uniform(-30, 30)), rng.uniform(.5, .72))
+        p.prop(kind, rng.uniform(18, p.long - 18), rng.uniform(12, p.deep - 13), rng.uniform(4, 26), (rng.uniform(-30, 30), rng.uniform(0, 360), rng.uniform(-30, 30)), rng.uniform(.5, .72) * min(1, p.deep / 40))
     for _ in range(max(1, round(p.long / 60))):
         p.prop("corrugated_sheet_metal_rust_02", rng.uniform(24, p.long - 24), 8, 36, (0, 90, rng.uniform(8, 15)), .8)
     bags(p, rng.uniform(20, p.long - 20), p.deep - 12, 3, 14, False)
@@ -546,6 +548,284 @@ def driftpile(p):
     p.prop("dea_buoy_orange", rng.uniform(14, p.long - 14), p.deep - 8, 4, (80, 40, 0), 1, False)
 
 
+# --- Islands: things out in the open to run round -----------------------------------------
+
+class Isle:
+    """Something with a path all the way round it. r is how far it reaches from its middle."""
+    def __init__(self, s, y):
+        self.s, self.rng, self.zone = s, s.rng, y.wall
+        self.x, self.y, self.r = (y.x1 + y.x2) / 2, (y.y1 + y.y2) / 2, (y.x2 - y.x1) / 2
+        self.turn = s.rng.choice((0, 90, 180, 270)) + s.rng.uniform(-9, 9)
+
+    def at(self, a, c):
+        t = pi * self.turn / 180
+        return self.x + a * cos(t) - c * sin(t), self.y + a * sin(t) + c * cos(t)
+
+    def prop(self, kind, a, c, z=0.0, turn=0.0, scale=1.0, solid=True):
+        t = (turn[0], turn[1] + self.turn, turn[2]) if isinstance(turn, tuple) else turn + self.turn
+        self.s.prop(kind, *self.at(a, c), z, t, scale, solid)
+
+    def plank(self, a0, a1, c0, c1, z0, z1, paint):
+        self.s.prism([self.at(a, c) for a, c in ((a0, c0), (a1, c0), (a1, c1), (a0, c1))], "z", z0, z1, paint, True)
+
+    def ring(self, n, r):
+        return [(r * cos(2 * pi * k / n), r * sin(2 * pi * k / n)) for k in range(n)]
+
+
+def picnic(q):
+    """A table with benches, a big umbrella and what's left of lunch."""
+    n = min(46, q.r - 5)
+    for c in (-10, 0, 10):
+        q.plank(-n, n, c - 4.6, c + 4.6, 28, 30, PLANKS)
+    for c in (-27, 27):
+        q.plank(-n, n, c - 5, c + 5, 16, 18, PLANKS)
+    for a in (-n * .66, n * .66):
+        q.plank(a - 2, a + 2, -29, 29, 12, 15, DARK_WOOD)
+        for c in (-19, 19):
+            q.s.pole((*q.at(a, c * 1.25), 0), (*q.at(a, c * .4), 28), 2, DARK_WOOD, True)
+    q.s.tube(q.x, q.y, 28, 92, 1.4, WHITE, 8, True)
+    for k in range(8):  # the umbrella, one gore at a time
+        a, b = q.ring(8, min(54, q.r + 8))[k], q.ring(8, min(54, q.r + 8))[(k + 1) % 8]
+        for z0, z1, f in ((74, 80, 1), (80, 88, .62), (88, 95, .3)):
+            q.s.prism([q.at(*a) if f == 1 else q.at(a[0] * f, a[1] * f), q.at(b[0] * f, b[1] * f), (q.x, q.y)], "z", z0 + 2, z1, own(("paint_orange", "paint_cream")[k % 2]))
+    for kind, a, c in (("p6_bar_beer_glass", -n * .5, 6), ("dea_can_red", n * .3, -7), ("debris_trash_food_box_02", n * .55, 4), ("diner_table_ketchup", -4, 11), ("diner_table_mustard", 3, 12), ("dea_can_green", -n * .7, -8)):
+        q.prop(kind, a, c, 30, q.rng.uniform(0, 360))
+
+
+def spool(q):
+    """A cable drum for a table, and nothing that matches round it."""
+    q.prop("wire_spool_lrg_bare", 0, 0, 14, (90, 0, 0), .46)
+    q.s.tube(q.x, q.y, 0, 3, 19, OLD_PLANKS, 14, True)
+    q.s.tube(q.x, q.y, 3, 25, 8, DARK_WOOD, 12, True)
+    q.s.tube(q.x, q.y, 25, 28, 19, OLD_PLANKS, 14, True)
+    kinds = ["dea_chair_white", "chair_folding_wood_worn", "dea_chair_green", "cai_chair_wood", "chair_folding"]
+    q.rng.shuffle(kinds)
+    n = 4 if q.r > 38 else 3
+    for k, (a, c) in enumerate(q.ring(n, min(q.r - 10, 34))):
+        q.prop(kinds[k], a, c, 0, 180 + 360 * k / n + q.rng.uniform(-22, 22), .95)
+    for kind, a, c in (("playing_cards_dealer_pile_04", 0, 3), ("p6_bar_beer_glass", 9, -6), ("dea_can_red", -9, -7), ("p6_wine_bottle", 4, 11), ("light_lamp_vintage_02", -6, 8)):
+        q.prop(kind, a, c, 28, q.rng.uniform(0, 360), .9)
+
+
+def shade_tree(q):
+    """A tree in a ring of painted stones, with a tire swing or a bench if there is room."""
+    kind, deep, low, high = q.rng.choice((("foliage_tree_birch_med_green", 46, .72, .95), ("foliage_tree_spruce_norway_tall", 46, .8, 1.15), ("foliage_tree_birch_med_green", 46, .66, .9), ("foliage_tree_ponderosa_pine_tall", 46, .6, .82)))
+    scale = q.rng.uniform(low, high)
+    q.s.prop(kind, q.x, q.y, -deep * scale, q.rng.uniform(0, 360), scale, True)
+    r = q.r - 5
+    q.s.prism(on_ellipse(q.x, q.y, r, r, 14), "z", 0, 3, SOIL, True)
+    for k, (a, c) in enumerate(q.ring(max(9, round(r / 3)), r - 2)):
+        q.prop("boulder_rock_0" + str(1 + k % 5), a, c, 3, q.rng.uniform(0, 360), q.rng.uniform(.8, 1.05))
+    for _ in range(9):
+        t, d = q.rng.uniform(0, 2 * pi), q.rng.uniform(14, max(15, r - 7))
+        q.prop(q.rng.choice(FLOWERS + GRASSES[:2]), d * cos(t), d * sin(t), 2, q.rng.uniform(0, 360), q.rng.uniform(.4, .66), False)
+    if q.r > 44:
+        for k in range(6):  # a bench built right round the trunk
+            a, b = q.ring(6, 30)[k], q.ring(6, 30)[(k + 1) % 6]
+            c, d = q.ring(6, 19)[(k + 1) % 6], q.ring(6, 19)[k]
+            q.s.prism([q.at(*v) for v in (a, b, c, d)], "z", 16, 18, PLANKS, True)
+            q.s.tube(*q.at(a[0] * .92, a[1] * .92), 2, 16, 2, DARK_WOOD, 6, True)
+
+
+def grill(q):
+    """Half a barrel, three opinions and a bag of charcoal."""
+    q.s.beam("x", (q.y, 30), q.x - 22, q.x + 22, 13, DARK, 16, True)
+    for a in (-17, 17):
+        for c in (-9, 9):
+            q.s.pole((q.x + a, q.y + c * 1.4, 0), (q.x + a, q.y + c * .6, 24), 1.2, GREY, True)
+    q.s.box((q.x + 24, q.y - 12, 28, q.x + 42, q.y + 12, 30), PLANKS, True)
+    q.s.tube(q.x + 38, q.y, 0, 28, 1.4, GREY, 6, True)
+    for kind, x, y, z in (("diner_table_ketchup", 28, 4, 30), ("diner_table_mustard", 33, -3, 30), ("dea_can_green", 37, 6, 30)):
+        q.s.prop(kind, q.x + x, q.y + y, z, 0)
+    q.s.prop("food_sack_short_burlap", q.x - 30, q.y + 12, 0, 40, .8, True)
+    q.s.prop("water_cooler_box", q.x - 26, q.y - 22, 0, 20, 1.15, True)
+    q.s.prop("dea_chair_green", q.x + 4, q.y - q.r + 14, 0, 80, .95, True)
+    q.s.prop("dea_chair_white", q.x - 14, q.y + q.r - 14, 0, 280, .95, True)
+
+
+def lounge(q):
+    """The living room, outside, where it's cooler."""
+    n = q.r
+    q.plank(-n + 6, n - 6, -n + 10, n - 10, 0, .8, "dea_carpet_red")
+    couch, turn, scale = q.rng.choice((("couch_modern_leather_dirty", 180, .8), ("couch_victorian_velvet_01_green_worn", 90, .86))) if n > 52 else ("patio_sofa_loveseat_grey_dirty", 90, 1)
+    q.prop(couch, 0, -n + 26, .8, turn, scale)
+    q.prop("coffee_table_round_wood_01_worn", 0, 6, .8, 0, .9)
+    for kind, a, c in (("dea_can_red", -5, 8), ("debris_trash_food_box_02", 4, 3), ("dea_can_green", 8, 11)):
+        q.prop(kind, a, c, 18.8, q.rng.uniform(0, 360))
+    q.plank(-17, 17, n - 26, n - 8, 0, 16, OLD_PLANKS)
+    q.plank(-14, 14, n - 25, n - 10, 16, 38, "t7_wood_panel_01")
+    q.plank(-11, 6, n - 25.8, n - 25, 19, 35, "dea_glass_dark")
+    for e in (-1, 1):
+        q.s.pole((*q.at(e * 2, n - 17), 38), (*q.at(e * 15, n - 17), 58), .35, STEEL)
+    q.prop("lamp_floor_01", -n + 14, -n + 22, .8, 0, .96)
+    if n > 50:
+        q.prop("recliner_leather", n - 20, 2, .8, 170, .84)
+
+
+def rotary_line(q):
+    """A clothes line that spins, when there's wind, and when somebody has a go on it."""
+    q.s.tube(q.x, q.y, 0, 6, 9, CONCRETE, 10, True)
+    q.s.tube(q.x, q.y, 6, 86, 1.8, STEEL, 8, True)
+    arms, r = q.ring(4, q.r), q.r
+    for a, c in arms:
+        q.s.pole((q.x, q.y, 70), (*q.at(a, c), 84), .9, STEEL, True)
+    for f in (.45, .72, .98):
+        for k in range(4):
+            (a, c), (b, d) = arms[k], arms[(k + 1) % 4]
+            q.s.pole((*q.at(a * f, c * f), 72 + 12 * f), (*q.at(b * f, d * f), 72 + 12 * f), .25, WHITE)
+    for k in range(4):
+        (a, c), (b, d) = arms[k], arms[(k + 1) % 4]
+        for j, item in enumerate(q.rng.sample(("tshirt", "sweater", "tank", "tshirt", "sheet"), 2)):
+            f, t = .98 - .26 * j, .5
+            q.prop(f"clothes_hanging_02_clothesline_{item}", (a + (b - a) * t) * f, (c + (d - c) * t) * f, 72 + 12 * f, 135 + 90 * k, .9 if item != "sheet" else .5, False)
+    q.prop("cart_laundry" if q.r > 44 else "bucket_plastic_small_blue_dirty", 12, -12, 0, 40, .7 if q.r > 44 else 1.1)
+    for _ in range(5):
+        q.prop(GRASSES[0], q.rng.uniform(-14, 14), q.rng.uniform(-14, 14), 0, q.rng.uniform(0, 360), .5, False)
+
+
+def sandbox(q):
+    n = q.r - 6
+    for a0, a1, c0, c1 in ((-n, n, -n, -n + 6), (-n, n, n - 6, n), (-n, -n + 6, -n, n), (n - 6, n, -n, n)):
+        q.plank(a0, a1, c0, c1, 0, 11, PLANKS)
+    q.plank(-n + 6, n - 6, -n + 6, n - 6, 0, 7, ("t7_rock_sand_crumbled_medium", 64))
+    for k in range(3):  # a castle, mostly
+        q.s.tube(*q.at(-10 + 12 * k, 8 - 5 * k), 7, 15 + 5 * k, 6.5 - k, ("t7_rock_sand_crumbled_medium", 64), 9, True)
+    for kind, a, c, t, k in (("bucket_plastic_small_blue_dirty", 14, -12, (90, 40, 0), .8), ("ball_rubber_gym_01_small_red", -16, -14, 0, .6), ("dea_flamingo", 18, 14, 200, 1.05), ("dea_gnome", -18, 16, 300, 1.1), ("dea_chair_white", -n * .3, -n * .5, 60, .62)):
+        q.prop(kind, a, c, 10 if "bucket" in kind else 11 if "ball" in kind else 6, t, k)
+    q.s.tube(*q.at(n - 3, -n + 3), 0, 76, 1.2, WHITE, 6, True)
+    q.prop("barrel_traffic_plastic_01", -n + 4, n - 4, 0, 0, .7)
+
+
+def tire_garden(q):
+    """Old tires, planted. The big one came off something that isn't missing it yet."""
+    q.s.prism(on_ellipse(q.x, q.y, q.r - 5, q.r - 5, 16), "z", 0, 2.4, SOIL, True)
+    big = min(1.9, q.r / 26)
+    for z in (0, 1):
+        q.prop("tire_rubber_worn", 0, 0, 4.4 * big + 7 * big * z, (90, 30 * z, 0), big)
+    q.s.tube(q.x, q.y, 0, 13 * big, 8 * big, SOIL, 12, True)
+    for _ in range(9):
+        q.prop(q.rng.choice(FLOWERS), q.rng.uniform(-8, 8) * big, q.rng.uniform(-8, 8) * big, 12 * big, q.rng.uniform(0, 360), q.rng.uniform(.6, .9), False)
+    for k, (a, c) in enumerate(q.ring(7 if q.r > 44 else 5, q.r - 15)):
+        q.prop("tire_rubber_worn", a, c, 3.7, (90, 40 * k, 0), .84)
+        q.s.tube(*q.at(a, c), 0, 6, 7, SOIL, 8, True)
+        q.prop(FLOWERS[k % 3], a, c, 5, q.rng.uniform(0, 360), .55, False)
+    q.s.tube(q.x, q.y, 13 * big, 74, .8, DARK_WOOD, 6)  # a windmill on a stick
+    for k in range(6):
+        t = 2 * pi * k / 6
+        q.s.prism([(q.x + 1.2, 74 + 0), (q.x + 9 * cos(t), 74 + 9 * sin(t)), (q.x + 9 * cos(t + .6), 74 + 9 * sin(t + .6))], "y", q.y - 1.2, q.y - .8, own(("paint_red", "paint_cream", "paint_orange")[k % 3]))
+
+
+def flower_boat(q):
+    """It doesn't float. It does this."""
+    scale = 2 * q.r / 186  # nose to stern, just inside the block
+    q.prop("boat_small_01", 0, 0, -1, 0, scale)
+    long, wide = 104 * scale, 17 * scale
+    for _ in range(26):
+        q.prop(q.rng.choice(FLOWERS), q.rng.uniform(-long / 2, long / 2), q.rng.uniform(-wide, wide), 20 * scale + q.rng.uniform(0, 4), q.rng.uniform(0, 360), q.rng.uniform(.5, .8), False)
+    q.prop("dea_gnome", long * .42, 0, 30 * scale, 0, 1.4)
+    q.prop("dea_buoy_orange", q.r * .6, -q.r * .4, 2, (70, 30, 0), 1.1)
+    q.prop("boat_life_preserver_dirty", -q.r * .54, q.r * .1, 14, (0, 90, 14), .9)
+    for _ in range(9):
+        t = q.rng.uniform(0, 2 * pi)
+        q.prop(q.rng.choice(GRASSES[:3]), (q.r - 8) * cos(t), (q.r - 8) * sin(t), -1, q.rng.uniform(0, 360), q.rng.uniform(.5, .85), False)
+
+
+def haystack(q):
+    straw, n = ("mtl_p7_hay_bale_straw", 48), q.r - 4
+    for z, m in ((0, 1.0), (18, .72), (36, .4)):
+        k = max(1, round(2 * n * m / 38))
+        for i in range(k):
+            for j in range(max(1, round(2 * n * m / 21))):
+                a, c = -n * m + 2 * n * m * (i + .5) / k, -n * m + 2 * n * m * (j + .5) / max(1, round(2 * n * m / 21))
+                d = q.rng.uniform(-1.4, 1.4)
+                q.plank(a - n * m / k + .5 + d, a + n * m / k - .5 + d, c - 10, c + 10, z, z + 17.5, straw)
+    q.prop("hand_truck_vertical_dirty", n * .9, -n * .5, 0, 40, .95, False)
+    for _ in range(10):
+        t = q.rng.uniform(0, 2 * pi)
+        q.prop(q.rng.choice(GRASSES), (q.r - 3) * cos(t), (q.r - 3) * sin(t), -1, q.rng.uniform(0, 360), q.rng.uniform(.5, .8), False)
+
+
+def woodpile(q):
+    for z, (rows, off) in enumerate(((3, 0), (2, 0), (1, 0))):
+        for k in range(rows):
+            for a in (-17, 17) if q.r > 36 else (0,):
+                q.prop(q.rng.choice(("log_wood_pile_01", "log_wood_pile_02")), a, (k - (rows - 1) / 2) * 25 * min(1, q.r / 44), 19.5 * z, q.rng.choice((0, 180)), min(1, q.r / 42))
+    q.prop("foliage_tree_ponderosa_pine_stump", q.r - 17, -q.r + 18, -4, 20, .62)
+    q.prop("farm_tools_saw", q.r - 17, -q.r + 18, 15, 60, .9, False)
+    q.prop("rolled_tarp_green", 0, 0, 57, 6, min(.7, q.r / 80))
+
+
+def boulders(q):
+    for k, (a, c) in enumerate(q.ring(5, q.r * .52)):
+        q.prop("cai_rock_park_01", a, c, -32 * q.r / 56, 72 * k + 20, q.r / 78)
+    q.prop("cai_rock_park_01", 0, 0, -10, 40, q.r / 58)
+    q.prop("foliage_tree_spruce_norway_sapling", q.r * .3, q.r * .3, 0, 0, 2.2, False)
+    for _ in range(12):
+        t = q.rng.uniform(0, 2 * pi)
+        q.prop(q.rng.choice(GRASSES), (q.r - 6) * cos(t), (q.r - 6) * sin(t), -1, q.rng.uniform(0, 360), q.rng.uniform(.6, 1), False)
+
+
+def bag_heap(q):
+    n = round(q.r * q.r / 62)
+    for k in range(n):
+        layer = 0 if k < n * .56 else 1 if k < n * .86 else 2
+        t, d = q.rng.uniform(0, 2 * pi), (q.r - 11) * (1, .62, .3)[layer] * q.rng.random() ** .5
+        q.prop(q.rng.choice(BAGS), d * cos(t), d * sin(t), (-1, 15, 30)[layer] + q.rng.uniform(-1, 3), (q.rng.uniform(-18, 18), q.rng.uniform(0, 360), q.rng.uniform(-18, 18)), q.rng.uniform(.88, 1.16))
+    near = max(4, q.r - 34)
+    for kind, z in (("washing_machine_dirty", 12), ("shopping_cart_aluminum", 38), ("inf_toilet_vintage_bowl", 30), ("chair_folding", 44)):
+        if q.rng.random() < .6:
+            q.prop(kind, q.rng.uniform(-near, near), q.rng.uniform(-near, near), z, (q.rng.uniform(-40, 40), q.rng.uniform(0, 360), q.rng.uniform(-40, 40)), .9)
+
+
+def tire_tower(q):
+    for k, (a, c) in enumerate([(0, 0)] + q.ring(5 if q.r > 34 else 3, q.r - 15)):
+        for z in range(11 if k == 0 else q.rng.randint(3, 7)):
+            q.prop("tire_rubber_worn", a + q.rng.uniform(-1.4, 1.4), c + q.rng.uniform(-1.4, 1.4), 3.7 + 6.8 * z, (90, q.rng.uniform(0, 360), 0), 1.04)
+    q.s.tube(q.x, q.y, 60, 104, .9, DARK_WOOD, 6)
+    q.prop("dea_flamingo", 3, 0, 72, 30, 1.1)
+
+
+def fridges(q):
+    kinds = ["furniture_refrigerator_open_dirty", "furniture_refrigerator_closed_dirty", "washer_metal_combo_green", "water_heater", "sin_bio_ice_cream_freezer"]
+    q.rng.shuffle(kinds)
+    for k, (a, c) in enumerate(q.ring(4 if q.r > 42 else 3, q.r - 25 if q.r > 42 else q.r - 21)):
+        q.prop(kinds[k], a, c, 0, 360 * k / (4 if q.r > 42 else 3), .9)
+    q.prop("tire_rubber_worn", 4, -3, 78 if q.r <= 42 else 40, (80, 20, 0), 1)
+    for _ in range(7):
+        t = q.rng.uniform(0, 2 * pi)
+        q.prop(q.rng.choice(BAGS), (q.r - 12) * cos(t), (q.r - 12) * sin(t), -1, q.rng.uniform(0, 360), q.rng.uniform(.8, 1))
+
+
+def barrels(q):
+    colours = ("barrel_metal_55gal_blue", "barrel_metal_55gal_green_drk", "barrel_plastic_yellow", "barrel_metal_55gal", "barrel_plastic_red", "barrel_metal_55gal_blue_lt")
+    for k, (a, c) in enumerate([(0, 0)] + q.ring(6 if q.r > 38 else 4, q.r - 14)):
+        q.prop(q.rng.choice(colours), a, c, 0, q.rng.uniform(0, 360), .95)
+        if k in (0, 2):
+            q.prop(q.rng.choice(colours[:2]), a * .5, c * .5, 33, q.rng.uniform(0, 360), .95)
+    q.prop("pallet_wood_damaged", q.r * .2, -q.r * .2, 36, (18, 40, 8), .8)
+
+
+def trap_heap(q):
+    n = max(1, round((q.r - 6) / 20))
+    for z in range(4):
+        for i in range(-n + 1, n):
+            for j in range(-n + 1, n):
+                if z < 2 or q.rng.random() < .6 - .2 * (z - 2):
+                    q.prop("dea_lobster_trap", 36 * i * .9, 23 * j * 1.5, 15 * z, q.rng.choice((0, 180)) + q.rng.uniform(-6, 6))
+    for k, (a, c) in enumerate(q.ring(7, q.r - 9)):
+        q.prop(("dea_buoy_orange", "dea_buoy_green")[k % 2], a, c, 3.4, (82, 50 * k, 0), 1.05, False)
+    q.prop("fishing_nets_pile", 0, 0, 44, 30, .36)
+
+
+def junk_heap(q):
+    q.prop("debris_junkyard_scrap_pile_01", 0, 0, 0, q.rng.uniform(0, 360), q.r / 62)
+    q.prop("debris_junkyard_scrap_pile_03", 4, -4, 14, q.rng.uniform(0, 360), q.r / 82)
+    bag_heap(q)
+
+
+ISLES = {"picnic": picnic, "spool": spool, "shade tree": shade_tree, "grill": grill, "lounge": lounge, "rotary line": rotary_line, "sandbox": sandbox, "tire garden": tire_garden, "flower boat": flower_boat, "haystack": haystack,
+         "woodpile": woodpile, "boulders": boulders, "bag heap": bag_heap, "tire tower": tire_tower, "fridges": fridges, "barrels": barrels, "trap heap": trap_heap, "junk heap": junk_heap}
+
 THEMES = {"patio": patio, "garden": garden, "bikes": bikes, "firewood": firewood, "crates": crates, "propane": propane, "toys": toys, "flamingos": flamingos, "planters": planters, "trash": trash, "tires": tires,
           "lumber": lumber, "appliances": appliances, "workshop": workshop, "weeds": weeds, "shrubs": shrubs, "ferns": ferns, "flowers": flowers, "hay": hay, "stumps": stumps, "rocks": rocks, "drums": drums,
           "scrap": scrap, "pipes": pipes, "carparts": carparts, "reeds": reeds, "traps": traps, "nets": nets, "driftpile": driftpile}
@@ -556,6 +836,15 @@ def dress(s):
     rng = s.rng
     dusty = {"dump_zone", "still_zone", "lane_zone"}
     for y in L.YARDS:
+        if y.back == "O":
+            q = Isle(s, y)
+            ISLES[y.theme](q)
+            patch(s, DIRT_OVER, q.x, q.y, q.r * 1.7, .23)
+            for k in range(round(q.r / 5)):
+                a, c = q.ring(round(q.r / 5), q.r + rng.uniform(-3, 4))[k]
+                if rng.random() < (.3 if y.wall in dusty else .8):
+                    q.prop(rng.choice(GRASSES[:3]), a, c, -.6, rng.uniform(0, 360), rng.uniform(.34, .6), False)
+            continue
         p = Plot(s, y)
         if y.theme not in CLEAN:  # worn earth under everything else
             x, yy = p.at(p.long / 2, p.deep / 2)

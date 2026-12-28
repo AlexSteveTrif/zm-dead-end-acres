@@ -50,6 +50,12 @@ def mountain(s, b):
     rows = [[(x, y, max(.2, up(x, y) * .86 - 7), 255, x, -y) for x, y in row] for row in grid]
     s.sheet(SOIL, rows)
     s.sheet("t7_decal_grunge_trash_01_blend", [[(x, y, z + .7, 0 if i in (0, n) or j in (0, m) else 235, x, -y) for j, (x, y, z, *_) in enumerate(row)] for i, row in enumerate(rows)])
+    # Bare, black earth all round the foot of it, thinning out where people walk
+    wide, deep = (b.x2 - b.x1) / 2, (b.y2 - b.y1) / 2
+    for texture, reach, z, most in ((DIRT_OVER, 74, 1.1, 250), ("t7_decal_grunge_trash_01_blend", 46, 1.25, 210)):
+        across = [-1 + 2 * k / 30 for k in range(31)], [-1 + 2 * k / 22 for k in range(23)]
+        fade = lambda x, y: max(0, min(1, 1 - (max(abs(x) - wide, abs(y) - deep, 0) + rng.uniform(-9, 5)) / reach * 1.25))
+        s.sheet(texture, [[(mx + u * (wide + reach), my + v * (deep + reach), z, 0 if abs(u) == 1 or abs(v) == 1 else most * fade(u * (wide + reach), v * (deep + reach)), mx + u * (wide + reach), -(my + v * (deep + reach))) for v in across[1]] for u in across[0]])
     for inset, low, high in ((34, 0, 40), (88, 40, 92), (134, 92, 128)):  # something solid inside, so bullets stop
         ring = [(mx + ((b.x2 - b.x1) / 2 - inset) * cos(t) - (30 if low else 0), my + ((b.y2 - b.y1) / 2 - inset) * sin(t)) for t in (2 * pi * k / 12 for k in range(12))]
         s.prism(ring, "z", low, high * .8, SOIL, True)
@@ -68,7 +74,7 @@ def mountain(s, b):
         gx, gy = (up(x + 14, y) - up(x - 14, y)) / 28, (up(x, y + 14) - up(x, y - 14)) / 28
         return degrees(atan2(-gy, -gx)), min(38, degrees(atan2(hypot(gx, gy), 1)))
     # Wrecks poking out at every angle: some whole, some flattened, two on their noses
-    cars = [(-236, -100, 0, 6), (-150, 118, 4, 2), (30, -128, 5, 8), (196, -96, 8, 0), (238, 74, 1, 4), (92, 124, 6, 6), (-262, 60, 9, 2), (-60, 20, 2, -4), (-128, -60, 7, 0), (150, 10, 3, 2)]
+    cars = [(-280, -100, 0, 6), (-170, 118, 4, 2), (30, -128, 5, 8), (226, -96, 8, 0), (284, 74, 1, 4), (112, 124, 6, 6), (-310, 60, 9, 2), (-60, 20, 2, -4), (-138, -60, 7, 0), (166, 10, 3, 2), (-30, 122, 0, 6), (320, -30, 4, 3)]
     for k, (dx, dy, car, sink) in enumerate(cars):
         x, y = mx + dx, my + dy
         way, steep = slope(x, y)
@@ -91,19 +97,19 @@ def mountain(s, b):
             x, y = mx + ((b.x2 - b.x1) / 2 - 17) * r * q * cos(t), my + ((b.y2 - b.y1) / 2 - 17) * r * q * sin(t)
             way, steep = slope(x, y)
             lay(rng.choice(kinds), x, y, rng.uniform(*sink), (steep * .55 + rng.uniform(-wide, wide), rng.uniform(0, 360) if wide > 12 else way + rng.uniform(-60, 60), rng.uniform(-wide, wide)), rng.uniform(*scale), solid)
-    scatter(26, ("furniture_refrigerator_open_dirty", "washing_machine_dirty", "bathtub_clawfoot_01", "washer_metal_combo", "water_heater", "sin_bio_ice_cream_freezer", "furniture_refrigerator_closed_dirty", "inf_toilet_vintage_bowl", "refrigerator_mini_01"), .30, .84, (4, 16), 40, (.88, 1))
-    scatter(22, ("couch_modern_leather_dirty", "sofa_leather_chair_brown_dirty", "recliner_leather", "chair_wing_back", "chair_wing_back_red", "bed_mattress_barrack", "mattress_cloth_queen_folded", "patio_sofa_loveseat_grey_dirty", "desk_metal_old_01_body_rusty", "bookcase_wood_3_shelves"), .25, .80, (3, 12), 34, (.9, 1))
+    scatter(32, ("furniture_refrigerator_open_dirty", "washing_machine_dirty", "bathtub_clawfoot_01", "washer_metal_combo", "water_heater", "sin_bio_ice_cream_freezer", "furniture_refrigerator_closed_dirty", "inf_toilet_vintage_bowl", "refrigerator_mini_01"), .30, .84, (4, 16), 40, (.88, 1))
+    scatter(27, ("couch_modern_leather_dirty", "sofa_leather_chair_brown_dirty", "recliner_leather", "chair_wing_back", "chair_wing_back_red", "bed_mattress_barrack", "mattress_cloth_queen_folded", "patio_sofa_loveseat_grey_dirty", "desk_metal_old_01_body_rusty", "bookcase_wood_3_shelves"), .25, .80, (3, 12), 34, (.9, 1))
     scatter(9, ("dea_mattress_stripe", "dea_mattress_plain", "dea_mattress_flower"), .3, .92, (-1, 3), 20, (1, 1))
-    scatter(44, SCRAP, .1, .82, (0, 12), 40, (.6, 1))
-    scatter(58, ("tire_rubber_worn",), .15, .97, (-3, 3), 60, (.9, 1.15))
+    scatter(56, SCRAP, .1, .82, (0, 12), 40, (.6, 1))
+    scatter(74, ("tire_rubber_worn",), .15, .97, (-3, 3), 60, (.9, 1.15))
     scatter(20, ("shopping_cart_aluminum", "bicycle_blue_dirty", "bicycle_red_dirty", "wheel_barrow_street_vendor", "dea_lobster_trap", "stepladder_lrg_closed", "shopping_cart_plastic", "ac_unit_metal_med"), .3, .95, (0, 8), 50, (.85, 1), False)
     scatter(26, ("barrel_metal_55gal_blue", "barrel_plastic_crushed_blue", "barrel_plastic_crushed", "barrel_metal_55gal_green_drk", "barrel_plastic_crushed_yellow", "barrel_keg_beer_metal_rusty"), .2, .95, (0, 10), 55, (.9, 1))
     scatter(40, ("debris_wood_board_cluster_01", "debris_wood_board_2x8x128", "corrugated_sheet_metal_rust_04", "debris_wood_board_cluster_03", "wood_plank_rustic01_2x12x96", "pallet_wood_damaged", "corrugated_sheet_metal_rust_02"), .1, .95, (-4, 4), 34, (.7, 1), False)
     scatter(24, ("box_cardboard_a_open01", "box_cardboard_b_open02", "debris_cardboard_flat_05", "debris_cardboard_flat_03", "debris_clothing_piles_01", "chair_folding", "dea_chair_white", "microwave_oven_stainless_01"), .2, .97, (-1, 4), 40, (.8, 1), False)
     # Bags: a deep skirt round the foot, then more wherever they rolled to
-    scatter(190, BAGS, .90, 1.0, (0, 3), 14, (.9, 1.18))
-    scatter(90, BAGS, .78, .94, (-15, -9), 18, (.9, 1.16))
-    scatter(140, BAGS, .30, .90, (-6, 0), 22, (.84, 1.12))
+    scatter(232, BAGS, .90, 1.0, (0, 3), 14, (.9, 1.18))
+    scatter(116, BAGS, .78, .94, (-15, -9), 18, (.9, 1.16))
+    scatter(178, BAGS, .30, .90, (-6, 0), 22, (.84, 1.12))
     scatter(46, ("trash_bag_small_01_white", "trash_bag_small_02_white"), .5, 1.0, (-3, 1), 24, (.8, 1.1), False)
     scatter(80, ("dea_can_red", "dea_can_flat", "dea_bean_tin", "debris_trash_paper_06", "debris_trash_food_box_02", "debris_trash_detergent", "bottle_plastic_2litre_crushed_green"), .7, 1.0, (-2, -1), 30, (1, 1.3), False)
     # On the tallest peak, somebody's favourite chair with a view of the whole park
@@ -273,14 +279,22 @@ def high_rent(s):
 def backdrop(s):
     """Heaps outside the Dump's fence, so it looks as if it goes on for miles."""
     rng = s.rng
+    fences = min(y1 for z in L.ZONES if z.key in ("dump_zone", "lane_zone") for _, y1, _, _ in z.ground) - 18, min(x1 for z in L.ZONES if z.key == "lane_zone" for x1, *_ in z.ground) - 18
     spots = [(-560, -3010, 1.0), (-300, -3040, 1.3), (-20, -3060, 1.5), (300, -3040, 1.2), (620, -3030, 1.4), (900, -3010, 1.0), (-900, -3010, .9), (-1300, -3040, 1.2), (-1700, -3010, 1.0), (-2190, -2700, 1.1), (-2200, -2300, 1.3), (-2190, -1990, .9)]
+
+    def heap(kind, x, y, z, size, long, wide):
+        """Lay something roughly along the fence, and far enough back that none of it comes through."""
+        south, yaw = y < -2900, rng.uniform(-24, 24) + rng.choice((0, 180))
+        half = (long / 2 * abs(sin(radians(yaw))) + wide / 2 * abs(cos(radians(yaw)))) * size + 9
+        x, y = (x, min(y, fences[0] - half)) if south else (min(x, fences[1] - half), y)
+        s.prop(kind, x, y, z, (rng.uniform(-14, 14), yaw + (0 if south else 90), rng.uniform(-14, 14)), size)
     for x, y, big in spots:
         for k in range(3):
-            s.prop(f"debris_junkyard_scrap_pile_0{k % 3 + 1}", x + rng.uniform(-90, 90), y + rng.uniform(-34, 26), rng.uniform(-8, 34) * big, (rng.uniform(-14, 14), rng.uniform(0, 360), rng.uniform(-14, 14)), 1.25 * big)
+            heap(f"debris_junkyard_scrap_pile_0{k % 3 + 1}", x + rng.uniform(-90, 90), y + rng.uniform(-34, 26), rng.uniform(-8, 34) * big, 1.25 * big, 214 if k == 1 else 122, 128)
         for k in range(2):
-            s.prop(rng.choice(WRECKS), x + rng.uniform(-100, 100), y + rng.uniform(-30, 20), 22 + 40 * big * k, (rng.uniform(-16, 16), rng.uniform(0, 360), rng.uniform(-14, 14)), 1)
-        for _ in range(12):
-            s.prop(rng.choice(BAGS + ("tire_rubber_worn",)), x + rng.uniform(-110, 110), y + rng.uniform(-10, 60), rng.uniform(20, 74) * big, tilt(s), rng.uniform(.9, 1.3))
+            heap(rng.choice(WRECKS), x + rng.uniform(-100, 100), y + rng.uniform(-30, 20), 22 + 40 * big * k, 1, 218, 92)
+        for _ in range(16):
+            heap(rng.choice(BAGS + ("tire_rubber_worn",)), x + rng.uniform(-110, 110), y + rng.uniform(-10, 60), rng.uniform(20, 78) * big, rng.uniform(.9, 1.3), 34, 34)
 
 
 # --- The Back Forty -----------------------------------------------------------------------

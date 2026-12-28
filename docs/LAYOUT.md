@@ -45,19 +45,19 @@ A test bot ran every loop for 90 seconds with 24 zombies after it, the most the 
 | 8 | Around the burger RV. Front Gate | 1840 units, about 47 m | 128 |
 | 9 | Around Barb's flower bed. Supervisor's Office | 1800 units, about 46 m | 96 |
 | 16 | Around the mattress ring. Supervisor's Office | 1730 units, about 44 m | 128 |
-| 10 | Around the boats. The Docks | 1300 units, about 33 m | 192 |
-| 11 | Around the garbage mountain. The Dump | 2350 units, about 60 m | 144 |
+| 10 | Around the boats. The Docks | 1300 units, about 33 m | 136 |
+| 11 | Around the garbage mountain. The Dump | 2570 units, about 65 m | 144 |
 | 12 | Around the sleeper. The Dump | 1420 units, about 36 m | 128 |
 | 22 | Up through High Rent. The Dump | 2070 units, about 53 m | 96 |
 | 23 | Around the Ice Box, and through it. Low Rent Lane | 2230 units, about 57 m | 96 |
 | 24 | Around Suds and Snacks, and through it. Low Rent Lane | 2140 units, about 54 m | 96 |
 | 14 | Around the pump house. Lahey's Still | 1390 units, about 35 m | 112 |
-| 15 | Around the motorhome. The Campground | 1270 units, about 32 m | 144 |
+| 15 | Around the motorhome. The Campground | 1270 units, about 32 m | 136 |
 | N | North lap. Julian's, Front Gate, Supervisor's Office | 4000 units, about 102 m | 128 |
-| W | West lap. Julian's, Trailer Row, Bubbles' Field, Front Gate | 5270 units, about 134 m | 144 |
-| E | Lake lap. Julian's, Supervisor's Office, The Docks, Trailer Row | 6150 units, about 156 m | 96 |
-| S | South lap. Trailer Row, The Dump, Low Rent Lane, Bubbles' Field | 7400 units, about 188 m | 96 |
-| C | Campground lap. Julian's, Supervisor's Office, The Campground, Front Gate | 6030 units, about 153 m | 96 |
+| W | West lap. Julian's, Trailer Row, Bubbles' Field, Front Gate | 5290 units, about 134 m | 144 |
+| E | Lake lap. Julian's, Supervisor's Office, The Docks, Trailer Row | 6230 units, about 158 m | 96 |
+| S | South lap. Trailer Row, The Dump, Low Rent Lane, Bubbles' Field | 7420 units, about 188 m | 96 |
+| C | Campground lap. Julian's, Supervisor's Office, The Campground, Front Gate | 6170 units, about 157 m | 96 |
 | P | Power lap. Trailer Row, The Dump, Lahey's Still | 3980 units, about 101 m | 112 |
 | 13 | Through J-Roc's studio (a shortcut, not a loop). Trailer Row | 1030 units, about 26 m | 96 |
 | 17 | Through the guest shed (a shortcut, not a loop). Bubbles' Field | 600 units, about 15 m | 136 |
@@ -123,7 +123,7 @@ Each square is 128 x 128 units. The numbers are the south edge (Y) and west edge
   2432 |  ..................................................            ~~~~~~~~~~~~
   2304 |  ..................................................            ~~~~~~~~~~~~
   2176 |  ..................13..............oooooooo........            ~~~~~~~~~~~~
-  2048 |  ..................................oooooooo........            ~~~~~~~~~~~~
+  2048 |  ..............%%..................oooooooo........            ~~~~~~~~~~~~
   1920 |  ..................................................            ~~~~~~~~~~~~
   1792 |  ..................................................    ............~~~~~~~~
   1664 |  ..................................XXXXXXXX############............~~~~~~~~
@@ -133,12 +133,12 @@ Each square is 128 x 128 units. The numbers are the south edge (Y) and west edge
   1152 |  ....BBBBBBBB..............................############............~~~~~~~~
   1024 |  ....BBBBBBBB......    SSSSSSSSSSSS........############............~~~~~~~~
    896 |  ..................    SSSSSSSSSSSS........      ..................~~~~~~~~
-   768 |  ......................................D2D2      ..................~~~~~~~~
+   768 |  ..%%..................................D2D2      ..................~~~~~~~~
    640 |  ..................D3......................############............~~~~~~~~
    512 |  ..................D3................CCCC..############........~~~~~~~~~~~~
    384 |####..####..####D4D4..............................      ........~~~~~~~~~~~~
    256 |####  ####  ####....JJJJJJJJJJJJJJJJ..............      ..D9....~~~~~~~~~~~~
-   128 |####  ####  ####....JJJJJJJJJJJJJJJJ........############........~~~~~~~~~~~~
+   128 |####  ####  ####....JJJJJJJJJJJJJJJJ....%%..############........~~~~~~~~~~~~
      0 |####  ####  ####....JJJJ....................############........~~~~~~~~~~~~
   -128 |####  ####  ####....JJJJ..........P*......CC      ..............~~~~~~~~~~~~
   -256 |####  ####  ####............CCCC..........CC      ..............~~~~~~~~~~~~
@@ -149,7 +149,7 @@ Each square is 128 x 128 units. The numbers are the south edge (Y) and west edge
   -896 |  ................D5........................############........~~~~~~~~~~~~
  -1024 |  ......................RRRRRRRRRRRRXXXXXXXX############........~~~~~~~~~~~~
  -1152 |  ......................RRRRRRRRRRRR............................~~~~~~~~~~~~
- -1280 |  ......BBBB....................................................~~~~~~~~~~~~
+ -1280 |  ......BBBB............................%%......................~~~~~~~~~~~~
  -1408 |  ..........................................############........~~~~~~~~~~~~
  -1536 |  ......................############........############........~~~~~~~~~~~~
  -1664 |  ..................    ############............................~~~~~~~~~~~~
@@ -157,9 +157,9 @@ Each square is 128 x 128 units. The numbers are the south edge (Y) and west edge
  -1920 |        ....D7..................oooo....D6D6............  1414
  -2048 |        ................................................  ....
  -2176 |        ..############..######oo..........................................
- -2304 |        ..############..######oo....oooooooooo....CC......................
- -2432 |        ....................15......oooooooooo....oo....11................
- -2560 |        ####################........oooooooooo..........11................
+ -2304 |        ..############..######oo..oooooooooooo....CC......................
+ -2432 |        ....................15....oooooooooooo....oo....11................
+ -2560 |        ####################......oooooooooooo..........11................
  -2688 |        ####################..............................................
  -2816 |        ......................oo......######..............................
  -2944 |        ......................oo......      ..............................
@@ -405,7 +405,7 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Boat on the shore | 1272, 1368 | 880, 1120 | 96 x 240 | 53 |
 | Second boat | 1400, 1496 | 928, 1168 | 96 x 240 | 34 |
 | Crushed cars, corner | -640, -528 | -2880, -2640 | 112 x 240 | 110 |
-| Garbage mountain | -304, 336 | -2520, -2152 | 640 x 368 | 300 |
+| Garbage mountain | -352, 400 | -2520, -2152 | 752 x 368 | 300 |
 | The Long Nap | 592, 784 | -2368, -2256 | 192 x 112 | 132 |
 | Pump house | 1472, 1728 | -2592, -2336 | 256 x 256 | 136 |
 | Fuel tank | 1920, 2048 | -2240, -2112 | 128 x 128 | 88 |
@@ -508,7 +508,7 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Half a house | -256, 256 | -1056, -896 | 512 x 160 | 176 |
 | Fallen spruce | -256, 256 | 1600, 1728 | 512 x 128 | 150 |
 | Black coupe | -736, -512 | -256, -168 | 224 x 88 | 50 |
-| Bathtub kart | -1096, -1000 | -344, -288 | 96 x 56 | 44 |
+| Bathtub kart | -1104, -992 | -344, -288 | 112 x 56 | 44 |
 | Pickup by the bar | -256, -160 | 144, 368 | 96 x 224 | 73 |
 | Bread van | -140, 68 | 568, 664 | 208 x 96 | 90 |
 | Yellow hatchback | -76, 116 | 416, 512 | 192 x 96 | 53 |

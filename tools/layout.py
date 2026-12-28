@@ -242,7 +242,7 @@ PROPS = [
     Box("Boat on the shore", 1272, 880, 1368, 1120, 53, "boat_green"),
     Box("Second boat", 1400, 928, 1496, 1168, 34, "upturned"),
     Box("Crushed cars, corner", -640, -2880, -528, -2640, 110, "carstack"),
-    Box("Garbage mountain", -304, -2520, 336, -2152, 300, "mountain"),
+    Box("Garbage mountain", -352, -2520, 400, -2152, 300, "mountain"),
     Box("The Long Nap", 592, -2368, 784, -2256, 132, "sleeper"),
     Box("Pump house", 1472, -2592, 1728, -2336, 136, "pump"),
     Box("Fuel tank", 1920, -2240, 2048, -2112, 88, "tank"),
@@ -335,7 +335,7 @@ PROPS = [
     Box("Fallen spruce", -256, 1600, 256, 1728, 150, "spruce"),
     # Traffic. The turned ones never finished their three-point turn
     Box("Black coupe", -736, -256, -512, -168, 50, "coupe_black"),
-    Box("Bathtub kart", -1096, -344, -1000, -288, 44, "kart_tub"),
+    Box("Bathtub kart", -1104, -344, -992, -288, 44, "kart_tub"),
     Box("Pickup by the bar", -256, 144, -160, 368, 73, "pickup_rust"),
     Box("Bread van", -140, 568, 68, 664, 90, "van_white", 24),
     Box("Yellow hatchback", -76, 416, 116, 512, 53, "hatch_yellow", 100),
@@ -592,20 +592,20 @@ ROUTES = [  # found by a path finder: every one is at least 96 wide
     Route("7", "Around the guest shed", "field_zone", True, [(-2048, -568), (-1864, -576), (-1848, -840), (-1912, -904), (-2176, -904), (-2248, -856), (-2256, -592), (-2176, -560)]),
     Route("8", "Around the burger RV", "gate_zone", True, [(-2160, 1144), (-2152, 1272), (-1800, 1296), (-1520, 1240), (-1544, 1008), (-1680, 896), (-2032, 896), (-2120, 944), (-2168, 1072)]),
     Route("9", "Around Barb's flower bed", "office_zone", True, [(-272, 2160), (-264, 1968), (96, 1936), (272, 1984), (256, 2344), (-104, 2368), (-272, 2336)]),
-    Route("16", "Around the mattress ring", "office_zone", True, [(-768, 2016), (-1040, 2024), (-1032, 2360), (-688, 2376), (-496, 2344), (-512, 2016)]),
+    Route("16", "Around the mattress ring", "office_zone", True, [(-768, 2016), (-504, 2024), (-512, 2360), (-856, 2376), (-1040, 2352), (-1032, 2016)]),
     Route("10", "Around the boats", "docks_zone", True, [(1224, 1024), (1232, 1160), (1472, 1224), (1560, 1176), (1560, 928), (1448, 816), (1224, 840)]),
-    Route("11", "Around the garbage mountain", "dump_zone", True, [(-352, -2304), (-344, -2568), (120, -2600), (384, -2552), (368, -2112), (-96, -2064), (-360, -2128)]),
+    Route("11", "Around the garbage mountain", "dump_zone", True, [(-400, -2304), (-392, -2568), (120, -2600), (440, -2560), (432, -2112), (-80, -2064), (-408, -2128)]),
     Route("12", "Around the sleeper", "dump_zone", True, [(544, -2304), (552, -2120), (824, -2096), (912, -2264), (872, -2448), (776, -2520), (512, -2496), (520, -2328)]),
     Route("22", "Up through High Rent", "dump_zone", True, [(32, -2632), (432, -2640), (528, -2728), (272, -2768), (-128, -2768), (-320, -2760), (-472, -2728), (-288, -2624)]),
     Route("23", "Around the Ice Box, and through it", "lane_zone", True, [(-1240, -2040), (-1184, -2008), (-1104, -2024), (-1128, -2376), (-1208, -2432), (-1360, -2416), (-1400, -2368), (-1328, -2328), (-1272, -2304), (-1280, -2224), (-1712, -2176), (-1808, -2120), (-1800, -2040), (-1384, -2000)]),
     Route("24", "Around Suds and Snacks, and through it", "lane_zone", True, [(-1200, -2456), (-968, -2464), (-984, -2560), (-1400, -2608), (-1472, -2656), (-1464, -2736), (-1344, -2784), (-1352, -2792), (-1552, -2832), (-1664, -2712), (-1632, -2432), (-1352, -2432)]),
-    Route("14", "Around the pump house", "still_zone", True, [(1424, -2464), (1432, -2296), (1696, -2264), (1800, -2336), (1800, -2600), (1688, -2672), (1424, -2632)]),
+    Route("14", "Around the pump house", "still_zone", True, [(1424, -2464), (1432, -2296), (1696, -2264), (1784, -2328), (1784, -2592), (1728, -2672), (1464, -2672), (1416, -2600)]),
     Route("15", "Around the motorhome", "camp_zone", True, [(-2072, 2048), (-2064, 2152), (-1816, 2176), (-1632, 2136), (-1648, 1936), (-1896, 1896), (-2072, 1952)]),
     Route("N", "North lap", "Julian's, Front Gate, Supervisor's Office", True, [(-200, 688), (80, 800), (80, 1208), (-248, 1312), (-1224, 1312), (-1448, 1216), (-1424, 744), (-1224, 640), (-248, 688)]),
-    Route("W", "West lap", "Julian's, Trailer Row, Bubbles' Field, Front Gate", True, [(-200, 600), (0, 16), (-224, -816), (-1344, -800), (-1464, -656), (-1376, 640), (-296, 648)]),
-    Route("E", "Lake lap", "Julian's, Supervisor's Office, The Docks, Trailer Row", True, [(-200, 688), (88, 808), (152, 1280), (200, 1312), (224, 1392), (536, 1392), (664, 1336), (1056, 1328), (1160, 1168), (1112, 480), (1200, 192), (1072, -200), (1112, -464), (928, -648), (760, -656), (680, -688), (496, -688), (40, -504), (-80, -488), (-120, 424), (-224, 624)]),
-    Route("S", "South lap", "Trailer Row, The Dump, Low Rent Lane, Bubbles' Field", True, [(128, -1824), (8, -1992), (-344, -2112), (-576, -2384), (-760, -2440), (-784, -2720), (-920, -2744), (-1448, -2752), (-1472, -2696), (-1456, -2632), (-968, -2544), (-976, -2456), (-1072, -2432), (-1096, -2408), (-1112, -2008), (-1640, -1976), (-1744, -1872), (-1680, -1688), (-1408, -1312), (-1408, -864), (-1256, -800), (-1136, -984), (-1088, -1312), (-72, -1336), (80, -1456)]),
-    Route("C", "Campground lap", "Julian's, Supervisor's Office, The Campground, Front Gate", True, [(-200, 688), (72, 792), (96, 1192), (-200, 1312), (-640, 1328), (-656, 1544), (-880, 1592), (-1040, 2056), (-1256, 2224), (-1912, 1720), (-1880, 1376), (-1752, 1296), (-1480, 1240), (-1424, 696)]),
+    Route("W", "West lap", "Julian's, Trailer Row, Bubbles' Field, Front Gate", True, [(-200, 600), (-152, 456), (-56, 256), (-200, -136), (-184, -816), (-1312, -800), (-1424, -728), (-1408, 600), (-384, 688)]),
+    Route("E", "Lake lap", "Julian's, Supervisor's Office, The Docks, Trailer Row", True, [(-200, 688), (72, 792), (144, 1272), (200, 1312), (224, 1392), (520, 1408), (656, 1336), (1056, 1328), (1160, 1168), (1168, 704), (1120, 616), (1120, 440), (1200, 232), (1072, -200), (1112, -472), (880, -648), (760, -656), (680, -688), (488, -680), (24, -504), (-88, -480), (-200, -80), (-40, 272), (-224, 616)]),
+    Route("S", "South lap", "Trailer Row, The Dump, Low Rent Lane, Bubbles' Field", True, [(128, -1824), (8, -1992), (-408, -2128), (-544, -2384), (-760, -2440), (-784, -2720), (-920, -2744), (-1448, -2752), (-1472, -2696), (-1456, -2632), (-968, -2544), (-976, -2456), (-1072, -2432), (-1096, -2408), (-1112, -2008), (-1640, -1976), (-1744, -1872), (-1680, -1688), (-1408, -1312), (-1408, -864), (-1256, -800), (-1136, -984), (-1088, -1312), (-152, -1336), (64, -1432)]),
+    Route("C", "Campground lap", "Julian's, Supervisor's Office, The Campground, Front Gate", True, [(-200, 688), (72, 792), (96, 1192), (-200, 1312), (-640, 1328), (-656, 1544), (-880, 1592), (-1040, 2056), (-1248, 2224), (-1648, 2168), (-1640, 1944), (-1832, 1784), (-1920, 1416), (-1760, 1296), (-1488, 1248), (-1384, 656)]),
     Route("P", "Power lap", "Trailer Row, The Dump, Lahey's Still", True, [(128, -1824), (264, -2056), (816, -2088), (912, -2240), (952, -2464), (1392, -2416), (1392, -2200), (1328, -1984), (1304, -1576), (1192, -1528), (288, -1568), (112, -1576), (112, -1808)]),
     Route("13", "Through J-Roc's studio", "row_zone", False, [(-384, -792), (-392, -1064), (-576, -1088), (-792, -1040), (-896, -1112), (-896, -1336)]),
     Route("17", "Through the guest shed", "field_zone", False, [(-2048, -880), (-1872, -880), (-1864, -576), (-1976, -544)]),
@@ -902,20 +902,19 @@ def themes(zone, wall, x, y):
     return {"camp_zone": WOODS, "field_zone": FIELD, "docks_zone": SHORE + FENCE}.get(zone, FENCE)
 
 
-def grow_yards():
-    """Walk along every wall and fence, and put a yard wherever there is room for one and nothing has to stay clear."""
-    rng, grid = random.Random("yards"), walk_grid([d.n for d in DOORS], yards=False)
-    whose, body, keep, out = {}, {}, set(), []
+ISLES = {  # what stands out in the open, to run round
+    "start_zone": ("picnic", "spool", "shade tree", "grill", "lounge"), "row_zone": ("rotary line", "picnic", "spool", "shade tree", "sandbox", "flower boat", "lounge"),
+    "gate_zone": ("picnic", "shade tree", "tire garden", "spool", "grill"), "field_zone": ("haystack", "shade tree", "tire garden", "spool", "flower boat", "woodpile"),
+    "office_zone": ("shade tree", "tire garden", "picnic", "rotary line", "lounge", "sandbox"), "docks_zone": ("flower boat", "trap heap", "spool", "barrels", "shade tree"),
+    "lane_zone": ("lounge", "bag heap", "tire tower", "rotary line", "fridges"), "dump_zone": ("bag heap", "tire tower", "fridges", "barrels", "junk heap"),
+    "still_zone": ("barrels", "tire tower", "junk heap"), "camp_zone": ("shade tree", "woodpile", "boulders", "shade tree", "spool"),
+}
+
+
+def stay_clear():
+    """Every square that has to stay open: the way through doors, up steps, out of windows, and up to everything you can use."""
+    keep = set()
     square = lambda x1, y1, x2, y2: ((i, j) for i in range(int((x1 - GX) // STEP), int(-((GX - x2) // STEP))) for j in range(int((y1 - GY) // STEP), int(-((GY - y2) // STEP))))
-    for z in ZONES:
-        for r in z.ground:
-            whose.update((c, z.key) for c in square(*r))
-    for b in TRAILERS:
-        body.update((c, b.name) for c in square(*b[1:5]))
-    for b in RAISED + STEPS:
-        for i, j in square(*b[1:5]):
-            grid[j][i] = 0
-    # What has to stay clear: the way through every door, up every step, out of every window, and up to everything you can use
     for d in DOORS:
         keep.update(square(d.x1 - 8, d.y1 - 112, d.x2 + 8, d.y2 + 112) if d.x2 - d.x1 > d.y2 - d.y1 else square(d.x1 - 112, d.y1 - 8, d.x2 + 112, d.y2 + 8))
     for b in STEPS:
@@ -943,6 +942,70 @@ def grow_yards():
         keep.update(square(x - r, y - r, x + r, y + r))
     for r in [q[1:] for q in PADS] + BARE:
         keep.update(square(*r))
+    return keep
+
+
+def grow_islands():
+    """Wherever you could stand a long way from everything, put something there, and leave a path right round it."""
+    rng, keep, out, last = random.Random("islands"), stay_clear(), [], {}
+    grid = walk_grid([d.n for d in DOORS])
+    whose = {}
+    for z in ZONES:
+        for x1, y1, x2, y2 in z.ground:
+            whose.update((((x - GX) // STEP, (y - GY) // STEP), z.key) for x in range(x1, x2, STEP) for y in range(y1, y2, STEP))
+    for b in RAISED + STEPS:
+        for i in range((b.x1 - GX) // STEP, (b.x2 - GX) // STEP):
+            for j in range((b.y1 - GY) // STEP, (b.y2 - GY) // STEP):
+                grid[j][i] = 0
+    far = [[0] * GW for _ in range(GH)]  # squares from here to the nearest solid thing, in any direction
+    for j in range(1, GH - 1):
+        for i in range(1, GW - 1):
+            if grid[j][i]:
+                far[j][i] = 1 + min(far[j - 1][i - 1], far[j - 1][i], far[j - 1][i + 1], far[j][i - 1])
+    for j in range(GH - 2, 0, -1):
+        for i in range(GW - 2, 0, -1):
+            if grid[j][i]:
+                far[j][i] = min(far[j][i], 1 + min(far[j + 1][i + 1], far[j + 1][i], far[j + 1][i - 1], far[j][i + 1]))
+    path, small = 17, 3  # 136 units of path on every side, round something at least 48 across
+    spots = sorted((c for c in whose if far[c[1]][c[0]] >= path + small), key=lambda c: (-far[c[1]][c[0]], rng.random()))
+    while spots:
+        i, j = max(spots, key=lambda c: far[c[1]][c[0]])
+        half = min(far[j][i] - path, rng.choice((5, 6, 7)))
+        spots.remove((i, j))
+        if half < small:
+            break
+        while half >= small and any((a, b) in keep for a in range(i - half, i + half) for b in range(j - half, j + half)):
+            half -= 1
+        if half < small:
+            continue
+        zone = whose[i, j]
+        kind = rng.choice([k for k in ISLES[zone] if k != last.get(zone)])
+        last[zone] = kind
+        out.append(Yard(GX + STEP * (i - half), GY + STEP * (j - half), GX + STEP * (i + half), GY + STEP * (j + half), "O", kind, zone))
+        reach = 60
+        for b in range(max(0, j - half - reach), min(GH, j + half + reach)):
+            for a in range(max(0, i - half - reach), min(GW, i + half + reach)):
+                n = max(i - half - a, a - (i + half - 1), j - half - b, b - (j + half - 1), 0)
+                if n < far[b][a]:
+                    far[b][a] = n
+        spots = [c for c in spots if far[c[1]][c[0]] >= path + small]
+    return out
+
+
+def grow_yards():
+    """Walk along every wall and fence, and put a yard wherever there is room for one and nothing has to stay clear."""
+    rng, grid = random.Random("yards"), walk_grid([d.n for d in DOORS], yards=False)
+    whose, body, out = {}, {}, []
+    square = lambda x1, y1, x2, y2: ((i, j) for i in range(int((x1 - GX) // STEP), int(-((GX - x2) // STEP))) for j in range(int((y1 - GY) // STEP), int(-((GY - y2) // STEP))))
+    for z in ZONES:
+        for r in z.ground:
+            whose.update((c, z.key) for c in square(*r))
+    for b in TRAILERS:
+        body.update((c, b.name) for c in square(*b[1:5]))
+    for b in RAISED + STEPS:
+        for i, j in square(*b[1:5]):
+            grid[j][i] = 0
+    keep = stay_clear()
     free = lambda c: 0 <= c[0] < GW and 0 <= c[1] < GH and grid[c[1]][c[0]]
     last = None
     for back, (dx, dy) in (("S", (0, 1)), ("N", (0, -1)), ("W", (1, 0)), ("E", (-1, 0))):
@@ -1012,6 +1075,7 @@ def fill_pockets():
 
 
 YARDS += grow_yards()
+YARDS += grow_islands()
 YARDS += fill_pockets()
 
 
