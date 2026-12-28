@@ -36,10 +36,11 @@ Steam also has an extra pack called **Additional Assets**, with more building pi
 
 ## 2. Create the map (You)
 
-1. Start the Mod Tools from Steam. A black window opens first, then the Launcher.
-2. Click **New** in the top toolbar.
+1. Start the Mod Tools from Steam. A black window opens first, then the Launcher. The first start or first build also has to make a list of everything in the tools, so give it a few minutes if it seems busy.
+2. Click **New** in the top toolbar. A window called **New Map or Mod** opens.
 3. Type the name exactly: `zm_dead_end_acres`
-4. Pick **ZM Mod Level** from the list and press **OK**.
+4. Next to **Template**, pick **ZM Mod Level**, then press **OK**.
+5. Check that `zm_dead_end_acres` is now in the Launcher's list of maps.
 
 ## 3. Test 1: play the template unchanged (You)
 
@@ -59,7 +60,7 @@ powershell -ExecutionPolicy Bypass -File sync.ps1 built-to-game
 What to look for:
 
 - The map loads and you can move, shoot and buy things.
-- **Do zombies climb in through the boarded-up window?** Please tell me yes or no. Our windows work the same way.
+- Zombies climb in through the boarded-up window. Ours are built the same way, so tell me if they don't.
 - Stop by round 4. The template has dog rounds switched on but no dogs in it, so its first dog round never ends. Our version switches them off.
 
 ## 4. Swap in our blocks (Claude)
@@ -68,13 +69,13 @@ Close Radiant, then tell me the template worked. I will:
 
 1. Copy the new map into this project and commit it (`sync.ps1 import`).
 2. Clear out the template's test room, build a bigger sky, and place our blocks (`py tools/greybox.py setup`).
-3. Check the script lines at the bottom of this page against the game's own scripts, then add them.
+3. Add the script lines at the bottom of this page.
 4. Send it all to the Mod Tools (`sync.ps1 to-game` and `map-to-game`).
 
 ## 5. Look around in Radiant (You)
 
 1. In the Launcher, select the map and press the button with the big **R**, labelled Level Editor.
-2. The top left is the 3D view. Hold the right mouse button to look around, and scroll to move forwards and back.
+2. The top left is the 3D view. Hold the right mouse button and drag to turn and to move forwards and back. Hold Ctrl as well to slide up, down and sideways, or Ctrl and Shift to look around. If it moves differently for you, the choices are under **View**, **Camera**, **Camera Movement Mode**.
 3. The top right is the same place from above.
 4. Hold Shift and click a block to select it. All our blocks light up together, because they are one prefab. That way I can rebuild them after your feedback without touching anything you add yourself.
 5. Press **N** to show the window with an entity's settings.
@@ -108,7 +109,7 @@ Questions worth answering while you play: is the lane wide enough to run a line 
 
 ## The script lines
 
-These go in `usermap/scripts/zm/zm_dead_end_acres.gsc`. I checked them against a public copy of the game's scripts. They still need checking against the ones in your own Mod Tools.
+These go in `usermap/scripts/zm/zm_dead_end_acres.gsc`. I've checked both against the scripts in your own Mod Tools.
 
 At the top of `main()`, before `zm_usermap::main();`:
 
@@ -129,5 +130,7 @@ Neither the script nor the zone file needs a new entry, because both lines go in
 ## What has been checked, and what hasn't
 
 `tools/greybox.py` reads its own file back and walks around in it. It checks that every block is closed and none overlap, that you can reach everywhere in the layout and nowhere else, that you can't jump out, that every spot is inside a zone, and that every spawn is in a sensible place.
+
+I've also checked the template, stock pieces, textures and scripts it relies on against your installed Mod Tools. Its windows are named the way Treyarch names them in its own map, The Giant.
 
 Only the game can show the rest: how it looks, whether zombies find their way, and whether it's fun.
