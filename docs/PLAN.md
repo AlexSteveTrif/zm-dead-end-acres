@@ -76,7 +76,7 @@ Wait until I say the images are in. View each one, fill in the README table, and
 Build only Julian's, Trailer Row and Door 1.
 
 1. Confirm the Mod Tools are installed (they were not on 2026-12-27), and that the `zm_dead_end_acres` template exists and runs unchanged. If not, walk me through it. Then run the sync import, commit and push.
-   - Check which folder the Mod Tools went into. [One guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3737598953) shows them in their own folder next to the game, `Call of Duty Black Ops III 455130`. If so, update `sync.ps1` to use it and to copy the built map to where the game looks for it.
+   - Run `sync.ps1 where` to see which folder the Mod Tools went into. [One guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3737598953) shows them in their own folder next to the game, `Call of Duty Black Ops III 455130`. If so, run `sync.ps1 built-to-game` after each build, or the game won't see the map.
 2. Guide me through Radiant one step at a time, with exact dimensions and entity key/values.
 3. Verify every function and entity against the stock scripts. Do not guess.
 4. Write the zone script, sync it, and tell me which build options to tick.

@@ -1,78 +1,132 @@
-# Syncs this project with the Black Ops III install.
-#   import     first time only: copy the new template map from the game into this project
-#   from-game  copy the Radiant .map file into this project (run after saving in Radiant)
-#   to-game    copy scripts and zone files into the game (run before building)
-#   map-to-game  copy the .map file into the game (close Radiant first; keeps a .bak)
+# Syncs this project with the Black Ops III Mod Tools and the game.
+#   where          show the folders it found, and change nothing
+#   import         first time only: copy the new template map into this project
+#   from-game      copy the Radiant .map file into this project (run after saving in Radiant)
+#   to-game        copy scripts, zone files and generated blocks to the Mod Tools (run before building)
+#   map-to-game    copy the .map file to the Mod Tools (close Radiant first; keeps a .bak)
+#   built-to-game  copy the built map to the game, ready to play (run after building)
+# Steam may put the Mod Tools in the game's folder or in a folder of their own. This finds either.
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('import', 'from-game', 'to-game', 'map-to-game')]
+    [ValidateSet('where', 'import', 'from-game', 'to-game', 'map-to-game', 'built-to-game')]
     [string]$Action
 )
 $ErrorActionPreference = 'Stop'
 $MapName = 'zm_dead_end_acres'
+$Title = 'Dead End Acres'  # what the game's menu calls the map
 $Repo = $PSScriptRoot
+$Steam = 'C:\Program Files (x86)\Steam'
 
-function Find-Game {
-    $cfg = Join-Path $Repo 'game-path.txt'
-    if (Test-Path -LiteralPath $cfg) {
-        $p = (Get-Content -LiteralPath $cfg -TotalCount 1).Trim()
-        if (Test-Path -LiteralPath $p) { return $p }
-        throw "game-path.txt points to a folder that does not exist: $p"
-    }
-    $vdf = 'C:\Program Files (x86)\Steam\steamapps\libraryfolders.vdf'
-    if (Test-Path -LiteralPath $vdf) {
-        foreach ($m in [regex]::Matches((Get-Content -LiteralPath $vdf -Raw), '"path"\s+"([^"]+)"')) {
-            $lib = $m.Groups[1].Value.Replace('\\', '\')
-            $p = "$lib\steamapps\common\Call of Duty Black Ops III"
-            if (Test-Path -LiteralPath $p) { return $p }
-        }
-    }
-    throw 'Black Ops III was not found. Install it, or put its full folder path in game-path.txt.'
-}
-
-function Copy-Usermap($from, $to) {
-    New-Item -ItemType Directory -Force -Path $to | Out-Null
-    # zone holds compiled output, so it never moves in either direction
-    Get-ChildItem -LiteralPath $from -Force | Where-Object { $_.Name -ne 'zone' } | ForEach-Object {
-        Copy-Item -LiteralPath $_.FullName -Destination $to -Recurse -Force
+function Find-App($id) {
+    # Steam keeps one small file per app, which names its folder and says if it is fully installed
+    $vdf = "$Steam\steamapps\libraryfolders.vdf"
+    if (-not (Test-Path -LiteralPath $vdf)) { return }
+    foreach ($m in [regex]::Matches((Get-Content -LiteralPath $vdf -Raw), '"path"\s+"([^"]+)"')) {
+        $apps = $m.Groups[1].Value.Replace('\\', '\') + '\steamapps'
+        if (-not (Test-Path -LiteralPath "$apps\appmanifest_$id.acf")) { continue }
+        $info = Get-Content -LiteralPath "$apps\appmanifest_$id.acf" -Raw
+        $installed = ($info -match '"StateFlags"\s+"(\d+)"') -and ([int]$Matches[1] -band 4)
+        if ($installed -and $info -match '"installdir"\s+"([^"]+)"') { return "$apps\common\$($Matches[1])" }
     }
 }
 
-$Game = Find-Game
-$GameUser = Join-Path $Game "usermaps/$MapName"
-$GameMap = Join-Path $Game "map_source/zm/$MapName.map"
-$RepoUser = Join-Path $Repo 'usermap'
-$RepoMap = Join-Path $Repo "map/$MapName.map"
+$cfg = "$Repo\game-path.txt"
+if (Test-Path -LiteralPath $cfg) {
+    # Line 1 is the game folder. Line 2 is the Mod Tools folder, if it is a different one
+    $set = @(Get-Content -LiteralPath $cfg | ForEach-Object { $_.Trim().Replace('/', '\').TrimEnd('\') } | Where-Object { $_ })
+    foreach ($p in $set) {
+        if (-not (Test-Path -LiteralPath $p)) { throw "game-path.txt points to a folder that does not exist: $p" }
+    }
+    $Game = $set[0]
+    $Tools = $set[-1]
+}
+else {
+    $Game = Find-App 311210
+    $Tools = Find-App 455130
+}
+if (-not $Game) { throw 'Black Ops III was not found. Install it, or put its full folder path in game-path.txt.' }
+
+$ToolsUser = "$Tools\usermaps\$MapName"
+$ToolsMap = "$Tools\map_source\zm\$MapName.map"
+$ToolsBlocks = "$Tools\map_source\_prefabs\zm\$MapName"
+$GameUser = "$Game\usermaps\$MapName"
+$RepoUser = "$Repo\usermap"
+$RepoMap = "$Repo\map\$MapName.map"
+$RepoBlocks = "$Repo\map\prefabs"
+# Made by the build, so it never moves between the project and the Mod Tools
+$BuildOutput = '^(zone|zone_source\\[^\\]+)\\'
 
 function Need($path, $hint) {
     if (-not (Test-Path -LiteralPath $path)) { throw "Missing: $path. $hint" }
+}
+
+function Copy-Folder($from, $to, $skip) {
+    $from = (Get-Item -LiteralPath $from).FullName
+    foreach ($f in Get-ChildItem -LiteralPath $from -Recurse -File -Force) {
+        $name = $f.FullName.Substring($from.Length + 1)
+        if ($skip -and $name -match $skip) { continue }
+        New-Item -ItemType Directory -Force -Path (Split-Path "$to\$name") | Out-Null
+        Copy-Item -LiteralPath $f.FullName -Destination "$to\$name" -Force
+    }
+}
+
+if ($Action -eq 'where') {
+    $tell = if (-not $Tools) { 'not installed, or still downloading' } elseif ($Tools -eq $Game) { 'inside the game folder' } else { $Tools }
+    $made = if ($Tools -and (Test-Path -LiteralPath $ToolsMap)) { $ToolsMap } else { 'not created yet' }
+    Write-Host "Game:      $Game"
+    Write-Host "Mod Tools: $tell"
+    Write-Host "Your map:  $made"
+    return
+}
+
+if (-not $Tools) {
+    throw 'The Mod Tools are not installed, or are still downloading. In Steam, open your Library, click the filter button, tick Software, and install Black Ops III Mod Tools.'
 }
 $hintNew = "Create $MapName in the Mod Tools Launcher first."
 
 switch ($Action) {
     'import' {
         if (Test-Path -LiteralPath $RepoUser) { throw 'Already imported. Use from-game or to-game.' }
-        Need $GameUser $hintNew
-        Need $GameMap $hintNew
-        Copy-Usermap $GameUser $RepoUser
+        Need $ToolsUser $hintNew
+        Need $ToolsMap $hintNew
+        Copy-Folder $ToolsUser $RepoUser $BuildOutput
         New-Item -ItemType Directory -Force -Path (Split-Path $RepoMap) | Out-Null
-        Copy-Item -LiteralPath $GameMap -Destination $RepoMap -Force
+        Copy-Item -LiteralPath $ToolsMap -Destination $RepoMap -Force
     }
     'from-game' {
         Need $RepoUser 'Run import first.'
-        Need $GameMap $hintNew
-        Copy-Item -LiteralPath $GameMap -Destination $RepoMap -Force
+        Need $ToolsMap $hintNew
+        Copy-Item -LiteralPath $ToolsMap -Destination $RepoMap -Force
     }
     'to-game' {
         Need $RepoUser 'Run import first.'
-        Need $GameUser $hintNew
-        Copy-Usermap $RepoUser $GameUser
+        Need $ToolsUser $hintNew
+        Copy-Folder $RepoUser $ToolsUser $BuildOutput
+        if (Test-Path -LiteralPath $RepoBlocks) { Copy-Folder $RepoBlocks $ToolsBlocks }
     }
     'map-to-game' {
         Need $RepoMap 'Run import first.'
-        Need $GameMap $hintNew
-        Copy-Item -LiteralPath $GameMap -Destination "$GameMap.bak" -Force
-        Copy-Item -LiteralPath $RepoMap -Destination $GameMap -Force
+        Need $ToolsMap $hintNew
+        Copy-Item -LiteralPath $ToolsMap -Destination "$ToolsMap.bak" -Force
+        Copy-Item -LiteralPath $RepoMap -Destination $ToolsMap -Force
+    }
+    'built-to-game' {
+        if ($Tools -eq $Game) {
+            Write-Host 'Nothing to do: the Mod Tools are inside the game folder, so the game already sees your map.'
+            return
+        }
+        Need $ToolsUser $hintNew
+        if (-not (Get-ChildItem -Path "$ToolsUser\zone\*.ff" -ErrorAction SilentlyContinue)) {
+            throw 'The map has not been built yet. In the Mod Tools Launcher, select it and press Build.'
+        }
+        Copy-Folder $ToolsUser $GameUser
+        # The game's menu reads this file. It is only made once, so you can edit it
+        if (-not (Test-Path -LiteralPath "$GameUser\usermap.info")) {
+            Set-Content -LiteralPath "$GameUser\usermap.info" -Encoding ascii -Value @(
+                "mapName `"$MapName`"", "title `"$Title`"", 'description "A trailer park on a hot summer day."',
+                'isZombieMap 1', 'maxPlayers 4', 'isModMap 0')
+        }
+        Write-Host "Copied to $GameUser"
     }
 }
-Write-Host "Done: $Action (game folder: $Game)"
+Write-Host "Done: $Action (Mod Tools folder: $Tools)"

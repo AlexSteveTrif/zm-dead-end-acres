@@ -24,7 +24,7 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | `map/zm_dead_end_acres.map` | Copy of the Radiant map source | Only when asked |
 | Game folder, `share/raw/scripts/` | Stock Treyarch scripts, for reference | Never |
 
-`sync.ps1` prints the game folder. If a path does not match what is on disk, trust the disk and tell me.
+`sync.ps1 where` prints the game and Mod Tools folders. If a path does not match what is on disk, trust the disk and tell me.
 
 ## Syncing
 
@@ -32,10 +32,12 @@ Run as: `powershell -ExecutionPolicy Bypass -File sync.ps1 <action>`
 
 | Action | When |
 |---|---|
+| `where` | Any time. Shows the folders it found and changes nothing |
 | `import` | Once, after the template is created in the launcher |
 | `from-game` | After I save in Radiant, before committing or reading the .map |
-| `to-game` | After script or zone changes, before I build |
+| `to-game` | After script, zone or block changes, before I build |
 | `map-to-game` | Only after you edited the .map and I confirm Radiant is closed |
+| `built-to-game` | After each build, if the Mod Tools have their own folder. Copies the built map to the game |
 
 Scripts are edited here, never in the game folder: `to-game` overwrites the game's copy.
 The .map is edited in Radiant: always run `from-game` before touching it here.
