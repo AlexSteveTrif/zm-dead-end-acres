@@ -54,7 +54,7 @@ Everything on the map has to agree with these.
 | Randy | Lahey's assistant and partner. No shirt, loves cheeseburgers | Runs the Dirty Burger truck. Asleep somewhere, full. Randy is fine |
 | J-Roc | Rapper, head of the Roc Pile | The voice on the loudspeaker. His studio is the walk-through trailer |
 | Sam Losco | Former vet who hates being called a caveman | Sold Ricky the formula. His trailer backs onto the field |
-| Ray | Ricky's father. Uses a wheelchair he does not need | Lives in his old truck's sleeper cab at the Dump |
+| Ray | Ricky's father. Uses a wheelchair he does not need | His old trailer is the burned one across from Julian's |
 | Lucy and Sarah | Roommates who run a hair salon from their trailer | At the parade. The salon is open inside |
 | Barb Lahey | Owns the park. Mr. Lahey's ex-wife | At the parade. Her lawn is perfect |
 | Cory and Trevor | Do whatever Ricky and Julian say | Sent for smokes hours ago |
@@ -62,7 +62,13 @@ Everything on the map has to agree with these.
 | Donny | Shouts, never seen | Yells when things get loud |
 | Conky | Bubbles' puppet. Insults everyone | Where the mystery box's teddy bear would be |
 
-Phil Collins, Jacob Collins, Tyrone, Marguerite and Mrs. Peterson have trailers too. All closed, all at the parade.
+Phil Collins, Jacob Collins, Tyrone, Marguerite and Mrs. Peterson have trailers too, and they're all at the parade. Phil, Tyrone and Marguerite left their doors open, so you can run through.
+
+### Ours
+
+**Wattie.** The only person on the map who isn't from the show. He sells fuses out of a locked trailer on Low Rent Lane, and he has the last one that fits Pack-a-Punch. Nobody ever sees him: he sleeps until the power comes on, then talks through the door.
+- Wants four cheeseburgers. Not three.
+- "I said four."
 
 ## Timeline
 
@@ -93,11 +99,12 @@ Monday, August 4:
 |---|---|---|
 | Julian's | Julian's trailer, his driveway and the T-junction | Where it starts. Ricky's car is in the driveway |
 | Front Gate | The entrance, with the Sunnyvale sign and the Dirty Burger truck | Mr. Lahey's car is stuck in the gate |
-| Bubbles' Field | A big open field with Bubbles' shed in one corner | Ricky's farm. The grass has gone wild |
+| Bubbles' Field | A field full of sheds, rented by the night | Ricky's farm. The grass has gone wild |
 | Trailer Row | The long lane by the lake. J-Roc's studio is here | Lawn chairs still out, barbecues still warm |
 | Supervisor's Office | Mr. Lahey and Randy's trailer, and Lucy and Sarah's salon across the yard | A mystery box spot in the office |
 | The Docks | The quiet end of the lake shore | One good dock and one that is mostly gone |
-| The Dump | The gravel turnaround, full of junk, with Ray's sleeper cab | Where the headstones ended up |
+| Low Rent Lane | A back lane with a laundromat, a rink and a fuse shop | The dryers are still going |
+| The Dump | The gravel turnaround, with forty years of garbage in the middle | Where the headstones ended up |
 | Lahey's Still | A shack behind the Dump that nobody is meant to know about | Enough liquor to float a boat |
 
 ## How the game fits the story
@@ -115,11 +122,18 @@ Use these for signs and hints. The details can change as each part gets built.
 | Perk machines | Pop machines Ricky bought at an auction and left wherever they fit |
 | Power switch | The park's breaker box, on the back of the old pump house behind the Dump |
 | Reviving someone | Sam's cattle stimulant |
-| Pack-a-Punch | Lahey's still. A gun dipped in it comes out changed. There is a second one in Julian's trailer |
+| Pack-a-Punch | Lahey's still. A gun dipped in it comes out changed. There is a second one in Julian's trailer. Both run off one fuse, and it's gone |
+| Four cheeseburgers | What Wattie wants for the last fuse. They only turn up once the power is on |
+| Time-out in the ring | House rules. When the ropes close, the bout stops, and even the dead go along with it |
+| Traps | What happens when you let Ricky do the wiring |
+| Snack machines | Nobody knows who fills them |
+| The Loo-nar Lander | An outhouse on two water heaters and four gas bottles, built by somebody who watched a documentary |
 
-## The quest: last call
+## The quest
 
-A draft for Phase 7. One thing to find, one place to use it.
+**In the map now: lunch for Wattie.** Turn on the power. Four cheeseburgers turn up, each in a different area. Take them to the locked trailer on Low Rent Lane, together or one at a time. Wattie eats them, puts the fuse in, and both Pack-a-Punch machines start.
+
+**Still a draft: last call.** For Phase 7. One thing to find, one place to use it.
 
 1. Turn on the power at the pump house. J-Roc comes on the loudspeaker.
 2. Read the drum outside Sam's trailer. The small print says alcohol kills the formula.
@@ -170,7 +184,7 @@ Write new lines in the show's style. Don't copy its scripts or use its audio. Sw
 
 ## Our own places
 
-These four are ours, not the show's. They have their own names, signs, shapes and colours, and they are what players see in the game.
+These are ours, not the show's. They have their own names, signs, shapes and colours, and they are what players see in the game.
 
 | Place | Where | What its signs say |
 |---|---|---|
@@ -178,11 +192,26 @@ These four are ours, not the show's. They have their own names, signs, shapes an
 | Bed & Beans, a guest shed | The field | Sheds by the night. $9, beans included |
 | The Grease Trap, a burger RV | The front gate | Its logo is a burger caught in a steel trap. The menu has six things on it, and one is a napkin |
 | Mattress Mayhem, a wrestling ring | The end of the lane | Sat 8 PM. Bring a helmet |
+| The resort, five more guest sheds | The field | PENTHOUSE, HONEYMOON, LAKE VIEW (no view), ECONOMY and QUIET ONE. A front desk: RECEPTION, RING TWICE. A rate board from $4 to $14, beans included |
+| The giant bean can | The field | WORLD'S SECOND LARGEST CAN OF BEANS. DO NOT OPEN FURTHER. Asleep since 1974. Net wt: a lot |
+| The Spa, a hot tub | The field | No soap. No shoes. No soup. 20 min. or until somebody complains |
+| The Ice Box, a hockey rink in a trailer | Low Rent Lane | PUBLIC SKATE 2 TO 4. BRING MITTS. Inside: SLIPPERY, OBVIOUSLY. Home 2, away 31. There are goldfish in the ice, and some of them make an arrow |
+| Suds and Snacks, a laundromat | Low Rent Lane | COIN LAUNDRY. EXACT CHANGE. EXACT SOCKS. Please clean the lint trap and stop feeding it |
+| Wattie's Fuses | Low Rent Lane | KNOCK. BRING LUNCH |
+| High Rent, a trailer on crushed cars | The Dump | LAKE VIEW IF YOU LEAN |
+| The Long Nap, a truck's sleeper cab | The Dump | TRUCKER RESTING. SINCE 1996 |
+| The Back Forty, a hangout | The Dump | MEMBERS, AND WHOEVER BROUGHT THE ICE |
+| Bait stand | The docks | BAIT. ALSO SANDWICHES (DIFFERENT COOLERS) |
+| The Loo-nar Lander, an outhouse with rockets | The campground and the still | ONE SMALL STEP. HOLD YOUR NOSE |
+| Half a house | Across Trailer Row | WIDE LOAD, WIDER THAN WE THOUGHT. ROAD CLOSED, MOSTLY |
 
-Smaller signs around the park: KEEP OUT, THIS MEANS YOU. SLOW: KIDS, DOGS & THE DEAD. YARD SALE, EVERYTHING $1. NO SWIMMING, NO FISHING, NO WHINING. FOR RENT, SOME SMELLS. LOST DOG, ANSWERS TO "NO". A poster for a band called The Propane Twins. The board at the entrance says DEAD END ACRES TRAILER PARK, YOU'LL GET USED TO IT.
+Smaller signs around the park: KEEP OUT, THIS MEANS YOU. SLOW: KIDS, DOGS & THE DEAD. YARD SALE, EVERYTHING $1. NO SWIMMING, NO FISHING, NO WHINING. FOR RENT, SOME SMELLS. LOST DOG, ANSWERS TO "NO". A poster for a band called The Propane Twins. In the rink: LOST A GLOVE? BUY THE OTHER ONE, $3 and TOWED? GOOD. ASK AT THE DUMP. A rent book that gets as far as May. NO COUCHES on the skip. The board at the entrance says DEAD END ACRES TRAILER PARK, YOU'LL GET USED TO IT.
 
 ## Still open
 
+- **Wattie breaks a rule.** `CLAUDE.md` and `docs/PLAN.md` say everyone named on the map comes from the show. My note for the burger quest asked for Randy, but new people in this version are our own designs. Keep Wattie and change the rule, or drop his name and leave only a voice behind the door?
+- **Ray's cab.** The sleeper cab at the Dump is our own design now, with no name from the show on it. So number 9 in the list of things to find needs a new home.
+- **Two quests.** The burger quest is in. Last call was written before it, so it has to start after Pack-a-Punch is on, and Randy's part in step 3 needs another look.
 - Quest steps 3 and 4 need a new lock. The still's door is now an ordinary one you buy, because the power is behind it, so a key can't be what opens it.
 
 - Whether dialogue is on-screen text or recorded. We could record our own voices later.
