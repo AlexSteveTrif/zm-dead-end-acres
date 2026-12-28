@@ -22,10 +22,12 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | `tools/scene.py`, `tools/walk.html` | The 3D version, from the planning stage. It shows the park as of 27 December. `py tools/layout.py 3d` would rebuild `docs/sunnyvale-3d.html` | Only when asked |
 | `tools/greybox.py`, `tools/mapfile.py` | Turn the layout into the real map for Radiant, and check it. Run `py tools/greybox.py`, then `to-game` | Yes |
 | `tools/looks.py` | What everything looks like: textures, colours, roofs, fences, trees and junk. Used by `tools/greybox.py` | Yes |
-| `tools/places.py`, `tools/clutter.py` | The bar and gym, guest shed, burger RV and mattress ring, then the small things that fill every yard, wall and fence. Used by `tools/looks.py` | Yes |
+| `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py` | The big things: the bar and gym, burger RV and mattress ring, the garbage mountain and the rest of the Dump, the resort, docks and camp, and the inside and signs of the newer trailers. Used by `tools/looks.py` | Yes |
+| `tools/yards.py`, `tools/clutter.py` | What fills the yards along every wall and fence, the things to run round in the open, and the small litter everywhere. Used by `tools/looks.py` | Yes |
 | `tools/models.py`, `tools/paint.html` | Our own 3D models, such as the cars, and the paint and signs that go on them. All original designs | Yes |
 | `tools/art.py` | Turns those two into files the Mod Tools can read. `sync.ps1 to-game` runs it. Nothing it makes goes on GitHub | Yes |
-| `tools/test/` | Tests that walk every route, try to escape the map, and train zombies on every loop. Run `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1` after changing the layout or the 3D version | Yes |
+| `tools/fit.py`, `tools/check_scripts.py` | Checks that `to-game` runs before it sends anything: props standing where zombies walk, missing models and textures, and script calls that don't match the stock scripts | Yes |
+| `tools/test/` | Tests that walk every route, try to escape the map, send zombies everywhere and train them on every loop. They play the finished `blocks.map`, so run `py tools/greybox.py` first, then `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1`, after every layout change | Yes |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |
@@ -75,15 +77,16 @@ The .map is edited in Radiant: always run `from-game` before touching it here.
 
 | Area | Name in scripts | Role |
 |---|---|---|
-| Julian's | `start_zone` (from the template) | Start. Julian's trailer and driveway, a bar and gym on the deck, Ricky's car, and three doors out. Pack-a-Punch inside, which needs the power |
-| Trailer Row | `row_zone` | Long lane by the lake, with loops around the trailers. J-Roc's studio is a shortcut |
+| Julian's | `start_zone` (from the template) | Start. Julian's trailer and driveway, a bar and gym on the deck, parked cars, and three doors out. Pack-a-Punch inside, which needs the power and a fuse |
+| Trailer Row | `row_zone` | Long lane by the lake, blocked by half a house. Three trailers to run through. Double Tap |
 | Front Gate | `gate_zone` | Entrance, park sign, burger RV to circle |
-| Bubbles' Field | `field_zone` | Biggest open space. The main spot for training zombies. A guest shed you can run through |
-| Supervisor's Office | `office_zone` | Lahey's trailer, with a mystery box spot. Lucy and Sarah's salon. A mattress wrestling ring to run round or over |
-| The Docks | `docks_zone` | Quiet shore path. Narrow and risky |
-| The Dump | `dump_zone` | Wide gravel yard with junk to weave around. Juggernog |
-| Lahey's Still | `still_zone` | Power switch on the back of the pump house, at least three doors from the start. Second Pack-a-Punch |
-| The Campground | `camp_zone` | Clearing in the woods with a motorhome to run around. Deadshot |
+| Bubbles' Field | `field_zone` | A run-down resort of six open sheds round a giant bean can. The main spot for training zombies. Stamin-Up |
+| Supervisor's Office | `office_zone` | Lahey's trailer, with a mystery box spot and Mule Kick. Lucy and Sarah's salon. A mattress ring that sells a 60-second time-out |
+| The Docks | `docks_zone` | Quiet shore path. Narrow and risky. Speed Cola |
+| Low Rent Lane | `lane_zone` | West half of the old Dump. A hockey rink and a laundromat to run through, and Wattie's locked door. Juggernog |
+| The Dump | `dump_zone` | A garbage mountain to circle, a raised trailer on crushed cars, a sleeper cab and the Back Forty |
+| Lahey's Still | `still_zone` | Power switch on the back of the pump house, at least three doors from the start. Second Pack-a-Punch. Lander pad |
+| The Campground | `camp_zone` | Clearing in the woods with a motorhome to run around. Deadshot. Lander pad |
 
 Every area has at least two ways out and a loop for training zombies. Keep it that way.
 Zombies climb out of trailers you can't enter, never through the windows of ones you can.
