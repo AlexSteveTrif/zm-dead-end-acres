@@ -3,36 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sunnyvale: walk the start area</title>
-<!-- docs/start-area-3d.html is made from tools/walk.html by tools/layout.py. Edit those, not the copy in docs. -->
+<title>Sunnyvale: walk around the park</title>
+<!-- docs/sunnyvale-3d.html is made from tools/walk.html by tools/layout.py. Edit those, not the copy in docs. -->
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #18222f; color: #eef2f6;
-    font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9cc3e0; color: #fff; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
   canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-  .hud { position: fixed; pointer-events: none; text-shadow: 0 1px 3px #000a; }
+  .hud { position: fixed; pointer-events: none; text-shadow: 0 1px 4px #000c; }
   #where { top: 16px; left: 18px; }
   #where b { display: block; font-size: 22px; line-height: 1.25; }
-  #where span { font-variant-numeric: tabular-nums; opacity: .85; }
-  #plan { top: 16px; right: 16px; border-radius: 8px; background: #0f1721b8; }
+  #where span, #train { font-variant-numeric: tabular-nums; }
+  #train { top: 84px; left: 18px; font-weight: 600; }
+  #plan { top: 16px; right: 16px; border-radius: 8px; background: #1d2b1dcc; }
   #hint { bottom: 15%; left: 0; right: 0; text-align: center; font-size: 19px; font-weight: 600; }
-  #keys { bottom: 14px; left: 18px; font-size: 14px; opacity: .85; }
-  #cross { left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fffb; box-shadow: 0 0 2px #000; }
+  #keys { bottom: 14px; left: 18px; font-size: 14px; }
+  #cross { left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 3px #000; }
   #hurt { inset: 0; background: radial-gradient(#c92a2a22, #c92a2acc); opacity: 0; }
-  kbd { display: inline-block; min-width: 26px; padding: 1px 7px; border: 1px solid #5b6b7c; border-radius: 5px; background: #243140;
+  kbd { display: inline-block; min-width: 26px; padding: 1px 7px; border: 1px solid #6b7b6b; border-radius: 5px; background: #2a382a;
     font: 600 14px/1.5 "Segoe UI", system-ui, sans-serif; text-align: center; }
-  #menu { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: #0d141dd9; overflow: auto; }
-  #menu > div { max-width: 660px; }
-  h1 { margin: 0 0 4px; font-size: 30px; line-height: 1.2; }
-  h2 { margin: 22px 0 6px; font-size: 17px; }
+  #menu { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: #121c12e0; overflow: auto; }
+  #menu > div { max-width: 680px; }
+  h1 { margin: 0 0 4px; font-size: 32px; line-height: 1.2; }
+  h2 { margin: 20px 0 6px; font-size: 17px; }
   p { margin: 0 0 8px; }
   dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; align-items: center; }
   dd { margin: 0; }
   ul { margin: 0; padding-left: 20px; }
-  button { margin-top: 24px; padding: 11px 24px; border: 0; border-radius: 8px; background: #ffd591; color: #2b1b00;
-    font: 700 18px/1.3 "Segoe UI", system-ui, sans-serif; cursor: pointer; }
-  button:hover { background: #ffe0ad; }
+  button { margin-top: 22px; padding: 11px 24px; border: 0; border-radius: 8px; background: #ffd23f; color: #2b1b00; font: 700 18px/1.3 "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+  button:hover:enabled { background: #ffe07a; }
+  button:disabled { opacity: .7; cursor: progress; }
   button:focus-visible { outline: 3px solid #74c0fc; outline-offset: 3px; }
   [hidden] { display: none !important; }
 </style>
@@ -41,31 +41,32 @@
 <canvas id="view"></canvas>
 <div class="hud" id="hurt"></div>
 <div class="hud" id="where"><b id="area"></b><span id="spot"></span></div>
-<canvas class="hud" id="plan" width="210" height="204"></canvas>
+<div class="hud" id="train"></div>
+<canvas class="hud" id="plan" width="200" height="236"></canvas>
 <div class="hud" id="cross"></div>
 <div class="hud" id="hint" role="status"></div>
 <div class="hud" id="keys"></div>
 <div id="menu">
   <div>
-    <h1>Sunnyvale: walk the start area</h1>
-    <p>Front Gate and Trailer Row at the size planned for the game. These are simple shapes, not the final look.</p>
+    <h1>Sunnyvale</h1>
+    <p>The whole park at the size planned for the game. It's a mock-up for testing the layout, not the final look.</p>
     <h2>Controls</h2>
     <dl>
       <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Move. Look around with the mouse</dd>
       <dt><kbd>Shift</kbd> <kbd>Space</kbd></dt><dd>Sprint and jump</dd>
-      <dt><kbd>F</kbd></dt><dd>Open Door 1 when you're next to it</dd>
+      <dt><kbd>F</kbd> <kbd>O</kbd></dt><dd>Open the door you're next to, or open every door</dd>
       <dt><kbd>Z</kbd></dt><dd>Let zombies out, or put them away. They can't kill you</dd>
-      <dt><kbd>L</kbd> <kbd>R</kbd></dt><dd>Hide the labels, or go back to the start</dd>
-      <dt><kbd>Esc</kbd></dt><dd>Pause</dd>
+      <dt><kbd>1</kbd> to <kbd>8</kbd></dt><dd>Jump to an area</dd>
+      <dt><kbd>L</kbd> <kbd>R</kbd> <kbd>Esc</kbd></dt><dd>Hide the names, go back to the start, pause</dd>
     </dl>
-    <h2>What to check</h2>
+    <h2>Try this</h2>
     <ul>
-      <li>Does Julian's trailer feel like the right size, inside and out?</li>
-      <li>Is there enough room around Ricky's car to run from zombies?</li>
-      <li>Do the lanes in Trailer Row feel tight but fair?</li>
+      <li>Press O, then 4, then Z, and run big circles in the open part of Bubbles' Field until every zombie is behind you in a line.</li>
+      <li>Run a long lap through several areas without getting hit.</li>
+      <li>If a spot feels wrong, note the X and Y in the top left corner.</li>
     </ul>
-    <p style="margin-top:8px">If a spot feels wrong, note the X and Y in the top left corner. Walking and sprinting speeds are estimates.</p>
-    <button id="go" type="button">Start walking</button>
+    <p style="margin-top:8px">Your speed and the zombies' speed are estimates. The zombies speed up over the first minute.</p>
+    <button id="go" type="button" disabled>Building the park...</button>
   </div>
 </div>
 <script>
@@ -73,43 +74,49 @@
 const D = /*LAYOUT*/null;
 const $ = id => document.getElementById(id);
 if (!D) {
-  document.body.textContent = 'This is only the template. Open docs/start-area-3d.html instead.';
+  document.body.textContent = 'This is only the template. Open docs/sunnyvale-3d.html instead.';
   throw new Error('No layout in the template');
 }
 
 // ---- Walking around -----------------------------------------------------------------------
-const HALF = 16, TALL = 72, EYE = 60, STEP_UP = 18, SKY = 400;
-const WALK = 190, SPRINT = 285, GRAVITY = 800, JUMP = Math.sqrt(2 * GRAVITY * 39);
-const keys = new Set();
-const p = {};
-let solids = [], doorOpen = false;
+const HALF = 16, TALL = 72, EYE = 60, STEP_UP = 18, WALK = 190, SPRINT = 285, GRAVITY = 800, JUMP = Math.sqrt(2 * GRAVITY * 39), BIN = 128;
+const keys = new Set(), p = {}, opened = new Set();
+let bins = new Map();
 
 function setSolids() {
-  solids = D.boxes.filter(b => b[8]).map(b => [b[0], b[1], b[2], b[3], b[4], b[8] === 2 ? SKY : b[5]]);
-  solids.push(...D.clips);
-  if (!doorOpen) solids.push(D.doorClip);
+  bins = new Map();
+  for (const s of [...D.solids, ...D.doors.filter(d => !opened.has(d.n)).map(d => d.solid)]) {
+    for (let i = Math.floor(s[0] / BIN); i <= Math.floor(s[3] / BIN); i++) for (let j = Math.floor(s[1] / BIN); j <= Math.floor(s[4] / BIN); j++) {
+      const k = i * 8192 + j;
+      if (!bins.has(k)) bins.set(k, []);
+      bins.get(k).push(s);
+    }
+  }
 }
 
-function toStart() {
-  Object.assign(p, { x: D.start[0], y: D.start[1], z: 0, vx: 0, vy: 0, vz: 0, yaw: Math.PI, pitch: 0, grounded: true, eye: EYE });
+function each(x, y, half, look) {
+  for (let i = Math.floor((x - half) / BIN); i <= Math.floor((x + half) / BIN); i++) for (let j = Math.floor((y - half) / BIN); j <= Math.floor((y + half) / BIN); j++) {
+    const list = bins.get(i * 8192 + j);
+    if (list) for (const s of list) if (x + half > s[0] && x - half < s[3] && y + half > s[1] && y - half < s[4]) look(s);
+  }
 }
 
 // The top of whatever is in the way of a body standing here, or -1 if there is room.
 function inTheWay(x, y, z, tall = TALL, half = HALF) {
   let top = -1;
-  for (const s of solids) {
-    if (x + half > s[0] && x - half < s[3] && y + half > s[1] && y - half < s[4] && z + tall > s[2] && z < s[5]) top = Math.max(top, s[5]);
-  }
+  each(x, y, half, s => { if (z + tall > s[2] && z < s[5] && s[5] > top) top = s[5]; });
   return top;
 }
-
 function floorUnder(x, y, z, half = HALF) {
   let floor = 0;
-  for (const s of solids) {
-    if (s[5] <= z + 0.01 && s[5] > floor && x + half > s[0] && x - half < s[3] && y + half > s[1] && y - half < s[4]) floor = s[5];
-  }
+  each(x, y, half, s => { if (s[5] <= z + 0.01 && s[5] > floor) floor = s[5]; });
   return floor;
 }
+
+function goTo(x, y, yaw = p.yaw || 0) {
+  Object.assign(p, { x, y, z: 0, vx: 0, vy: 0, vz: 0, yaw, pitch: 0, grounded: true, eye: EYE });
+}
+const toStart = () => goTo(D.start[0], D.start[1], Math.PI);
 
 function slide(dx, dy) {
   const x = p.x + dx, y = p.y + dy, top = inTheWay(x, y, p.z);
@@ -119,138 +126,139 @@ function slide(dx, dy) {
 }
 
 function step(dt) {
-  const ahead = (keys.has('KeyW') || keys.has('ArrowUp')) - (keys.has('KeyS') || keys.has('ArrowDown'));
-  const right = keys.has('KeyD') - keys.has('KeyA');
+  const ahead = (keys.has('KeyW') || keys.has('ArrowUp')) - (keys.has('KeyS') || keys.has('ArrowDown')), right = keys.has('KeyD') - keys.has('KeyA');
   p.yaw += (keys.has('ArrowLeft') - keys.has('ArrowRight')) * 2.4 * dt;
   const fast = ahead > 0 && (keys.has('ShiftLeft') || keys.has('ShiftRight'));
-  const speed = (fast ? SPRINT : WALK) / (Math.hypot(ahead, right) || 1), c = Math.cos(p.yaw), s = Math.sin(p.yaw);
-  const grip = 1 - Math.exp(-dt * (p.grounded ? 14 : 3));
+  const speed = (fast ? SPRINT : WALK) / (Math.hypot(ahead, right) || 1), c = Math.cos(p.yaw), s = Math.sin(p.yaw), grip = 1 - Math.exp(-dt * (p.grounded ? 14 : 3));
   p.vx += ((c * ahead + s * right) * speed - p.vx) * grip;
   p.vy += ((s * ahead - c * right) * speed - p.vy) * grip;
   if (keys.has('Space') && p.grounded) { p.vz = JUMP; p.grounded = false; }
   slide(p.vx * dt, 0);
   slide(0, p.vy * dt);
-
   p.vz -= GRAVITY * dt;
   let z = p.z + p.vz * dt;
   const floor = floorUnder(p.x, p.y, p.z);
-  if (p.vz <= 0 && (z <= floor || (p.grounded && p.z - floor <= STEP_UP))) {
-    z = floor; p.vz = 0; p.grounded = true;
-  } else {
-    p.grounded = false;
-    if (p.vz > 0 && inTheWay(p.x, p.y, z) >= 0) { z = p.z; p.vz = 0; }
-  }
+  if (p.vz <= 0 && (z <= floor || (p.grounded && p.z - floor <= STEP_UP))) { z = floor; p.vz = 0; p.grounded = true; }
+  else { p.grounded = false; if (p.vz > 0 && inTheWay(p.x, p.y, z) >= 0) { z = p.z; p.vz = 0; } }
   p.z = z;
   p.eye += (p.z + EYE - p.eye) * (1 - Math.exp(-dt * 18));
 }
 
-const nearDoor = () => !doorOpen && p.x > -150 && p.x < 150 && p.y > 860 && p.y < 1120;
-function openDoor() {
-  doorOpen = true;
+const nearDoor = () => D.doors.find(d => !opened.has(d.n) && p.x > d.rect[0] - 80 && p.x < d.rect[2] + 80 && p.y > d.rect[1] - 80 && p.y < d.rect[3] + 80);
+function openDoors(list) {
+  for (const d of list) opened.add(d.n);
   setSolids();
   mapPaths();
-  flash('Door 1 is open');
+  castShadows();
 }
 
 // ---- Zombies ------------------------------------------------------------------------------
 // They follow a map of distances to the player, worked out over 16-unit squares.
-const CELL = 16, X0 = -1344, NX = 152, NY = 136, MOST = 12;
-const floors = new Int16Array(NX * NY), dist = new Int32Array(NX * NY);
-const zombies = [];
-let loose = false, nextSpawn = 0, nextPath = 0, hurt = 0, hitWait = 0;
+const CELL = 16, [X0, Y0] = D.size, NX = D.size[2] / CELL, NY = D.size[3] / CELL, MOST = 24, RING = 15;
+const floors = new Int16Array(NX * NY), dist = new Int32Array(NX * NY), zombies = [];
+const rings = Array.from({ length: RING }, () => new Int32Array(1 << 15)), used = new Int32Array(RING);
+const AROUND = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]].map(([i, j]) => [i + j * NX, i, j * NX, i && j ? 14 : 10]);
+let loose = false, looseFor = 0, nextSpawn = 0, nextPath = 0, hurt = 0, hitWait = 0, safeFor = 0, bestSafe = 0, zone = 'start_zone';
 
 function mapPaths() {
-  const low = solids.filter(s => s[5] <= 48);
   for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
-    const x = X0 + (i + 0.5) * CELL, y = (j + 0.5) * CELL;
+    const x = X0 + (i + 0.5) * CELL, y = Y0 + (j + 0.5) * CELL;
     let floor = 0;
-    for (const s of low) if (x > s[0] && x < s[3] && y > s[1] && y < s[4] && s[5] > floor) floor = s[5];
+    each(x, y, 0.5, s => { if (s[5] <= 48 && s[5] > floor) floor = s[5]; });
     floors[j * NX + i] = inTheWay(x, y, floor + STEP_UP + 0.5, TALL - STEP_UP - 1, 14) < 0 ? floor : -1;
   }
 }
-
-const cellAt = (x, y) => Math.floor(y / CELL) * NX + Math.floor((x - X0) / CELL);
+const cellAt = (x, y) => Math.floor((y - Y0) / CELL) * NX + Math.floor((x - X0) / CELL);
 const canGo = (a, b) => floors[b] >= 0 && Math.abs(floors[a] - floors[b]) <= STEP_UP;
+const canTurn = (a, [to, i, j, cost]) => canGo(a, a + to) && (cost === 10 || (canGo(a, a + i) && canGo(a, a + j)));
 
 function measure() {
   dist.fill(-1);
+  used.fill(0);
   let from = cellAt(p.x, p.y);
-  if (floors[from] < 0) {
-    for (const d of [1, -1, NX, -NX, NX + 1, NX - 1, 1 - NX, -1 - NX]) if (floors[from + d] >= 0) { from += d; break; }
-  }
-  const rings = [[from]];
-  dist[from] = 0;
-  for (let d = 0; d < rings.length; d++) {
-    for (const a of rings[d] || []) {
+  if (!(floors[from] >= 0)) { const near = AROUND.find(n => floors[from + n[0]] >= 0); if (near) from += near[0]; }
+  dist[from] = 0; rings[0][0] = from; used[0] = 1;
+  for (let d = 0, empty = 0; empty < RING; d++) {
+    const r = d % RING;
+    if (!used[r]) { empty++; continue; }
+    empty = 0;
+    for (let k = 0; k < used[r]; k++) {
+      const a = rings[r][k];
       if (dist[a] !== d) continue;
-      for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-        const b = a + i + j * NX;
-        if (b < 0 || b >= dist.length || !canGo(a, b)) continue;
-        if (i && j && (!canGo(a, a + i) || !canGo(a, a + j * NX))) continue;
-        const cost = d + (i && j ? 14 : 10);
-        if (dist[b] < 0 || cost < dist[b]) { dist[b] = cost; (rings[cost] ||= []).push(b); }
+      for (const n of AROUND) {
+        const b = a + n[0], cost = d + n[3];
+        if ((dist[b] < 0 || cost < dist[b]) && canTurn(a, n)) {
+          dist[b] = cost;
+          const q = cost % RING;
+          if (used[q] < 32768) rings[q][used[q]++] = b;
+        }
       }
     }
+    used[r] = 0;
   }
 }
-
 function downhill(a) {
   let best = a;
-  for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-    const b = a + i + j * NX;
-    if (dist[b] >= 0 && dist[b] < dist[best] && canGo(a, b) && (!(i && j) || (canGo(a, a + i) && canGo(a, a + j * NX)))) best = b;
-  }
+  for (const n of AROUND) { const b = a + n[0]; if (dist[b] >= 0 && dist[b] < dist[best] && canTurn(a, n)) best = b; }
   return best;
 }
 
 function spawnZombie() {
-  const open = D.spawns.filter(s => (doorOpen || s.zone === 'start_zone') && Math.hypot(s.x - p.x, s.y - p.y) > 160);
-  open.sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y));
-  const s = open[Math.floor(Math.random() * Math.min(6, open.length))];
-  zombies.push({ x: s.x, y: s.y, z: -74, yaw: 0, path: s.path || null, age: 0, speed: 115 + Math.random() * 95, tint: Math.random(), sway: Math.random() * 6 });
+  // Like the game: only the area you're in, and the ones joined to it by an open door, are switched on
+  const on = new Set([zone]);
+  for (const d of D.doors) if (opened.has(d.n) && d.zones.includes(zone)) d.zones.forEach(z => on.add(z));
+  const far = s => Math.hypot(s.x - p.x, s.y - p.y);
+  const open = D.spawns.filter(s => on.has(s.zone) && far(s) > 220).sort((a, b) => far(a) - far(b));
+  const s = open[Math.floor(Math.random() * Math.min(7, open.length))];
+  if (s) zombies.push({ x: s.x, y: s.y, z: -76, yaw: Math.random() * 6, path: s.path || null, age: 0, pace: 0.92 + Math.random() * 0.16, look: Math.floor(Math.random() * 6), swing: Math.random() * 6 });
 }
 
 function moveZombies(dt) {
+  const here = D.grass.find(r => p.x >= r[0] && p.x <= r[2] && p.y >= r[1] && p.y <= r[3]);
+  if (here) zone = here[4];
   hurt = Math.max(0, hurt - dt * 1.6);
   hitWait -= dt;
   if (!loose) return;
-  if ((nextSpawn -= dt) <= 0 && zombies.length < MOST) { spawnZombie(); nextSpawn = 1.1; }
-  if ((nextPath -= dt) <= 0) { measure(); nextPath = 0.2; }
+  looseFor += dt; safeFor += dt; bestSafe = Math.max(bestSafe, safeFor);
+  if ((nextSpawn -= dt) <= 0 && zombies.length < MOST) { spawnZombie(); nextSpawn = 0.7; }
+  if ((nextPath -= dt) <= 0) { measure(); nextPath = 0.22; }
+  const base = 115 + 90 * Math.min(1, looseFor / 50);                  // from a shuffle to faster than you can walk
   for (const z of zombies) {
     z.age += dt;
     const near = Math.hypot(p.x - z.x, p.y - z.y);
-    if (z.path) {                                   // climbing in through a window
-      const k = Math.min(2, z.age / 1.3), a = z.path[Math.min(1, Math.floor(k))], b = z.path[Math.min(1, Math.floor(k)) + 1], f = k >= 2 ? 1 : k % 1;
-      [z.x, z.y, z.z] = a.map((v, n) => v + (b[n] - v) * f);
+    if (z.path) {                                                     // climbing in through a window
+      const k = Math.min(2, z.age / 1.3), n = Math.min(1, Math.floor(k)), a = z.path[n], b = z.path[n + 1], f = k >= 2 ? 1 : k % 1;
+      [z.x, z.y, z.z] = a.map((v, m) => v + (b[m] - v) * f);
       z.yaw = Math.atan2(b[1] - a[1], b[0] - a[0]);
       if (k >= 2) z.path = null;
       continue;
     }
-    const here = cellAt(z.x, z.y);
-    if (z.z < -1 && floors[here] === 0 && z.age < 1.5) { z.z = -74 + 74 * z.age / 1.5; continue; }   // climbing out of the ground
+    if (z.age < 1.5 && z.z < -1) { z.z = Math.min(0, -76 + 76 * z.age / 1.4); continue; }      // climbing out of the ground
+    const at = cellAt(z.x, z.y);
     let tx = p.x, ty = p.y;
-    if (near > 60) {
-      const c = downhill(downhill(here));
-      if (c === here && dist[here] < 0) { z.lost = (z.lost || 0) + dt; }
-      tx = X0 + (c % NX + 0.5) * CELL; ty = (Math.floor(c / NX) + 0.5) * CELL;
+    if (near > 64) {
+      const c = downhill(downhill(at));
+      if (dist[at] < 0 || dist[at] > 2300) z.lost = (z.lost || 0) + dt; else z.lost = 0;
+      tx = X0 + (c % NX + 0.5) * CELL; ty = Y0 + (Math.floor(c / NX) + 0.5) * CELL;
     }
     let dx = tx - z.x, dy = ty - z.y;
     const n = Math.hypot(dx, dy) || 1;
     dx /= n; dy /= n;
     for (const o of zombies) {
       const ox = z.x - o.x, oy = z.y - o.y, d = Math.hypot(ox, oy);
-      if (o !== z && d < 34 && d > 0.1) { dx += ox / d * 0.7; dy += oy / d * 0.7; }
+      if (o !== z && d < 32 && d > 0.1) { dx += ox / d * 0.6; dy += oy / d * 0.6; }
     }
-    if (near > 34) {
-      const x = z.x + dx * z.speed * dt, y = z.y + dy * z.speed * dt;
-      if (canGo(here, cellAt(x, z.y))) z.x = x;
+    z.going = near > 34;
+    if (z.going) {
+      const v = base * z.pace * dt, x = z.x + dx * v, y = z.y + dy * v;
+      if (canGo(at, cellAt(x, z.y))) z.x = x;
       if (canGo(cellAt(z.x, z.y), cellAt(z.x, y))) z.y = y;
+      z.swing += v * 0.075;
     }
-    const floor = Math.max(0, floors[cellAt(z.x, z.y)]);
-    z.z += (floor - z.z) * Math.min(1, dt * 14);
-    const turn = Math.atan2(Math.sin(Math.atan2(dy, dx) - z.yaw), Math.cos(Math.atan2(dy, dx) - z.yaw));
-    z.yaw += turn * Math.min(1, dt * 8);
-    if (near < 40 && Math.abs(z.z - p.z) < 44 && hitWait <= 0) { hurt = 1; hitWait = 0.9; }
+    z.z += (Math.max(0, floors[cellAt(z.x, z.y)]) - z.z) * Math.min(1, dt * 14);
+    const turn = Math.atan2(dy, dx) - z.yaw;
+    z.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * 8);
+    if (near < 40 && Math.abs(z.z - p.z) < 44 && hitWait <= 0) { hurt = 1; hitWait = 0.9; safeFor = 0; }
   }
   for (let i = zombies.length - 1; i >= 0; i--) if (zombies[i].lost > 1.5) zombies.splice(i, 1);
 }
@@ -258,22 +266,237 @@ function moveZombies(dt) {
 function toggleZombies() {
   loose = !loose;
   zombies.length = 0;
-  nextSpawn = 0.4;
-  nextPath = 0;
+  nextSpawn = 0.3; nextPath = 0; looseFor = safeFor = bestSafe = 0;
   flash(loose ? 'Zombies are out. Press Z to put them away' : 'Zombies are gone');
 }
 
+// ---- Turning shapes into triangles ---------------------------------------------------------
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const norm = v => { const n = Math.hypot(...v) || 1; return v.map(x => x / n); };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const LEAVES = 9;
+
+class Mesh {
+  constructor(room = 1 << 16) { this.a = new Float32Array(room * 10); this.n = 0; this.m = null; this.hue = [1, 1, 1]; this.pat = 0; }
+  place(x, y, z, yaw = 0, tilt = 0, size = 1) {
+    const c = Math.cos(yaw * Math.PI / 180), s = Math.sin(yaw * Math.PI / 180), u = Math.cos(tilt * Math.PI / 180), t = Math.sin(tilt * Math.PI / 180);
+    this.m = [c * u, -s, c * t, s * u, c, s * t, -t, 0, u, x, y, z, size];
+  }
+  point(p, n) {
+    if (this.n * 10 + 10 > this.a.length) { const b = new Float32Array(this.a.length * 2); b.set(this.a); this.a = b; }
+    const m = this.m, o = this.n++ * 10, a = this.a;
+    if (m) {
+      const k = m[12], x = p[0] * k, y = p[1] * k, z = p[2] * k;
+      a[o] = m[0] * x + m[1] * y + m[2] * z + m[9]; a[o + 1] = m[3] * x + m[4] * y + m[5] * z + m[10]; a[o + 2] = m[6] * x + m[7] * y + m[8] * z + m[11];
+      a[o + 3] = m[0] * n[0] + m[1] * n[1] + m[2] * n[2]; a[o + 4] = m[3] * n[0] + m[4] * n[1] + m[5] * n[2]; a[o + 5] = m[6] * n[0] + m[7] * n[1] + m[8] * n[2];
+    } else { a[o] = p[0]; a[o + 1] = p[1]; a[o + 2] = p[2]; a[o + 3] = n[0]; a[o + 4] = n[1]; a[o + 5] = n[2]; }
+    a[o + 6] = this.hue[0]; a[o + 7] = this.hue[1]; a[o + 8] = this.hue[2]; a[o + 9] = this.pat;
+  }
+  quad(a, b, c, d, na, nb = na, nc = na, nd = na) { this.point(a, na); this.point(b, nb); this.point(c, nc); this.point(a, na); this.point(c, nc); this.point(d, nd); }
+  tri(a, b, c, n) { this.point(a, n); this.point(b, n); this.point(c, n); }
+  add(shapes) {
+    for (const s of shapes) this[s[0]](...s.slice(1));
+    return this;
+  }
+  paint(colour, pat) { this.hue = rgb(colour); this.pat = pat; }
+
+  b(x1, y1, z1, x2, y2, z2, colour, pat) {
+    this.paint(colour, pat);
+    this.quad([x1, y1, z2], [x2, y1, z2], [x2, y2, z2], [x1, y2, z2], [0, 0, 1]);
+    if (z1 > 0.5) this.quad([x1, y1, z1], [x1, y2, z1], [x2, y2, z1], [x2, y1, z1], [0, 0, -1]);
+    this.quad([x1, y1, z1], [x2, y1, z1], [x2, y1, z2], [x1, y1, z2], [0, -1, 0]);
+    this.quad([x2, y2, z1], [x1, y2, z1], [x1, y2, z2], [x2, y2, z2], [0, 1, 0]);
+    this.quad([x1, y2, z1], [x1, y1, z1], [x1, y1, z2], [x1, y2, z2], [-1, 0, 0]);
+    this.quad([x2, y1, z1], [x2, y2, z1], [x2, y2, z2], [x2, y1, z2], [1, 0, 0]);
+  }
+  c(x, y, z1, z2, r1, r2, colour, pat, sides) {
+    this.paint(colour, pat);
+    const rise = (r1 - r2) / (z2 - z1);
+    for (let k = 0; k < sides; k++) {
+      const a = k / sides * 6.2832, b = (k + 1) / sides * 6.2832, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), na = norm([ca, sa, rise]), nb = norm([cb, sb, rise]);
+      this.quad([x + ca * r1, y + sa * r1, z1], [x + cb * r1, y + sb * r1, z1], [x + cb * r2, y + sb * r2, z2], [x + ca * r2, y + sa * r2, z2], na, nb, nb, na);
+      if (r2 > 0.4) this.tri([x, y, z2], [x + ca * r2, y + sa * r2, z2], [x + cb * r2, y + sb * r2, z2], [0, 0, 1]);
+      if (pat === LEAVES || z1 > 2) this.tri([x, y, z1], [x + cb * r1, y + sb * r1, z1], [x + ca * r1, y + sa * r1, z1], [0, 0, -1]);
+    }
+  }
+  s(x, y, z, rx, ry, rz, colour, pat) {
+    this.paint(colour, pat);
+    const big = Math.max(rx, ry, rz), across = big > 24 ? 9 : big > 6 ? 8 : 6, down = big > 24 ? 6 : big > 6 ? 5 : 4, leafy = pat === LEAVES && big > 12;
+    const at = (i, j) => {
+      const a = i / across * 6.2832, b = j / down * Math.PI, d = [Math.cos(a) * Math.sin(b), Math.sin(a) * Math.sin(b), Math.cos(b)];
+      const q = i % across, seed = j === 0 || j === down ? j * 7.1 : q * 12.9898 + j * 78.233, k = leafy ? 0.84 + 0.3 * Math.abs(Math.sin((seed + x * 0.13 + y * 0.07 + z * 0.11) * 43.7585) % 1) : 1;
+      return [[x + d[0] * rx * k, y + d[1] * ry * k, z + d[2] * rz * k], norm([d[0] / rx, d[1] / ry, d[2] / rz])];
+    };
+    for (let j = 0; j < down; j++) for (let i = 0; i < across; i++) {
+      const [a, na] = at(i, j), [b, nb] = at(i, j + 1), [c, nc] = at(i + 1, j + 1), [d, nd] = at(i + 1, j);
+      if (j < down - 1) { this.point(a, na); this.point(b, nb); this.point(c, nc); } else { this.point(a, na); this.point(b, nb); this.point(d, nd); }
+      if (j > 0 && j < down - 1) { this.point(a, na); this.point(c, nc); this.point(d, nd); }
+    }
+  }
+  d(axis, x, y, z, r, w, colour, pat) {
+    this.paint(colour, pat);
+    const n = r > 9 ? 16 : r > 4 ? 12 : 8, at = (a, off) => { const u = Math.cos(a), v = Math.sin(a); return axis === 0 ? [[x + off, y + u * r, z + v * r], [0, u, v]] : [[x + u * r, y + off, z + v * r], [u, 0, v]]; };
+    const mid = off => axis === 0 ? [x + off, y, z] : [x, y + off, z], face = s => axis === 0 ? [s, 0, 0] : [0, s, 0];
+    for (let k = 0; k < n; k++) {
+      const a = k / n * 6.2832, b = (k + 1) / n * 6.2832, [p1, n1] = at(a, -w / 2), [p2, n2] = at(b, -w / 2), [p3] = at(b, w / 2), [p4] = at(a, w / 2);
+      this.quad(p1, p2, p3, p4, n1, n2, n2, n1);
+      this.tri(mid(-w / 2), p1, p2, face(-1));
+      this.tri(mid(w / 2), p4, p3, face(1));
+    }
+  }
+  e(axis, a, b, outline, colour, pat) {
+    this.paint(colour, pat);
+    let area = 0;
+    outline.forEach(([u, v], i) => { const [s, t] = outline[(i + 1) % outline.length]; area += u * t - s * v; });
+    const pts = area < 0 ? [...outline].reverse() : outline, put = (u, v, w) => axis === 0 ? [w, u, v] : axis === 1 ? [u, w, v] : [u, v, w];
+    pts.forEach(([u, v], i) => {
+      const [s, t] = pts[(i + 1) % pts.length], n = norm(put(t - v, u - s, 0));
+      this.quad(put(u, v, a), put(s, t, a), put(s, t, b), put(u, v, b), n);
+    });
+    const left = pts.map((_, i) => i), turn = (q, r, s) => (r[0] - q[0]) * (s[1] - q[1]) - (r[1] - q[1]) * (s[0] - q[0]);
+    let guard = 0;
+    while (left.length > 2 && guard++ < 200) {
+      for (let i = 0; i < left.length; i++) {
+        const [q, r, s] = [-1, 0, 1].map(o => pts[left[(i + o + left.length) % left.length]]);
+        if (turn(q, r, s) <= 0 && left.length > 3) continue;
+        if (left.some(k => { const o = pts[k]; return o !== q && o !== r && o !== s && turn(q, r, o) > 1e-6 && turn(r, s, o) > 1e-6 && turn(s, q, o) > 1e-6; })) continue;
+        for (const [w, sign] of [[a, -1], [b, 1]]) this.tri(put(...q, w), put(...r, w), put(...s, w), put(0, 0, sign));
+        left.splice(i, 1);
+        break;
+      }
+    }
+  }
+  h(outline, levels, colour, pat) {
+    this.paint(colour, pat);
+    const ring = ([k, z]) => outline.map(([x, y]) => [x * (0.7 + 0.3 * k), y * k, z]), all = levels.map(ring);
+    for (let i = 0; i + 1 < all.length; i++) outline.forEach((_, j) => {
+      const k = (j + 1) % outline.length, [a, b, c, d] = [all[i][j], all[i][k], all[i + 1][k], all[i + 1][j]];
+      let n = norm(cross([c[0] - a[0], c[1] - a[1], c[2] - a[2]], [d[0] - b[0], d[1] - b[1], d[2] - b[2]]));
+      if (n[0] * (a[0] + c[0]) + n[1] * (a[1] + c[1]) < 0) n = n.map(v => -v);
+      this.quad(a, b, c, d, n);
+    });
+    for (const [r, s] of [[all[0], -1], [all[all.length - 1], 1]]) for (let j = 1; j + 1 < r.length; j++) this.tri(r[0], r[j], r[j + 1], [0, 0, s]);
+  }
+  w(x1, y1, z1, x2, y2, z2, sag, thick, colour) {
+    this.paint(colour, thick > 3 ? 0 : 0);
+    const parts = sag ? 9 : 1, sides = thick < 1.3 ? 3 : 5, along = norm([x2 - x1, y2 - y1, z2 - z1]), u = norm(cross(along, Math.abs(along[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1])), v = cross(along, u), r = thick / 2;
+    const mid = t => [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, z1 + (z2 - z1) * t - sag * 4 * t * (1 - t)];
+    for (let q = 0; q < parts; q++) {
+      const a = mid(q / parts), b = mid((q + 1) / parts);
+      for (let k = 0; k < sides; k++) {
+        const n1 = [0, 1, 2].map(i => u[i] * Math.cos(k / sides * 6.2832) + v[i] * Math.sin(k / sides * 6.2832)), n2 = [0, 1, 2].map(i => u[i] * Math.cos((k + 1) / sides * 6.2832) + v[i] * Math.sin((k + 1) / sides * 6.2832));
+        const o = (c, n) => [c[0] + n[0] * r, c[1] + n[1] * r, c[2] + n[2] * r];
+        this.quad(o(a, n1), o(a, n2), o(b, n2), o(b, n1), n1, n2, n2, n1);
+      }
+    }
+  }
+}
+
+// ---- Painted signs ------------------------------------------------------------------------
+const HAND = '"Segoe Print", "Comic Sans MS", "Marker Felt", cursive', PLAIN = '"Segoe UI", system-ui, sans-serif', FAT = 'Impact, "Arial Black", sans-serif';
+function words(g, text, x, y, size, colour, font = HAND, wide = 1e9, align = 'center') {
+  g.font = `${font === PLAIN ? 700 : 400} ${size}px ${font}`;
+  g.fillStyle = colour; g.textAlign = align; g.textBaseline = 'middle';
+  g.fillText(text, x, y, wide);
+}
+function rough(g, w, h, amount = 0.12) {
+  for (let i = 0; i < w * h / 260; i++) { g.fillStyle = Math.random() < 0.5 ? `rgba(60,45,30,${Math.random() * amount})` : `rgba(255,255,255,${Math.random() * amount})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 7, 1 + Math.random() * 2.4); }
+}
+const flat = (colour, ...lines) => (g, w, h) => {
+  g.fillStyle = colour; g.fillRect(0, 0, w, h);
+  for (const [text, x, y, size, c, font] of lines) words(g, text, x * w, y * h, size * h, c, font, w * 0.94);
+  rough(g, w, h);
+};
+const ART = {
+  sign(g, w, h) {
+    const s = g.createLinearGradient(0, 0, 0, h); s.addColorStop(0, '#7fb6d9'); s.addColorStop(1, '#b7dbe8');
+    g.fillStyle = s; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#ffffffb0';
+    for (const [x, y, r] of [[0.55, 0.13, 0.1], [0.62, 0.1, 0.13], [0.7, 0.14, 0.09], [0.9, 0.34, 0.08], [0.96, 0.31, 0.1]]) { g.beginPath(); g.ellipse(x * w, y * h, r * h * 1.7, r * h, 0, 0, 7); g.fill(); }
+    g.save(); g.translate(0.17 * w, 0.42 * h);
+    g.strokeStyle = '#eeb41e'; g.lineWidth = h * 0.05; g.lineCap = 'round';
+    for (let k = 0; k < 16; k++) { g.rotate(Math.PI / 8); g.beginPath(); g.moveTo(h * 0.25, 0); g.lineTo(h * (k % 2 ? 0.36 : 0.42), 0); g.stroke(); }
+    g.fillStyle = '#f7c22b'; g.beginPath(); g.arc(0, 0, h * 0.215, 0, 7); g.fill(); g.restore();
+    const paint = (text, x, y, size) => { g.font = `700 ${size}px ${HAND}`; g.fillStyle = '#1e5a34'; g.textAlign = 'left'; g.textBaseline = 'middle';
+      for (const [i, ch] of [...text].entries()) { g.save(); g.translate(x, y + Math.sin(i * 2.3) * size * 0.05); g.rotate(Math.sin(i * 1.7) * 0.05); g.fillText(ch, 0, 0); g.restore(); x += g.measureText(ch).width * 1.02; } };
+    paint('SUNNYVALE', 0.27 * w, 0.32 * h, h * 0.27); paint('TRAILER PARK', 0.33 * w, 0.6 * h, h * 0.215);
+    words(g, 'JIM LAHEY, TRAILER PARK SUPERVISOR', 0.52 * w, 0.87 * h, h * 0.095, '#1b1b1b', HAND, w * 0.9);
+    rough(g, w, h, 0.16);
+  },
+  burger(g, w, h) { flat('#7a2f1d', ['DIRTY BURGER', 0.55, 0.4, 0.62, '#ffd23f', FAT], ['OPEN TILL RANDY GETS HUNGRY', 0.55, 0.84, 0.2, '#fff3d6', HAND])(g, w, h);
+    const x = 0.1 * w, y = 0.45 * h, r = h * 0.3; g.fillStyle = '#d9912f'; g.beginPath(); g.arc(x, y, r, Math.PI, 0); g.fill(); g.fillStyle = '#5b8f3a'; g.fillRect(x - r * 1.08, y, r * 2.16, h * 0.07); g.fillStyle = '#4a2a18'; g.fillRect(x - r, y + h * 0.07, r * 2, h * 0.12); g.fillStyle = '#d9912f'; g.fillRect(x - r, y + h * 0.19, r * 2, h * 0.12); },
+  menu(g, w, h) { flat('#20241f', ['MENU', 0.5, 0.1, 0.12, '#ffd23f', HAND])(g, w, h);
+    ['CHEESEBURGER', 'DOUBLE', 'DOUBLE DOUBLE', 'FRIES', 'BUN ONLY'].forEach((t, i) => { const y = (0.25 + i * 0.12) * h; words(g, t, 0.5 * w, y, 0.075 * h, '#e9ecef', HAND, w * 0.85); g.strokeStyle = '#ff6b6b'; g.lineWidth = h * 0.012; g.beginPath(); g.moveTo(w * 0.1, y + 2); g.lineTo(w * 0.9, y - 2); g.stroke(); });
+    words(g, 'SOLD OUT', 0.5 * w, 0.9 * h, 0.11 * h, '#ff6b6b', HAND, w * 0.9); },
+  salon: flat('#f7d3dc', ["LUCY & SARAH'S HAIR", 0.5, 0.36, 0.42, '#a02552', HAND], ['WALK-INS OK. NOT YOU, RICKY', 0.5, 0.78, 0.26, '#4a2a38', HAND]),
+  roc: flat('#16171a', ['ROC PILE STUDIOS', 0.5, 0.4, 0.5, '#e6b93c', FAT], ['KNOCK FIRST', 0.5, 0.82, 0.24, '#e9ecef', PLAIN]),
+  onair: flat('#8f1414', ['ON AIR', 0.5, 0.54, 0.7, '#ffd9d9', PLAIN]),
+  power: flat('#ffd23f', ['POWER', 0.5, 0.54, 0.75, '#1b1b1b', PLAIN]),
+  office: flat('#efece0', ['PARK SUPERVISOR', 0.5, 0.38, 0.46, '#24443c', PLAIN], ['RENT IS DUE', 0.5, 0.8, 0.28, '#a02525', HAND]),
+  sam(g, w, h) { flat('#d9cda8', ['S. LOSCO, VET', 0.36, 0.38, 0.42, '#2f3b2c', HAND], ['HOT DOGS', 0.8, 0.44, 0.46, '#b3301d', HAND], ['FOR CATTLE ONLY', 0.36, 0.8, 0.22, '#2f3b2c', HAND])(g, w, h); g.strokeStyle = '#b3301d'; g.lineWidth = h * 0.07; g.beginPath(); g.moveTo(w * 0.42, h * 0.5); g.lineTo(w * 0.6, h * 0.24); g.stroke(); },
+  farm: flat('#a98f66', ["RICKY'S FARM", 0.5, 0.26, 0.36, '#2b1d10', HAND], ['NO TRESPASSING. NO COPS.', 0.5, 0.58, 0.2, '#2b1d10', HAND], ['NO LAHEY', 0.5, 0.83, 0.22, '#a02525', HAND]),
+  forrent: flat('#f1f3f4', ['FOR RENT', 0.5, 0.42, 0.55, '#c92a2a', PLAIN], ['ASK JIM', 0.5, 0.83, 0.24, '#333', HAND]),
+  dump: flat('#efe8d2', ['NO DUMPING', 0.5, 0.54, 0.66, '#b3301d', FAT]),
+  bubbles: flat('#c9b48a', ['CARTS FIXED. CARTS SOLD.', 0.5, 0.34, 0.36, '#2b1d10', HAND], ['MIND THE KITTIES', 0.5, 0.75, 0.34, '#2f5d8f', HAND]),
+  rocket(g, w, h) { g.clearRect(0, 0, w, h); g.strokeStyle = '#f1f3f4d0'; g.lineWidth = 3; g.lineJoin = 'round'; g.save(); g.translate(w * 0.42, h * 0.56); g.rotate(0.5);
+    g.beginPath(); g.moveTo(0, -h * 0.42); g.quadraticCurveTo(h * 0.16, -h * 0.2, h * 0.12, h * 0.2); g.lineTo(-h * 0.12, h * 0.2); g.quadraticCurveTo(-h * 0.16, -h * 0.2, 0, -h * 0.42); g.moveTo(h * 0.12, h * 0.06); g.lineTo(h * 0.24, h * 0.27); g.lineTo(h * 0.1, h * 0.2); g.moveTo(-h * 0.12, h * 0.06); g.lineTo(-h * 0.24, h * 0.27); g.lineTo(-h * 0.1, h * 0.2); g.moveTo(h * 0.07, -h * 0.12); g.arc(0, -h * 0.12, h * 0.07, 0, 7); g.moveTo(-h * 0.06, h * 0.22); g.lineTo(0, h * 0.38); g.lineTo(h * 0.06, h * 0.22); g.stroke(); g.restore();
+    words(g, 'SPACE', w * 0.8, h * 0.24, h * 0.16, '#f1f3f4d0', HAND); for (const [x, y] of [[0.1, 0.2], [0.72, 0.6], [0.9, 0.75], [0.2, 0.8]]) words(g, '*', x * w, y * h, h * 0.2, '#f1f3f4d0', HAND); },
+  taxi: flat('#1b1b1b', ['TAXI', 0.5, 0.56, 0.85, '#ffd23f', PLAIN]),
+  pins(g, w, h) { flat('#dfe6c8')(g, w, h); g.strokeStyle = '#8a8f7a'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, h * 0.4); g.lineTo(w * 0.6, h * 0.4); g.moveTo(w * 0.6, h * 0.08); g.lineTo(w * 0.6, h * 0.9); g.stroke(); g.fillStyle = '#9fc6dc'; g.fillRect(w * 0.86, 0, w * 0.14, h);
+    for (let k = 0; k < 17; k++) { const x = w * (0.08 + 0.72 * ((k * 0.618) % 1)), y = h * (0.12 + 0.76 * ((k * 0.377) % 1)); g.fillStyle = '#c92a2a'; g.beginPath(); g.arc(x, y, h * 0.022, 0, 7); g.fill(); words(g, 'RICKY', x, y + h * 0.055, h * 0.062, '#7a1414', HAND); } },
+  flag(g, w, h) { g.fillStyle = '#f8f9fa'; g.fillRect(0, 0, w, h); g.strokeStyle = '#1f4fa0'; g.lineWidth = h * 0.2; g.beginPath(); g.moveTo(0, 0); g.lineTo(w, h); g.moveTo(w, 0); g.lineTo(0, h); g.stroke(); const x = w / 2, y = h * 0.46, s = h * 0.2; const shield = k => { g.beginPath(); g.moveTo(x - s * k, y - s * k); g.lineTo(x + s * k, y - s * k); g.lineTo(x + s * k, y + s * 0.3 * k); g.quadraticCurveTo(x + s * 0.8 * k, y + s * k, x, y + s * 1.4 * k); g.quadraticCurveTo(x - s * 0.8 * k, y + s * k, x - s * k, y + s * 0.3 * k); g.fill(); }; g.fillStyle = '#f2b91d'; shield(1); g.strokeStyle = '#c92a2a'; g.lineWidth = h * 0.02; g.strokeRect(x - s * 0.78, y - s * 0.78, s * 1.56, s * 1.3); g.fillStyle = '#c92a2a'; g.beginPath(); g.ellipse(x, y, s * 0.42, s * 0.34, 0.5, 0, 7); g.fill(); },
+  chalk(g, w, h) { g.clearRect(0, 0, w, h); g.strokeStyle = '#f8f9fae0'; g.lineWidth = h * 0.045; g.lineJoin = 'round'; g.beginPath(); g.moveTo(w * 0.05, h * 0.3); g.lineTo(w * 0.2, h * 0.22); g.lineTo(w * 0.62, h * 0.2); g.lineTo(w * 0.95, h * 0.22); g.lineTo(w * 0.95, h * 0.32); g.lineTo(w * 0.62, h * 0.38); g.lineTo(w * 0.52, h * 0.42); g.lineTo(w * 0.5, h * 0.72); g.lineTo(w * 0.42, h * 0.72); g.lineTo(w * 0.4, h * 0.44); g.lineTo(w * 0.34, h * 0.62); g.lineTo(w * 0.27, h * 0.6); g.lineTo(w * 0.26, h * 0.42); g.lineTo(w * 0.06, h * 0.52); g.closePath(); g.stroke(); words(g, 'WALL WEAPON', w * 0.76, h * 0.72, h * 0.19, '#f8f9fae0', HAND); },
+  box: flat('#7a5532', ['?   ?   ?', 0.5, 0.56, 0.95, '#ffd23f', FAT]),
+  pap: flat('#3b2a5a', ['PACK-A-PUNCH', 0.5, 0.54, 0.6, '#ffd23f', FAT]),
+};
+const PERK = { 'Quick Revive': ['#1864ab', '#e7f5ff'], 'Double Tap': ['#b8650b', '#fff4d6'], 'Stamin-Up': ['#a8860b', '#fff9db'], 'Mule Kick': ['#1f6b2f', '#ebfbee'], 'Speed Cola': ['#227a35', '#f4fce3'], Juggernog: ['#9c1f1f', '#fff5f5'] };
+function perkArt(name) {
+  return (g, w, h) => {
+    const [dark, pale] = PERK[name], s = g.createLinearGradient(0, 0, 0, h); s.addColorStop(0, pale); s.addColorStop(0.5, dark); s.addColorStop(1, '#101010');
+    g.fillStyle = s; g.fillRect(0, 0, w, h);
+    const [a, b] = name.split(/[ -]/).length > 1 ? name.split(/[ -]/) : [name, ''];
+    words(g, a.toUpperCase(), w / 2, h * 0.14, h * 0.105, dark, FAT, w * 0.92); if (b) words(g, b.toUpperCase(), w / 2, h * 0.27, h * 0.105, dark, FAT, w * 0.92);
+    g.fillStyle = '#00000070'; g.fillRect(w * 0.12, h * 0.42, w * 0.5, h * 0.34); for (let k = 0; k < 4; k++) { g.fillStyle = '#ffffffd0'; g.fillRect(w * 0.72, h * (0.44 + 0.08 * k), w * 0.16, h * 0.05); }
+    g.fillStyle = '#000000b0'; g.fillRect(w * 0.12, h * 0.84, w * 0.76, h * 0.09); rough(g, w, h, 0.1);
+  };
+}
+
 // ---- Drawing ------------------------------------------------------------------------------
-const view = $('view');
-const gl = view.getContext('webgl2', { antialias: true });
-const FOG = [0.145, 0.195, 0.27];
-let showLabels = true, draw = () => {};
+const view = $('view'), gl = view.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
+const SUN = norm([-0.52, -0.42, 0.74]);
+let showLabels = true, draw = () => {}, castShadows = () => {}, sharp = 1;
+
+const COMMON = `
+  const vec3 SUN = vec3(${SUN.map(v => v.toFixed(4)).join(',')}), HAZE = vec3(.75,.85,.92);
+  uniform float uTime;
+  float hash(vec2 q) { q = fract(q * vec2(123.34, 456.21)); q += dot(q, q + 45.32); return fract(q.x * q.y); }
+  float noise(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
+  float fbm(vec2 q) { return noise(q) * .55 + noise(q * 2.1 + 7.) * .28 + noise(q * 4.3 + 3.) * .17; }
+  vec3 sky(vec3 d) {
+    float s = max(dot(d, SUN), 0.);
+    vec3 c = mix(HAZE, vec3(.20, .46, .83), pow(clamp(d.z, 0., 1.), .5)) + vec3(1., .85, .6) * (pow(s, 420.) * 2. + pow(s, 12.) * .13);
+    if (d.z > .01) {
+      vec2 q = d.xy / (d.z + .13) * 1.4 + uTime * .004;
+      c = mix(c, vec3(.98, .98, 1.) - .14 * fbm(q * 2.7), smoothstep(.46, .72, fbm(q * 1.2 + fbm(q * .6) * .9)) * smoothstep(.01, .2, d.z) * .93);
+    }
+    return c;
+  }
+  vec3 hazy(vec3 c, float d) { return mix(c, HAZE, 1. - exp(-pow(d / 6800., 1.6))); }`;
+
+const SHADE = `
+  uniform highp sampler2DShadow uShadow;
+  float sunlit(vec4 q) {
+    vec3 s = q.xyz / q.w * .5 + .5;
+    if (s.x < .002 || s.y < .002 || s.x > .998 || s.y > .998) return 1.;
+    float t = .8 / float(textureSize(uShadow, 0).x), z = s.z - .0004;
+    return (texture(uShadow, vec3(s.xy + vec2(-t, -t), z)) + texture(uShadow, vec3(s.xy + vec2(t, -t), z)) + texture(uShadow, vec3(s.xy + vec2(-t, t), z)) + texture(uShadow, vec3(s.xy + vec2(t, t), z))) * .25;
+  }`;
 
 function program(vs, fs) {
   const pr = gl.createProgram();
   for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
     const sh = gl.createShader(type);
-    gl.shaderSource(sh, '#version 300 es\nprecision highp float;\n' + src);
+    gl.shaderSource(sh, '#version 300 es\nprecision highp float;\nprecision highp int;\n' + src);
     gl.compileShader(sh);
     if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
     gl.attachShader(pr, sh);
@@ -281,280 +504,376 @@ function program(vs, fs) {
   gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
   const u = {};
-  for (let i = 0; i < gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS); i++) {
-    const name = gl.getActiveUniform(pr, i).name;
-    u[name.replace('[0]', '')] = gl.getUniformLocation(pr, name);
-  }
+  for (let i = 0; i < gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS); i++) { const name = gl.getActiveUniform(pr, i).name; u[name.replace('[0]', '')] = gl.getUniformLocation(pr, name); }
   return { pr, u };
 }
-
-const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-
-function mesh(boxes) {
-  const v = [];
-  for (const [x1, y1, z1, x2, y2, z2, colour, pattern] of boxes) {
-    const c = rgb(colour);
-    const face = (n, a, b, d, e) => { for (const q of [a, b, d, a, d, e]) v.push(...q, ...n, ...c, pattern); };
-    face([0, 0, 1], [x1, y1, z2], [x2, y1, z2], [x2, y2, z2], [x1, y2, z2]);
-    face([0, 0, -1], [x1, y1, z1], [x1, y2, z1], [x2, y2, z1], [x2, y1, z1]);
-    face([0, -1, 0], [x1, y1, z1], [x2, y1, z1], [x2, y1, z2], [x1, y1, z2]);
-    face([0, 1, 0], [x2, y2, z1], [x1, y2, z1], [x1, y2, z2], [x2, y2, z2]);
-    face([-1, 0, 0], [x1, y2, z1], [x1, y1, z1], [x1, y1, z2], [x1, y2, z2]);
-    face([1, 0, 0], [x2, y1, z1], [x2, y2, z1], [x2, y2, z2], [x2, y1, z2]);
-  }
+function buffer(data, layout, stride) {
   const vao = gl.createVertexArray();
   gl.bindVertexArray(vao);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
-  [[0, 3, 0], [1, 3, 12], [2, 3, 24], [3, 1, 36]].forEach(([at, n, off]) => {
-    gl.enableVertexAttribArray(at);
-    gl.vertexAttribPointer(at, n, gl.FLOAT, false, 40, off);
-  });
-  return { vao, n: v.length / 10 };
+  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  layout.forEach(([n, off], at) => { gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, n, gl.FLOAT, false, stride * 4, off * 4); });
+  return { vao, n: data.length / stride };
 }
-
+const upload = m => buffer(m.a.subarray(0, m.n * 10), [[3, 0], [3, 3], [3, 6], [1, 9]], 10);
 function times(a, b) {
   const m = new Float32Array(16);
   for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) m[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k];
   return m;
 }
+function texture(canvas, repeat = false) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  for (const side of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, side, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+  return t;
+}
+const paper = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(4, Math.round(w)); c.height = Math.max(4, Math.round(h)); return c; };
+
+// A picture of the ground: red is gravel and worn dirt, green is puddles, blue is where the formula went
+const LAND = [-3400, -3300, 5000, 6000];
+function groundPicture() {
+  const c = paper(1600, 1920), g = c.getContext('2d', { willReadFrequently: true }), k = 1600 / LAND[2], X = x => (x - LAND[0]) * k, Y = y => c.height - (y - LAND[1]) * k;
+  g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height);
+  g.globalCompositeOperation = 'lighter';
+  g.lineCap = g.lineJoin = 'round';
+  g.filter = 'blur(5px)';
+  g.strokeStyle = '#f00';
+  for (const [, wide, pts] of D.gravel) { g.lineWidth = wide * k; g.globalAlpha = wide < 100 ? 0.55 : 1; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.stroke(); }
+  g.globalAlpha = 1;
+  const blob = (x, y, r, colour) => { const s = g.createRadialGradient(X(x), Y(y), 0, X(x), Y(y), r * k); s.addColorStop(0, colour); s.addColorStop(0.55, colour); s.addColorStop(1, '#000'); g.fillStyle = s; g.fillRect(X(x) - r * k, Y(y) - r * k, 2 * r * k, 2 * r * k); };
+  for (const [x, y, r] of D.worn) blob(x, y, r, '#a00');
+  for (const [x, y, r] of D.puddles) { blob(x, y, r, '#0c0'); blob(x + r * 0.5, y + r * 0.4, r * 0.7, '#090'); }
+  for (const [x, y, r] of D.lush) blob(x, y, r * 1.25, '#00d');
+  g.filter = 'none';
+  const px = g.getImageData(0, 0, c.width, c.height).data;
+  return { canvas: c, at: (x, y) => { const i = Math.round(X(x)), j = Math.round(Y(y)), o = (j * c.width + i) * 4; return i < 0 || j < 0 || i >= c.width || j >= c.height ? [0, 0, 0] : [px[o], px[o + 1], px[o + 2]]; } };
+}
+
+function growGrass(ground) {
+  const v = [], covered = (x, y) => D.covered.some(r => x > r[0] - 4 && x < r[2] + 4 && y > r[1] - 4 && y < r[3] + 4);
+  let seed = 11;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const tuft = (x, y, high, green) => {
+    for (let k = 0; k < 3; k++) {
+      const a = rnd() * 6.28, w = 0.9 + rnd() * 0.8, bx = x + (rnd() - 0.5) * 9, by = y + (rnd() - 0.5) * 9, h = high * (0.6 + rnd() * 0.6), lean = h * 0.35;
+      const c = [0.30 + rnd() * 0.16 - green * 0.12, 0.46 + rnd() * 0.17 + green * 0.16, 0.15 + rnd() * 0.08];
+      const low = c.map(q => q * 0.62), dx = Math.cos(a) * w, dy = Math.sin(a) * w;
+      v.push(bx - dx, by - dy, 0, 0, ...low, bx + dx, by + dy, 0, 0, ...low, bx + Math.cos(a * 3) * lean, by + Math.sin(a * 3) * lean, h, 1, ...c);
+    }
+  };
+  for (const [x1, y1, x2, y2] of D.grass) for (let k = 0; k < (x2 - x1) * (y2 - y1) / 300; k++) {
+    const x = x1 + rnd() * (x2 - x1), y = y1 + rnd() * (y2 - y1), m = ground.at(x, y);
+    if (m[0] > 70 || m[1] > 90 || covered(x, y)) continue;
+    tuft(x, y, 5 + rnd() * 6, 0);
+    if (rnd() < 0.035) {                                               // dandelions
+      const h = 6 + rnd() * 5, s = 1.5;
+      for (const [a, b] of [[0, 2.1], [2.1, 4.2], [4.2, 6.28]]) v.push(x, y, h + 1, 1, 1, .84, .1, x + Math.cos(a) * s, y + Math.sin(a) * s, h, 1, 1, .78, .05, x + Math.cos(b) * s, y + Math.sin(b) * s, h, 1, .95, .7, .05);
+    }
+  }
+  for (const [x, y, r] of D.lush) for (let k = 0; k < r * 2.2; k++) {
+    const a = rnd() * 6.28, d = Math.sqrt(rnd()) * r, gx = x + Math.cos(a) * d, gy = y + Math.sin(a) * d;
+    if (!covered(gx, gy)) tuft(gx, gy, 13 + rnd() * 17 * (1 - d / r / 1.3), 1);
+  }
+  return new Float32Array(v);
+}
 
 function setUpDrawing() {
-  const solid = program(`
+  const VERTEX = `
     layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in vec3 aCol; layout(location=3) in float aPat;
-    uniform mat4 uView, uModel;
-    out vec3 vPos, vNor, vCol; flat out int vPat;
+    uniform mat4 uView, uModel, uSun;
+    out vec3 vPos, vNor, vCol; out vec4 vSun; flat out int vPat;
     void main() {
       vec4 w = uModel * vec4(aPos, 1.);
       vPos = w.xyz; vNor = mat3(uModel) * aNor; vCol = aCol; vPat = int(aPat + .5);
+      vSun = uSun * vec4(w.xyz + vNor * 2.2, 1.);
       gl_Position = uView * w;
-    }`, `
-    in vec3 vPos, vNor, vCol; flat in int vPat;
-    uniform vec3 uEye, uFog, uTint; uniform vec2 uWarm[10];
+    }`;
+  const solid = program(VERTEX, COMMON + SHADE + `
+    in vec3 vPos, vNor, vCol; in vec4 vSun; flat in int vPat;
+    uniform vec3 uEye, uCloth; uniform sampler2D uLand; uniform vec4 uLandBox, uIn[7];
     out vec4 colour;
-    float lines(float v, float every, float wide) {
-      float d = abs(fract(v / every + .5) - .5) * every;
-      return 1. - smoothstep(wide, wide + fwidth(v) * 1.5, d);
-    }
-    float hash(vec2 q) { return fract(sin(dot(q, vec2(12.99, 78.23))) * 43758.5); }
+    float line(float v, float wide) { float d = min(v, 1. - v), w = fwidth(v); return 1. - smoothstep(wide, wide + w * 1.5, d); }
     void main() {
-      vec3 n = normalize(vNor), c = vCol * uTint, away = uEye - vPos;
-      float d = length(away), close = 1. - smoothstep(500., 1500., d);
-      bool flatUp = abs(n.z) > .5;
-      float along = abs(n.x) > .5 ? vPos.y : vPos.x;
-      if (vPat == 5) { colour = vec4(mix(c * 1.25, uFog, 1. - exp(-pow(d / 2600., 1.5))), 1.); return; }
-      if (vPat == 1 && !flatUp) c *= 1. - .3 * close * lines(vPos.z, 8., .5);
-      if (vPat == 2 && flatUp) {
-        c *= .94 + .1 * hash(floor(vPos.xy / 8.));
-        c *= 1. - .16 * close * max(lines(vPos.x, 64., .7), lines(vPos.y, 64., .7));
+      vec3 n = normalize(vNor), c = vCol, to = uEye - vPos; float d = length(to), close = 1. - smoothstep(350., 1300., d); vec3 e = to / d;
+      bool up = abs(n.z) > .6; float along = abs(n.x) > abs(n.y) ? vPos.y : vPos.x, shine = 0., wrap = 0., low = 1.;
+      bool indoors = false;
+      for (int i = 0; i < 7; i++) if (vPos.x > uIn[i].x + 3. && vPos.y > uIn[i].y + 3. && vPos.x < uIn[i].z - 3. && vPos.y < uIn[i].w - 3. && vPos.z > 2. && vPos.z < 170.) indoors = true;
+      if (vPat == 13) {
+        vec2 w = vPos.xy / 44.; float t = uTime * .35;
+        vec2 g = vec2(noise(w + vec2(t, 0.)) - noise(w + vec2(t + .7, .2)), noise(w * 1.2 + vec2(3., t)) - noise(w * 1.2 + vec2(3.3, t + .8))) * (1. - smoothstep(500., 5000., d)) * .7;
+        vec3 m = normalize(vec3(g, 1.)), r = reflect(-e, m); r.z = abs(r.z);
+        c = mix(vec3(.07, .21, .25), sky(r), .22 + .72 * pow(1. - max(dot(m, e), 0.), 3.)) + vec3(1., .95, .8) * pow(max(dot(r, SUN), 0.), 160.) * .8;
+        colour = vec4(hazy(c, d), 1.); return;
       }
-      if (vPat == 3) c *= 1. - .28 * close * lines(flatUp ? vPos.y : along, 11., .5);
-      if (vPat == 4) c = mix(c, c * .45, step(.5, fract((along + vPos.z) / 18.)));
-      float moon = max(dot(n, normalize(vec3(-.42, -.5, .76))), 0.);
-      vec3 light = vec3(.40, .46, .58) + moon * vec3(.42, .47, .56) + max(n.x, 0.) * .07;
-      light += vec3(1., .86, .66) * .7 * max(dot(n, away / d), 0.) * pow(clamp(1. - d / 640., 0., 1.), 1.4);
-      for (int i = 0; i < 10; i++) {
-        vec3 to = vec3(uWarm[i], 14.) - vPos;
-        light += vec3(.25, .62, 1.) * .75 * pow(clamp(1. - length(to) / 170., 0., 1.), 2.);
+      if (vPat == 12) { colour = vec4(hazy(c * 1.2, d), 1.); return; }
+      if (vPat == 18) { colour = vec4(c * (fract(uTime * 1.1) < .5 ? 1.25 : .35), 1.); return; }
+      if (vPat == 5) {
+        vec3 m = texture(uLand, vec2((vPos.x - uLandBox.x) / uLandBox.z, 1. - (vPos.y - uLandBox.y) / uLandBox.w)).rgb;
+        float a = fbm(vPos.xy / 46.), b = noise(vPos.xy / 5.), k = noise(vPos.xy / 1.6), f = fbm(vPos.xy / 210. + 9.);
+        vec3 grass = mix(vec3(.25, .41, .12), vec3(.42, .57, .20), a);
+        grass = mix(grass, vec3(.58, .56, .28), smoothstep(.55, .8, f) * .5) * (.80 + .22 * b + .16 * k);
+        grass = mix(grass, vec3(.20, .60, .10) * (.75 + .4 * b), smoothstep(.1, .8, m.b) * .85);
+        float fine = noise(vPos.xy / .7) * close, chip = smoothstep(.70, .86, noise(vPos.xy / 2.6 + 40.)) * close;
+        vec3 stone = mix(vec3(.50, .46, .40), vec3(.70, .66, .59), b * .30 + k * .34 + fine * .36) * (.86 + .24 * a) + chip * (.10 - .22 * hash(floor(vPos.xy / 2.6)));
+        float worn = smoothstep(.34, .60, m.r + (a - .5) * .36 + (b - .5) * .16);
+        c = mix(grass, stone, worn);
+        float wet = smoothstep(.45, .62, m.g + (a - .5) * .3);
+        c = mix(c, c * .62, smoothstep(.2, .5, m.g));
+        vec3 r = reflect(-e, vec3(0., 0., 1.));
+        c = mix(c, mix(vec3(.24, .22, .18), sky(r), .55), wet);
+      } else if (vPat == 1) { float q = fract(vPos.z / 7.); c *= (.90 + .13 * q) * (1. - .34 * close * smoothstep(.86, 1., q)); }
+      else if (vPat == 2) { c *= .95 + .09 * sin(along / 6.5 * 6.283) * close; c *= 1. - .22 * close * line(fract(along / 13.), .03); }
+      else if (vPat == 3 || vPat == 4) {
+        float q = up ? (vPat == 3 ? vPos.y : vPos.x) : (vPat == 4 ? along : along), v = up ? (vPat == 3 ? vPos.x : vPos.y) : vPos.z, id = floor(q / 7.5);
+        c *= (.80 + .30 * hash(vec2(id, 3.))) * (.90 + .18 * noise(vec2(q * 1.3, v / 11. + id))) * (1. - (indoors ? .26 : .5) * close * line(fract(q / 7.5), .05));
+      } else if (vPat == 6) c *= .62 + .7 * fbm(vPos.xy / 11. + vPos.z / 8.);
+      else if (vPat == 7) c *= (.82 + .30 * fbm(vPos.xy / 15.)) * (.95 + .1 * noise(vPos.xy / 2.5));
+      else if (vPat == 8) { vec3 r = reflect(-e, n); c = mix(c, sky(vec3(r.xy, abs(r.z))), indoors ? .12 : .40); shine = .5; }
+      else if (vPat == 9) { c *= .52 + .55 * noise(vPos.xy / 12. + vPos.z / 9.) + .42 * noise(vec2(vPos.x + vPos.y * .7, vPos.z) / 4.2); wrap = .5; }
+      else if (vPat == 10) { c *= .94 + .1 * noise(vec2(along / 9., vPos.z / 21.)); shine = .35; }
+      else if (vPat == 11) {
+        vec2 q = vec2(along + vPos.x * .3, vPos.z * 1.7 + (up ? vPos.y : 0.)); float a = fbm(q / 17.), b = fbm(q / 11. + 31.), k = noise(q / 2.3);
+        c = mix(c, c * 1.35 + vec3(.06, .10, .07), smoothstep(.44, .68, a) * .8); c = mix(c, vec3(.31, .19, .12) * (.75 + .5 * k), smoothstep(.60, .76, b) * .85); c *= .85 + .25 * k; shine = .10;
+      } else if (vPat == 14) c *= .78 + .4 * fbm(vec2(along, vPos.z) / 6.);
+      else if (vPat == 15) c *= .84 + .26 * noise(vec2(along / 2.6, vPos.z / 34.)) + .06 * noise(vec2(along, vPos.z));
+      else if (vPat == 16) c *= .45 + 1.1 * fbm(vec2(along, vPos.z) / 13.);
+      else if (vPat == 17) c = mix(c, vec3(.13, .12, .11), step(.5, fract((along + vPos.z) / 13.)));
+      else if (vPat == 20) c = mix(c, vec3(.10), abs(step(.5, fract(along / 4.6)) - step(.5, fract(vPos.z / 4.6))));
+      else if (vPat == 19) c *= uCloth * (.86 + .2 * noise(vPos.xz / 3.));
+      if (!indoors && !up && (vPat == 1 || vPat == 2 || vPat == 10 || vPat == 15 || vPat == 3)) {   // weather and dirt
+        c *= .87 + .21 * fbm(vec2(along / 36., vPos.z / 14.));
+        c = mix(c, c * vec3(.70, .62, .52), smoothstep(.60, .84, noise(vec2(along / 6., 4.))) * smoothstep(50., 150., vPos.z) * .5);
+        c = mix(c * vec3(.60, .54, .44), c, smoothstep(0., 30., vPos.z));
       }
-      colour = vec4(mix(c * light, uFog, 1. - exp(-pow(d / 1900., 1.7))), 1.);
+      if (!indoors && !up && vPos.z < 40.) low = mix(.70, 1., smoothstep(0., 24., vPos.z));
+      float s = sunlit(vSun), facing = dot(n, SUN), direct = max(mix(facing, 1., wrap * .5), 0.) * (vPat == 9 ? .35 + .65 * s : s);
+      vec3 light = indoors ? vec3(.86, .81, .73) * (.80 + .20 * n.z) + vec3(1., .93, .8) * .30 * max(dot(n, e), 0.) * pow(clamp(1. - d / 560., 0., 1.), 1.3)
+                           : vec3(.47, .56, .68) * (.70 + .30 * n.z) * low + vec3(.15, .17, .09) * (.5 - .5 * n.z);
+      light += vec3(1.04, .95, .78) * direct;
+      c = c * light + vec3(1., .96, .85) * shine * s * pow(max(dot(reflect(-SUN, n), e), 0.), 30.);
+      colour = vec4(hazy(c, d), 1.);
     }`);
-
-  const sign = program(`
-    layout(location=0) in vec2 aPos;
-    uniform mat4 uView; uniform vec3 uAt, uRight; uniform vec2 uSize;
-    out vec2 vUv;
+  const depth = program(`layout(location=0) in vec3 aPos; uniform mat4 uSun; void main() { gl_Position = uSun * vec4(aPos, 1.); }`, `void main() {}`);
+  const heavens = program(`out vec2 vAt; void main() { vAt = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); gl_Position = vec4(vAt, 1., 1.); }`,
+    COMMON + `in vec2 vAt; uniform vec3 uF, uR, uU; uniform vec2 uLens; out vec4 colour; void main() { colour = vec4(sky(normalize(uF + uR * vAt.x * uLens.x + uU * vAt.y * uLens.y)), 1.); }`);
+  const lawn = program(`
+    layout(location=0) in vec3 aPos; layout(location=1) in float aTip; layout(location=2) in vec3 aCol;
+    uniform mat4 uView, uSun; uniform vec3 uEye; uniform float uTime; out vec3 vCol; out vec4 vSun; out float vFar;
     void main() {
-      vUv = vec2(aPos.x + .5, .5 - aPos.y);
-      gl_Position = uView * vec4(uAt + uRight * aPos.x * uSize.x + vec3(0., 0., aPos.y * uSize.y), 1.);
-    }`, `
-    in vec2 vUv; uniform sampler2D uTex; uniform float uFade; out vec4 colour;
-    void main() { colour = texture(uTex, vUv) * uFade; }`);
+      vec3 q = aPos; float d = distance(q.xy, uEye.xy), keep = 1. - smoothstep(900., 1500., d);
+      q.z *= keep; q.xy += aTip * vec2(sin(uTime * 1.7 + q.x * .013 + q.y * .021), cos(uTime * 1.3 + q.x * .017)) * q.z * .10;
+      vCol = aCol; vFar = d; vSun = uSun * vec4(aPos.xy, 4., 1.); gl_Position = keep < .02 ? vec4(2., 2., 2., 1.) : uView * vec4(q, 1.);
+    }`, COMMON + SHADE + `in vec3 vCol; in vec4 vSun; in float vFar; out vec4 colour; void main() { colour = vec4(hazy(vCol * (vec3(.50, .58, .62) + vec3(.78, .72, .56) * sunlit(vSun)), vFar), 1.); }`);
+  const card = program(`
+    layout(location=0) in vec2 aPos; uniform mat4 uView, uSun; uniform vec3 uAt, uSide, uUp; out vec2 vUv; out vec4 vSun; out vec3 vPos;
+    void main() { vUv = vec2(aPos.x + .5, .5 - aPos.y); vPos = uAt + uSide * aPos.x + uUp * aPos.y; vSun = uSun * vec4(vPos + normalize(cross(uSide, uUp)) * 3., 1.); gl_Position = uView * vec4(vPos, 1.); }`,
+    COMMON + SHADE + `in vec2 vUv; in vec4 vSun; in vec3 vPos; uniform sampler2D uTex; uniform float uFade, uLit; uniform vec3 uEye; out vec4 colour;
+    void main() { vec4 t = texture(uTex, vUv); if (uLit > .5) { t.rgb *= .66 + .42 * sunlit(vSun); t.rgb = mix(t.rgb, HAZE * t.a, 1. - exp(-pow(distance(vPos, uEye) / 6800., 1.6))); } colour = t * uFade; }`);
+  const blot = program(`layout(location=0) in vec2 aPos; uniform mat4 uView; uniform vec4 uAt; out vec2 vUv; void main() { vUv = aPos * 2.; gl_Position = uView * vec4(uAt.xy + aPos * uAt.w, uAt.z, 1.); }`,
+    `in vec2 vUv; out vec4 colour; void main() { colour = vec4(0., 0., 0., .42 * (1. - smoothstep(.35, 1., length(vUv)))); }`);
 
-  const flakes = program(`
-    layout(location=0) in vec3 aPos;
-    uniform mat4 uView; uniform vec3 uEye; uniform float uTime, uTall; uniform vec4 uRoof[9];
-    out float vFade;
-    void main() {
-      vec3 box = vec3(1300., 1300., 620.);
-      vec3 q = mod(aPos * box + vec3(-95., -38., -115.) * uTime - uEye, box) - box * .5 + uEye;
-      float d = distance(q, uEye);
-      vFade = 1. - smoothstep(350., 650., d);
-      for (int i = 0; i < 9; i++) if (q.x > uRoof[i].x && q.y > uRoof[i].y && q.x < uRoof[i].z && q.y < uRoof[i].w && q.z < 172.) vFade = 0.;
-      gl_Position = uView * vec4(q, 1.);
-      gl_PointSize = clamp(uTall * 1.7 / d, 2., 11.);
-      if (vFade <= 0.) gl_Position = vec4(2., 2., 2., 1.);
-    }`, `
-    in float vFade; out vec4 colour;
-    void main() { float a = smoothstep(.5, .15, length(gl_PointCoord - .5)) * vFade * .8; colour = vec4(vec3(.92, .96, 1.) * a, a); }`);
+  // Build everything that stands still
+  const all = new Mesh(1 << 19);
+  all.b(-7000, -9000, -20, 1472, 9000, -0.2, '#ffffff', 5);
+  all.b(1472, 320, -20, 1536, 9000, -0.2, '#ffffff', 5);
+  all.b(1536, 640, -20, 1728, 9000, -0.2, '#ffffff', 5);
+  all.b(1440, -9000, -60, 9500, 9000, -13, '#ffffff', 13);
+  all.b(5000, -9000, -40, 9500, 9000, -6, '#6f9a52', 0);
+  all.b(-3220, -9000, -5, -2800, 9000, 1.4, '#5d6063', 7);
+  for (let y = -6000; y < 6000; y += 260) all.b(-3014, y, 0, -3006, y + 150, 2, '#e0b93c', 0);
+  all.b(-3208, -9000, 0, -3202, 9000, 2, '#e9ecef', 0); all.b(-2818, -9000, 0, -2812, 440, 2, '#e9ecef', 0); all.b(-2818, 840, 0, -2812, 9000, 2, '#e9ecef', 0);
+  all.add(D.world);
+  for (const [name, x, y, z, yaw, tilt, size] of D.place) { all.place(x, y, z, yaw, tilt, size); all.add(D.models[name]); }
+  all.m = null;
+  const world = upload(all);
+  const doorMesh = new Map(D.doors.map(d => {
+    const m = new Mesh(4096);
+    m.place(d.at[0], d.at[1], 0, d.at[2]); m.add(d.shapes);
+    const a = d.at[2] * Math.PI / 180;
+    for (const [name, x, y, z, yaw, tilt, size] of d.parts) { m.place(d.at[0] + x * Math.cos(a) - y * Math.sin(a), d.at[1] + x * Math.sin(a) + y * Math.cos(a), z, yaw, tilt, size); m.add(D.models[name]); }
+    return [d.n, upload(m)];
+  }));
+  const SKIN = '#93a27c', PANTS = '#3b4150', body = shapes => upload(new Mesh(2048).add(shapes));
+  const torso = body([['s', 0, 0, 47, 7.4, 11, 14, '#ffffff', 19], ['s', 0, 0, 35, 6.8, 9.6, 7, PANTS, 0], ['c', 1, 0, 57, 64, 3.3, 3, SKIN, 0, 8], ['s', 2.4, 0, 69, 6, 5.2, 7.4, SKIN, 0], ['s', 0.4, 0, 72, 6, 5.7, 5.4, '#352b24', 0],
+    ['s', 7.4, -2.2, 70, 1.2, 1.1, 1, '#b8ff5a', 12], ['s', 7.4, 2.2, 70, 1.2, 1.1, 1, '#b8ff5a', 12], ['b', 6.6, -2.3, 64.6, 8.5, 2.3, 66.4, '#2b0f0f', 0]]);
+  const arm = body([['c', 0, 0, -13, 2, 3.4, 4, '#ffffff', 19, 8], ['c', 0, 0, -27, -13, 2.3, 2.9, SKIN, 0, 8], ['s', 0.6, 0, -30, 2.4, 2.8, 3.6, SKIN, 0]]);
+  const leg = body([['c', 0, 0, -34, 1, 3.4, 5, PANTS, 0, 8], ['b', -4, -3.4, -38, 8, 3.4, -33, '#231f1c', 0]]);
+  const CLOTH = [[.62, .24, .20], [.28, .36, .50], [.72, .68, .58], [.30, .42, .27], [.52, .44, .32], [.34, .33, .36]];
 
-  const world = mesh(D.boxes), door = mesh(D.door);
-  const body = mesh([[-6, -11, 0, 6, -2, 32, '#3b4252', 0], [-6, 2, 0, 6, 11, 32, '#3b4252', 0], [-7, -13, 32, 7, 13, 58, '#6d6257', 0],
-    [-6, -7, 58, 7, 7, 73, '#8b9c86', 0], [4, -17, 46, 30, -11, 53, '#8b9c86', 0], [4, 11, 46, 26, 17, 53, '#8b9c86', 0],
-    [7, -5, 65, 8, -2, 68, '#8fd3ff', 5], [7, 2, 65, 8, 5, 68, '#8fd3ff', 5]]);
-
-  const quad = gl.createVertexArray();
-  gl.bindVertexArray(quad);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-.5, -.5, .5, -.5, -.5, .5, .5, .5]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-
-  const COUNT = 4000, snow = gl.createVertexArray();
-  gl.bindVertexArray(snow);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, Float32Array.from({ length: COUNT * 3 }, Math.random), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
-
-  const signs = D.labels.map(([words, x, y, z, size, colour]) => {
-    const c = document.createElement('canvas'), g = c.getContext('2d'), font = '600 52px "Segoe UI", system-ui, sans-serif';
-    g.font = font;
-    c.width = Math.ceil(g.measureText(words).width) + 36;
-    c.height = 76;
-    g.font = font;
-    g.textBaseline = 'middle';
-    g.fillStyle = '#0f1721b0';
-    g.beginPath(); g.roundRect(0, 0, c.width, c.height, 14); g.fill();
-    g.fillStyle = colour;
-    g.fillText(words, 18, 40);
-    const tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    return { at: [x, y, z], size: [size * c.width / c.height, size], tex, door: words === 'Door 1' };
+  const land = groundPicture(), landTex = texture(land.canvas), grass = buffer(growGrass(land), [[3, 0], [1, 3], [3, 4]], 7);
+  const square = buffer(new Float32Array([-.5, -.5, .5, -.5, -.5, .5, .5, .5]), [[2, 0]], 2);
+  const pictures = new Map();
+  const signs = D.boards.map(([art, x, y, z, yaw, wide, high]) => {
+    const id = art + wide + 'x' + high;
+    if (!pictures.has(id)) { const k = Math.min(7, 1000 / wide), c = paper(wide * k, high * k); (art.startsWith('perk:') ? perkArt(art.slice(5)) : ART[art])(c.getContext('2d'), c.width, c.height); pictures.set(id, texture(c)); }
+    const a = yaw * Math.PI / 180;
+    return { at: [x, y, z], side: [-Math.sin(a) * wide, Math.cos(a) * wide, 0], up: [0, 0, high], face: [Math.cos(a), Math.sin(a)], tex: pictures.get(id) };
   });
+  const tag = (text, x, y, z, size, colour, extra = {}) => {
+    const c = paper(10, 10), g = c.getContext('2d'), font = `600 52px ${PLAIN}`;
+    g.font = font; c.width = Math.ceil(g.measureText(text).width) + 36; c.height = 76;
+    g.font = font; g.textBaseline = 'middle'; g.fillStyle = '#16211690'; g.beginPath(); g.roundRect(0, 0, c.width, c.height, 14); g.fill(); g.fillStyle = colour; g.fillText(text, 18, 40);
+    return { at: [x, y, z], wide: size * c.width / c.height, high: size, tex: texture(c), ...extra };
+  };
+  const tags = [...D.labels.map(l => tag(...l)), ...D.doors.map(d => tag(d.cost ? `Door ${d.n}: ${d.cost}` : 'Opens with the power', d.at[0], d.at[1], 128, 30, '#ffc078', { door: d.n }))];
 
-  const still = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
-  const warm = new Float32Array(20).fill(9e5);
-  D.spawns.filter(s => !s.path).forEach((s, i) => { warm[i * 2] = s.x; warm[i * 2 + 1] = s.y; });
-  const roofs = new Float32Array(D.roofs.flat());
+  // Sunlight: draw the park once from the sun's side to find out what is in shade
+  const size = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)), side = norm(cross([0, 0, 1], SUN)), top = cross(SUN, side), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const ends = [1e9, -1e9, 1e9, -1e9, 1e9, -1e9];
+  for (const x of [-2760, 2320]) for (const y of [-3080, 2760]) for (const z of [-20, 430]) [side, top, SUN].forEach((a, i) => { const v = dot(a, [x, y, z]); ends[i * 2] = Math.min(ends[i * 2], v); ends[i * 2 + 1] = Math.max(ends[i * 2 + 1], v); });
+  const [l, r, b, t, n0, f0] = ends, sx = 2 / (r - l), sy = 2 / (t - b), sz = -2 / (f0 - n0);
+  const sunView = new Float32Array([side[0] * sx, top[0] * sy, SUN[0] * sz, 0, side[1] * sx, top[1] * sy, SUN[1] * sz, 0, side[2] * sx, top[2] * sy, SUN[2] * sz, 0, -(r + l) / (r - l), -(t + b) / (t - b), (f0 + n0) / (f0 - n0), 1]);
+  const shade = gl.createTexture(), target = gl.createFramebuffer();
+  gl.bindTexture(gl.TEXTURE_2D, shade);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, size, size);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shade, 0);
   gl.enable(gl.DEPTH_TEST);
+  castShadows = () => {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+    gl.viewport(0, 0, size, size);
+    gl.depthMask(true);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3);
+    gl.useProgram(depth.pr);
+    gl.uniformMatrix4fv(depth.u.uSun, false, sunView);
+    gl.bindVertexArray(world.vao); gl.drawArrays(gl.TRIANGLES, 0, world.n);
+    for (const [n, m] of doorMesh) if (!opened.has(n)) { gl.bindVertexArray(m.vao); gl.drawArrays(gl.TRIANGLES, 0, m.n); }
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
+  castShadows();
+
+  const still = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), rooms = new Float32Array(28).fill(9e6);
+  rooms.set(D.inside.slice(0, 7).flat());
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const common = (pr, cam, e, time) => {
+    gl.useProgram(pr.pr);
+    if (pr.u.uView) gl.uniformMatrix4fv(pr.u.uView, false, cam);
+    if (pr.u.uSun) gl.uniformMatrix4fv(pr.u.uSun, false, sunView);
+    if (pr.u.uEye) gl.uniform3fv(pr.u.uEye, e);
+    if (pr.u.uTime) gl.uniform1f(pr.u.uTime, time);
+    if (pr.u.uShadow) gl.uniform1i(pr.u.uShadow, 1);
+  };
+  // yaw about z at (x, y, z), then lean about the body's own sideways axis
+  const pose = (x, y, z, yaw, lean) => { const c = Math.cos(yaw), s = Math.sin(yaw), u = Math.cos(lean), t = Math.sin(lean); return [c * u, s * u, -t, 0, -s, c, 0, 0, c * t, s * t, u, 0, x, y, z, 1]; };
 
   draw = time => {
-    const scale = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * scale), h = Math.round(innerHeight * scale);
+    const scale = Math.min(devicePixelRatio || 1, 1.5) * sharp, w = Math.max(1, Math.round(innerWidth * scale)), h = Math.max(1, Math.round(innerHeight * scale));
     if (view.width !== w || view.height !== h) { view.width = w; view.height = h; }
     gl.viewport(0, 0, w, h);
-    gl.clearColor(...FOG, 1);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-
-    const e = [p.x, p.y, p.eye], cy = Math.cos(p.yaw), sy = Math.sin(p.yaw), cp = Math.cos(p.pitch), sp = Math.sin(p.pitch);
-    const f = [cy * cp, sy * cp, sp], r = [sy, -cy, 0], u = [-cy * sp, -sy * sp, cp];
-    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-    const look = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -dot(r, e), -dot(u, e), dot(f, e), 1];
-    // About 55 degrees up and down, and more in a tall, narrow window so you can still see to the sides
-    const zoom = 1 / Math.min(1.5, Math.max(0.52, 0.62 * h / w)), near = 3, far = 5200;
-    const lens = [zoom * h / w, 0, 0, 0, 0, zoom, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0];
-    const cam = times(lens, look);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, shade); gl.activeTexture(gl.TEXTURE0);
+    const e = [p.x, p.y, p.eye], cy = Math.cos(p.yaw), sy2 = Math.sin(p.yaw), cp = Math.cos(p.pitch), sp = Math.sin(p.pitch);
+    const f = [cy * cp, sy2 * cp, sp], rt = [sy2, -cy, 0], u = [-cy * sp, -sy2 * sp, cp];
+    const tan = Math.min(1.5, Math.max(0.55, 0.62 * h / w)), near = 3, far = 14000;      // more view up and down in a tall, narrow window
+    const look = [rt[0], u[0], -f[0], 0, rt[1], u[1], -f[1], 0, rt[2], u[2], -f[2], 0, -dot(rt, e), -dot(u, e), dot(f, e), 1];
+    const cam = times([h / w / tan, 0, 0, 0, 0, 1 / tan, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0], look);
 
     gl.disable(gl.BLEND);
     gl.depthMask(true);
-    gl.useProgram(solid.pr);
-    gl.uniformMatrix4fv(solid.u.uView, false, cam);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    common(solid, cam, e, time);
     gl.uniformMatrix4fv(solid.u.uModel, false, still);
-    gl.uniform3fv(solid.u.uEye, e);
-    gl.uniform3fv(solid.u.uFog, FOG);
-    gl.uniform3f(solid.u.uTint, 1, 1, 1);
-    gl.uniform2fv(solid.u.uWarm, warm);
-    gl.bindVertexArray(world.vao);
-    gl.drawArrays(gl.TRIANGLES, 0, world.n);
-    if (!doorOpen) { gl.bindVertexArray(door.vao); gl.drawArrays(gl.TRIANGLES, 0, door.n); }
-    gl.bindVertexArray(body.vao);
+    gl.uniform4fv(solid.u.uLandBox, LAND);
+    gl.uniform4fv(solid.u.uIn, rooms);
+    gl.uniform1i(solid.u.uLand, 0);
+    gl.uniform3f(solid.u.uCloth, 1, 1, 1);
+    gl.bindTexture(gl.TEXTURE_2D, landTex);
+    gl.bindVertexArray(world.vao); gl.drawArrays(gl.TRIANGLES, 0, world.n);
+    for (const [n, m] of doorMesh) if (!opened.has(n)) { gl.bindVertexArray(m.vao); gl.drawArrays(gl.TRIANGLES, 0, m.n); }
+    const part = (m, matrix) => { gl.uniformMatrix4fv(solid.u.uModel, false, matrix); gl.bindVertexArray(m.vao); gl.drawArrays(gl.TRIANGLES, 0, m.n); };
     for (const z of zombies) {
-      const lean = Math.sin(time * 5 + z.sway) * 0.09, c = Math.cos(z.yaw + lean), s = Math.sin(z.yaw + lean), bob = Math.abs(Math.sin(time * 6 + z.sway)) * 2;
-      gl.uniformMatrix4fv(solid.u.uModel, false, [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, z.x, z.y, z.z + bob, 1]);
-      gl.uniform3f(solid.u.uTint, 0.75 + z.tint * 0.5, 0.8 + (1 - z.tint) * 0.35, 0.9);
-      gl.drawArrays(gl.TRIANGLES, 0, body.n);
+      const s = Math.sin(z.swing), c = Math.cos(z.yaw), q = Math.sin(z.yaw), bob = Math.abs(Math.cos(z.swing)) * 1.6, sway = 0.12 + s * 0.04, base = z.z + 2 + bob;
+      gl.uniform3fv(solid.u.uCloth, CLOTH[z.look]);
+      part(torso, pose(z.x, z.y, base, z.yaw + s * 0.07, sway));
+      for (const k of [-1, 1]) {
+        part(leg, pose(z.x - q * 5 * k, z.y + c * 5 * k, base + 36, z.yaw, k * s * (z.going ? 0.62 : 0.06)));
+        const lift = -1.25 - 0.18 * Math.sin(z.swing * 0.7 + k), ax = 8 * sway * 7 / 7 + 5;
+        part(arm, pose(z.x - q * 12.5 * k + c * ax, z.y + c * 12.5 * k + q * ax, base + 56, z.yaw - k * 0.12, lift));
+      }
     }
+    common(lawn, cam, e, time);
+    gl.bindVertexArray(grass.vao); gl.drawArrays(gl.TRIANGLES, 0, grass.n);
+    gl.depthFunc(gl.LEQUAL);
+    common(heavens, cam, e, time);
+    gl.uniform3fv(heavens.u.uF, f); gl.uniform3fv(heavens.u.uR, rt); gl.uniform3fv(heavens.u.uU, u); gl.uniform2f(heavens.u.uLens, tan * w / h, tan);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.enable(gl.BLEND);
     gl.depthMask(false);
+    gl.bindVertexArray(square.vao);
+    common(blot, cam, e, time);
+    for (const z of zombies) if (z.z > -30) { gl.uniform4f(blot.u.uAt, z.x, z.y, Math.max(0, z.z) + 1, 52); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    common(card, cam, e, time);
+    gl.uniform1i(card.u.uTex, 0); gl.uniform1f(card.u.uLit, 1); gl.uniform1f(card.u.uFade, 1);
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-1, -2);
+    for (const s of signs) {
+      if ((e[0] - s.at[0]) * s.face[0] + (e[1] - s.at[1]) * s.face[1] < 0) continue;
+      gl.uniform3fv(card.u.uAt, s.at); gl.uniform3fv(card.u.uSide, s.side); gl.uniform3fv(card.u.uUp, s.up);
+      gl.bindTexture(gl.TEXTURE_2D, s.tex); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    gl.disable(gl.POLYGON_OFFSET_FILL);
     if (showLabels) {
-      gl.useProgram(sign.pr);
-      gl.uniformMatrix4fv(sign.u.uView, false, cam);
-      gl.uniform3fv(sign.u.uRight, r);
-      gl.bindVertexArray(quad);
-      for (const s of signs) {
-        const d = Math.hypot(s.at[0] - e[0], s.at[1] - e[1]), reach = s.size[1] < 20 ? 700 : 1500;
-        if (d > reach || (s.door && doorOpen)) continue;
-        gl.uniform1f(sign.u.uFade, Math.min(1, (reach - d) / 300) * Math.min(1, d / 60));
-        gl.uniform3fv(sign.u.uAt, s.at);
-        const shrink = Math.min(1, d / 420);          // so labels don't fill the screen up close
-        gl.uniform2f(sign.u.uSize, s.size[0] * shrink, s.size[1] * shrink);
-        gl.bindTexture(gl.TEXTURE_2D, s.tex);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.uniform1f(card.u.uLit, 0);
+      for (const s of tags) {
+        const d = Math.hypot(s.at[0] - e[0], s.at[1] - e[1]), reach = s.high > 50 ? 3200 : s.high < 28 ? 800 : 1400;
+        if (d > reach || opened.has(s.door)) continue;
+        const k = Math.min(1, d / 420);                                   // so names don't fill the screen up close
+        gl.uniform1f(card.u.uFade, Math.min(1, (reach - d) / 300) * Math.min(1, s.high > 50 ? Math.max(0, d - 500) / 300 : d / 60));
+        gl.uniform3fv(card.u.uAt, s.at); gl.uniform3f(card.u.uSide, rt[0] * s.wide * k, rt[1] * s.wide * k, 0); gl.uniform3f(card.u.uUp, 0, 0, s.high * k);
+        gl.bindTexture(gl.TEXTURE_2D, s.tex); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
     }
-    gl.useProgram(flakes.pr);
-    gl.uniformMatrix4fv(flakes.u.uView, false, cam);
-    gl.uniform3fv(flakes.u.uEye, e);
-    gl.uniform1f(flakes.u.uTime, time % 1000);
-    gl.uniform1f(flakes.u.uTall, h);
-    gl.uniform4fv(flakes.u.uRoof, roofs);
-    gl.bindVertexArray(snow);
-    gl.drawArrays(gl.POINTS, 0, COUNT);
     gl.depthMask(true);
+    gl.depthFunc(gl.LESS);
   };
+  return { corners: all.n, blades: grass.n };
 }
 
 // ---- On-screen text and small map ---------------------------------------------------------
-const plan = $('plan'), pen = plan.getContext('2d'), paper = document.createElement('canvas');
-const mapX = x => (x + 1290) * 0.088 + 3, mapY = y => plan.height - 6 - y * 0.0905;
-paper.width = plan.width; paper.height = plan.height;
-for (const [x1, y1, x2, y2, colour] of D.plan) {
-  const g = paper.getContext('2d');
-  g.fillStyle = colour;
-  g.fillRect(mapX(x1), mapY(y2), mapX(Math.min(x2, 1040)) - mapX(x1), mapY(y1) - mapY(y2));
-}
-
+const plan = $('plan'), pen = plan.getContext('2d'), sheet = paper(plan.width, plan.height), mapX = x => (x + 2520) * 0.0425 + 3, mapY = y => plan.height - 4 - (y + 2920) * 0.0425;
+for (const [x1, y1, x2, y2, colour] of D.plan) { const g = sheet.getContext('2d'); g.fillStyle = colour; g.fillRect(mapX(x1), mapY(y2), (x2 - x1) * 0.0425 + 0.4, (y2 - y1) * 0.0425 + 0.4); }
 let message = '', messageUntil = 0;
-function flash(words) { message = words; messageUntil = performance.now() + 3500; }
+function flash(text) { message = text; messageUntil = performance.now() + 3500; }
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 function showText(now) {
-  const here = D.areas.find(a => p.x > a[1] && p.y > a[2] && p.x < a[3] && p.y < a[4]);
-  $('area').textContent = here ? here[0] : '';
+  const here = D.areas.find(a => p.x > a[1] && p.y > a[2] && p.x < a[3] && p.y < a[4]), door = nearDoor();
+  if (here) $('area').textContent = here[0];
   $('spot').textContent = `X ${Math.round(p.x)}  Y ${Math.round(p.y)}`;
-  $('hint').textContent = nearDoor() ? 'Press F to open Door 1 (750 points in the game)' : now < messageUntil ? message : '';
+  $('hint').textContent = door ? (door.cost ? `Press F to open Door ${door.n} to ${door.zones[0] === zone ? door.to[1] : door.to[0]} (${door.cost} points in the game)` : "Press F to open Lahey's still (needs the power on in the game)") : now < messageUntil ? message : '';
   $('hurt').style.opacity = hurt;
+  const behind = zombies.filter(z => Math.hypot(z.x - p.x, z.y - p.y) < 1100 && (z.x - p.x) * Math.cos(p.yaw) + (z.y - p.y) * Math.sin(p.yaw) < 0).length;
+  $('train').textContent = loose ? `${behind} of ${zombies.length} zombies behind you. ${clock(safeFor)} without a hit, best ${clock(bestSafe)}` : '';
   pen.clearRect(0, 0, plan.width, plan.height);
-  pen.drawImage(paper, 0, 0);
-  if (!doorOpen) { pen.fillStyle = '#e8590c'; pen.fillRect(mapX(-128), mapY(1024), mapX(128) - mapX(-128), 6); }
-  pen.fillStyle = '#ff6b6b';
-  for (const z of zombies) { pen.beginPath(); pen.arc(mapX(z.x), mapY(z.y), 2.6, 0, 7); pen.fill(); }
+  pen.drawImage(sheet, 0, 0);
+  pen.fillStyle = '#ff7a1a';
+  for (const d of D.doors) if (!opened.has(d.n)) { const [a, b, c, e] = d.rect; pen.fillRect(mapX(a), mapY(e), Math.max(3, (c - a) * 0.0425), Math.max(3, (e - b) * 0.0425)); }
+  pen.fillStyle = '#e03131';
+  for (const z of zombies) { pen.beginPath(); pen.arc(mapX(z.x), mapY(z.y), 2.1, 0, 7); pen.fill(); }
   pen.save();
-  pen.translate(mapX(p.x), mapY(p.y));
-  pen.rotate(-p.yaw);
-  pen.fillStyle = '#4dabf7'; pen.strokeStyle = '#fff'; pen.lineWidth = 1.4;
+  pen.translate(mapX(p.x), mapY(p.y)); pen.rotate(-p.yaw);
+  pen.fillStyle = '#1c7ed6'; pen.strokeStyle = '#fff'; pen.lineWidth = 1.4;
   pen.beginPath(); pen.moveTo(8, 0); pen.lineTo(-5, 5); pen.lineTo(-5, -5); pen.closePath(); pen.fill(); pen.stroke();
   pen.restore();
 }
 
 // ---- Controls -----------------------------------------------------------------------------
 let playing = false, dragging = false, locked = false;
-
 function play() {
   playing = true;
   $('menu').hidden = true;
-  view.focus();
-  try {
-    const wait = view.requestPointerLock();
-    if (wait && wait.catch) wait.catch(noLock);
-  } catch { noLock(); }
+  try { const wait = view.requestPointerLock(); if (wait && wait.catch) wait.catch(noLock); } catch { noLock(); }
 }
 function noLock() { flash('Hold the left mouse button and drag to look around'); }
 function pause() { playing = false; keys.clear(); $('menu').hidden = false; $('go').textContent = 'Keep walking'; $('go').focus(); }
-
 $('go').addEventListener('click', play);
-document.addEventListener('pointerlockchange', () => {
-  const was = locked;
-  locked = document.pointerLockElement === view;
-  if (was && !locked && playing) pause();
-});
+document.addEventListener('pointerlockchange', () => { const was = locked; locked = document.pointerLockElement === view; if (was && !locked && playing) pause(); });
 document.addEventListener('pointerlockerror', noLock);
 view.addEventListener('mousedown', () => { dragging = true; });
 addEventListener('mouseup', () => { dragging = false; });
@@ -568,36 +887,47 @@ addEventListener('keydown', e => {
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   keys.add(e.code);
   if (e.repeat) return;
-  if (e.code === 'KeyF' && nearDoor()) openDoor();
+  const door = nearDoor(), jump = /^Digit([1-8])$/.exec(e.code);
+  if (e.code === 'KeyF' && door) { openDoors([door]); flash(door.cost ? `Door ${door.n} is open` : 'The still is open'); }
+  if (e.code === 'KeyO') { openDoors(D.doors); flash('Every door is open'); }
   if (e.code === 'KeyZ') toggleZombies();
   if (e.code === 'KeyL') showLabels = !showLabels;
   if (e.code === 'KeyR') toStart();
+  if (jump) { const [name, x, y] = D.jumps[jump[1] - 1]; goTo(x, y); flash(name); }
   if (e.code === 'Escape' && !locked) pause();
 });
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
-$('keys').textContent = 'F door   Z zombies   L labels   R start   Esc pause';
+$('keys').textContent = 'F door   O all doors   Z zombies   1-8 areas   L names   R start   Esc pause';
 
 // ---- Go -----------------------------------------------------------------------------------
 toStart();
 setSolids();
 mapPaths();
-try {
-  if (!gl) throw new Error('This browser has no WebGL 2.');
-  setUpDrawing();
-} catch (err) {
-  console.error(err);
-  $('go').replaceWith("3D graphics didn't start in this browser. Try opening the file in Chrome or Edge.");
-}
-let last = performance.now();
-requestAnimationFrame(function frame(now) {
+let last = 0, slow = 0, built = null;
+function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
+  slow += ((now - last) - slow) * 0.03;
   last = now;
+  if (playing && slow > 30 && sharp > 0.55) { sharp -= 0.1; slow = 18; }       // draw fewer pixels if this computer struggles
   if (playing) { step(dt / 2); step(dt / 2); moveZombies(dt); }
   draw(now / 1000);
   showText(now);
   requestAnimationFrame(frame);
-});
+}
+setTimeout(() => {
+  try {
+    if (!gl) throw new Error('This browser has no WebGL 2.');
+    built = setUpDrawing();
+    $('go').disabled = false;
+    $('go').textContent = 'Start walking';
+    last = performance.now();
+    requestAnimationFrame(frame);
+  } catch (err) {
+    console.error(err);
+    $('go').replaceWith("3D graphics didn't start in this browser. Try opening the file in Chrome or Edge.");
+  }
+}, 60);
 </script>
 </body>
 </html>

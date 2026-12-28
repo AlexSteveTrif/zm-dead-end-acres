@@ -17,6 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SVG_FILE = ROOT / "docs" / "sunnyvale-map.svg"
 DOC_FILE = ROOT / "docs" / "LAYOUT.md"
+WALK_FILE = ROOT / "docs" / "sunnyvale-3d.html"
+WALK_TEMPLATE = ROOT / "tools" / "walk.html"
 
 Zone = namedtuple("Zone", "key name colour ground")
 Box = namedtuple("Box", "name x1 y1 x2 y2 height kind")
@@ -729,6 +731,9 @@ def main():
 
     SVG_FILE.write_text(picture(), encoding="utf-8", newline="\n")
     print("Wrote", SVG_FILE.relative_to(ROOT))
+    import scene  # needs this file, so it can only be loaded here
+    WALK_FILE.write_text(scene.page(WALK_TEMPLATE.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    print("Wrote", WALK_FILE.relative_to(ROOT))
     if DOC_FILE.exists():
         doc = DOC_FILE.read_text(encoding="utf-8")
         for key, body in {"map": "```text\n" + text_map() + "\n```", **tables(narrow)}.items():

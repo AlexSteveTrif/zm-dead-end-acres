@@ -5,3 +5,5 @@ usermap/zone/
 # Reference images stay on this PC. Only the README is tracked.
 reference/*
 !reference/README.md
+# Python leftovers
+__pycache__/
