@@ -6,9 +6,11 @@ A custom Zombies map for **Call of Duty: Black Ops III**, set in a rundown Nova 
 
 ![Four spots in the park: the bar and gym, the burger RV, the guest shed and the mattress wrestling ring](docs/park.jpg)
 
+![Six newer places: the garbage mountain, the rink, the resort, the Back Forty, half a house across the road, and the driveway](docs/new-places.jpg)
+
 *These are previews drawn outside the game. The lighting looks different when you play.*
 
-> **Status: playable, and in active development.** The whole park is in, but there's no quest yet. There's also no ready-made download yet, so for now you build the map yourself with the free Mod Tools. The [install steps](#install-it-step-by-step) cover all of it, and you don't need any mapping experience.
+> **Status: playable, and in active development.** The whole park is in, with one short quest. The latest version is a big rebuild that has passed its automatic checks and still needs a long playtest. There's no ready-made download yet, so for now you build the map yourself with the free Mod Tools. The [install steps](#install-it-step-by-step) cover all of it, and you don't need any mapping experience.
 
 ## Contents
 
@@ -32,14 +34,14 @@ I wanted to see what I could build by pairing a clear idea with AI tools, and to
 
 **How AI was used.** AI did most of the hands-on building. Working in Claude Code, it wrote most of the code, and that code generates the map, the 3D models and the signs.
 
-**What I did.** I came up with the concept and set the direction, the design goals and the rules the project follows. I decide what gets built and in what order, play each version in the game, and keep refining the details until it looks and plays the way I want. After one session that reached round 25, I wrote up more than a dozen changes, from paths that felt too open to a hockey net facing the wrong way. The first fixes from that list are already in.
+**What I did.** I came up with the concept and set the direction, the design goals and the rules the project follows. I decide what gets built and in what order, play each version in the game, and keep refining the details until it looks and plays the way I want. After one session that reached round 25, I wrote up more than a dozen changes, from paths that felt too open to a hockey net facing the wrong way. All of them are in now.
 
 **What's under the hood**
 
-- **The level is code.** Python scripts hold every size, position and colour, and write the map files: 880 solid blocks and more than 5,000 props.
-- **Mistakes are caught before the game runs.** Automated checks confirm that every area can be reached, that players can't get out of the map, that every spawn is somewhere sensible, and that the map script joins up every door.
-- **The art is generated too.** 32 models, including cars, a camper and boats, and 77 painted textures and signs are made from scripts in about a minute.
-- **The layout was tested before it was built.** A 3D version that runs in a web browser let test bots walk every route, try to escape, and train zombies around the loops.
+- **The level is code.** Python scripts hold every size, position and colour, and write the map files: more than 1,400 solid blocks and 10,000 props.
+- **Mistakes are caught before the game runs.** Automated checks confirm that every area can be reached, that players can't get out of the map, that every spawn is somewhere sensible, that no prop stands where zombies walk, and that every script call matches the game's own.
+- **The art is generated too.** 45 models, including cars, a camper and boats, and the paint and signs that go with them are made from scripts in about a minute.
+- **Bots play it first.** They walk every route in the finished map, go into every trailer, try to escape, and train zombies around every loop. It takes about 20 seconds.
 - **The build is scripted.** One PowerShell script finds the game, copies files to the right places, and compiles, lights and links the map.
 
 [For mappers](#for-mappers-how-the-project-works) goes into more detail.
@@ -53,13 +55,15 @@ Someone poured a whole drum of cattle growth formula on a field that used to be 
 | | |
 |---|---|
 | **Players** | Set up for 1 to 4. Solo has been tested, online co-op hasn't yet |
-| **Areas** | 9, each with at least two ways out and a loop for training zombies |
-| **Doors** | 14, from 750 to 1,250 points |
+| **Areas** | 10, each with at least two ways out and a loop for training zombies |
+| **Doors** | 15, from 750 to 1,250 points |
 | **Perks** | Quick Revive, Juggernog, Speed Cola, Double Tap, Stamin-Up, Mule Kick and Deadshot |
-| **Pack-a-Punch** | 2 machines. Both need the power |
-| **Mystery box** | 7 spots |
+| **Pack-a-Punch** | 2 machines. Both need the power, and a fuse you trade four cheeseburgers for |
+| **Mystery box** | 8 spots |
 | **Guns on walls** | 8 |
-| **Zombie spawns** | 64: 14 windows they climb out of, and 50 patches of ground |
+| **Zombie spawns** | 76: 12 windows they climb out of, and 64 patches of ground |
+| **Traps** | 6: four electric and two fire |
+| **Trailers** | 22. You can go into 11 of them |
 | **Dog rounds** | None |
 
 A few things to look for:
@@ -67,7 +71,10 @@ A few things to look for:
 - **The Last Round**, a bar and gym on the deck where you start
 - **The Grease Trap**, a burger RV in the middle of the entrance lot
 - **Bed & Beans**, a guest shed you can run straight through
-- **Mattress Mayhem**, a backyard wrestling ring that you can run around or over
+- **Mattress Mayhem**, a backyard wrestling ring that you can run around or over. Pay for a time-out there and nothing can touch you for 60 seconds
+- **The Ice Box**, a trailer with a hockey rink inside, and goldfish in the ice
+- **The garbage mountain**, taller than the trailers, with one path round it
+- **The Loo-nar Lander**, an outhouse on rockets that flies across the park
 - Old cars, a van, a camper and boats, all modelled for this map
 
 ## The park
@@ -76,15 +83,16 @@ A few things to look for:
 
 | Area | What's there |
 |---|---|
-| **Julian's** | Where you start. The bar deck, Quick Revive, the first mystery box spot, a Pack-a-Punch inside the trailer, and three doors out |
-| **Trailer Row** | The long lane by the lake, with loops around the trailers and a shortcut through a recording studio |
-| **Front Gate** | The entrance, the burger RV and Double Tap |
-| **Bubbles' Field** | The biggest open space and the best place to train zombies. Stamin-Up and the guest shed |
+| **Julian's** | Where you start. The bar deck, Quick Revive, the first mystery box spot, a Pack-a-Punch inside the trailer, and three doors out. Two cars have run into each other on the lane |
+| **Trailer Row** | The long lane by the lake, blocked by half a house. Three trailers to run through, one of them a recording studio. Double Tap |
+| **Front Gate** | The entrance and the burger RV |
+| **Bubbles' Field** | A run-down resort: six open sheds, a hot tub and a giant can of beans. Stamin-Up |
 | **Supervisor's Office** | The office, a hair salon, the wrestling ring and Mule Kick |
 | **The Docks** | A quiet shore path. Narrow and risky. Speed Cola |
-| **The Dump** | A wide gravel yard with junk to weave around. Juggernog |
-| **Lahey's Still** | The power switch and the second Pack-a-Punch |
-| **The Campground** | A clearing in the woods with a motorhome to run around. Deadshot |
+| **Low Rent Lane** | A hockey rink and a laundromat to run through, and the locked trailer where the last fuse is. Juggernog |
+| **The Dump** | The garbage mountain, a trailer up on crushed cars, and a hangout called the Back Forty |
+| **Lahey's Still** | The power switch, the second Pack-a-Punch and one end of the lander ride |
+| **The Campground** | A clearing in the woods with a motorhome to run around. Deadshot, and the other end of the lander ride |
 
 [docs/LAYOUT.md](docs/LAYOUT.md) has every size, door, spawn and route.
 
@@ -93,11 +101,13 @@ A few things to look for:
 **Getting the power on.** The shortest way costs 3,000 points:
 
 1. Turn around at the start, walk to the lane and turn right. Buy **Door 1** (750).
-2. Go to the far end of the lane and buy the gate into **the Dump** (1,000).
+2. Go to the far end of the lane, past the half a house, and buy the gate into **the Dump** (1,000).
 3. Head east across the Dump and buy the gate into **Lahey's Still** (1,250).
 4. The switch is on the far side of the brick pump house.
 
 From inside the Still, a 750 gate opens a short way back to the lake path.
+
+**Getting Pack-a-Punch on.** With the power on, find four cheeseburgers around the park, never two in the same area. Take them to the yellow trailer on Low Rent Lane.
 
 **Guns on the walls**
 
@@ -116,7 +126,7 @@ From inside the Still, a 750 gate opens a short way back to the lake path.
 
 - Every door in the park is a big yellow gate with its price on it.
 - You can shoot out of the start trailer's windows, and no zombies come in through them.
-- Small loops, like the one around the car at the start, are for early rounds. Fast zombies cut the corners. Move to the field or the Dump later on.
+- Small loops, like the one around the car at the start, are for early rounds. Fast zombies cut the corners. Later on, use the bigger ones round the campground, the resort, the mattress ring or the garbage mountain.
 
 ## What you need
 
@@ -377,11 +387,11 @@ Most of this map isn't drawn by hand in Radiant. Python scripts hold every size,
 | `sync.ps1` | Copies files between this project and the Mod Tools, and runs the build |
 | `tools/layout.py` | Every size and position. Checks the layout and redraws the map in `docs/` |
 | `tools/greybox.py`, `tools/mapfile.py` | Turn the layout into real map files, and check them |
-| `tools/looks.py`, `tools/places.py`, `tools/clutter.py` | How everything looks, from roofs and trees to the junk in each yard |
+| `tools/looks.py`, and `places`, `setpieces`, `grounds`, `homes`, `yards` and `clutter` beside it | How everything looks, from roofs and trees to the junk in each yard |
 | `tools/models.py`, `tools/paint.html`, `tools/art.py` | Our own 3D models, the paint and signs on them, and the script that turns both into files the Mod Tools can read |
-| `tools/fit.py` | Finds props that stick out past the invisible block around them |
+| `tools/fit.py`, `tools/check_scripts.py` | Find props that stick out where zombies walk, missing models and textures, and script calls the game doesn't have. `to-game` runs both first |
 | `tools/trailer_map.py` | Draws the map with the numbered trailers |
-| `tools/test/` | Walks every route in the 3D version, tries to escape, and trains zombies on the loops |
+| `tools/test/` | Walks every route in the finished map, tries to escape, and trains zombies on the loops |
 | `map/zm_dead_end_acres.map` | The main map file |
 | `map/prefabs/` | Made by `tools/greybox.py`. Don't edit these by hand |
 | `usermap/` | The map's scripts, zone file and sound settings |
@@ -403,7 +413,7 @@ py tools/greybox.py
 
 Then run `to-game`, `build` and `built-to-game`, as in the install steps. If you only changed a script in `usermap/`, you can skip the full build, and tick just **Link** in the Launcher.
 
-**To test the 3D version**, which takes about 15 seconds:
+**To let the bots play the finished map**, which takes about 20 seconds:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools/test/run.ps1
@@ -427,11 +437,13 @@ powershell -ExecutionPolicy Bypass -File tools/test/run.ps1
 - [x] Power, seven perks, Pack-a-Punch, wall guns and the mystery box
 - [x] First full detail pass: textures, roofs, woods, cars, furniture and junk
 - [x] First long playtest, up to round 25
-- [ ] Tighter, busier paths and a harder game
-- [ ] More trailers you can go into, and a second lane
-- [ ] Traps, and a ride across the map
-- [ ] A quest
-- [ ] Better lighting, effects and sound
+- [x] Tighter, busier paths and a harder game
+- [x] More trailers you can go into, and a second lane
+- [x] Traps, and a ride across the map
+- [x] A short quest for Pack-a-Punch
+- [ ] A long playtest of all of that
+- [ ] A bigger quest
+- [ ] Sound, and more work on the lighting
 - [ ] An online co-op test
 - [ ] A Steam Workshop release, so installing takes one click
 
