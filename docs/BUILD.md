@@ -1,0 +1,131 @@
+# Building the map, step by step
+
+This covers Phase 5: getting the first area into the game so you can walk around it. Steps marked **You** need the Mod Tools or the game. Steps marked **Claude** happen in this project: just say you're ready.
+
+![The first test area as plain blocks](blocks.png)
+
+This is what you're building first. Mappers call it a greybox: the real sizes, doors and zombie spawns, with none of the looks yet. You test how it plays before anyone spends time making it pretty. Grey is walls. Tan is ground and doors.
+
+## Words you'll meet
+
+| Word | Meaning |
+|---|---|
+| Launcher | The Mod Tools window where you create, build and publish maps |
+| Radiant | The level editor. The Launcher opens it |
+| Brush | A plain block. Walls, floors and steps are all brushes |
+| Entity | Something that does a job, such as a spawn point, a door trigger or a light |
+| Prefab | A saved group of blocks and entities, placed in a map as one piece |
+| Zone | An invisible box that tells the game "players may be here". Outside every zone, you die after a few seconds |
+| Compile | Turns the blocks into something the game can load. Also works out where zombies can walk |
+| Light | Works out the sunlight and shadows |
+| Link | Packs everything into the final map files |
+
+## 1. Install the Mod Tools (You)
+
+1. In Steam, open your Library and click the button above the search bar. Tick **Software**.
+2. Find **Call of Duty: Black Ops III Mod Tools** and install it to `H:`.
+3. When it has finished, check that this project can find it:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File sync.ps1 where
+```
+
+You should see a folder, or "inside the game folder", next to `Mod Tools:`.
+
+## 2. Create the map (You)
+
+1. Start the Mod Tools from Steam. A black window opens first, then the Launcher.
+2. Click **New** in the top toolbar.
+3. Type the name exactly: `zm_dead_end_acres`
+4. Pick **ZM Mod Level** from the list and press **OK**.
+
+## 3. Test 1: play the template unchanged (You)
+
+This proves the tools work on your PC before any of our work is involved.
+
+1. In the Launcher, select `zm_dead_end_acres`.
+2. Tick **Compile**, **Light** and **Link**. Set Compile to **Full**. A low Light setting is fine for testing.
+3. Press **Build** and wait. The text at the bottom ends with `Linking` and `done`.
+4. Copy the built map to the game. If the Mod Tools are inside the game folder, this just says there is nothing to do:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File sync.ps1 built-to-game
+```
+
+5. Start Black Ops III, go to Zombies, then Solo Game, and pick **Dead End Acres**.
+
+What to look for:
+
+- The map loads and you can move, shoot and buy things.
+- **Do zombies climb in through the boarded-up window?** Please tell me yes or no. Our windows work the same way.
+- Stop by round 4. The template has dog rounds switched on but no dogs in it, so its first dog round never ends. Our version switches them off.
+
+## 4. Swap in our blocks (Claude)
+
+Close Radiant, then tell me the template worked. I will:
+
+1. Copy the new map into this project and commit it (`sync.ps1 import`).
+2. Clear out the template's test room, build a bigger sky, and place our blocks (`py tools/greybox.py setup`).
+3. Check the script lines at the bottom of this page against the game's own scripts, then add them.
+4. Send it all to the Mod Tools (`sync.ps1 to-game` and `map-to-game`).
+
+## 5. Look around in Radiant (You)
+
+1. In the Launcher, select the map and press the button with the big **R**, labelled Level Editor.
+2. The top left is the 3D view. Hold the right mouse button to look around, and scroll to move forwards and back.
+3. The top right is the same place from above.
+4. Hold Shift and click a block to select it. All our blocks light up together, because they are one prefab. That way I can rebuild them after your feedback without touching anything you add yourself.
+5. Press **N** to show the window with an entity's settings.
+
+Nothing needs changing here yet. Have a look, then close it without saving.
+
+## 6. Tests 2 to 5: play our version (You)
+
+Build and copy it exactly as in step 3. Then:
+
+| Test | Do this | You should see |
+|---|---|---|
+| 2 | Walk around the start trailer, its deck and the car. Go in through both doors | It feels the right size. You can get everywhere, and never fall out |
+| 2 | Stand still in a few corners, inside and out, for ten seconds each | Nothing happens. If you die, note where you were |
+| 3 | Play a round | Zombies climb out of the ground in the yard and the road, and come through two windows |
+| 4 | Get 750 points. From where you start, turn around, walk to the wide lane and turn right. Door 1 is the tan wall at the end | A prompt with the price. Press the use key: the wall goes and the points come off |
+| 5 | Go through and play another round | Zombies come up on the far side too, and follow you both ways through the gap |
+
+There are five other tan walls: two in the start area and three past Door 1. Those are doors for later, and they don't open yet.
+
+Questions worth answering while you play: is the lane wide enough to run a line of zombies? Is anything too cramped, or too empty? Does the trailer feel too big or too small?
+
+## If something goes wrong
+
+| What happens | Try this |
+|---|---|
+| The build stops with an error | Copy the text from the first line that says `ERROR` and paste it to me. Later errors are often caused by the first |
+| The map isn't in the game's list | Run `sync.ps1 built-to-game` again. It has to run after every build |
+| You start in empty space, or fall | Tell me, and don't change anything. The blocks file probably isn't where the map expects it |
+| Zombies stand still | Note where they are and where you were |
+
+## The script lines
+
+These go in `usermap/scripts/zm/zm_dead_end_acres.gsc`. I checked them against a public copy of the game's scripts. They still need checking against the ones in your own Mod Tools.
+
+At the top of `main()`, before `zm_usermap::main();`:
+
+```c
+// The template has no dogs in it, so its first dog round would never end
+level.dog_rounds_allowed = false;
+```
+
+At the end of `usermap_test_zone_init()`:
+
+```c
+// Buying Door 1 lets zombies use the lane beyond it
+zm_zonemgr::add_adjacent_zone( "start_zone", "row_zone", "door_1_open" );
+```
+
+Neither the script nor the zone file needs a new entry, because both lines go in a file that is already listed.
+
+## What has been checked, and what hasn't
+
+`tools/greybox.py` reads its own file back and walks around in it. It checks that every block is closed and none overlap, that you can reach everywhere in the layout and nowhere else, that you can't jump out, that every spot is inside a zone, and that every spawn is in a sensible place.
+
+Only the game can show the rest: how it looks, whether zombies find their way, and whether it's fun.

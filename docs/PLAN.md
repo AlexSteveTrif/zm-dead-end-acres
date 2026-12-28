@@ -81,6 +81,8 @@ Build only Julian's, Trailer Row and Door 1.
 3. Verify every function and entity against the stock scripts. Do not guess.
 4. Write the zone script, sync it, and tell me which build options to tick.
 
+The blocks, zones, spawns and Door 1 for this phase are ready in `map/prefabs/blocks.map`. `docs/BUILD.md` has the steps from here.
+
 Test points. I play the map after each one and give feedback before we go on:
 
 1. The unchanged template loads.
@@ -95,7 +97,7 @@ Pass test: zombies spawn at Julian's, the door takes points and opens, then zomb
 
 Agree the details of each one with me when we get there.
 
-- Phase 6: the rest of the park, with power, perks, wall buys and the mystery box.
+- Phase 6: the rest of the park, with power, perks, wall buys and the mystery box. First make room behind the start trailer's west window: zombies need about 112 units there, and the path to `field_zone` is in the way.
 - Phase 7: Lahey's Still, Pack-a-Punch and one simple quest.
 - Phase 8: full detail pass on junk, grass, trailer interiors, lighting and sound.
 - Phase 9: online co-op test. Publish the map to the Steam Workshop, where it [starts out hidden](https://steamcommunity.com/sharedfiles/filedetails/?id=3737598953). We both subscribe to it, one of us hosts a private game, and the other joins.
