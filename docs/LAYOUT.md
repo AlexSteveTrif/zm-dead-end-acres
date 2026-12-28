@@ -62,15 +62,15 @@ The game's own guideline is at least 160 wide for a lane you fight in, with shor
 
 ## The areas
 
-**Julian's (`start_zone`).** Players start in the driveway, facing the deck, with Ricky's car on their left. It follows your photo: the big front window faces the lane, the steps go up to a deck, and the addition is at the back. You can go in by the deck and out through the addition. A Pack-a-Punch waits inside, but it needs the power. No zombies come in through the trailer's own windows. Three doors lead out, all the same price, so the first choice is yours.
+**Julian's (`start_zone`).** Players start in the driveway, facing a long raised deck with a bar and a small gym on it, and the car on their left. Steps at each end of the deck make it part of a loop. You can look and shoot out of the trailer through four windows: the bar's hatch, the bedroom, the end facing the lane, and the back, over a wire fence onto the entrance road. You can go in by the deck and out through the addition. A Pack-a-Punch waits inside, but it needs the power. No zombies come in through the trailer's own windows. Three doors lead out, all the same price, so the first choice is yours.
 
 **Trailer Row (`row_zone`).** The long lane by the lake. The gaps between the lake-side trailers join the lane to the shore path, so you can loop around one trailer or two. J-Roc's studio is a shortcut through the middle of the west side.
 
-**Front Gate (`gate_zone`).** The entrance, with the Sunnyvale sign and Mr. Lahey's car stuck in the gate. The Dirty Burger truck and its tables sit in the middle of the lot.
+**Front Gate (`gate_zone`).** The entrance, with the Sunnyvale sign and Mr. Lahey's car stuck in the gate. A burger RV and its tables sit in the middle of the lot.
 
-**Bubbles' Field (`field_zone`).** The biggest open space, with Bubbles' shed in one corner. The main training spot.
+**Bubbles' Field (`field_zone`).** The biggest open space, and the main training spot. A guest shed in one corner has a doorway at each end, so you can run straight through it. Two smaller sheds stand beside it.
 
-**Supervisor's Office (`office_zone`).** Mr. Lahey's trailer has a door at each end and a mystery box spot inside. Lucy and Sarah's salon is across the yard. The lane ends in a turning circle around Barb's flower bed.
+**Supervisor's Office (`office_zone`).** Mr. Lahey's trailer has a door at each end and a mystery box spot inside. Lucy and Sarah's salon is across the yard. The lane ends in a turning circle around Barb's flower bed. Beside it is a wrestling ring made of mattresses, with steps on two sides, so you can go round it or over it.
 
 **The Docks (`docks_zone`).** The quiet end of the shore. The narrowest loop on the map, and a dock with only one way off.
 
@@ -162,7 +162,7 @@ Each square is 128 x 128 units. The numbers are the south edge (Y) and west edge
 |---|---|---|---|
 | `..` | Open ground | `D1` to `11` | Doors |
 | `JJ` | Julian's trailer | `CC` | Ricky's car and Lahey's car |
-| `RR` | J-Roc's | `BB` | Bubbles' shed and the Dirty Burger |
+| `RR` | J-Roc's | `BB` | The small sheds and the burger RV |
 | `LL` | Lahey and Randy's | `oo` | Junk to run around |
 | `SS` | Lucy and Sarah's salon | `##` | Closed trailer |
 | `P*` | Player start | `~~` | Lake |

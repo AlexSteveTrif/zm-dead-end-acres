@@ -20,6 +20,9 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | `tools/scene.py`, `tools/walk.html` | The 3D version, from the planning stage. It shows the park as of 27 December. `py tools/layout.py 3d` would rebuild `docs/sunnyvale-3d.html` | Only when asked |
 | `tools/greybox.py`, `tools/mapfile.py` | Turn the layout into the real map for Radiant, and check it. Run `py tools/greybox.py`, then `to-game` | Yes |
 | `tools/looks.py` | What everything looks like: textures, colours, roofs, fences, trees and junk. Used by `tools/greybox.py` | Yes |
+| `tools/places.py`, `tools/clutter.py` | The bar and gym, guest shed, burger RV and mattress ring, then the small things that fill every yard, wall and fence. Used by `tools/looks.py` | Yes |
+| `tools/models.py`, `tools/paint.html` | Our own 3D models, such as the cars, and the paint and signs that go on them. All original designs | Yes |
+| `tools/art.py` | Turns those two into files the Mod Tools can read. `sync.ps1 to-game` runs it. Nothing it makes goes on GitHub | Yes |
 | `tools/test/` | Tests that walk every route, try to escape the map, and train zombies on every loop. Run `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1` after changing the layout or the 3D version | Yes |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
@@ -39,7 +42,7 @@ Run as: `powershell -ExecutionPolicy Bypass -File sync.ps1 <action>`
 | `where` | Any time. Shows the folders it found and changes nothing |
 | `import` | Once, after the template is created in the launcher |
 | `from-game` | After I save in Radiant, before committing or reading the .map |
-| `to-game` | After script, zone, block or look changes, before I build |
+| `to-game` | After script, zone, block, look or model changes, before I build. It also makes our own art, which takes about a minute the first time |
 | `map-to-game` | Only after you edited the .map and I confirm Radiant is closed |
 | `build` | Instead of the Launcher's Build button. Compile (Full), Light (Low) and Link. Radiant must be closed, and Claude asks me before running it |
 | `built-to-game` | After each build, if the Mod Tools have their own folder. Copies the built map to the game |
@@ -70,11 +73,11 @@ The .map is edited in Radiant: always run `from-game` before touching it here.
 
 | Area | Name in scripts | Role |
 |---|---|---|
-| Julian's | `start_zone` (from the template) | Start. Julian's trailer and driveway, Ricky's car, and three doors out. Pack-a-Punch inside, which needs the power |
+| Julian's | `start_zone` (from the template) | Start. Julian's trailer and driveway, a bar and gym on the deck, Ricky's car, and three doors out. Pack-a-Punch inside, which needs the power |
 | Trailer Row | `row_zone` | Long lane by the lake, with loops around the trailers. J-Roc's studio is a shortcut |
-| Front Gate | `gate_zone` | Entrance, Sunnyvale sign, Dirty Burger truck to circle |
-| Bubbles' Field | `field_zone` | Biggest open space. The main spot for training zombies |
-| Supervisor's Office | `office_zone` | Lahey's trailer, with a mystery box spot. Lucy and Sarah's salon |
+| Front Gate | `gate_zone` | Entrance, park sign, burger RV to circle |
+| Bubbles' Field | `field_zone` | Biggest open space. The main spot for training zombies. A guest shed you can run through |
+| Supervisor's Office | `office_zone` | Lahey's trailer, with a mystery box spot. Lucy and Sarah's salon. A mattress wrestling ring to run round or over |
 | The Docks | `docks_zone` | Quiet shore path. Narrow and risky |
 | The Dump | `dump_zone` | Wide gravel yard with junk to weave around. Juggernog |
 | Lahey's Still | `still_zone` | Power switch on the back of the pump house, at least three doors from the start. Second Pack-a-Punch |

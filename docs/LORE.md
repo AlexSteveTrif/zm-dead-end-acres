@@ -168,6 +168,19 @@ Write new lines in the show's style. Don't copy its scripts or use its audio. Sw
 - **Randy:** "Mr. Lahey? They took the buns."
 - **Donny:** "Keep it down out there!"
 
+## Our own places
+
+These four are ours, not the show's. They have their own names, signs, shapes and colours, and they are what players see in the game.
+
+| Place | Where | What its signs say |
+|---|---|---|
+| The Last Round, a bar and gym | On the start trailer's deck | LAST ROUND, BAR + GYM. Gym rules: no biting, wipe up your own blood, put the tires back, loser buys. A chalkboard with cold beer at $2 and warm beer at $1 |
+| Bed & Beans, a guest shed | The field | Sheds by the night. $9, beans included |
+| The Grease Trap, a burger RV | The front gate | Its logo is a burger caught in a steel trap. The menu has six things on it, and one is a napkin |
+| Mattress Mayhem, a wrestling ring | The end of the lane | Sat 8 PM. Bring a helmet |
+
+Smaller signs around the park: KEEP OUT, THIS MEANS YOU. SLOW: KIDS, DOGS & THE DEAD. YARD SALE, EVERYTHING $1. NO SWIMMING, NO FISHING, NO WHINING. FOR RENT, SOME SMELLS. LOST DOG, ANSWERS TO "NO". A poster for a band called The Propane Twins. The board at the entrance says DEAD END ACRES TRAILER PARK, YOU'LL GET USED TO IT.
+
 ## Still open
 
 - Quest steps 3 and 4 need a new lock. The still's door is now an ordinary one you buy, because the power is behind it, so a key can't be what opens it.

@@ -7,6 +7,16 @@ The images stay on this PC. Only this README goes to GitHub.
 |---|---|---|
 | `layout/trailer-row-density.webp` | The real park used as Sunnyvale in season 3, from above. One way in off a paved road, a gravel lane along a lake, trailers end-on to it on both sides | The overall layout: entrance, T-junction, lane, lake side and turnaround. Also how tightly to pack the trailers |
 | `trailers/julians-trailer.webp` | Long, narrow white trailer seen from its gravel driveway. Rounded roof end, wide front window, window air conditioner, side addition, deck with wooden steps, timber edging along the driveway | Julian's trailer and driveway, where players start. Ricky's car is parked on one side of the driveway. Copy the shapes and materials, but not the real house number |
+| `photo ref/juilan bar 1.jpg`, `photo ref/julian bar 2.jpg` | A trailer with a bar and gym on its deck: tires, a punching bag, mismatched seats, a sign on the roof | The idea for our own bar and gym on the start trailer |
+| `photo ref/shed and breakfast.jpg`, `photo ref/shed and breakfast1.jpg` | Small guest sheds round a lawn, and a painted sign | The idea for our own guest shed in the field |
+| `photo ref/bubbles shed.jpeg`, `photo ref/bubbbles shed 1.jpg` | A weathered shed outside and in: bunk bed, shelves, quilts, string lights | How full and lived-in a shed should feel |
+| `photo ref/dirtyburger.jpg`, `photo ref/6y3gtzi3j9m71.jpg`, `photo ref/maxresdefault.jpg` | A burger stand in an old RV, with its sign | The idea for our own burger RV at the front gate |
+| `photo ref/img_1976.png` | A backyard wrestling ring made of mattresses | The idea for our own mattress ring at the end of the lane |
+| `photo ref/rickywall.webp` | A gate patched from scrap wood, with spray paint on it | How the fences are patched |
+| `photo ref/rickycooler.jpg` | An old metal cooler, rusty along the bottom | How rust eats metal from the bottom up. Used for the cars' paint |
+| `sound bites/` | Five sound clips | Nothing yet |
+
+The pictures in `photo ref` are for ideas. What we build from them has its own names, signs, shapes and colours.
 
 ## What Sunnyvale looks like
 

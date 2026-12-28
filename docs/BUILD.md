@@ -66,7 +66,7 @@ What to look for:
 Close Radiant, then say you're ready. I will:
 
 1. Rebuild the map from the layout and check it (`py tools/greybox.py`).
-2. Send the blocks, looks, colours and scripts to the Mod Tools (`sync.ps1 to-game`).
+2. Send the blocks, looks and scripts to the Mod Tools, and make our own signs, colours and 3D models there (`sync.ps1 to-game`).
 3. If the main map file changed, send that too (`sync.ps1 map-to-game`). I'll always ask first, because Radiant must be closed.
 
 This version needs the **Additional Assets** pack from step 1. The trees, fridges, bikes and a lot of the junk come from it.
@@ -93,16 +93,23 @@ powershell -ExecutionPolicy Bypass -File sync.ps1 build
 powershell -ExecutionPolicy Bypass -File sync.ps1 built-to-game
 ```
 
-The first build of a new version takes longer, because every new texture and prop has to be converted once.
+The first build of a new version takes longer, because every new texture and prop has to be converted once. This one has a lot of new ones.
 
 | Try this | You should see |
 |---|---|
-| Look around when you start | A mint green trailer on your right, a teal car on your left, and a deck in front |
+| Look around when you start | A long deck on your right with a bar and a gym on it, under a sign that says LAST ROUND. A rusty green car with one brown door on your left |
+| Climb the deck and walk along it | A bar with stools and a striped awning, Quick Revive, a weight bench and a punching bag. You can run up one set of steps and down the other |
 | Go inside the start trailer | A Pack-a-Punch in the back bedroom, asking for power. A mystery box at the other end. No zombies coming through its windows |
+| Shoot out of its windows | There are four: the bar's hatch, the bedroom, the end facing the lane, and the back, over the wire fence onto the entrance road. Bullets go through. You and the zombies don't |
+| Shoot the lake, from the path past Door 1 | Splashes and ripples. The paddling pools should splash too |
 | Play a round | Zombies climb out of the boarded-up windows of the closed trailers, and out of the ground |
 | Turn around, walk to the lane and turn right | Door 1: a big yellow gate that says 750. Every door in the park looks like this |
 | Find the power | Go through Door 1, down the lane, through the gate into the dump (1000), then east through the next gate (1250). The switch is on the far side of the brick pump house |
 | Use the Pack-a-Punch after that | It works. So do the perk machines |
+| Front gate, through Door 3 | A teal burger RV with a kitchen inside, called The Grease Trap |
+| The field, through Door 4 or 5 | A blue shed called Bed & Beans, with bunks, that you can run straight through |
+| End of the lane, through Door 2 | A wrestling ring made of mattresses. Climb the steps and run across it. Zombies should follow you up |
+| Look at the cars | Old, curved and rusty, with no solid-coloured blocks. Shoot one: it should sound like metal |
 
 ![The park, in Claude's own preview. The game's lighting will look different](park.jpg)
 
@@ -110,7 +117,7 @@ Where the guns are:
 
 | Gun | Type | Cost | Where |
 |---|---|---|---|
-| KRM-262 | Shotgun | 750 | On the start trailer, on your right when the game starts |
+| KRM-262 | Shotgun | 750 | On the start trailer, past the bar steps, on your right when the game starts |
 | Sheiva | Assault rifle | 500 | Turn around, walk to the wide lane and turn left. It's on the end of the second trailer on your right |
 | Kuda | SMG | 1250 | Through Door 1, on the end of the first trailer on your right |
 | KN-44 | Assault rifle | 1400 | Through Door 1 and down the lane, on the end of the second trailer on your left |
@@ -119,7 +126,7 @@ Where the guns are:
 | VMP | SMG | 1300 | The office yard, on the front of the white trailer with green trim |
 | HVK-30 | Assault rifle | 1600 | The docks, on the lilac trailer |
 
-Questions worth answering while you play: is there room to run a line of zombies in each area? Does anything look wrong, like a purple and black pattern, a floating prop or a missing texture? Is it too bright or too dark inside the trailers? Which area needs more to look at?
+Questions worth answering while you play: do any doors or windows still overlap? Is there room to run a line of zombies in each area? Does anything look wrong, like a purple and black pattern, a floating prop or a missing texture? Is it too bright or too dark inside the trailers? Which area needs more to look at?
 
 ## If something goes wrong
 
@@ -133,7 +140,7 @@ Questions worth answering while you play: is there room to run a line of zombies
 
 ## What has been checked, and what hasn't
 
-`tools/greybox.py` reads its own file back and walks around in it. It checks that every block is closed and none overlap, that you can reach everywhere in the layout and nowhere else, that shut doors keep you in, that you can't jump out, that every spot is inside a zone, that every spawn is in a sensible place, that you can walk up to every gun and machine, and that the map script joins every door.
+`tools/greybox.py` reads its own file back and walks around in it. It checks that every block is closed and none overlap, that you can reach everywhere in the layout and nowhere else, that shut doors keep you in, that you can't jump out, that every spot is inside a zone, that every spawn is in a sensible place, that you can walk up to every gun and machine, and that the map script joins every door. The looks are checked too: building stops if a door, window, sign or patch overlaps another one on the same wall.
 
 I've also checked the template, stock pieces, textures and scripts it relies on against your installed Mod Tools. Its windows are named the way Treyarch names them in its own map, The Giant.
 
