@@ -36,7 +36,8 @@ MACHINES = {
     "Deadshot": ("vending_deadshot_struct", 90, 0), "Power switch": ("power_switch", 90, 1),
     "Pack-a-Punch": ("vending_weapon_upgrade_spawnable", 180, 0), "Second Pack-a-Punch": ("vending_weapon_upgrade_spawnable", 180, 0),
 }
-STAND = 14  # the stock box piece is only the stand. The box goes on top of it
+UNDRAWN = {"ar_cqb": "wpn_t7_ar_talon_world"}  # wall guns whose chalk outline is missing from the Mod Tools
+STAND = 14  # the mystery box sits on a stand this high
 
 STEP_UP, JUMP, TALL = 18, 39 + 18, 72  # what a player can step up, jump onto, and fit under
 
@@ -266,12 +267,19 @@ def build():
             continue
         chest = "start_chest" if i.name == "Mystery box, first spot" else f"{i.zone}_chest"
         place = {"angles": f"0 {(i.yaw + 270) % 360} 0", "origin": f"{i.x} {i.y} {z + STAND}"}
-        piece(f"{chest} stand", "buyable_magic_box_start", i.x, i.y, z, i.yaw + 270)
+        add(f"{chest} stand clip", L.footprint(i), z, z + 144, CLIP)
         thing("script_struct", chest, script_noteworthy=chest, targetname="treasure_chest_use", zombie_cost=950, **place)
         thing("zbarrier_zmcore_MagicBox", chest, script_noteworthy=f"{chest}_zbarrier", **place, **K.MAGIC_BOX)
     for g in L.GUNS:  # each hangs 1.5 in front of the wall
         dx, dy = step(g.yaw)
-        piece(g.name, f"spawnable_weapon_{g.piece}", g.x + 1.5 * dx, g.y + 1.5 * dy, 0, g.yaw + 270)
+        x, y, turn = g.x + 1.5 * dx, g.y + 1.5 * dy, {"angles": f"0 {(g.yaw + 270) % 360} 0"}
+        if g.piece not in UNDRAWN:
+            piece(g.name, f"spawnable_weapon_{g.piece}", x, y, 0, g.yaw + 270)
+            continue
+        # The same two markers as Treyarch's piece. The name goes on the wall instead of an outline
+        thing("script_struct", f"{g.name} gun", model=UNDRAWN[g.piece], targetname=f"gun_{g.piece}", origin=f"{x + 3 * dy:g} {y - 3 * dx:g} 53", **turn)
+        thing("script_struct", g.name, target=f"gun_{g.piece}", targetname="weapon_upgrade", zombie_weapon_upgrade=g.piece, origin=f"{x:g} {y:g} 56", **turn)
+        world.extend(K.name_on_wall(g))
 
     things.append(M.entity("looks", {"classname": "misc_prefab", "angles": "0 0 0", "model": f"_prefabs/zm/{NAME}/looks.map", "origin": "0 0 0"}))
     first = M.entity("world", {"classname": "worldspawn", "fsi": "default", "gravity": 800, "lutmaterial": "luts_t7_default"}, world)
@@ -287,7 +295,12 @@ def solids_of(entities, doors_open):
         kind = M.keys_of(e)["classname"]
         if kind == "worldspawn" or (kind == "script_brushmodel" and not doors_open):
             out += [M.bounds(corners) for corners, _ in M.blocks_of(e)]
-    return out + [(*r[:2], 0, *r[2:], L.ROOF) for r in L.WINDOWS.values()]  # boarded up
+    out += [(*r[:2], 0, *r[2:], L.ROOF) for r in L.WINDOWS.values()]  # boarded up
+    for i in L.ITEMS:  # Treyarch's machines bring their own invisible blocks
+        r, z = L.footprint(i), L.FLOOR if indoors(i.x, i.y) else 0
+        if r and i.kind != "box":
+            out.append((*r[:2], z, *r[2:], z + 96))
+    return out
 
 
 class Walker:
@@ -407,7 +420,7 @@ def check(text):
             problems.append(f"The zombie spawn at {k['origin']} is in the wrong place")
         if "respawn" in k["targetname"] and 0 not in where:
             problems.append(f"The respawn point at {k['origin']} is blocked")
-    open_floor = L.walk_grid([d.n for d in L.DOORS])
+    open_floor = L.walk_grid([d.n for d in L.DOORS], machines=False)
     for i in L.ITEMS:  # every machine is on open floor, and you can stand in front of it
         if not L.at(open_floor, i.x, i.y):
             problems.append(f"{i.name} in {i.zone} is inside a wall or off the map")

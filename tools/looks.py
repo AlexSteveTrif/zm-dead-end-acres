@@ -26,6 +26,8 @@ BLACK, RUBBER = "dea_glass_dark", "dea_rubber"
 CONCRETE, BRICK = ("t7_concrete_bare_weathered_01", 128), "t7_brick_worn_dirty_red"
 LINK = ("t7_metal_chainlink_worn", 32)
 GRAVEL_OVER, DIRT_OVER = "dea_gravel_over", "t7_dirt_rocky_01_blend"
+RUTS, OIL = "dea_ruts", "t7_decal_grunge_oil_stain_01"
+STREAKS = (("t7_decal_grunge_leaking_02", 32, 64), ("t7_decal_grunge_leakage_01", 64, 32), ("t7_decal_grunge_rust_01", 64, 32), ("t7_decal_grunge_leaking_01", 64, 16))
 WATER = ("t7_water_sector_opacity_40", 256)
 LETTERS, NUMBERS = "t7_decal_signage_letters_upper_stencil", "t7_decal_signage_numbers_stencil"
 
@@ -42,7 +44,7 @@ TINTS = {
     "letters_dark": (LETTERS, .05, .05, .05), "numbers_dark": (NUMBERS, .05, .05, .05),
     "glass_dark": ("t7_plastic_base_clean_glossy_black", .015, .02, .025), "rubber": ("t7_plastic_base_clean_black", .018, .018, .018),
     "gravel_over": ("t7_rock_sand_crumbled_medium_blend", .40, .37, .33), "carpet_red": ("t7_cloth_carpet_cairo_01", .42, .16, .12),
-    "rust_red": ("t7_metal_corrugated_01", .75, .55, .48),
+    "rust_red": ("t7_metal_corrugated_01", .75, .55, .48), "ruts": ("t7_decal_tire_marks_03_sand_blend", .30, .25, .19),
 }
 
 
@@ -125,6 +127,15 @@ class Wall:
         return (*(min(p[k], q[k]) for k in range(3)), *(max(p[k], q[k]) for k in range(3)))
 
 
+# Some stock props are held by a corner or an edge. This is where the middle of each one is, from its handle
+MIDDLE = {
+    "boat_small_01": (25, -193), "furniture_refrigerator_closed_dirty": (17, 0), "furniture_refrigerator_open_dirty": (15, 0), "inf_toilet_vintage_bowl": (0, -22),
+    "ac_unit_metal_sml_01": (10, -5), "ac_unit_metal_med": (15, -9), "bookcase_wood_3_shelves": (0, -7), "microwave_oven_stainless_01": (0, -12), "nt_2020_mailbox": (-2, 0),
+    "couch_victorian_velvet_01_green_worn": (-9, 0), "boat_kayak_set_mix1": (0, -5), "boat_kayak_set_green": (0, -5), "boat_kayak_set_orange": (0, -5), "cai_dumpster_small_blue": (0, -3),
+    "cai_dumpster_small": (0, -3), "bicycle_red_dirty": (3, 0), "bicycle_blue_dirty": (3, 0), "bicycle_yellow_dirty": (3, 0), "couch_cloth_modern_01": (0, 3), "kitchen_cabinets_modern": (84, 83),
+}
+
+
 def on_ellipse(cx, cy, rx, ry, n, start=0.0):
     return [(cx + rx * cos(start + 2 * pi * k / n), cy + ry * sin(start + 2 * pi * k / n)) for k in range(n)]
 
@@ -172,7 +183,10 @@ class Scene:
         self.world.append(M.sheet(self.name("sheet"), texture, rows, scale))
 
     def prop(self, kind, x, y, z=0, turn=0, scale=1, solid=False):
-        kind = kind if kind.startswith(("veh_", "p6_")) else "p7_" + kind
+        if kind in MIDDLE:
+            (a, b), t = MIDDLE[kind], radians(turn[1] if isinstance(turn, tuple) else turn)
+            x, y = x - scale * (a * cos(t) - b * sin(t)), y - scale * (a * sin(t) + b * cos(t))
+        kind = kind if kind.startswith(("veh_", "p6_", "nt_")) else "p7_" + kind
         self.things.append(M.model(self.name("prop"), kind, (x, y, z), turn, scale, solid))
 
     def words(self, wall, text, a, z, tall, d=2.0, dark=True):
@@ -194,6 +208,13 @@ def stencil(name, wall, text, a, z, tall, d, dark=True):
             out.append(M.sheet(f"{name} {n}", WORDS[texture] if dark else texture, rows))
         at += back * (size(c) + gap)
     return out
+
+
+def name_on_wall(g):
+    """A gun's name in white stencil letters, where its chalk outline would be."""
+    b, side = next((b, side) for b in L.TRAILERS for side in "SENW" if Wall(b[1:5], side).yaw == g.yaw and b.x1 <= g.x <= b.x2 and b.y1 <= g.y <= b.y2)
+    wall = Wall(b[1:5], side)
+    return stencil(f"gun {g.name}", wall, g.name, g.x - b.x1 if side in "SN" else g.y - b.y1, 48, 14, 1.5, dark=False)
 
 
 # --- Doors --------------------------------------------------------------------------------
@@ -272,6 +293,13 @@ def trailer(s, b, busy):
                 window(s, w, a, wide, 82, 122, look.trim, "burned" if burned else rng.choice(("blinds", "blinds", "dark", "curtain", "curtain", "boards")))
                 if not burned and rng.random() < .16:
                     s.prop("ac_unit_wall_mount_01", *w.spot(a + wide / 2, 97, 1), turn=w.yaw + 90)
+        for _ in range(round(w.long / 110)):
+            texture, wide_, tall = rng.choice(STREAKS)
+            big, a = rng.uniform(.9, 1.5), rng.uniform(6, max(7, w.long - 80))
+            low = max(32, 158 - tall * big)
+            if a + wide_ * big < w.long - 5:
+                back = side in "NW"
+                s.sheet(texture, [[(*w.spot(e, z, .9), 255, u, v) for z, v in ((low, tall), (158, 0))] for e, u in ((a + wide_ * big, 0), (a, wide_)) if back or True][:: 1 if back else -1])
         for r in L.WINDOWS.values():  # a rough frame round the ones zombies climb out of
             x1, y1, _, x2, y2, _ = w.box(0, w.long, 0, 1, -8, 0)
             if x1 <= r[0] and y1 <= r[1] and x2 >= r[2] and y2 >= r[3]:
@@ -394,7 +422,7 @@ def plants(s, scene):
     free = lambda x, y: not any(hypot(x - a, y - b) < r for a, b, r in clear) and not any(b.x1 - 4 < x < b.x2 + 4 and b.y1 - 4 < y < b.y2 + 4 for b in solid) and not (PIER[0] - 40 < x and PIER[1] - 20 < y < PIER[3] + 20)
     middle = lambda c: (L.GX + 8 * c[0] + 4, L.GY + 8 * c[1] + 4)
     dusty = scene["ground"]["dump_zone"] | scene["ground"]["still_zone"]
-    kinds = ("foliage_grass_tall_cluster_sml", "foliage_grass_tussock_green_2", "3arc_park_grass", "foliage_grass_tall_cluster_sml", "3arc_park_grass_tall", "foliage_grass_flowers")
+    kinds = ("foliage_grass_tall_cluster_sml", "foliage_grass_tussock_green_2", "3arc_park_grass", "foliage_grass_tall_cluster_sml", "foliage_fern_sword_medium", "foliage_grass_flowers")
     for c in sorted(ground):
         i, j = c
         near = [(a, b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (i + a, j + b) not in ground]
@@ -404,7 +432,64 @@ def plants(s, scene):
             kind = rng.choice(kinds if c not in dusty else kinds[:2])
             s.prop(kind, x + a * rng.uniform(-6, 5) + rng.uniform(-4, 4), y + b * rng.uniform(-6, 5) + rng.uniform(-4, 4), 0, rng.uniform(0, 360), rng.uniform(.55, 1.05))
         elif not near and c not in dusty and rng.random() < .0035 and free(x, y) and not any(q[0] - 10 < x < q[2] + 10 and q[1] - 10 < y < q[3] + 10 for q in ROADS):
-            s.prop(rng.choice(("foliage_grass_tussock_green_2", "3arc_park_grass", "foliage_grass_flowers", "foliage_weed_cluster_lrg")), x, y, 0, rng.uniform(0, 360), rng.uniform(.5, .95))
+            kind = rng.choice(("foliage_grass_tussock_green_2", "3arc_park_grass", "foliage_grass_flowers", "foliage_plant_clover_patch_01", "foliage_plant_clover_patch_01"))
+            s.prop(kind, x, y, 0, rng.uniform(0, 360), rng.uniform(.5, .95) if "clover" not in kind else rng.uniform(.8, 1.5))
+
+
+def leftovers(s, busy):
+    """Tires, crates, bikes and buckets left against the trailers. They are shallow, so nobody trips over them."""
+    rng = s.rng
+    guns = [(g.x, g.y) for g in L.GUNS] + [(i.x, i.y) for i in L.ITEMS]
+    for b in L.TRAILERS:
+        for side in "SENW":
+            w, a = Wall(b[1:5], side), rng.uniform(20, 60)
+            out = {"S": (0, -1), "N": (0, 1), "W": (-1, 0), "E": (1, 0)}[side]
+            while a < w.long - 40:
+                x, y, _ = w.spot(a, 0, 24)
+                shut = any(g0 - 40 < a < g1 + 40 for g0, g1 in busy.get((b.name, side), [])) or any(hypot(x - p, y - q) < 90 for p, q in guns)
+                porch_near = any(q.kind in ("porch", "vending", "grill", "trash", "van", "taxi", "car") and q.x1 - 60 < x < q.x2 + 60 and q.y1 - 60 < y < q.y2 + 60 for q in L.PROPS)
+                room = not any(q.x1 <= x + out[0] * 20 <= q.x2 and q.y1 <= y + out[1] * 20 <= q.y2 for q in L.TRAILERS + L.PROPS)
+                if not shut and not porch_near and room and rng.random() < .72:
+                    leave(s, w, a, rng)
+                a += rng.uniform(70, 170)
+
+
+def leave(s, w, a, rng):
+    kind, f = rng.choice(("tire", "tires", "crates", "bucket", "keg", "cooler", "drum", "sheet", "bike", "logs", "chair", "barrel", "planks", "tire")), w.yaw
+    put = lambda k, d, z=0, turn=0, scale=1, along=0.0: s.prop(k, *w.spot(a + along, z, d), (turn[0], turn[1] + f, turn[2]) if isinstance(turn, tuple) else turn + f, scale)
+    if kind == "tire":
+        put("tire_rubber_worn", 8, 12.5, (-14, 0, 0))
+        if rng.random() < .5:
+            put("tire_rubber_worn", 13, 12.5, (-18, 8, 0), 1, 17)
+    elif kind == "tires":
+        for k in range(rng.randint(2, 4)):
+            put("tire_rubber_worn", 14 + rng.uniform(-1, 1), 3.5 + 6.4 * k, (90, rng.uniform(0, 360), 0))
+    elif kind == "crates":
+        for k in range(rng.randint(1, 3)):
+            put(f"crate_milk_plastic_{rng.choice(('blue', 'red', 'green', 'grey'))}", 10, 13 * k, rng.uniform(-12, 12))
+        put("crate_milk_plastic_blue", 10, 0, rng.uniform(-20, 20), 1, 20)
+    elif kind == "bucket":
+        put("bucket_plastic_small_white_dirty", 9, 0, rng.uniform(0, 360))
+        put("bucket_plastic_small_blue_dirty", 10, 0, rng.uniform(0, 360), 1, 17)
+    elif kind == "keg":
+        put("barrel_keg_beer_metal_rusty", 13)
+    elif kind == "cooler":
+        put("ac_unit_metal_med", 12, 0, 90)
+    elif kind == "drum":
+        put(rng.choice(("barrel_metal_55gal_blue", "barrel_metal_55gal_green_drk", "barrel_plastic_blue")), 14, 0, rng.uniform(0, 360), .95)
+    elif kind == "sheet":
+        put(rng.choice(("corrugated_sheet_metal_rust_02", "corrugated_sheet_metal_rust_04")), 9, 25, (0, 90, 11), .55 if rng.random() < .5 else .9)
+    elif kind == "bike":
+        put(rng.choice(("bicycle_red_dirty", "bicycle_blue_dirty", "bicycle_yellow_dirty")), 14, 0, (0, 90, 5), .95)
+    elif kind == "logs":
+        put("log_wood_pile_01", 17, 0, rng.choice((0, 180)))
+    elif kind == "chair":
+        put("chair_folding", 13, 0, rng.uniform(60, 120))
+    elif kind == "barrel":
+        put("barrel_vintage_wood_curvy", 14, 0, rng.uniform(0, 360))
+    elif kind == "planks":
+        for k in range(3):
+            put("wood_plank_rustic01_2x12x96", 8 + k * 2.4, 6.5, (0, 90, 82), .9, rng.uniform(-10, 10))
 
 
 ROADS = [(-176, -1872, 176, 2432), (-2432, 512, -160, 768), (-736, -240, -160, 96), (-2016, -2848, 992, -1888), (1104, -2864, 2096, -2064),
@@ -423,6 +508,21 @@ def ground_cover(s):
         for a in range(0, nx, 12):  # Treyarch keeps sheets under about 1,600 corners
             for b in range(0, ny, 60):
                 s.sheet(GRAVEL_OVER, [r[b:b + 61] for r in rows[a:a + 13]], .55)
+    for (x1, y1, x2, y2), along in ((ROADS[0], "y"), (ROADS[1], "x"), (ROADS[4], "x"), (ROADS[8], "y")):
+        middle, lo, hi = ((x1 + x2) / 2, y1 + 60, y2 - 60) if along == "y" else ((y1 + y2) / 2, x1 + 60, x2 - 60)
+        n = round((hi - lo) / 64)
+        for off in (-34, 34):
+            line = [(lo + (hi - lo) * k / n, middle + off + 14 * sin(k * .55) + rng.uniform(-2, 2)) for k in range(n + 1)]
+            solid = lambda k, side: 0 if k in (0, n) or abs(side) > 9 else 130
+            if along == "y":
+                rows = [[(m + side, a, .55, solid(k, side), 8 + side * .6, -a) for k, (a, m) in enumerate(line)] for side in (-15, -7, 7, 15)]
+            else:
+                rows = [[(a, m + side, .55, solid(k, side), 8 + side * .6, a) for side in (-15, -7, 7, 15)] for k, (a, m) in enumerate(line)]
+            s.sheet(RUTS, rows)
+    for b in L.PROPS:
+        if b.kind in ("ricky", "car", "taxi", "lahey", "van", "motorhome"):
+            x, y, r = (b.x1 + b.x2) / 2 + rng.uniform(-30, 30), (b.y1 + b.y2) / 2 + rng.uniform(-20, 20), rng.uniform(40, 62)
+            s.sheet(OIL, [[(x + a * r, y + c * r, .6, 255, 64 + a * 64, 64 - c * 64) for c in (-1, 1)] for a in (-1, 1)])
     # Bare dirt round the steps, porches, tables and machines, and here and there on the grass
     worn = [((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, 110) for b in L.STEPS + [p for p in L.PROPS if p.kind in ("porch", "table", "fire", "ricky", "car", "lahey", "taxi", "shed", "motorhome")]]
     worn += [(i.x, i.y, 80) for i in L.ITEMS if i.kind == "perk"] + [((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 90) for r in L.WINDOWS.values()]
@@ -446,21 +546,28 @@ def patch(s, texture, x, y, r, z=.2):
     s.sheet(texture, rows)
 
 
+WOOD = [("foliage_tree_spruce_norway_thicktall", 1, 1.7), ("foliage_tree_spruce_norway_tall", 1, 1.6), ("foliage_tree_spruce_norway_thicktall", 1.2, 1.9), ("foliage_tree_birch_med_green", .55, .8),
+        ("foliage_tree_birch_sml_green", .85, 1.3), ("foliage_tree_ponderosa_pine_tall", .75, 1.1)]
+
+
 def outside(s, scene):
     """Beyond the fence: a wood all round, the lake, and the far shore."""
     rng, near = s.rng, scene["open_ground"]
     for n, r in enumerate(FAR_SHORE):
         s.box((*r[:2], -16, *r[2:], 0), (GRASS, *(SOIL,) * 4, SOIL), solid=True)
-    s.box((1504, -1984, -14, 3328, 4160, -12), WATER)
-    s.box((1504, -1984, -60, 3328, 4160, -52), SOIL, solid=True)
+    for x1, y1, x2, y2 in ((1504, -1984, 3328, 4160), (2176, -2496, 3328, -1984)):
+        s.box((x1, y1, -14, x2, y2, -12), WATER)
+        s.box((x1, y1, -60, x2, y2, -52), SOIL, solid=True)
     # The bank slopes down into the water
     for (x1, y1, x2, y2) in ((1504, -1984, 1504, 256), (1568, 256, 1568, 608), (1760, 608, 1760, 1344), (1760, 1472, 1760, 1920), (1504, 1920, 1504, 4160)):
         s.prism([(x1, 0), (x1 + 72, -52), (x1, -52)], "y", y1, y2, SAND, solid=True)
     s.prism([(256, 0), (208, -52), (256, -52)], "x", 1504, 1568, SAND, solid=True)
     s.prism([(608, 0), (560, -52), (608, -52)], "x", 1568, 1760, SAND, solid=True)
     s.prism([(1920, 0), (1968, -52), (1920, -52)], "x", 1504, 1760, SAND, solid=True)
-    s.prism([(-1984, 0), (-1920, -52), (-1984, -52)], "x", 1504, 3328, SAND, solid=True)
-    s.prism([(3328, 0), (3248, -52), (3328, -52)], "y", -1984, 4160, SAND, solid=True)
+    s.prism([(-1984, 0), (-1920, -52), (-1984, -52)], "x", 1504, 2176, SAND, solid=True)
+    s.prism([(2176, 0), (2248, -52), (2176, -52)], "y", -2496, -1984, SAND, solid=True)
+    s.prism([(-2496, 0), (-2424, -52), (-2496, -52)], "x", 2176, 3328, SAND, solid=True)
+    s.prism([(3328, 0), (3248, -52), (3328, -52)], "y", -2496, 4160, SAND, solid=True)
     for _ in range(90):  # reeds and stones at the water's edge
         y = rng.uniform(-1900, 1900)
         x = 1488 if y < 256 else 1552 if y < 608 else 1744
@@ -492,15 +599,15 @@ def outside(s, scene):
         x, y = rng.uniform(-3950, 1440), rng.uniform(-4300, 3980)
         if clear_of_park(x, y, 2) and roomy(x, y, 130):
             far = min(abs(x - max(-2560, min(1500, x))) + abs(y - max(-2944, min(2620, y))), 1400)
-            tree(x, y, 215 + far * .16, "foliage_tree_albizia_tall_full", .72, 1.15)
+            tree(x, y, 150 + far * .16, *rng.choice(WOOD))
     for _ in range(1600):  # smaller ones fill the gaps lower down
         x, y = rng.uniform(-3000, 1440), rng.uniform(-3300, 3000)
         if clear_of_park(x, y, 1) and roomy(x, y, 50):
-            tree(x, y, 120, rng.choice(("foliage_tree_olive_small", "foliage_tree_acacia_bush", "foliage_tree_olive_small")), 1.3, 2.4)
+            tree(x, y, 92, *rng.choice((("foliage_tree_spruce_norway_medium", .7, 1.2), ("foliage_tree_spruce_norway_sapling", 1.4, 3), ("foliage_fern_sword_medium", 1, 1.7), ("foliage_tree_birch_sml_green", .55, .8))))
     for k in range(34):
-        tree(3420 + rng.uniform(0, 330), -2400 + k * 190 + rng.uniform(-60, 60), 130, "foliage_tree_albizia_tall_full", .8, 1.2)
+        tree(3420 + rng.uniform(0, 330), -2400 + k * 190 + rng.uniform(-60, 60), 100, *rng.choice(WOOD))
     for k in range(16):
-        tree(2260 + k * 96 + rng.uniform(-30, 30), -2700 + rng.uniform(-500, 60), 170, "foliage_tree_albizia_tall_full", .75, 1.1)
+        tree(2260 + k * 96 + rng.uniform(-30, 30), -2700 + rng.uniform(-500, 60), 130, *rng.choice(WOOD))
 
 
 # --- Things inside the invisible blocks ---------------------------------------------------
@@ -664,7 +771,7 @@ def dress_prop(s, b):
     elif kind == "boat":
         boat(p, rng.choice(("paint_red", "paint_blue", "paint_teal")))
     elif kind == "rowboat":
-        boat(p, "paint_green", False)
+        p.prop("boat_small_01", n * .5, w * .5, 0, 4, 1.1)
     elif kind == "table":
         table(p)
     elif kind == "net":
@@ -723,7 +830,7 @@ def dress_prop(s, b):
             q = Local(s, b._replace(x1=b.x1 + 30, x2=b.x2 - 30, y1=b.y1 + (6 if k % 2 == 0 else (b.y2 - b.y1) // 2 + 4), y2=b.y1 + ((b.y2 - b.y1) // 2 - 4 if k % 2 == 0 else b.y2 - b.y1 - 6)), z)
             car(q, ("paint_maroon", "paint_brown", "paint_green", "paint_blue")[k])
     elif kind == "junk":
-        junk(p, 150)
+        junk(p, 210)
     elif kind == "cab":
         p.side([(6, 24), (n - 6, 24), (n - 6, h), (n * .42, h), (n * .34, 74), (n * .08, 66), (6, 52)], 10, w - 10, own("paint_red"))
         p.side([(n * .345, 78), (n * .50, 78), (n * .50, h - 8), (n * .425, h - 8)], 9, w - 9, BLACK)
@@ -751,16 +858,11 @@ def dress_prop(s, b):
             p.box(a, a + 10, w * .2, w * .8, 0, 30, CONCRETE)
         s.words(Wall((b.x1, b.y1 + 29, b.x2, b.y2 - 29), "S"), "FUEL", n / 2, 48, 14, 1)
     elif kind == "tent":
-        lo, off = (b.x1, b.y1) if p.along else (b.y1, b.x1)
-        s.prism([(off + 6, 0), (off + w - 6, 0), (off + w / 2, h)], "x" if p.along else "y", lo + 6, lo + n - 6, own(rng.choice(("paint_orange", "paint_blue"))), True)
-        p.box(4, 6, w / 2 - 10, w / 2 + 10, 0, 40, BLACK)
+        p.prop("cai_tent_camping_02_worn", n * .5, w * .5, 0, rng.choice((0, 90, 180)), min(1, w / 126))
+        p.prop("bag_sleeping_packed_01_orange", n * .5, 8, 9, 10, .8, False)
     elif kind == "fire":
-        for k in range(9):
-            x, y = on_ellipse(b.x1 + n / 2, b.y1 + w / 2, 24, 24, 9)[k]
-            s.prop("boulder_rock_05", x, y, 5, rng.uniform(0, 360), 1.5, True)
-        for t in (20, 80, 140):
-            s.prop("plank_wood_weathered_01", b.x1 + n / 2, b.y1 + w / 2, 6, (0, t, 20), 1.0)
-        s.tube(b.x1 + n / 2, b.y1 + w / 2, 0, 3, 20, "t7_wood_burned")
+        p.prop("camp_fire_pit_bricks", n * .5, w * .5, 0, 40)
+        p.prop("camp_fire_pit_burnt_logs", n * .5, w * .5, 2, 0, 1.2)
     elif kind == "porch":
         porch(s, b)
     elif kind == "pole":
@@ -778,6 +880,109 @@ def dress_prop(s, b):
         for a in range(4, int(n) - 20, 27):
             p.box(a, a + 23, 3, 4, 4, 31, WHITE)
         p.box(0, n, w - 14, w, 62, 92, own("paint_cream"))
+    elif kind == "laundry":
+        for a in (3, n - 3):
+            x, y = p.at(a, w / 2)
+            s.tube(x, y, 0, h + 4, 2, DARK_WOOD, 6, True)
+        p.box(3, n - 3, w / 2 - .4, w / 2 + .4, h - 2, h - 1.2, WHITE, False)
+        a = 14
+        for item, wide in rng.sample((("sheet", 65), ("tshirt", 22), ("sweater", 21), ("tank", 14), ("tshirt", 22), ("sheet", 65)), 6):
+            if a + wide < n - 8:
+                p.prop(f"clothes_hanging_02_clothesline_{item}", a + wide / 2, w / 2, h - 1, rng.choice((0, 180)) + rng.uniform(-6, 6), .95, False)
+                a += wide + 3
+    elif kind == "pool":
+        x, y = b.x1 + n / 2, b.y1 + w / 2
+        s.prism(on_ellipse(x, y, 31, 31, 16), "z", 0, 13, own("paint_blue"), True)
+        s.prism(on_ellipse(x, y, 28, 28, 16), "z", 13, 13.5, WATER)
+        s.prop("ball_rubber_gym_01_small_red", x + 9, y - 7, 18, 0, .5)
+    elif kind == "grill":
+        x, y = b.x1 + n / 2, b.y1 + w / 2
+        for k in range(3):
+            q = on_ellipse(x, y, 8, 8, 3, .4)[k]
+            s.tube(*q, 0, 24, 1, GREY, 6)
+        s.tube(x, y, 22, 31, 11, BLACK, 12, True)
+        s.tube(x, y, 31, 36, 9.5, BLACK, 12, True)
+        s.tube(x, y, 36, 39, 2, DARK_WOOD, 6)
+    elif kind == "chairs":
+        p.prop("chair_folding_wood_worn", 14, w * .5, 0, rng.uniform(-25, 25))
+        p.prop("chair_folding_wood_worn", n - 14, w * .5, 0, rng.uniform(-25, 25))
+        p.prop("crate_milk_plastic_red", n * .5, w * .5, 0, rng.uniform(-20, 20))
+        p.prop("bucket_plastic_small_white_dirty", n * .5, w * .5 + 12, 0, 40, 1, False)
+    elif kind == "trash":
+        for a in (11, n - 12):
+            x, y = p.at(a, w * .5)
+            s.tube(x, y, 0, 29, 10, GREY, 12, True)
+            s.tube(x, y, 29, 32, 11, GREY, 12, True)
+        p.prop("debris_trash_food_box_01", n * .5, 4, 0, 30, 1, False)
+        p.prop("bucket_plastic_small_blue_dirty", n * .5, w * .5, 0, 80, 1, False)
+    elif kind == "dumpster":
+        p.prop("cai_dumpster_small_blue" if rng.random() < .5 else "cai_dumpster_small", n * .5, w * .5, 0, rng.choice((0, 180)), 1.25)
+        p.prop("debris_clothing_piles_01", n * .5, w * .5, 40, 30, 1.2, False)
+        p.prop("crate_wood_01_short", n * .3, w * .5, 34, (14, 40, 8), .8, False)
+    elif kind == "golfcart":
+        p.prop("cart_utility_electric_01", n * .5 - 3, w * .5, 0, 0, .98)
+        for a in (n * .36, n * .62):
+            for c in (12, w - 14):
+                p.box(a, a + 2, c, c + 2, 44, h, GREY)
+        p.box(n * .33, n * .66, 9, w - 9, h, h + 3, own("paint_cream"))
+    elif kind == "mailboxes":
+        for k in range(4):
+            p.prop("nt_2020_mailbox", 12 + k * (n - 24) / 3, w * .5, 0, 90 + rng.uniform(-6, 6), .78)
+    elif kind == "flagpole":
+        x, y = b.x1 + 8, b.y1 + 8
+        s.tube(x, y, 0, h, 2.5, WHITE, 8, True)
+        s.tube(x, y, h, h + 5, 4, GREY, 8)
+        for k, colour in enumerate(("paint_red", None, "paint_red")):  # red, white, red
+            lo, hi = ((0, 20), (20, 60), (60, 80))[k]
+            for turn in (1, -1):
+                rows = [[(x + 3 + a, y + 3 * sin(a / 12), z, 255, a, -z) for z in (h - 46, h - 6)] for a in range(lo, hi + 1, 5)]
+                s.sheet(own(colour) if colour else WHITE, rows[::turn])
+    elif kind == "logs":
+        for k in range(round(n / 32)):
+            p.prop(rng.choice(("log_wood_pile_01", "log_wood_pile_02")), 17 + k * (n - 34) / (round(n / 32) - 1), w * .5, 0, rng.choice((0, 180)), 1.05)
+            if k:
+                p.prop("log_wood_pile_02", k * (n - 34) / (round(n / 32) - 1), w * .5, 19, rng.choice((0, 180)), .9)
+    elif kind == "kayaks":
+        for k, colour in enumerate(("mix1", "green")):
+            p.prop(f"boat_kayak_set_{colour}", n * .5, w * .5, k * 19, -90, .98)
+    elif kind == "pallets":
+        for a in (27, n - 27):
+            for z in range(rng.randint(4, 8)):
+                p.prop("pallet_wood_damaged", a + rng.uniform(-3, 3), w * .5 + rng.uniform(-3, 3), z * 5.2, rng.uniform(-5, 5))
+    elif kind == "generator":
+        p.box(0, n, 4, w - 4, 6, h - 6, own("paint_orange"))
+        p.box(2, n - 2, 6, w - 6, h - 6, h, DARK)
+        p.box(6, n - 6, 8, w - 8, 0, 6, DARK)
+        p.prop("ac_unit_metal_sml_01", n * .5, 8, 14, 0, 1.2, False)
+        s.tube(*p.at(n * .8, w * .5), h, h + 18, 3, RUSTY, 8)
+    elif kind == "appliances":
+        p.prop("furniture_refrigerator_open_dirty", 24, w * .5, 0, 90, .98)
+        p.prop("bathtub_clawfoot_01", 88, w * .5, 0, 90, .95)
+        p.prop("inf_toilet_vintage_bowl", 132, w * .5, 0, 180)
+        p.prop("microwave_oven_stainless_01", 132, 10, 24, 170, .8, False)
+    elif kind == "scrapheap":
+        p.prop("debris_junkyard_scrap_pile_02", n * .5, w * .5, 6, rng.choice((0, 180)), .74)
+        p.prop("debris_junkyard_scrap_pile_01", n * .3, w * .5, 16, 70, .7)
+        p.prop("debris_junkyard_scrap_bit_01", n * .74, w * .45, 34, (10, 200, 14), .9, False)
+        p.prop("tire_rubber_worn", n * .2, w * .2, 12, (20, 40, 0), 1.1, False)
+    elif kind == "fridge":
+        p.prop("furniture_refrigerator_closed_dirty", n * .5, w * .5, 0, 270 - p.turn, .94)
+    elif kind == "dresser":
+        p.prop("dresser_wood_vintage_short_01_blue", n * .5, w * .5, 0, 180)
+        p.box(n * .5 - 13, n * .5 + 13, 3, w - 3, 35, 55, DARK)
+        p.box(n * .5 - 10, n * .5 + 10, w - 3, w - 2, 38, 53, BLACK)
+    elif kind == "bed":
+        p.prop("bed_frame_wood_queen_02", n * .5, w * .5, 0, 90 - p.turn + 90, .96)
+    elif kind == "speakers":
+        for a in (2, n - 24):
+            p.box(a, a + 22, 6, w - 2, 0, h - (0 if a == 2 else 14), BLACK)
+            for z, r in ((14, 8), (36, 6)):
+                x, y = p.at(a + 11, w - 2)
+                s.beam("x" if not p.along else "y", (b.y1 + a + 11, L.FLOOR + z) if not p.along else (b.x1 + a + 11, L.FLOOR + z), b.x2 - 2 if not p.along else b.y2 - 2, b.x2 - 1 if not p.along else b.y2 - 1, r, GREY, 12)
+    elif kind == "bookcase":
+        p.prop("bookcase_wood_3_shelves", n * .5, w * .5, 0, (180 if b.y2 % 64 else 0) if p.along else 180)
+    elif kind == "vending":
+        p.prop("machine_vending_food", n * .5, w * .5, 0, 0)
     elif kind == "desk":
         p.box(0, n, 0, w, 30, 33, DARK_WOOD)
         for a in (2, n - 24):
@@ -809,12 +1014,17 @@ def junk(p, count):
     """A heap: things piled higher towards the middle."""
     n, w, h, rng = p.long, p.wide, p.b.height, p.s.rng
     lo, off = (p.b.x1, p.b.y1) if p.along else (p.b.y1, p.b.x1)
-    for k, (inset, top) in enumerate(((14, .30), (54, .55), (90, .78))):
+    for k in range(9):  # big heaps of scrap make the shape, over a low mound of dirt
+        t = 2 * pi * k / 7
+        a, c = (n / 2 + n * .29 * cos(t), w / 2 + w * .24 * sin(t)) if k < 7 else (n * (.42 if k == 7 else .6), w / 2)
+        p.prop("debris_junkyard_scrap_pile_02" if k % 2 == 0 else "debris_junkyard_scrap_pile_01", a, c, 8 if k < 7 else h * .34, rng.uniform(0, 360), rng.uniform(1.05, 1.35) * (1 if k % 2 == 0 else 1.5))
+    for k, (inset, top) in enumerate(((20, .10), (70, .26), (130, .42))):
         ring = [(lo + n / 2 + (n / 2 - inset) * cos(t) * rng.uniform(.86, 1), off + w / 2 + (w / 2 - min(inset, w * .36)) * sin(t) * rng.uniform(.86, 1)) for t in (2 * pi * i / 10 for i in range(10))]
         ring = [q if p.along else q[::-1] for q in ring]
-        p.s.prism(hull(ring), "z", 0 if k == 0 else h * (.30, .55)[k - 1] - 2, h * top, [SOIL] * (len(hull(ring)) + 2), True)
-    kinds = ("tire_rubber_worn", "corrugated_sheet_metal_rust_04", "pallet_wood_damaged", "barrel_metal_55gal_blue", "barrel_plastic_crushed", "crate_wood_01", "couch_cloth_modern_01",
-             "debris_clothing_piles_01", "bed_mattress_barrack", "wood_plank_rustic01_2x12x96", "corrugated_sheet_metal_rust_02", "tire_rubber_worn", "wheel_barrow_street_vendor")
+        p.s.prism(hull(ring), "z", 0 if k == 0 else h * (.10, .26)[k - 1] - 2, h * top, [SOIL] * (len(hull(ring)) + 2), True)
+    kinds = ("tire_rubber_worn", "corrugated_sheet_metal_rust_04", "pallet_wood_damaged", "barrel_metal_55gal_blue", "barrel_plastic_crushed", "crate_wood_01", "debris_junkyard_scrap_bit_01",
+             "debris_clothing_piles_01", "bed_mattress_barrack", "wood_plank_rustic01_2x12x96", "corrugated_sheet_metal_rust_02", "tire_rubber_worn", "wheel_barrow_street_vendor", "debris_junkyard_scrap_bit_02",
+             "debris_junkyard_scrap_bit_03", "debris_junkyard_scrap_bit_08", "bathtub_clawfoot_01", "bicycle_blue_dirty", "barrel_keg_beer_metal_rusty", "crate_milk_plastic_blue", "chair_folding", "furniture_refrigerator_closed_dirty")
     for _ in range(count):
         t, r = rng.uniform(0, 2 * pi), rng.uniform(.1, .96) ** .7
         a, c = n / 2 + (n / 2 - 24) * r * cos(t), w / 2 + (w / 2 - 24) * r * sin(t)
@@ -850,6 +1060,8 @@ def wires(s):
 def inside(s):
     """Lights and windows for the trailers you can enter."""
     for x1, y1, x2, y2 in L.ROOMS:
+        size = f"{(x2 - x1) / 2:g} {(y2 - y1) / 2:g} {(L.CEILING - L.FLOOR) / 2:g}"  # tells the game how light bounces in here
+        s.things.append(M.entity(s.name("probe"), {**PROBE, "origin": f"{(x1 + x2) / 2:g} {(y1 + y2) / 2:g} {(L.FLOOR + L.CEILING) / 2:g}", "size_min": size, "size_max": size}))
         n = max(1, round((x2 - x1) / 260))
         for k in range(n):
             x, y = x1 + (x2 - x1) * (k + .5) / n, (y1 + y2) / 2
@@ -861,9 +1073,14 @@ def inside(s):
         s.box((x1 + 3, y1 + 4, L.FLOOR + 32, x1 + 4, y2 - 4, L.FLOOR + 96), "t7_glass_dirty_streaks_02")
 
 
-LIGHT = {"classname": "light", "PRIMARY_NOSHADOWMAP": 1, "PRIMARY_TYPE": "PRIMARY_OMNI", "_color": "1 0.86 0.66", "angles": "0 0 0", "def": "white_light", "radius": 300, "stops": 6,
-         "bulbRadius": 1, "bake_intensity_scale": 1, "client_server": "ClientSide", "falloffdistance": 40, "ENABLE_FALLOFF": 1, "shadowUpdate": "Never",
-         **{f"lightingstate{n}": 1 for n in range(1, 5)}}
+# The same settings as the lamps and light probes in Treyarch's maps
+LIGHT = {"classname": "light", "PRIMARY_NOSHADOWMAP": 0, "PRIMARY_TYPE": "PRIMARY_OMNI", "_color": "1 0.86 0.66", "animmode": "loop", "animscale": 1, "bulbRadius": 1, "def": "white_light",
+         "dirSpan": "100 100 100", "falloffdistance": 24, "far_edge": .9, "fov_outer": 115, "stops": 7, "ENABLE_FALLOFF": 1, "client_server": "ClientSide", "def_tile": "1 1", "excludeDedicated": "Off",
+         "name": "light", "penumbraRadius": 3, "radius": 320, "roundness": 1, "shadowUpdate": "Never", "shadowmapScale": 1, "superellipse": "0.75 1 0.75 1", "bake_intensity_scale": 1,
+         **{f"lightingstate{n}": 1 for n in range(1, 5)}, "spawnflags": 66}
+PROBE = {"classname": "reflection_probe", "ao_power": 2, "ao_range": 16, "exploderFade": 1, "grid_density": 0, "resolution": "3x", "adaptive_quality_boost": "Off", "ao_strength": 1,
+         "ao_strength_double_sided": .2, "blend_maxs": "3 3 3", "blend_mins": "3 3 3", "box": 1, "client_server": "ClientSide", "debugColor": "1 1 1", "high_detail": 1, "in_play_space": 1,
+         "inpaint_occluded_rays": 1, "name": "probe", "placement_offset": 72}
 
 
 def signs(s):
@@ -895,6 +1112,16 @@ def build(scene):
     wires(s)
     inside(s)
     signs(s)
+    for i in L.ITEMS:  # a stand for the mystery box: two crates and some boards
+        if i.kind == "box":
+            x1, y1, x2, y2 = L.footprint(i)
+            z = L.FLOOR if any(b.kind == "open" and b.x1 <= i.x <= b.x2 and b.y1 <= i.y <= b.y2 for b in L.TRAILERS) else 0
+            s.box((x1, y1, z + 11, x2, y2, z + 14), PLANKS)
+            wide = x2 - x1 > y2 - y1
+            for k in (0, 1):
+                low = (x1 + 4 + k * 64) if wide else (y1 + 4 + k * 64)
+                s.box((low, y1 + 3, z, low + 24, y2 - 3, z + 11) if wide else (x1 + 3, low, z, x2 - 3, low + 24, z + 11), DARK_WOOD)
+    leftovers(s, busy)
     plants(s, scene)
     outside(s, scene)
     first = M.entity("looks world", {"classname": "worldspawn", "fsi": "default", "gravity": 800, "lutmaterial": "luts_t7_default"}, s.world)

@@ -111,4 +111,8 @@
 	{
 		"colorTint" "0.75 0.55 0.48 1"
 	}
+	"dea_ruts" [ "t7_decal_tire_marks_03_sand_blend" ]
+	{
+		"colorTint" "0.3 0.25 0.19 1"
+	}
 }
