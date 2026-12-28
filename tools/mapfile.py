@@ -21,24 +21,79 @@ def new_id(name):
 
 # --- Writing ------------------------------------------------------------------------------
 
-def block(name, box, paint):
-    """One box: (x1, y1, z1, x2, y2, z2). paint is one texture, or three: top, sides, bottom."""
+def side(corners, paint):
+    """One line of a block: three corners of a side, then its texture. paint is a name, or (name, inches
+    one copy of the picture covers, turn). Treyarch draws 64 inches to a copy, so that is the default."""
+    texture, size, turn = (paint, None, 0) if isinstance(paint, str) else (*paint, 0)[:3]
+    size = size or (128 if texture.startswith("script_") else 64)
+    points = " ".join("( {:g} {:g} {:g} )".format(*c) for c in corners)
+    return f" {points} {texture} {size:g} {size:g} 0 0 {turn:g} 0 lightmap_gray 16384 16384 0 0 0 0\n"
+
+
+def block(name, box, paint, ghost=False):
+    """One box: (x1, y1, z1, x2, y2, z2). paint is one texture, or three: top, sides, bottom,
+    or six: top, south, east, north, west, bottom. Players walk straight through a ghost."""
     x1, y1, z1, x2, y2, z2 = box
-    top, side, bottom = (paint,) * 3 if isinstance(paint, str) else paint
+    if isinstance(paint, str) or len(paint) == 2 or not isinstance(paint[1], (str, tuple)):
+        paint = (paint,) * 6
+    elif len(paint) == 3:
+        paint = (paint[0], *(paint[1],) * 4, paint[2])
+    top, south, east, north, west, bottom = paint
     faces = [  # three corners of each side, in the order Radiant writes them
         ((x2, y2, z1), (x1, y2, z1), (x1, y1, z1), bottom),
         ((x1, y1, z2), (x1, y2, z2), (x2, y2, z2), top),
-        ((x1, y1, z2), (x2, y1, z2), (x2, y1, z1), side),
-        ((x2, y1, z2), (x2, y2, z2), (x2, y2, z1), side),
-        ((x2, y2, z2), (x1, y2, z2), (x1, y2, z1), side),
-        ((x1, y2, z2), (x1, y1, z2), (x1, y1, z1), side),
+        ((x1, y1, z2), (x2, y1, z2), (x2, y1, z1), south),
+        ((x2, y1, z2), (x2, y2, z2), (x2, y2, z1), east),
+        ((x2, y2, z2), (x1, y2, z2), (x1, y2, z1), north),
+        ((x1, y2, z2), (x1, y1, z2), (x1, y1, z1), west),
     ]
-    out = f'{{\n guid "{new_id(name)}"\n'
-    for *corners, texture in faces:
-        size = 128 if texture.startswith("script_") else 64
-        points = " ".join("( {:g} {:g} {:g} )".format(*c) for c in corners)
-        out += f" {points} {texture} {size} {size} 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0\n"
-    return out + "}\n"
+    return shape(name, [(f[:3], f[3]) for f in faces], ghost)
+
+
+def shape(name, sides, ghost=False):
+    """A block of any shape without dents, from [(three corners, texture)] for each side."""
+    return f'{{\n guid "{new_id(name)}"\n' + (" contents nonColliding;\n" if ghost else "") + "".join(side(*x) for x in sides) + "}\n"
+
+
+def prism(name, outline, axis, low, high, paint, ghost=True):
+    """An outline stretched along an axis, such as a roof. For axis x the outline is (y, z) points, for y it
+    is (x, z), and for z it is (x, y). paint is one texture, or a list: one for each edge, then the two ends."""
+    put = {"x": lambda p, t: (t, *p), "y": lambda p, t: (p[0], t, p[1]), "z": lambda p, t: (*p, t)}[axis]
+    n = len(outline)
+    paints = paint if isinstance(paint, list) else [paint] * (n + 2)
+    middle = put([sum(p[k] for p in outline) / n for k in (0, 1)], (low + high) / 2)
+    sides = [((put(outline[k], low), put(outline[(k + 1) % n], low), put(outline[(k + 1) % n], high)), paints[k]) for k in range(n)]
+    sides += [(tuple(put(p, t) for p in outline[:3]), paints[n + k]) for k, t in enumerate((low, high))]
+    out = []
+    for (a, b, c), look in sides:  # the corners have to go round the right way, or the side faces inwards
+        away = dot(cross(minus(a, b), minus(c, b)), minus(a, middle)) > 0
+        out.append(((a, b, c) if away else (c, b, a), look))
+    return shape(name, out, ghost)
+
+
+def sheet(name, texture, rows, scale=1):
+    """A bendy sheet that players walk through, for blended ground, wires and signs. rows are lists of points
+    (x, y, z, how solid 0 to 255, across, down). Across and down are inches along the picture. It faces the side
+    you get by turning from the way the rows are stacked to the way each row runs, so east then north is up."""
+    k = 16 / scale
+    out = f'{{\n guid "{new_id(name)}"\n mesh\n {{\n contents nonColliding;\n toolFlags;\n  {texture}\n  lightmap_gray\n  {len(rows)} {len(rows[0])} 0 8\n'
+    for row in rows:
+        out += "  (\n"
+        for x, y, z, solid, u, v in row:
+            shade = "" if solid >= 255 else f" c 255 255 255 {max(0, round(solid))}"
+            out += f"\tv {x:g} {y:g} {z:g}{shade} t {u * k:g} {v * k:g} {u / 16:g} {v / 16:g}\n"
+        out += "  )\n"
+    return out + " }\n}\n"
+
+
+def model(name, kind, at, turn=0, scale=1, solid=False):
+    """A stock prop. turn is one angle, or (pitch, yaw, roll). Players walk through it unless it is solid."""
+    pitch, yaw, roll = turn if isinstance(turn, tuple) else (0, turn, 0)
+    keys = {"classname": "misc_model", "angles": f"{pitch:g} {yaw % 360:g} {roll:g}", "model": kind, "origin": "{:g} {:g} {:g}".format(*at),
+            **{f"lightingstate{n}": 1 for n in range(1, 5)}, "modelscale": f"{scale:g}", "static": 1}
+    if not solid:
+        keys["no_collmap"] = 1
+    return entity(f"model {name}", keys)
 
 
 def numbered(blocks):
@@ -100,6 +155,8 @@ def blocks_of(entity_text):
                 out = cross(minus(a, b), minus(c, b))  # points away from the block
                 planes.append((out, dot(out, a)))
                 textures.append(m[10])
+        if not planes:
+            continue  # a painted sheet, not a block
         corners = set()
         for (n1, d1), (n2, d2), (n3, d3) in combinations(planes, 3):
             size = dot(n1, cross(n2, n3))
