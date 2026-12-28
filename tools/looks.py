@@ -158,7 +158,7 @@ MIDDLE = {
     "nt_2020_books_row02": (-49, 0), "nt_2020_books_row03": (-26, 0), "couch_victorian_velvet_01_green_worn": (-9, 0), "boat_kayak_set_mix1": (0, -5), "boat_kayak_set_green": (0, -5), "boat_kayak_set_orange": (0, -5), "cai_dumpster_small_blue": (0, -3),
     "cai_dumpster_small": (0, -3), "bicycle_red_dirty": (3, 0), "bicycle_blue_dirty": (3, 0), "bicycle_yellow_dirty": (3, 0), "couch_cloth_modern_01": (0, 3), "kitchen_cabinets_modern": (84, 83),
     "washer_metal_combo": (0, -16), "washer_metal_combo_green": (0, -16), "vending_machine_soda": (0, 19), "vending_machine_soda_emis": (0, 19), "fridge_metal_2_door": (0, -15), "bookcase_wood_3_shelves_brown": (0, -7),
-    "hand_truck_vertical_dirty": (9, 0), "mattress_cloth_queen_folded": (-2, -18),
+    "hand_truck_vertical_dirty": (9, 0), "mattress_cloth_queen_folded": (-2, -18), "dea_kart_tub": (-6, 0),
     "veh_t6_civ_18wheeler_trailer": (-104, 0), "veh_t7_civ_truck_semi_cab_dead": (68, 0),
 }
 
@@ -661,6 +661,44 @@ def ground_cover(s):
     for x, y, r in worn:
         if not on_the_lake(x + r, y):
             patch(s, DIRT_OVER, x, y, r)
+
+
+def rounded(points, closed, times=2):
+    """The same path with its corners worn off, the way feet do it."""
+    for _ in range(times):
+        out = [] if closed else [points[0]]
+        for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1] if closed else points[1:]):
+            out += [(ax * .75 + bx * .25, ay * .75 + by * .25), (ax * .25 + bx * .75, ay * .25 + by * .75)]
+        points = out if closed else out + [points[-1]]
+    return points
+
+
+def trails(s, scene):
+    """Paths trodden into the ground along every loop, so you can see where to run."""
+    rng, ground = s.rng, scene["open_ground"]
+    level = lambda x, y: L.cell(x, y) in ground and L.floor_at(x, y) == 0
+    roads = [(x1 + 40, y1 + 40, x2 - 40, y2 - 40) for x1, y1, x2, y2 in ROADS]
+    for n, route in enumerate(L.ROUTES):
+        path, line = rounded(list(route.points), route.closed), []
+        for (ax, ay), (bx, by) in zip(path, path[1:] + path[:1] if route.closed else path[1:]):
+            steps = max(1, round(hypot(bx - ax, by - ay) / 30))
+            line += [(ax + (bx - ax) * k / steps, ay + (by - ay) * k / steps) for k in range(steps)]
+        if route.closed:
+            line.append(line[0])
+        half, wander, faint = rng.uniform(25, 31), rng.uniform(0, 6), []
+        rows = []
+        for k, (x, y) in enumerate(line):
+            (ax, ay), (bx, by) = line[max(0, k - 1)], line[min(len(line) - 1, k + 1)]
+            long = hypot(bx - ax, by - ay) or 1
+            nx, ny = -(by - ay) / long, (bx - ax) / long
+            wide = half * (1 + .16 * sin(k * .7 + wander) + rng.uniform(-.07, .07))
+            sure = level(x, y) and all(level(x + nx * v, y + ny * v) for v in (-wide, wide))
+            on_road = any(x1 < x < x2 and y1 < y < y2 for x1, y1, x2, y2 in roads)
+            strong = (0 if not sure or not route.closed and k in (0, len(line) - 1) else 96 if on_road else 196) * (.84 + .16 * sin(k * .37 + 2 * wander))
+            rows.append([(x + nx * wide * v, y + ny * wide * v, .62 + .011 * n, strong * a, (x + nx * wide * v), -(y + ny * wide * v)) for v, a in ((-1, 0), (-.62, .8), (0, 1), (.62, .8), (1, 0))])  # right to left, so it faces up
+        for a in range(0, len(rows) - 1, 60):
+            if any(p[3] for row in rows[a:a + 61] for p in row):
+                s.sheet(DIRT_OVER, rows[a:a + 61])
 
 
 def patch(s, texture, x, y, r, z=.2):
@@ -1171,6 +1209,7 @@ def build(scene):
     s = Scene()
     busy = busy_walls(s)
     ground_cover(s)
+    trails(s, scene)
     first = [b for b in L.PROPS if b.kind in ("bar", "gym", "bag")]  # these hang things on a trailer, so they choose their spots before the windows do
     for b in first:
         dress_prop(s, b)
