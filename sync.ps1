@@ -105,7 +105,7 @@ switch ($Action) {
         Need $ToolsUser $hintNew
         Copy-Folder $RepoUser $ToolsUser $BuildOutput
         if (Test-Path -LiteralPath $RepoBlocks) { Copy-Folder $RepoBlocks $ToolsBlocks }
-        if (Test-Path -LiteralPath "$RepoPaints\$MapName.gdt") { Copy-Item -LiteralPath "$RepoPaints\$MapName.gdt" -Destination $ToolsPaints -Force }
+        if (Test-Path -LiteralPath "$RepoPaints\$MapName.gdt") { Copy-Item -LiteralPath "$RepoPaints\$MapName.gdt" -Destination "$ToolsPaints\$MapName.gdt" -Force }
     }
     'map-to-game' {
         Need $RepoMap 'Run import first.'
