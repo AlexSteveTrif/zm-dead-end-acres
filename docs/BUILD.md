@@ -32,7 +32,7 @@ powershell -ExecutionPolicy Bypass -File sync.ps1 where
 
 You should see a folder, or "inside the game folder", next to `Mod Tools:`.
 
-Steam also has an extra pack called **Additional Assets**, with more building pieces from the game's own maps. It's another 98 GB download. The first tests shouldn't need it, but it should help when we add detail in Phase 8. To add it, right-click the Mod Tools in your Library, choose **Properties**, then **DLC**, and tick it.
+Steam also has an extra pack called **Additional Assets**, with more building pieces from the game's own maps. It's another 98 GB download. The first tests shouldn't need it, but it should help when we add detail in Phase 8. To add it, right-click the Mod Tools in your Library, choose **Properties**, then **DLC**, and tick **BOIII Mod Tools - Additional Assets**. Do it when you've finished testing for the day: it takes a while, and Steam usually won't open the Mod Tools until it's done.
 
 ## 2. Create the map (You)
 
@@ -91,8 +91,20 @@ Build and copy it exactly as in step 3. Then:
 | 2 | Walk around the start trailer, its deck and the car. Go in through both doors | It feels the right size. You can get everywhere, and never fall out |
 | 2 | Stand still in a few corners, inside and out, for ten seconds each | Nothing happens. If you die, note where you were |
 | 3 | Play a round | Zombies climb out of the ground in the yard and the road, and come through two windows |
+| 3 | Buy a gun from a wall. White outlines show where they are | A prompt with the price. Press the use key: the points come off and you're holding it |
 | 4 | Get 750 points. From where you start, turn around, walk to the wide lane and turn right. Door 1 is the tan wall at the end | A prompt with the price. Press the use key: the wall goes and the points come off |
 | 5 | Go through and play another round | Zombies come up on the far side too, and follow you both ways through the gap |
+
+Where the guns are:
+
+| Gun | Type | Cost | Where |
+|---|---|---|---|
+| KRM-262 | Shotgun | 750 | On the start trailer, on your right when the game starts |
+| Sheiva | Assault rifle | 500 | Turn around, walk to the wide lane and turn left. It's on the end of the second trailer on your right |
+| Kuda | SMG | 1250 | Through Door 1, on the end of the first trailer on your right |
+| KN-44 | Assault rifle | 1400 | Through Door 1 and down the lane, on the end of the second trailer on your left |
+
+The Vesper, VMP, M8A7 and HVK-30 come with the later areas. The full list is in [LAYOUT.md](LAYOUT.md).
 
 There are five other tan walls: two in the start area and three past Door 1. Those are doors for later, and they don't open yet.
 
