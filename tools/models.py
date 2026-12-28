@@ -363,7 +363,7 @@ def shell(m, c, bed=None, crown=1.3, end=4.0):
             outer = [(x, s * (side_y(z, x) + .5), z) for x, z in arc]
             deep = [(x, s * (w - 13), z) for x, z in arc]
             m.grid(DARK, [outer, deep], (wx, s * (w - 6), c.tire), inward=True)
-            m.grid(DARK, [deep, [(wx, s * (w - 13), c.tire)] * 15], (wx, s * 90, c.tire), inward=False)
+            m.grid(DARK, [deep, [(wx, s * (w - 13), c.tire)] * 15], (wx, s * 90, c.tire), inward=True)
     floor = c.sill + 1.5
     spans = sorted(c.wheels)
     marks = [-half + 3, *(v for wx in spans for v in (wx - r, wx + r)), half - 3]
@@ -709,8 +709,8 @@ def kart(look):
     m, tub, white = Mesh(), "dea_paint_teal", "dea_plastic_white"
     ring = lambda a, b, z, lift=0.0: [(a * cos(2 * pi * k / 24) * (1 + .06 * cos(2 * pi * k / 24)), b * sin(2 * pi * k / 24), z + lift * max(0, -cos(2 * pi * k / 24)) ** 2) for k in range(25)]
     m.grid(tub, [ring(*r) for r in ((17, 8, 10), (24, 12, 12), (28.5, 14.6, 18), (30.4, 15.8, 26, 3), (31.4, 16.4, 30, 5))], (0, 0, 22))
-    m.grid(white, [ring(*r) for r in ((31.4, 16.4, 30, 5), (33.2, 17.8, 30.6, 5), (33.2, 17.8, 31.8, 5), (30.6, 15.8, 32, 5), (28.4, 14, 29, 5))], lambda q: (q[0] * .95, q[1] * .9, 30.6))
-    m.grid(white, [ring(*r) for r in ((28.4, 14, 29, 5), (27, 13, 22, 2), (22, 10, 14), (0.01, 0.01, 13))], (0, 0, 60))
+    m.grid(white, [ring(*r) for r in ((31.4, 16.4, 30, 5), (33.2, 17.8, 30.6, 5), (33.2, 17.8, 31.8, 5), (30.6, 15.8, 32, 5))], lambda q: (q[0] * .95, q[1] * .9, 30.6))
+    m.grid(white, [ring(*r) for r in ((30.6, 15.8, 32, 5), (28.4, 14, 29, 5), (27, 13, 22, 2), (22, 10, 14), (0.01, 0.01, 13))], (0, 0, 60), inward=True)  # the inside
     for s in (-1, 1):
         m.tube(STEEL, [(44, s * 9, 8.5), (-54, s * 11, 8.5)], 1.6, 8)
         for x, r in ((35, 7.6), (-33, 9.2)):
@@ -1057,7 +1057,8 @@ def boat(look):
         m.box("dea_paint_red", a - 3, -30, well + 9, a + 2, 30, well + 24, 1.6)
         m.box(WHITE, a + 1, -28, well, a + 15, 28, well + 6, .4)
     z = gun(.62) + 2
-    pane(m, [(14, y, z + .8 * (1 - abs(y) / 30)) for y in (-29, -12, 0, 12, 29)], [(7, y * .92, z + 13) for y in (-29, -12, 0, 12, 29)], (-60, 0, z), CHROME, "t7_glass_dirty_streaks_02", .8, .2, .1)
+    for core in (-60, 90):  # the windscreen, from outside and from the driver's seat
+        pane(m, [(14, y, z + .8 * (1 - abs(y) / 30)) for y in (-29, -12, 0, 12, 29)], [(7, y * .92, z + 13) for y in (-29, -12, 0, 12, 29)], (core, 0, z), CHROME, "t7_glass_dirty_streaks_02", .8, .2, .1)
     m.lathe(DARK, (3, 14, z + 1), [(-.5, 6.6), (.5, 6.6), (.5, 5.8), (-.5, 5.8), (-.5, 6.6)], 16, "x")
     # The outboard motor, tipped up out of the water
     first = len(m.tris)
@@ -1140,10 +1141,10 @@ def lawn_chair(look):
     curve = lambda y: -1.6 * (1 - (y / 10.5) ** 2)
     for k in range(6):  # slats up the back
         y = -8.6 + 3.44 * k
-        for off, core in ((0, -99), (.8, 99)):
+        for off, core in ((.8, -99), (0, 99)):
             m.grid(p, [[(lean(z) + curve(y) + off, y + e, z) for e in (-1.1, 1.1)] for z in (16, 22, 28)], (core, 0, 20))
     rim = [(y, 33.5 - 4.5 * (abs(y) / 10.5) ** 3) for y in (-10.5, -8, -4, 0, 4, 8, 10.5)]
-    for off, core in ((0, -99), (.9, 99)):
+    for off, core in ((.9, -99), (0, 99)):
         m.grid(p, [[(lean(28) + curve(y) + off, y, 27.5), (lean(z) + curve(y) + off, y, z)] for y, z in rim], (core, 0, 20))
     m.tube(p, [(lean(z) + curve(y) + .4, y, z) for y, z in rim], .7, 6)
     for s in (-1, 1):
@@ -1161,7 +1162,8 @@ def flamingo(look):
     for s in (-1, 1):
         m.tube(STEEL, [(1 + s, s * .9, 0), (.4 + s * .4, s * .9, 18)], .22, 5)
         m.box(RUBBER, 9.7, s * 1.0 - .2, 34.9, 10.3, s * 1.0 + .2, 35.5, .1)
-        m.grid(p, [[(-10, s * 1.4, 21), (-9, s * 1.8, 22.6)], [(-3, s * 3.6, 19.6), (-2, s * 3.5, 23.2)], [(3, s * 3.6, 20), (3.4, s * 3.2, 22.6)]], (0, 0, 21))
+        for off, core in ((.15, 0), (0, 90)):
+            m.grid(p, [[(-10, s * (1.4 + off), 21), (-9, s * (1.8 + off), 22.6)], [(-3, s * (3.6 + off), 19.6), (-2, s * (3.5 + off), 23.2)], [(3, s * (3.6 + off), 20), (3.4, s * (3.2 + off), 22.6)]], (0, s * core, 21))
     return m
 
 
@@ -1285,7 +1287,7 @@ def lander(look):
             m.tube(STEEL, [(x, s * 30, 15), add(foot, (0, 0, 7))], 1.1, 6)
             m.lathe(CHROME, (foot[0], foot[1], 0), [(0, 9), (1.4, 8.4), (2.6, 4), (3, 0)], 16, "z")
         for off in (0, .8):  # road signs for fins
-            m.grid("dea_paint_orange", [[(-34, s * (31 + off), 30), (-34, s * (31 + off), 62)], [(-60, s * (38 + off), 16), (-54, s * (38 + off), 40)]], (-46, s * (0 if not off else 90), 38))
+            m.grid("dea_paint_orange", [[(-34, s * (31 + off), 30), (-34, s * (31 + off), 62)], [(-60, s * (38 + off), 16), (-54, s * (38 + off), 40)]], (-46, s * (0 if off else 90), 38))
     m.lathe(RUSTY, (4, 0, 0), [(3, 13), (10, 8), (15, 7)], 20, "z")
     m.lathe(DARK, (4, 0, 0), [(3, 12.5), (10, 7.5), (14, 0)], 20, "z", 1, True)
     return m
@@ -1345,7 +1347,7 @@ def tin(look):
     m.lathe(CHROME, (0, 0, 0), [(0, 1.5), (0, 1.7), (.5, 1.7)], 12, "z")
     m.lathe(look.colour, (0, 0, 0), [(.5, 1.66), (3.9, 1.66)], 12, "z")
     m.lathe(CHROME, (0, 0, 0), [(3.9, 1.7), (4.4, 1.7), (4.4, 1.55), (1.2, 1.5), (1.2, 0)], 12, "z")
-    for out, core in ((0, -9), (.12, 9)):
+    for out, core in ((.12, -9), (0, 9)):
         m.grid(CHROME, [[(1.6 + out + .5 * k / 3, 1.5 * e * (1 - .25 * abs(k - 1.5)), 4.4 + 2.8 * k / 3) for e in (-1, 1)] for k in range(4)], (core, 0, 5))
     return m
 

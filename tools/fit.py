@@ -5,16 +5,18 @@
 Run it after tools/greybox.py. sync.ps1 to-game does that for you. The layout only knows the invisible block round a
 prop. This reads the real shape of every model in map/prefabs/looks.map and lists the ones that reach too far past their
 block, because zombies would walk straight through that part. Only what is between knee and head height counts.
-It also looks up every model and texture by name, because the build puts an error marker where one is missing, and the
+It looks at our own models from every side too, for walls you could see through, because the game only draws the front of
+each face. It also looks up every model and texture by name, because the build puts an error marker where one is missing, and the
 physics setting each prop points at, because some of Treyarch's own props point at one that was never shipped.
 """
+import hashlib
 import json
 import re
 import struct
 import sys
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
-from math import hypot
+from math import cos, hypot, pi, sin
 from pathlib import Path
 
 import layout as L
@@ -107,6 +109,49 @@ def measure(tools, names):
     return known
 
 
+HOLLOW, ACROSS = .12, 90  # how much of a model may be the backs of faces, and how many dots across it is measured in
+AROUND = [(k * pi / 4 + .13, e) for e in (.05, .5, .95) for k in range(8)] + [(.2, 1.45)]  # which way round, and how high up
+
+
+def hollow(name):
+    """The most of this model that is a hole where a wall should be, from any side, and where that hole is."""
+    tris = [c for _, _, c, _, _ in models.build(name)[0].tris]
+    size = max(max(p[k] for c in tris for p in c) - min(p[k] for c in tris for p in c) for k in range(3)) / ACROSS
+    worst = 0, None
+    for yaw, up in AROUND:
+        axes = (-sin(yaw), cos(yaw), 0), (-cos(yaw) * sin(up), -sin(yaw) * sin(up), cos(up)), (cos(yaw) * cos(up), sin(yaw) * cos(up), sin(up))
+        backs, fronts = {}, {}
+        for c in tris:
+            (ax, ay, az), (bx, by, bz), (cx, cy, cz) = ([sum(a * b for a, b in zip(p, axis)) / size for axis in axes] for p in c)
+            area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+            if abs(area) < 1e-6:
+                continue
+            layer = fronts if area > 0 else backs
+            for x in range(int(min(ax, bx, cx)) - 1, int(max(ax, bx, cx)) + 2):
+                for y in range(int(min(ay, by, cy)) - 1, int(max(ay, by, cy)) + 2):
+                    p, q = ((bx - x) * (cy - y) - (by - y) * (cx - x)) / area, ((cx - x) * (ay - y) - (cy - y) * (ax - x)) / area
+                    if p >= 0 and q >= 0 and p + q <= 1:
+                        layer[x, y] = max(layer.get((x, y), -1e9), p * az + q * bz + (1 - p - q) * cz)
+        holes = [(k, z) for k, z in backs.items() if z > fronts.get(k, -1e9) + min(2.5 / size, ACROSS / 24)]  # with nothing right behind it
+        share = len(holes) / max(1, len(backs.keys() | fronts.keys()))
+        if share > worst[0]:
+            worst = share, [round(sum((k[0] * axes[0][i] + k[1] * axes[1][i] + z * axes[2][i]) * size for k, z in holes) / len(holes)) for i in range(3)]
+    return name, *worst
+
+
+def see_through():
+    """Our own models that have a wall you can see through. Only looks again after tools/models.py has changed."""
+    keep = Path(tempfile.gettempdir()) / "zm_dead_end_acres_solid.txt"
+    now = hashlib.sha1(Path(models.__file__).read_bytes() + str(HOLLOW).encode()).hexdigest()
+    if keep.exists() and keep.read_text() == now:
+        return []
+    with ProcessPoolExecutor(8) as pool:
+        bad = [f"{n}: {share:.0%} of it, around {spot}" for n, share, spot in pool.map(hollow, models.LOOKS) if share > HOLLOW]
+    if not bad:
+        keep.write_text(now)
+    return bad
+
+
 NAMED = re.compile(r'(?m)^\s*"([^"]+)"\s*[(\[]\s*"')
 PAINTS = re.compile(r"(?m)^\s*\([^)]*\) \([^)]*\) \([^)]*\) (\S+) |toolFlags;\n\s+(\S+)\n")
 
@@ -186,6 +231,9 @@ def main():
     wrong = loose(tools, {m for text in texts for m in re.findall(r'"model" "((?!_prefabs)[^"]+)"', text)} - set(gone))
     if wrong:
         print("  These props point at a physics setting that doesn't exist. Use something else, and add them to BROKEN in looks.py:", ", ".join(wrong))
+    holes = see_through()
+    if holes:
+        sys.exit("  You could see through these models, because part of them faces the wrong way:\n    " + "\n    ".join(holes))
     if (gone or wrong) and not bad:
         sys.exit("The build would complain about the ones listed above.")
     if bad:
