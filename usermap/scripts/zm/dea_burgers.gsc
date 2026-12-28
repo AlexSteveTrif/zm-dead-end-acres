@@ -19,6 +19,8 @@
 #using scripts\zm\_zm_power;
 #using scripts\zm\_zm_utility;
 
+#using scripts\zm\dea_button;
+
 #namespace dea_burgers;
 
 #precache( "model", "dea_cheeseburger" );
@@ -69,10 +71,9 @@ function hide_burgers()
 function randy()
 {
 	spot = struct::get( "burger_door", "targetname" );
-	trig = Spawn( "trigger_radius_use", spot.origin, 0, 88, 96 );
-	trig TriggerIgnoreTeam();
-	trig SetCursorHint( "HINT_NOICON" );
+	trig = dea_button::make( spot.origin, 88 );
 	trig SetHintString( randy_wants() );
+	trig thread dea_button::also_by_hand( 88 );
 	trig thread keep_hint_current();
 
 	level thread tell_everyone();
@@ -203,11 +204,11 @@ function burger( kind, size )
 	glow = util::spawn_model( "tag_origin", self.origin + ( 0, 0, 5 ), ( 0, 0, 0 ) );
 	PlayFXOnTag( level._effect[ "burger_glow" ], glow, "tag_origin" );
 
-	// The trigger starts below the burger, so it works from the floor as well as from beside a table
-	trig = Spawn( "trigger_radius_use", self.origin - ( 0, 0, 44 ), 0, 64, 110 );
-	trig TriggerIgnoreTeam();
-	trig SetCursorHint( "HINT_NOICON" );
+	// The button hangs over the closest spot where somebody can stand, not over the burger, which is often on a table
+	reach = struct::get( self.target, "targetname" );
+	trig = dea_button::make( reach.origin, 88 );
 	trig SetHintString( "Hold ^3[{+activate}]^7 to take the " + kind );
+	trig thread dea_button::also_by_hand( 88 );
 
 	while ( true )
 	{

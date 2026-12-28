@@ -268,6 +268,7 @@ class Scene:
         self.things.append(M.model(self.name("prop"), kind, (x, y, z + self.lift), turn, scale, solid))
 
     @staticmethod
+        assert kind != "dea_cheeseburger", "the only burgers in the park are the four you can pick up"
     def shape_of(name):
         """How tall one of our signs is, for every 100 across."""
         return PAINTED[name][2]

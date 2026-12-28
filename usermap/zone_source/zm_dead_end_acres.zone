@@ -14,8 +14,9 @@ sound,zm_dead_end_acres
 scriptparsetree,scripts/zm/zm_dead_end_acres.gsc
 scriptparsetree,scripts/zm/zm_dead_end_acres.csc
 
-// Ours: the burger quest, the lander, the rink, the ring and the snack machines
+// Ours: the burger quest, the lander, the rink, the ring, the snack machines, and the buttons they all use
 scriptparsetree,scripts/zm/dea_burgers.gsc
+scriptparsetree,scripts/zm/dea_button.gsc
 scriptparsetree,scripts/zm/dea_lander.gsc
 scriptparsetree,scripts/zm/dea_rink.gsc
 scriptparsetree,scripts/zm/dea_ring.gsc

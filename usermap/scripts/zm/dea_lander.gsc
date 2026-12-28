@@ -17,6 +17,8 @@
 #using scripts\zm\_zm_utility;
 #using scripts\zm\_zm_zonemgr;
 
+#using scripts\zm\dea_button;
+
 #namespace dea_lander;
 
 #precache( "model", "dea_lander" );
@@ -58,9 +60,7 @@ function not_flying()
 // self = a landing pad
 function pad_think()
 {
-	trig = Spawn( "trigger_radius_use", self.origin, 0, 84, 96 );
-	trig TriggerIgnoreTeam();
-	trig SetCursorHint( "HINT_NOICON" );
+	trig = dea_button::make( self.origin, 84 );
 	trig SetHintString( "The Loo-nar Lander. It needs power" );
 
 	level flag::wait_till( "power_on" );

@@ -10,6 +10,8 @@
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_utility;
 
+#using scripts\zm\dea_button;
+
 #namespace dea_snacks;
 
 #define SNACK_COST 500
@@ -29,9 +31,7 @@ function start()
 // self = the spot in front of a machine
 function machine()
 {
-	trig = Spawn( "trigger_radius_use", self.origin, 0, 48, 80 );
-	trig TriggerIgnoreTeam();
-	trig SetCursorHint( "HINT_NOICON" );
+	trig = dea_button::make( self.origin, 48 );
 
 	while ( true )
 	{

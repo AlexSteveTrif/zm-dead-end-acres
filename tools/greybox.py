@@ -23,6 +23,7 @@ SCRIPT = L.ROOT / "usermap" / "scripts" / "zm" / f"{NAME}.gsc"
 HIDDEN, CLIP = "caulk", "clip"  # "caulk" is for sides nobody sees, and "clip" is an invisible wall
 EDGE, EDGE_TOP, CLIP_TOP = 16, 96, 320  # the fence around the map, and how high its invisible part goes
 DOOR_TOP, SILL = L.FLOOR + 96, L.FLOOR + 32
+BUTTONS, HANGS = ("burger_reach_", "burger_door", "snack_machine", "ring_center", "lander_pad"), 40  # the same height as in dea_button.gsc
 REACH = 40  # how far the button of a gate comes out on both sides
 
 CORE = "_prefabs/zm/zm_core/{}.map"  # Treyarch's own pieces
@@ -315,8 +316,11 @@ def build():
             thing("script_struct", f"{t.key} effect {n}", angles="-90 0 0", origin=f"{x:g} {y:g} {z + 1}", script_sound="fire_med", targetname=t.key)
 
     # The burger quest, the ring, the lander and the snack machines. Their scripts find these by name
-    for n, b in enumerate(L.BURGERS):
-        thing("script_struct", f"burger {n}", targetname="burger_spot", script_noteworthy=b.zone, script_string=L.AREAS[b.zone], origin=f"{b.x} {b.y} {b.z}", angles=f"0 {n * 37 % 360} 0")
+    walked = L.flood(L.shrink(L.walk_grid([d.n for d in L.DOORS])), *L.home_of("start_zone"))
+    for n, b in enumerate(L.BURGERS):  # each points at the spot where you stand to take it, which is where its button hangs
+        x, y = L.beside(b.x, b.y, walked)
+        thing("script_struct", f"burger {n}", targetname="burger_spot", target=f"burger_reach_{n}", script_noteworthy=b.zone, script_string=L.AREAS[b.zone], origin=f"{b.x} {b.y} {b.z}", angles=f"0 {n * 37 % 360} 0")
+        thing("script_struct", f"burger reach {n}", targetname=f"burger_reach_{n}", origin=f"{x} {y} {L.level_at(x, y)}", angles="0 0 0")
     for n, plan in enumerate(L.PLANS):  # four areas you can clear without buying more than five doors
         thing("script_struct", f"burger plan {n}", targetname="burger_plan", script_noteworthy=" ".join(plan), origin="{} {} 0".format(*L.RANDY), angles="0 0 0")
     thing("script_struct", "burger door", targetname="burger_door", origin="{} {} 0".format(*L.RANDY), angles="0 270 0")
@@ -474,6 +478,10 @@ def check(text):
             continue
         x, y, z = map(float, k["origin"].split())
         where = walked.get(L.cell(x, y), set())
+        if k["targetname"].startswith(BUTTONS):  # the game only lets you use what you can see the middle of
+            within = [b for b in solid if b[0] - 4 < x < b[3] + 4 and b[1] - 4 < y < b[4] + 4 and b[2] < z + HANGS < b[5] and (len(b) < 7 or L.cell(x, y) in L.cells_in(b[6]))]
+            if within or not any(abs(h - z) < 3 for h in where):
+                problems.append(f"The button for {k['targetname']} at {k['origin']} is inside something, so nobody could use it")
         if k.get("script_noteworthy") == "riser_location" and (z in where) != (k["script_string"] == "find_flesh"):
             problems.append(f"The zombie spawn at {k['origin']} is in the wrong place")
         if "respawn" in k["targetname"] and 0 not in where:

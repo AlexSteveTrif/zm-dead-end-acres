@@ -16,6 +16,8 @@
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_utility;
 
+#using scripts\zm\dea_button;
+
 #namespace dea_ring;
 
 #define TIME_OUT_COST 2000
@@ -34,9 +36,7 @@ function start()
 
 function think()
 {
-	trig = Spawn( "trigger_radius_use", level.ring_center.origin, 0, 116, 90 );
-	trig TriggerIgnoreTeam();
-	trig SetCursorHint( "HINT_NOICON" );
+	trig = dea_button::make( level.ring_center.origin, 116 );
 
 	while ( true )
 	{

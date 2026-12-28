@@ -1156,6 +1156,20 @@ def in_reach(seen, x, y, how):
     return any(0 <= i + a < GW and 0 <= j + b < GH and seen[j + b][i + a] and hypot(a, b) * STEP <= how for a in range(-n, n + 1) for b in range(-n, n + 1))
 
 
+def indoors(x, y):
+    """The trailer you can enter that this spot is in, if any."""
+    return next((b.name for b in TRAILERS if b.kind == "open" and b.x1 <= x <= b.x2 and b.y1 <= y <= b.y2), None)
+
+
+def beside(x, y, seen=None, how=56):
+    """The closest spot where somebody fits, on the same side of the wall. What you use hangs in the air over it."""
+    seen = seen or flood(shrink(walk_grid([d.n for d in DOORS])), *home_of("start_zone"))
+    n, (i, j) = how // STEP + 1, cell(x, y)
+    spots = [(GX + STEP * a, GY + STEP * b) for a in range(i - n, i + n + 1) for b in range(j - n, j + n + 1) if 0 <= a < GW and 0 <= b < GH and seen[b][a]]
+    spots = [(hypot(a - x, b - y), a, b) for a, b in spots if hypot(a - x, b - y) <= how and indoors(a, b) == indoors(x, y)]
+    return min(spots)[1:] if spots else None
+
+
 def check():
     """Return (problems, narrowest spot on each route). Problems must be empty."""
     problems, narrow = [], {}
@@ -1264,7 +1278,8 @@ def check():
                 break
 
     for b in BURGERS:
-        if not in_reach(everywhere, b.x, b.y, 56):
+        spot = beside(b.x, b.y, everywhere)
+        if not spot or not -4 <= b.z - level_at(*spot) <= 60:
             problems.append(f"Nobody can reach the burger {b.where[0].lower() + b.where[1:]}")
         if not any(x1 <= b.x < x2 and y1 <= b.y < y2 for z in ZONES if z.key == b.zone for x1, y1, x2, y2 in z.ground) and not any(t.kind == "open" and t.x1 <= b.x <= t.x2 and t.y1 <= b.y <= t.y2 for t in TRAILERS):
             problems.append(f"The burger {b.where[0].lower() + b.where[1:]} is not in {names[b.zone]}")
