@@ -229,6 +229,23 @@ Blank squares are off the map: trees, fences and back yards.
 
 Juggernog is at the far end on purpose, so there's a reason to open up the map.
 
+## Guns on the walls
+
+Four assault rifles, three SMGs and a shotgun, spread out so every new area has one. The Still and the Dump have none: they get Pack-a-Punch and Juggernog. The mystery box can give you others. Prices are the game's own.
+
+<!-- guns:start -->
+| Gun | Type | Cost | Area | Where |
+|---|---|---|---|---|
+| Sheiva | Assault rifle | 500 | Julian's | Across the lane, on the end of Cory and Trevor's |
+| KRM-262 | Shotgun | 750 | Julian's | Front of Julian's |
+| Kuda | SMG | 1250 | Trailer Row | On the end of Jacob's, just past Door 1 |
+| KN-44 | Assault rifle | 1400 | Trailer Row | On the end of Mrs. Peterson's |
+| Vesper | SMG | 1250 | Front Gate | On the end of Sam Losco's, by Door 4 |
+| M8A7 | Assault rifle | 1500 | Bubbles' Field | On the back end of the rental trailer |
+| VMP | SMG | 1300 | Supervisor's Office | Front of the office |
+| HVK-30 | Assault rifle | 1600 | The Docks | Back of Marguerite's |
+<!-- guns:end -->
+
 ## Sizes
 
 Trailer floors and Julian's deck are 48 above the ground. That's six steps, each 8 high and 16 deep. Rooms are 112 high inside, walls are 8 thick, and doorways are 64 wide and 96 high.

@@ -26,6 +26,7 @@ Door = namedtuple("Door", "n a b cost x1 y1 x2 y2")
 Spot = namedtuple("Spot", "name x y how where")
 Route = namedtuple("Route", "key name zone closed points")
 Item = namedtuple("Item", "name kind zone x y yaw")
+Gun = namedtuple("Gun", "name kind piece cost zone x y yaw where")
 
 # --- The layout ---------------------------------------------------------------------------
 
@@ -299,6 +300,19 @@ ITEMS = [
     Item("Pack-a-Punch", "pap", "still_zone", 1424, -2464, 180),
 ]
 
+# Guns to buy off the walls. Each spot is on the wall itself, and yaw is the way the gun faces. "piece" is
+# the stock piece in the Mod Tools that draws it, and the prices are the ones in the game's weapon table
+GUNS = [
+    Gun("Sheiva", "Assault rifle", "ar_marksman", 500, "start_zone", 256, 672, 180, "Across the lane, on the end of Cory and Trevor's"),
+    Gun("KRM-262", "Shotgun", "shotgun_pump", 750, "start_zone", -400, 128, 270, "Front of Julian's"),
+    Gun("Kuda", "SMG", "smg_standard", 1250, "row_zone", -256, -544, 0, "On the end of Jacob's, just past Door 1"),
+    Gun("KN-44", "Assault rifle", "ar_standard", 1400, "row_zone", 256, -1376, 180, "On the end of Mrs. Peterson's"),
+    Gun("Vesper", "SMG", "smg_fastfire", 1250, "gate_zone", -1632, 448, 90, "On the end of Sam Losco's, by Door 4"),
+    Gun("M8A7", "Assault rifle", "ar_longburst", 1500, "field_zone", -2016, -320, 270, "On the back end of the rental trailer"),
+    Gun("VMP", "SMG", "smg_versatile", 1300, "office_zone", -400, 1472, 270, "Front of the office"),
+    Gun("HVK-30", "Assault rifle", "ar_cqb", 1600, "docks_zone", 672, 1280, 90, "Back of Marguerite's"),
+]
+
 # Black Ops III scale standards, in units.
 PLAYER_WIDTH, LANE, PINCH = 32, 160, 96
 
@@ -486,6 +500,20 @@ def check():
         if z.key != "still_zone" and not any(r.closed and r.zone == z.key for r in ROUTES):
             problems.append(f"{z.name} has no loop")
 
+    # Every gun hangs on a plain stretch of trailer wall, with room to stand in front of it
+    holes = [d[1:] for d in DOORWAYS] + GLASS + list(WINDOWS.values())
+    for g in GUNS:
+        dx, dy = round(cos(g.yaw * pi / 180)), round(sin(g.yaw * pi / 180))
+        for side in range(-24, 25, 8):
+            x, y = g.x - side * dy, g.y + side * dx
+            wall = [any(r[0] <= x - 4 * dx <= r[2] and r[1] <= y - 4 * dy <= r[3] for r in rects) for rects in ([b[1:5] for b in TRAILERS], holes)]
+            if wall != [True, False]:
+                problems.append(f"The {g.name} is not on a plain wall")
+                break
+            if not at(reach[g.zone], x + 24 * dx, y + 24 * dy):
+                problems.append(f"There is no room to stand in front of the {g.name}")
+                break
+
     boxes = PROPS + RAISED + STEPS
     for i, a in enumerate(boxes):
         for b in boxes[i + 1:]:
@@ -563,10 +591,12 @@ def tables(narrow):
         spawn += [f"| {s.name} | {names[key]} | {s.how.capitalize()} | {s.where} | {s.x}, {s.y} |" for s in spots]
     item = ["| What | Area | X, Y |", "|---|---|---|"]
     item += [f"| {i.name} | {names[i.zone]} | {i.x}, {i.y} |" for i in ITEMS]
+    gun = ["| Gun | Type | Cost | Area | Where |", "|---|---|---|---|---|"]
+    gun += [f"| {g.name} | {g.kind} | {g.cost} | {names[g.zone]} | {g.where} |" for g in GUNS]
     size = ["| What | X from, to | Y from, to | Size | Height |", "|---|---|---|---|---|"]
     for b in TRAILERS + RAISED + STEPS + PROPS:
         size.append(f"| {b.name} | {b.x1}, {b.x2} | {b.y1}, {b.y2} | {b.x2 - b.x1} x {b.y2 - b.y1} | {b.height} |")
-    return {k: "\n".join(v) for k, v in {"doors": door, "loops": loop, "spawns": spawn, "items": item, "sizes": size}.items()}
+    return {k: "\n".join(v) for k, v in {"doors": door, "loops": loop, "spawns": spawn, "items": item, "guns": gun, "sizes": size}.items()}
 
 
 # --- Picture ------------------------------------------------------------------------------
@@ -676,6 +706,8 @@ def picture():
     for i in ITEMS:
         colour = {"perk": "#2b8a3e", "box": "#8a5a00", "power": "#b08900", "pap": PURPLE}[i.kind]
         s.dot(i.x, i.y, 40, colour, {"perk": "P", "box": "?", "power": "!", "pap": "PP"}[i.kind], 46 if i.kind != "pap" else 38)
+    for g in GUNS:
+        s.dot(g.x, g.y, 40, "#343a40", "G", 46)
 
     names = {"start_zone": (0, 330, -90), "row_zone": (90, -1130, -90), "gate_zone": (-1856, 790, 0), "field_zone": (-1888, -1350, 0),
              "office_zone": (-800, 2190, 0), "docks_zone": (1380, 1580, 0), "dump_zone": (-380, -1960, 0), "still_zone": (1280, -2330, 0)}
@@ -695,7 +727,8 @@ def picture():
     items = [
         [("door", ORANGE, "1", "Door you buy"), ("dash", TEAL, "", "Loop for training zombies"), ("dots", TEAL, "", "Shortcut")],
         [("dot", RED, "", "Zombies come up here"), ("dot", BLUE, "", "Players start here"), ("door", "#2b8a3e", "P", "Perk machine")],
-        [("door", "#8a5a00", "?", "Mystery box spot"), ("door", "#b08900", "!", "Power switch"), ("door", PURPLE, "PP", "Pack-a-Punch")],
+        [("door", "#8a5a00", "?", "Mystery box spot"), ("door", "#b08900", "!", "Power switch"), ("door", PURPLE, "PP", "Pack-a-Punch"),
+         ("door", "#343a40", "G", "Gun on a wall")],
         [("fill", "#ffd591", "", "Trailer you can enter"), ("fill", "#7f8f9e", "", "Closed trailer"), ("fill", "#4a4644", "", "Burned-out trailer")],
     ]
     for c, column in enumerate(items):
