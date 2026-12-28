@@ -93,7 +93,7 @@ Monday, August 4:
 |---|---|---|
 | Julian's | Julian's trailer, his driveway and the T-junction | Where it starts. Ricky's car is in the driveway |
 | Front Gate | The entrance, with the Sunnyvale sign and the Dirty Burger truck | Mr. Lahey's car is stuck in the gate |
-| Bubbles' Field | A big open field with Bubbles' shed in the middle | Ricky's farm. The grass has gone wild |
+| Bubbles' Field | A big open field with Bubbles' shed in one corner | Ricky's farm. The grass has gone wild |
 | Trailer Row | The long lane by the lake. J-Roc's studio is here | Lawn chairs still out, barbecues still warm |
 | Supervisor's Office | Mr. Lahey and Randy's trailer, and Lucy and Sarah's salon across the yard | The power switch is in the office |
 | The Docks | The quiet end of the lake shore | One good dock and one that is mostly gone |

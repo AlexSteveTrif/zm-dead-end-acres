@@ -24,29 +24,30 @@ This follows the season 3 Sunnyvale in our aerial photo: one road in, a T-juncti
 Training means running in a circle so every zombie ends up behind you in one line. For that you need room, something to run around, and a way out. So:
 
 - Every area has at least two ways out once its doors are open. Only the Pack-a-Punch shack has one.
-- Every area has its own loop around something solid.
+- Every area has its own loop. Two are wide open circles. The rest go around something solid.
 - Four long laps link the areas together, so you can keep moving through the whole map.
 
-Best spots, from easiest to hardest: Bubbles' Field, the Dump, the Front Gate, Trailer Row, the end of the lane, the Docks.
+A test bot ran every loop for 90 seconds with 24 zombies after it, the most the 3D version lets out. In both open circles, it got all 24 into one line and wasn't hit once after the first half minute. The long lake loop and the north and south laps were nearly as good. Loops around small things, like the boats or Ricky's car, are for early rounds, because fast zombies can cut the corner.
 
 <!-- loops:start -->
 | Loop | Where | Length | Narrowest spot |
 |---|---|---|---|
 | 1 | Around Ricky's car. Julian's | 1140 units, about 29 m | 192 |
-| 2 | Around Julian's lot. Julian's | 2200 units, about 56 m | 120 |
-| 3 | Around Phil Collins'. Trailer Row | 3620 units, about 92 m | 224 |
-| 4 | The long lake loop. Trailer Row | 4660 units, about 118 m | 256 |
-| 5 | Around J-Roc's. Trailer Row | 3210 units, about 82 m | 192 |
-| 6 | Around Bubbles' shed. Bubbles' Field | 3230 units, about 82 m | 288 |
-| 7 | Around the Dirty Burger. Front Gate | 2530 units, about 64 m | 272 |
-| 8 | Around the flower bed. Supervisor's Office | 1820 units, about 46 m | 192 |
-| 9 | Around the boat. The Docks | 1660 units, about 42 m | 192 |
-| 10 | Around the junk pile. The Dump | 3330 units, about 85 m | 384 |
-| 11 | The whole Dump. The Dump | 6510 units, about 165 m | 384 |
-| 12 | Through J-Roc's studio (shortcut, not a loop). Trailer Row | 1030 units, about 26 m | 64 |
-| N | North lap. Julian's, Front Gate, Supervisor's Office | 3890 units, about 99 m | 128 |
-| W | West lap. Julian's, Trailer Row, Bubbles' Field, Front Gate | 5950 units, about 151 m | 128 |
-| E | Lake lap. Julian's, Trailer Row, The Docks, Supervisor's Office | 6470 units, about 164 m | 192 |
+| 2 | Around Julian's lot. Julian's | 2130 units, about 54 m | 120 |
+| 3 | Around Phil Collins'. Trailer Row | 2960 units, about 75 m | 224 |
+| 4 | The long lake loop. Trailer Row | 3820 units, about 97 m | 256 |
+| 5 | Around J-Roc's. Trailer Row | 3060 units, about 78 m | 192 |
+| 6 | Open circle in Bubbles' Field. Bubbles' Field | 2430 units, about 62 m | 992 |
+| 7 | Around Bubbles' shed. Bubbles' Field | 2000 units, about 51 m | 256 |
+| 8 | Around the Dirty Burger. Front Gate | 2350 units, about 60 m | 240 |
+| 9 | Around Barb's flower bed. Supervisor's Office | 2180 units, about 55 m | 224 |
+| 10 | Around the boats. The Docks | 1980 units, about 50 m | 224 |
+| 11 | Around the junk pile. The Dump | 2380 units, about 61 m | 384 |
+| 12 | Open circle at the Dump. The Dump | 2430 units, about 62 m | 1024 |
+| 13 | Through J-Roc's studio (a shortcut, not a loop). Trailer Row | 1030 units, about 26 m | 64 |
+| N | North lap. Julian's, Front Gate, Supervisor's Office | 3890 units, about 99 m | 144 |
+| W | West lap. Julian's, Trailer Row, Bubbles' Field, Front Gate | 5950 units, about 151 m | 144 |
+| E | Lake lap. Julian's, Trailer Row, The Docks, Supervisor's Office | 6470 units, about 164 m | 224 |
 | S | South lap. Trailer Row, The Dump, Bubbles' Field | 5880 units, about 149 m | 256 |
 <!-- loops:end -->
 
@@ -58,15 +59,15 @@ The game's own guideline is at least 160 wide for a lane you fight in, with shor
 
 **Trailer Row (`row_zone`).** The long lane by the lake. The gaps between the lake-side trailers join the lane to the shore path, so you can loop around one trailer or two. J-Roc's studio is a shortcut through the middle of the west side.
 
-**Front Gate (`gate_zone`).** The entrance, with the Sunnyvale sign and Mr. Lahey's car stuck in the gate. The Dirty Burger truck sits in the middle of the lot.
+**Front Gate (`gate_zone`).** The entrance, with the Sunnyvale sign and Mr. Lahey's car stuck in the gate. The Dirty Burger truck and its tables sit in the middle of the lot.
 
-**Bubbles' Field (`field_zone`).** The biggest open space, with Bubbles' shed in the middle. The main training spot.
+**Bubbles' Field (`field_zone`).** The biggest open space, with Bubbles' shed in one corner. The main training spot.
 
-**Supervisor's Office (`office_zone`).** The power switch is inside Mr. Lahey's trailer, which has a door at each end. Lucy and Sarah's salon is across the yard. The lane ends in a wide turning circle.
+**Supervisor's Office (`office_zone`).** The power switch is inside Mr. Lahey's trailer, which has a door at each end. Lucy and Sarah's salon is across the yard. The lane ends in a turning circle around Barb's flower bed.
 
 **The Docks (`docks_zone`).** The quiet end of the shore. The narrowest loop on the map, and a dock with only one way off.
 
-**The Dump (`dump_zone`).** A wide gravel yard with three piles to weave between: scrap cars, junk, and Ray's sleeper cab.
+**The Dump (`dump_zone`).** A wide gravel yard. The west side is open for training. The junk pile and Ray's sleeper cab are at the east end.
 
 **Lahey's Still (`still_zone`).** Pack-a-Punch. One way in and out.
 
@@ -96,45 +97,47 @@ Each square is 128 x 128 units. The numbers are the south edge (Y) and west edge
 
 <!-- map:start -->
 ```text
-  2304 |                    ................................            ~~~~~~~~
-  2176 |                    ..................oooo..........            ~~~~~~~~
-  2048 |                    ..................oooo..........            ~~~~~~~~
-  1920 |                    ................................            ~~~~~~~~
-  1792 |                    ................................    ........~~~~~~~~
-  1664 |                    ........................############........~~~~~~~~
-  1536 |                        LLLLLLLLLLLL........D8##########........~~~~~~~~
-  1408 |  ..................10..LLLLLLLLLLLL........D8..........................
-  1280 |  ..................10......................D8..........................
-  1152 |  ..................10......................############........~~~~~~~~
-  1024 |  ......BBBBBB......    SSSSSSSSSSSS........############..oooo..~~~~~~~~
-   896 |  ..................    SSSSSSSSSSSS........      ........oooo..~~~~~~~~
-   768 |  ..................D3..............D2D2D2D2      ..............~~~~~~~~
-   640 |  CCCC..............D3......................############........~~~~~~~~
-   512 |  ..................D3......................############........~~~~~~~~
-   384 |####..####..####D4D4D3............................      ........~~~~~~~~
-   256 |####  ####  ####....JJJJJJJJJJJJJJJJ..............      D9D9D9D9~~~~~~~~
-   128 |####  ####  ####....JJJJJJJJJJJJJJJJ........############........~~~~~~~~
-     0 |####  ####  ####....JJJJ........P*..........############........~~~~~~~~
-  -128 |####  ####  ####....JJJJ....................      ..............~~~~~~~~
-  -256 |####  ####  ####..............CCCC..........      ..............~~~~~~~~
-  -384 |####..####..####............................############........~~~~~~~~
-  -512 |  ..................    ############D1D1D1D1############........~~~~~~~~
-  -640 |  ..................    ############............................~~~~~~~~
-  -768 |  ................D5............................................~~~~~~~~
-  -896 |  ................D5........................############........~~~~~~~~
- -1024 |  ......BBBB......D5....RRRRRRRRRRRR........######oooo##........~~~~~~~~
- -1152 |  ......BBBB............RRRRRRRRRRRR............................~~~~~~~~
- -1280 |  ..............................................................~~~~~~~~
- -1408 |  ..........................................############........~~~~~~~~
- -1536 |  ......................############........############........~~~~~~~~
- -1664 |  ..................    ############............................~~~~~~~~
- -1792 |  ..................                ............................~~~~~~~~
+  2560 |                                                                ~~~~~~~~~~~~
+  2432 |                    ................................            ~~~~~~~~~~~~
+  2304 |                    ................................            ~~~~~~~~~~~~
+  2176 |                    ................oooooooo........            ~~~~~~~~~~~~
+  2048 |                    ................oooooooo........            ~~~~~~~~~~~~
+  1920 |                    ................................            ~~~~~~~~~~~~
+  1792 |                    ................................    ............~~~~~~~~
+  1664 |                    ........................############............~~~~~~~~
+  1536 |                        LLLLLLLLLLLL........D8##########............~~~~~~~~
+  1408 |  ..................10..LLLLLLLLLLLL........D8..............................
+  1280 |  ..................10......................D8..............................
+  1152 |  ....BBBBBBBB......10......................############....oo......~~~~~~~~
+  1024 |  ....BBBBBBBB......    SSSSSSSSSSSS........############....oooo....~~~~~~~~
+   896 |  ..................    SSSSSSSSSSSS........      ..........oooo....~~~~~~~~
+   768 |  ..................D3..............D2D2D2D2      ..........oo......~~~~~~~~
+   640 |  CCCC..............D3......................############............~~~~~~~~
+   512 |  ..................D3......................############........~~~~~~~~~~~~
+   384 |####..####..####D4D4D3............................      ........~~~~~~~~~~~~
+   256 |####  ####  ####....JJJJJJJJJJJJJJJJ..............      D9D9D9D9~~~~~~~~~~~~
+   128 |####  ####  ####....JJJJJJJJJJJJJJJJ........############........~~~~~~~~~~~~
+     0 |####  ####  ####....JJJJ........P*..........############........~~~~~~~~~~~~
+  -128 |####  ####  ####....JJJJ....................      ..............~~~~~~~~~~~~
+  -256 |####  ####  ####..............CCCC..........      ..............~~~~~~~~~~~~
+  -384 |####..####..####............................############........~~~~~~~~~~~~
+  -512 |  ..................    ############D1D1D1D1############........~~~~~~~~~~~~
+  -640 |  ..................    ############............................~~~~~~~~~~~~
+  -768 |  ....BBBB........D5............................................~~~~~~~~~~~~
+  -896 |  ................D5........................############........~~~~~~~~~~~~
+ -1024 |  ................D5....RRRRRRRRRRRR........######oooo##........~~~~~~~~~~~~
+ -1152 |  ......................RRRRRRRRRRRR............................~~~~~~~~~~~~
+ -1280 |  ..............................................................~~~~~~~~~~~~
+ -1408 |  ..........................................############........~~~~~~~~~~~~
+ -1536 |  ......................############........############........~~~~~~~~~~~~
+ -1664 |  ..................    ############............................~~~~~~~~~~~~
+ -1792 |  ..................                ............................~~~~~~~~~~~~
  -1920 |        ..D7D7D7....................D6D6D6D6............
  -2048 |        ................................................
  -2176 |        ................................................
- -2304 |        ........oooooo......oooooooooo..........................
- -2432 |        ........oooooo......oooooooooo......oooooo......11......
- -2560 |        ........oooooo......oooooooooo..................11......
+ -2304 |        oooooo..............oooooooooo..........................
+ -2432 |        oooooo..............oooooooooo......oooooo......11......
+ -2560 |        oooooo..............oooooooooo..................11......
  -2688 |        ........................................................
  -2816 |        ................................................
  -2944 |        ................................................
@@ -172,7 +175,7 @@ Blank squares are off the map: trees, fences and back yards.
 | B5 | Trailer Row | Ground | Behind J-Roc's | -1192, -1392 |
 | B6 | Trailer Row | Ground | Yard behind Tyrone's | 736, -96 |
 | B7 | Trailer Row | Ground | Beside J-Roc's | -528, -728 |
-| C1 | Front Gate | Ground | Under the Sunnyvale sign | -2336, 896 |
+| C1 | Front Gate | Ground | Beside the Sunnyvale sign | -2320, 896 |
 | C2 | Front Gate | Ground | East side of the lot | -1376, 912 |
 | C3 | Front Gate | Ground | West side of the lot | -2336, 1248 |
 | C4 | Front Gate | Ground | Behind the Dirty Burger | -1808, 1376 |
@@ -193,14 +196,14 @@ Blank squares are off the map: trees, fences and back yards.
 | F1 | The Docks | Ground | South end of the shore | 1440, 416 |
 | F2 | The Docks | Ground | Yard behind Marguerite's | 736, 928 |
 | F3 | The Docks | Ground | North end of the shore | 1120, 1760 |
-| F4 | The Docks | Ground | Water's edge | 1440, 1760 |
+| F4 | The Docks | Ground | Water's edge | 1648, 1760 |
 | F5 | The Docks | Ground | Between Barb's and Marguerite's | 640, 1440 |
 | G1 | The Dump | Ground | North-west corner | -1952, -1952 |
 | G2 | The Dump | Ground | South-west corner | -1952, -2784 |
 | G3 | The Dump | Ground | North-east corner | 928, -1952 |
 | G4 | The Dump | Ground | South-east corner | 928, -2784 |
 | G5 | The Dump | Ground | By the old headstones | -416, -2784 |
-| G6 | The Dump | Ground | Behind the scrap cars | -1312, -1952 |
+| G6 | The Dump | Ground | North side, by the barrels | -1312, -1920 |
 | G7 | The Dump | Ground | South side | 128, -2784 |
 <!-- spawns:end -->
 
@@ -218,9 +221,9 @@ Blank squares are off the map: trees, fences and back yards.
 | Power switch | Supervisor's Office | -1008, 1568 |
 | Mule Kick | Supervisor's Office | 744, 2104 |
 | Speed Cola | The Docks | 1048, 1184 |
-| Mystery box spot | The Docks | 2016, 1408 |
+| Mystery box spot | The Docks | 2208, 1408 |
 | Juggernog | The Dump | 1000, -2240 |
-| Mystery box spot | The Dump | -2016, -2368 |
+| Mystery box spot | The Dump | -1330, -2856 |
 | Pack-a-Punch | Lahey's Still | 1424, -2464 |
 <!-- items:end -->
 
@@ -251,7 +254,7 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | For rent | -2112, -1920 | -320, 448 | 192 x 768 | 168 |
 | For rent too | -2496, -2304 | -320, 448 | 192 x 768 | 168 |
 | Julian's deck | -1024, -832 | -64, 128 | 192 x 192 | 48 |
-| Bubbles' platform | -2016, -1760 | -1248, -1152 | 256 x 96 | 16 |
+| Bubbles' platform | -2176, -1920 | -896, -800 | 256 x 96 | 16 |
 | Julian's front steps | -832, -736 | -32, 96 | 96 x 128 | 48 |
 | Julian's side steps | -960, -832 | -160, -64 | 128 x 96 | 48 |
 | J-Roc's front steps | -448, -320 | -960, -864 | 128 x 96 | 48 |
@@ -262,8 +265,8 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Office back steps | -960, -832 | 1664, 1760 | 128 x 96 | 48 |
 | Ricky's car | -672, -384 | -192, -96 | 288 x 96 | 64 |
 | Tyrone's car | 160, 256 | -256, -32 | 96 x 224 | 60 |
-| Hockey net, west | -1152, -1104 | 576, 704 | 48 x 128 | 48 |
-| Hockey net, east | -448, -400 | 576, 704 | 48 x 128 | 48 |
+| Hockey net, west | -1152, -1104 | 592, 688 | 48 x 96 | 48 |
+| Hockey net, east | -448, -400 | 592, 688 | 48 x 96 | 48 |
 | Picnic table, yard | 448, 576 | 512, 576 | 128 x 64 | 32 |
 | Phil's taxi | 160, 256 | -960, -768 | 96 x 192 | 60 |
 | Roc Pile van | -256, -160 | -1152, -960 | 96 x 192 | 84 |
@@ -276,15 +279,19 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Old camper | -640, -416 | -1472, -1376 | 224 x 96 | 96 |
 | Tires behind J-Roc's | -1280, -1216 | -1120, -992 | 64 x 128 | 40 |
 | Lahey's car | -2432, -2224 | 592, 704 | 208 x 112 | 60 |
-| Dirty Burger truck | -2080, -1632 | 1024, 1200 | 448 x 176 | 128 |
+| Dirty Burger truck | -2112, -1664 | 1056, 1232 | 448 x 176 | 128 |
+| Picnic table, burger left | -2048, -1920 | 960, 1024 | 128 x 64 | 32 |
+| Picnic table, burger right | -1856, -1728 | 960, 1024 | 128 x 64 | 32 |
+| Grease drums | -1664, -1568 | 1088, 1216 | 96 x 128 | 40 |
 | Picnic table, gate east | -1408, -1280 | 1408, 1472 | 128 x 64 | 32 |
 | Picnic table, gate west | -2432, -2304 | 1408, 1472 | 128 x 64 | 32 |
-| Bubbles' shed | -2016, -1760 | -1152, -960 | 256 x 192 | 128 |
-| Shopping carts | -1728, -1632 | -1120, -992 | 96 x 128 | 40 |
-| Barb's flower bed | -128, 128 | 2048, 2240 | 256 x 192 | 24 |
+| Bubbles' shed | -2176, -1920 | -800, -608 | 256 x 192 | 128 |
+| Shopping carts | -1920, -1824 | -800, -672 | 96 x 128 | 40 |
+| Barb's flower bed | -224, 224 | 2016, 2304 | 448 x 288 | 24 |
 | Barb's car | 160, 256 | 1600, 1792 | 96 x 192 | 60 |
-| Boat on the shore | 1216, 1344 | 896, 1184 | 128 x 288 | 60 |
-| Scrap cars | -1472, -1152 | -2496, -2240 | 320 x 256 | 110 |
+| Boat on the shore | 1248, 1376 | 832, 1216 | 128 x 384 | 60 |
+| Second boat | 1376, 1504 | 864, 1184 | 128 x 320 | 60 |
+| Scrap cars | -2048, -1728 | -2496, -2240 | 320 x 256 | 110 |
 | Junk pile | -704, -128 | -2496, -2240 | 576 x 256 | 150 |
 | Ray's sleeper cab | 320, 576 | -2464, -2272 | 256 x 192 | 120 |
 <!-- sizes:end -->
