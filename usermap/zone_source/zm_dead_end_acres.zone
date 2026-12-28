@@ -21,6 +21,13 @@ scriptparsetree,scripts/zm/dea_ring.gsc
 scriptparsetree,scripts/zm/dea_snacks.gsc
 xmodel,dea_burger
 xmodel,dea_lander
+fx,fire/fx_fire_barrel_30x30
+fx,smoke/fx_smk_barrel_30x30
+
+// Treyarch's fire trap. The game only comes with the electric one, so this has to be packed with the map
+scriptparsetree,scripts/zm/_zm_trap_fire.gsc
+scriptparsetree,scripts/zm/_zm_trap_fire.csc
+fx,fire/fx_fire_ground_rubble_50x50
 
 	
 	
