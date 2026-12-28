@@ -17,7 +17,6 @@ import mapfile as M
 
 NAME = "zm_dead_end_acres"
 BLOCKS, LOOKS = (L.ROOT / "map" / "prefabs" / f"{n}.map" for n in ("blocks", "looks"))
-PAINTS = L.ROOT / "map" / "materials" / f"{NAME}.gdt"  # our own colours, for the Mod Tools
 MAIN = L.ROOT / "map" / f"{NAME}.map"
 SCRIPT = L.ROOT / "usermap" / "scripts" / "zm" / f"{NAME}.gsc"
 
@@ -518,8 +517,6 @@ def main():
     BLOCKS.parent.mkdir(parents=True, exist_ok=True)
     BLOCKS.write_text(text, encoding="utf-8", newline="\r\n")
     LOOKS.write_text(looks, encoding="utf-8", newline="\r\n")
-    PAINTS.parent.mkdir(parents=True, exist_ok=True)
-    PAINTS.write_text(K.materials(), encoding="utf-8", newline="\r\n")
     print(f"Wrote {BLOCKS.relative_to(L.ROOT)}: {blocks} blocks. Every check passed.")
     print(f"Wrote {LOOKS.relative_to(L.ROOT)}: {count}.")
     if "setup" in sys.argv:

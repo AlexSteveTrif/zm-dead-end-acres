@@ -5,8 +5,11 @@ changes how the map plays: what it adds can be walked through, is out of reach, 
 block that was already there. The trailers, vehicles and signs are our own designs.
 """
 import random
+import re
+import sys
 from collections import Counter, namedtuple
 from math import cos, hypot, pi, radians, sin
+from pathlib import Path
 
 import layout as L
 import mapfile as M
@@ -31,7 +34,7 @@ STREAKS = (("t7_decal_grunge_leaking_02", 32, 64), ("t7_decal_grunge_leakage_01"
 WATER = ("t7_water_sector_opacity_40", 256)
 LETTERS, NUMBERS = "t7_decal_signage_letters_upper_stencil", "t7_decal_signage_numbers_stencil"
 
-# Our own colours of Treyarch's textures. materials() turns them into a file the Mod Tools can read
+# Our own colours of Treyarch's textures. sync.ps1 has materials() turn them into a file the Mod Tools can read
 LAP, UPRIGHT, PAINT = "t7_metal_wall_corrugated_panel_hor", "t7_metal_wall_corrugated", "t7_metal_painted_clean_white"
 TINTS = {
     "siding_mint": (LAP, .50, .70, .58), "siding_butter": (LAP, .84, .72, .42), "siding_sky": (LAP, .42, .60, .76),
@@ -54,11 +57,27 @@ def own(name):
     return "dea_" + name
 
 
-def materials():
-    """The text of our .gdt file, which is how the Mod Tools list textures."""
+def materials(tools):
+    """The text of our .gdt file, which is how the Mod Tools list textures. Each colour needs every setting of the
+    texture it is based on, so this reads those from the Mod Tools on this PC. That way none are stored in the project."""
+    head, setting = re.compile(r'\s*"([^"]+)"\s*([(\[])\s*"([^"]+)"'), re.compile(r'\s*"([^"]+)"\s+"([^"]*)"')
+    found = {}
+    for path in sorted(Path(tools, "texture_assets").glob("*.gdt")):
+        here = None
+        for line in path.read_text(encoding="latin-1").splitlines():
+            m = head.match(line)
+            if m:
+                here = found.setdefault(m[1], (m[2] == "[" and m[3], m[3], {}))[2]
+            elif here is not None and (m := setting.match(line)):
+                here[m[1]] = m[2]
+
+    def every(name):
+        parent, kind, own_settings = found[name]
+        return {**every(parent), **own_settings} if parent else own_settings
     out = "{\n"
     for name, (base, *rgb) in TINTS.items():
-        out += f'\t"{own(name)}" [ "{base}" ]\n\t{{\n\t\t"colorTint" "{" ".join(f"{v:g}" for v in rgb)} 1"\n\t}}\n'
+        rows = {**every(base), "colorTint": " ".join(f"{v:g}" for v in rgb) + " 1"}
+        out += f'\t"{own(name)}" ( "material.gdf" )\n\t{{\n' + "".join(f'\t\t"{k}" "{v}"\n' for k, v in rows.items()) + "\t}\n"
     return out + "}\n"
 
 
@@ -1169,3 +1188,8 @@ def build(scene):
     outside(s, scene)
     first = M.entity("looks world", {"classname": "worldspawn", "fsi": "default", "gravity": 800, "lutmaterial": "luts_t7_default"}, s.world)
     return M.document([first, *s.things]), ", ".join(f"{v} {k}s" if not k.endswith("s") else f"{v} {k}" for k, v in s.count.items())
+
+
+if __name__ == "__main__":  # sync.ps1 runs this: py tools/looks.py <Mod Tools folder> <file to write>
+    Path(sys.argv[2]).write_text(materials(sys.argv[1]), encoding="latin-1", newline="\r\n")
+    print(f"Mixed {len(TINTS)} colours of our own")
