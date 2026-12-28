@@ -1,4 +1,4 @@
-# Last Service (zm_last_service)
+# Dead End Acres (zm_dead_end_acres)
 
 Custom Zombies map for Call of Duty: Black Ops III, built with the official Mod Tools.
 Setting: the kitchen and ballroom of an abandoned grand hotel. All names, story and layout are original.
@@ -11,7 +11,7 @@ This project folder is separate from the game. `sync.ps1` copies files between t
 |---|---|---|
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |
-| `map/zm_last_service.map` | Copy of the Radiant map source | Only when asked |
+| `map/zm_dead_end_acres.map` | Copy of the Radiant map source | Only when asked |
 | Game folder, `share/raw/scripts/` | Stock Treyarch scripts, for reference | Never |
 
 `sync.ps1` prints the game folder. If a path does not match what is on disk, trust the disk and tell me.

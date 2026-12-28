@@ -9,7 +9,7 @@ param(
     [string]$Action
 )
 $ErrorActionPreference = 'Stop'
-$MapName = 'zm_last_service'
+$MapName = 'zm_dead_end_acres'
 $Repo = $PSScriptRoot
 
 function Find-Game {
