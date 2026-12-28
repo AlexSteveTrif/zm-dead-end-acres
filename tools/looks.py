@@ -38,7 +38,10 @@ LETTERS, NUMBERS = "t7_decal_signage_letters_upper_stencil", "t7_decal_signage_n
 # Signs we painted ourselves: dots across and down, and how tall it is for every 100 across. tools/paint.html has what is on each one
 PAINTED = {"sign_bar": (2048, 512, 25), "sign_gym": (512, 512, 104), "sign_tab": (512, 512, 100), "sign_beans": (1024, 512, 42), "sign_burger": (1024, 512, 50), "sign_menu": (512, 512, 114), "sign_ring": (1024, 512, 58),
            "sign_park": (1024, 512, 52), "sign_out": (1024, 512, 50), "sign_slow": (512, 512, 100), "sign_sale": (512, 256, 58), "sign_lake": (512, 256, 60), "sign_lot": (512, 512, 78), "sign_dog": (512, 512, 124),
-           "sign_band": (512, 512, 124), "sign_cut": (512, 256, 50), "pool_floor": (512, 512, 100)}
+           "sign_band": (512, 512, 124), "sign_cut": (512, 256, 50), "pool_floor": (512, 512, 100), "ice_rink": (2048, 512, 25), "label_beans": (2048, 512, 25),
+           "sign_nap": (512, 256, 50), "sign_zap": (256, 256, 90), "sign_grease": (256, 256, 90), "sign_high": (1024, 512, 42), "sign_forty": (1024, 512, 34), "sign_wide": (512, 256, 50), "sign_can": (512, 256, 56), "sign_spa": (512, 512, 104), "sign_rates": (512, 512, 104),
+           "sign_desk": (1024, 256, 22), "sign_closed": (512, 256, 46), "sign_bait": (1024, 256, 26), "sign_lander": (512, 512, 96), "sign_ice": (1024, 512, 40), "sign_suds": (1024, 512, 42), "sign_lint": (512, 512, 100),
+           "sign_rent": (512, 512, 92), "sign_fuse": (1024, 512, 46), "ad_glove": (512, 256, 38), "ad_beans": (512, 256, 38), "ad_tow": (512, 256, 38)}
 
 # Our own colours of Treyarch's textures. tools/art.py turns them into something the Mod Tools can read
 LAP, UPRIGHT, PAINT = "t7_metal_wall_corrugated_panel_hor", "t7_metal_wall_corrugated", "t7_metal_painted_clean_white"
@@ -46,17 +49,22 @@ TINTS = {
     "siding_mint": (LAP, .50, .70, .58), "siding_butter": (LAP, .84, .72, .42), "siding_sky": (LAP, .42, .60, .76),
     "siding_rose": (LAP, .78, .50, .47), "siding_cream": (LAP, .84, .78, .62), "siding_tan": (LAP, .56, .45, .32),
     "siding_olive": (LAP, .42, .47, .28), "siding_slate": (LAP, .30, .37, .44), "siding_lilac": (LAP, .58, .53, .70),
+    "siding_ice": (LAP, .66, .82, .88), "siding_coral": (LAP, .84, .44, .32), "siding_plum": (LAP, .40, .24, .36),
+    "wall_sage": ("t7_plaster_smooth_light_01", .52, .60, .46), "wall_lilac": ("t7_plaster_smooth_light_01", .66, .58, .74), "wall_ice": ("t7_plaster_smooth_light_01", .74, .86, .92), "wall_mint": ("t7_plaster_smooth_light_01", .56, .78, .70),
+    "ice": ("t7_plastic_base_clean", .74, .86, .92), "boards_green": ("t7_wood_worn_painted_white", .30, .46, .28), "boards_pink": ("t7_wood_worn_painted_white", .82, .46, .50), "boards_teal": ("t7_wood_worn_painted_white", .18, .46, .46),
     "siding_brick": (LAP, .46, .19, .15), "siding_white": (LAP, .82, .82, .79), "siding_burnt": (LAP, .055, .05, .045),
     "paint_red": (PAINT, .50, .07, .05), "paint_blue": (PAINT, .10, .22, .42), "paint_green": (PAINT, .13, .27, .15),
     "paint_cream": (PAINT, .82, .74, .55), "paint_brown": (PAINT, .24, .14, .08), "paint_orange": (PAINT, .80, .30, .05),
-    "paint_teal": (PAINT, .10, .38, .38), "paint_maroon": (PAINT, .27, .05, .07), "wall_peach": ("t7_plaster_smooth_light_01", .86, .60, .46),
+    "paint_teal": (PAINT, .10, .38, .38), "paint_sea": (PAINT, .30, .56, .48), "beans": ("t7_plastic_base_clean", .46, .12, .035), "siding_harvest": (LAP, .74, .58, .36), "tarp_blue": ("t7_plastic_tarp_flat", .10, .24, .46), "plastic_film": ("t7_plastic_tarp_flat", .80, .85, .86), "paint_maroon": (PAINT, .27, .05, .07), "wall_peach": ("t7_plaster_smooth_light_01", .86, .60, .46),
     "letters_dark": (LETTERS, .05, .05, .05), "numbers_dark": (NUMBERS, .05, .05, .05),
     "glass_dark": ("t7_plastic_base_clean_glossy_black", .015, .02, .025), "rubber": ("t7_plastic_base_clean_black", .018, .018, .018),
     "gravel_over": ("t7_rock_sand_crumbled_medium_blend", .40, .37, .33), "carpet_red": ("t7_cloth_carpet_cairo_01", .42, .16, .12),
     "curtain_green": ("t7_cloth_cotton_01_grey", .42, .50, .26), "curtain_blue": ("t7_cloth_cotton_01_grey", .30, .42, .55),
     "plastic_white": ("t7_plastic_base_clean", .70, .68, .62), "plastic_green": ("t7_plastic_base_clean", .10, .26, .16), "plastic_pink": ("t7_plastic_base_clean", .84, .30, .38),
     "boards_yellow": ("t7_wood_worn_painted_white", .78, .56, .24), "boards_red": ("t7_wood_worn_painted_white", .50, .13, .10),
-    "vinyl": ("t7_cloth_leather_black", .035, .032, .03), "plastic_sheet": ("t7_plastic_tarp_flat", .52, .56, .56), "rust_red": ("t7_metal_corrugated_01", .75, .55, .48), "ruts": ("t7_decal_tire_marks_03_sand_blend", .30, .25, .19), "pool_water": ("t7_water_sector_opacity_40", .74, .92, 1), "netting": ("t7_metal_chainlink_worn", 1, 1, .95),
+    "bag_black": ("t7_plastic_base_clean_glossy_black", .030, .030, .033), "bag_green": ("t7_plastic_base_clean_glossy_black", .035, .085, .050),
+    "bun": (PAINT, .74, .42, .15), "patty": (PAINT, .13, .06, .03), "cheese": (PAINT, .95, .60, .07), "lettuce": (PAINT, .26, .50, .12),
+    "vinyl": ("t7_cloth_leather_black", .035, .032, .03), "plastic_sheet": ("t7_plastic_tarp_flat", .52, .56, .56), "rust_red": ("t7_metal_corrugated_01", .75, .55, .48), "ruts": ("t7_decal_tire_marks_03_sand_blend", .30, .25, .19), "pool_water": ("t7_water_sector_opacity_40", .74, .92, 1), "netting": ("t7_metal_chainlink_worn", 1, 1, .95), "netting_brown": ("t7_metal_chainlink_worn", .46, .36, .24),
 }
 # Other settings to change in a few of them. Treyarch's pool water shines like polished metal, so all you see in it is the sky
 CHANGES = {"pool_water": dict(specColorTint="0.05 0.05 0.05 1", glossRangeMin=4, glossRangeMax=12, reflectionProbeAmount=.2)}
@@ -79,17 +87,23 @@ STYLES = {
     "Phil Collins'": Style(own("siding_olive"), own("paint_cream"), SHINGLES, PLYWOOD), "Mrs. Peterson's": Style(own("siding_rose"), WHITE, ROOFING, BRICK),
     "Sam Losco's": Style(own("siding_tan"), DARK_WOOD, RUST, PLYWOOD), "For rent": Style(("t7_metal_panel_horizontal_painted", 128), GREY, RUST, UPRIGHT),
     "For rent too": Style(own("siding_sky"), GREY, ROOFING, UPRIGHT),
+    "The Ice Box": Style(own("siding_ice"), own("paint_blue"), ROOFING, UPRIGHT), "Wattie's": Style(own("siding_butter"), own("paint_maroon"), RUST, BRICK),
+    "Suds and Snacks": Style(own("siding_coral"), WHITE, SHINGLES, UPRIGHT), "For rent, as is": Style(own("siding_olive"), GREY, RUST, PLYWOOD),
+    "High Rent": Style(own("siding_plum"), own("paint_cream"), RUST, PLYWOOD),
 }
 INSIDE = {
     "Julian's": Room("t7_cloth_carpet_cairo_01_tan", "t7_wood_panel_01", "t7_drywall_painted_white_01"), "Julian's addition": Room(PLYWOOD, ("t7_wood_plywood_bare", 128), PLYWOOD),
     "J-Roc's": Room("dea_carpet_red", GLOOM, "t7_drywall_painted_white_01"), "Lucy and Sarah's": Room("t7_linoleum_floor_tile_square", own("wall_peach"), "t7_drywall_painted_white_01"),
     "Lahey and Randy's": Room("t7_linoleum_floor_tile_square", "t7_wood_panel_01", "t7_drywall_painted_beige_01"),
+    "Tyrone's": Room("t7_cloth_carpet_cairo_01_tan", own("wall_sage"), "t7_drywall_painted_white_01"), "Phil Collins'": Room("t7_linoleum_floor_tile_square", "t7_wood_panel_01", "t7_drywall_painted_beige_01"),
+    "Marguerite's": Room("dea_carpet_red", own("wall_lilac"), "t7_drywall_painted_white_01"), "The Ice Box": Room("dea_ice", own("wall_ice"), "t7_drywall_painted_white_01"),
+    "Suds and Snacks": Room("t7_linoleum_floor_tile_square", own("wall_mint"), "t7_drywall_painted_white_01"), "High Rent": Room(OLD_PLANKS, own("wall_peach"), PLYWOOD),
 }
 SEE_THROUGH = [(-1216, 416, -256, 448)]  # wire fence here, so you can shoot over the road from the start trailer
-NOSE = {"Ricky's car": 180, "Lahey's car": 0, "Roc Pile van": 0, "Old camper": 0, "Boat on a trailer": 180, "Motorhome": 180, "Pickup, gate": 180, "Boat on the shore": 0}  # which way each one points
+NOSE = {"Black coupe": 180, "Bathtub kart": 0, "Pickup by the bar": 0, "Ricky's car": 180, "Lahey's car": 0, "Roc Pile van": 0, "Old camper": 0, "Boat on a trailer": 180, "Motorhome": 180, "Pickup, gate": 180, "Boat on the shore": 0}  # which way each one points
 JOINED = {("Julian's", "W"), ("Julian's addition", "E")}  # the start trailer and its addition touch here
 FENCES = {"start_zone": "wood", "row_zone": "wood", "gate_zone": "chain", "field_zone": "wood", "office_zone": "wood", "docks_zone": "chain",
-          "dump_zone": "metal", "still_zone": "metal", "camp_zone": "hedge"}
+          "dump_zone": "metal", "lane_zone": "metal", "still_zone": "metal", "camp_zone": "hedge"}
 FENCE_PAINT = {"wood": PLANKS, "metal": ("dea_rust_red", 64, 90)}  # the others are see-through or made of bushes, so their blocks are invisible
 
 MAGIC_BOX = {  # the same settings Treyarch's own boxes have
@@ -143,6 +157,8 @@ MIDDLE = {
     "gym_equipment_bench_01": (-101, 0), "gym_equipment_plate_25": (-16, 0), "gym_equipment_plate_35_rubber_red": (-23, 0), "gym_equipment_plate_45": (-30, 0), "gym_equipment_plate_45_rubber_red": (-30, 0),
     "nt_2020_books_row02": (-49, 0), "nt_2020_books_row03": (-26, 0), "couch_victorian_velvet_01_green_worn": (-9, 0), "boat_kayak_set_mix1": (0, -5), "boat_kayak_set_green": (0, -5), "boat_kayak_set_orange": (0, -5), "cai_dumpster_small_blue": (0, -3),
     "cai_dumpster_small": (0, -3), "bicycle_red_dirty": (3, 0), "bicycle_blue_dirty": (3, 0), "bicycle_yellow_dirty": (3, 0), "couch_cloth_modern_01": (0, 3), "kitchen_cabinets_modern": (84, 83),
+    "washer_metal_combo": (0, -16), "washer_metal_combo_green": (0, -16), "vending_machine_soda": (0, 19), "vending_machine_soda_emis": (0, 19), "fridge_metal_2_door": (0, -15), "bookcase_wood_3_shelves_brown": (0, -7),
+    "hand_truck_vertical_dirty": (9, 0), "mattress_cloth_queen_folded": (-2, -18),
     "veh_t6_civ_18wheeler_trailer": (-104, 0), "veh_t7_civ_truck_semi_cab_dead": (68, 0),
 }
 
@@ -183,6 +199,7 @@ class Scene:
     """Collects everything looks.map will hold."""
     def __init__(self):
         self.world, self.things, self.rng, self.count = [], [], random.Random("park"), Counter()
+        self.lift = 0  # added to every height, while a raised trailer is being drawn
         self.walls = {}  # what hangs on each wall, so nothing ends up on top of something else
 
     def name(self, what):
@@ -204,9 +221,13 @@ class Scene:
     def box(self, box, paint, solid=False):
         x1, y1, z1, x2, y2, z2 = box
         if min(x2 - x1, y2 - y1, z2 - z1) > 0:
-            self.world.append(M.block(self.name("box"), box, paint, ghost=not solid))
+            self.world.append(M.block(self.name("box"), (x1, y1, z1 + self.lift, x2, y2, z2 + self.lift), paint, ghost=not solid))
 
     def prism(self, outline, axis, low, high, paint, solid=False):
+        if axis == "z":
+            low, high = low + self.lift, high + self.lift
+        elif self.lift:
+            outline = [(a, z + self.lift) for a, z in outline]
         self.world.append(M.prism(self.name("prism"), outline, axis, low, high, paint, ghost=not solid))
 
     def tube(self, x, y, z1, z2, r, paint, sides=8, solid=False):
@@ -218,9 +239,12 @@ class Scene:
 
     def pole(self, p, q, r, paint, solid=False):
         """A square pole at any slant."""
+        p, q = ((*c[:2], c[2] + self.lift) for c in (p, q))
         self.world.append(M.pole(self.name("pole"), p, q, r, paint, not solid))
 
     def sheet(self, texture, rows, scale=1):
+        if self.lift:
+            rows = [[(x, y, z + self.lift, *more) for x, y, z, *more in row] for row in rows]
         self.world.append(M.sheet(self.name("sheet"), texture, rows, scale))
 
     def water(self, texture, rows, scale=1):
@@ -232,7 +256,7 @@ class Scene:
             x, y, z = (v - scale * m for v, m in zip((x, y, z), turned(turn, (*MIDDLE[kind], 0))))
         kind = kind if kind.startswith(("veh_", "vehicle_", "p6_", "nt_", "dea_")) else "p7_" + kind
         assert kind not in BROKEN, kind
-        self.things.append(M.model(self.name("prop"), kind, (x, y, z), turn, scale, solid))
+        self.things.append(M.model(self.name("prop"), kind, (x, y, z + self.lift), turn, scale, solid))
 
     @staticmethod
     def shape_of(name):
@@ -252,7 +276,7 @@ class Scene:
         """Stencil letters on a wall. a is the middle of the line and z the bottom."""
         half = letters_long(text, tall) / 2
         self.claim(wall, f"words {text}", a - half, a + half, z, z + tall)
-        self.world += stencil(self.name("words"), wall, text, a, z, tall, d, dark)
+        self.world += stencil(self.name("words"), wall, text, a, z + self.lift, tall, d, dark)
 
 
 def letter_wide(c, tall):
@@ -275,6 +299,15 @@ def stencil(name, wall, text, a, z, tall, d, dark=True):
             out.append(M.sheet(f"{name} {n}", WORDS[texture] if dark else texture, rows))
         at += back * (size(c) + gap)
     return out
+
+
+def trap_points(t):
+    """Where a trap's sparks or flames come from: a line of points across the way zombies walk."""
+    across = t.x2 - t.x1 >= t.y2 - t.y1
+    long = t.x2 - t.x1 if across else t.y2 - t.y1
+    n = max(2, round(long / 38))
+    line = [(t.x1 if across else t.y1) + long * (k + .5) / n for k in range(n)]
+    return [(a, (t.y1 + t.y2) / 2) if across else ((t.x1 + t.x2) / 2, a) for a in line]
 
 
 def name_on_wall(g):
@@ -323,8 +356,11 @@ def busy_walls(s):
     Returns the stretches of each side where junk can't lean."""
     busy = {}
 
-    def mark(what, x1, y1, x2, y2, room, low=0, high=L.ROOF):
+    def mark(what, x1, y1, x2, y2, room, low=0, high=L.ROOF, real=False):
+        """real heights are from the ground. The rest are from the bottom of the trailer, wherever that is."""
+        tops = low, high
         for b in L.TRAILERS:
+            low, high = (v - (L.LIFT.get(b.name, 0) if real else 0) for v in tops)
             for side in "SENW":
                 w = Wall(b[1:5], side)
                 flat = {"S": b.y1, "N": b.y2, "W": b.x1, "E": b.x2}[side]
@@ -348,9 +384,9 @@ def busy_walls(s):
             s.claim(Wall(home[1:5], side), f"door of {b.name}", a - 3, a + 47, 0, 134)
             busy.setdefault((home.name, side), []).append((a - 3, a + 80))
         elif b.height > 80 and b.kind != "pole":
-            mark(b.name, *b[1:5], 0, 0, b.height)
+            mark(b.name, *L.box_round(b), 0, 0, b.height, True)
     for b in L.STEPS + L.RAISED:
-        mark(b.name, *b[1:5], 0, 0, b.height)
+        mark(b.name, *b[1:5], 0, 0, b.height, True)
     busy[("Julian's", "W")] = busy[("Julian's addition", "E")] = [(0, 999)]  # where these two join
     return busy
 
@@ -370,6 +406,7 @@ def gaps(s, w, low, high, wide, edge=14, apart=150):
 def trailer(s, b, busy):
     """Everything on the outside of a trailer: skirting, corners, windows, a roof and what's on the roof."""
     look, rect, rng = STYLES[b.name], b[1:5], s.rng
+    s.lift = L.LIFT.get(b.name, 0)
     burned = b.kind == "burned"
     for side in "SENW":
         w = Wall(rect, side)
@@ -385,7 +422,7 @@ def trailer(s, b, busy):
             window(s, w, a, 44, 82, 122, look.trim, "burned" if burned else rng.choice(("blinds", "blinds", "dark", "curtain", "curtain", "boards")))
             if not burned and rng.random() < .2 and s.free(w, a + 2, a + 42, 48, 77):
                 s.claim(w, "air conditioner", a + 2, a + 42, 48, 77)
-                s.prop("ac_unit_wall_mount_01", *w.spot(a + 22, 62, 1), turn=w.yaw + 90)
+                s.prop("ac_unit_wall_mount_01", *w.spot(a + 22, 62, -15), turn=w.yaw + 90)  # most of it is inside the wall
         for _ in range(round(w.long / 70)):
             texture, wide_, tall = rng.choice(STREAKS)
             big, a = rng.uniform(.9, 1.5), rng.uniform(6, max(7, w.long - 80))
@@ -411,6 +448,7 @@ def trailer(s, b, busy):
     for _ in range(rng.randint(2, 6)):  # old tires stop a roof rattling in the wind
         s.prop("tire_rubber_worn", *place(rng.uniform(lo + 30, hi - 30), rng.uniform(c0 + 24, c1 - 24), 4), turn=(90, rng.uniform(0, 360), 0))
     if burned:
+        s.lift = 0
         return
     if rng.random() < .7:
         s.prop("civ_sat_dish", *place(rng.uniform(lo + 60, hi - 60), rng.uniform(c0 + 40, c1 - 40), -4), turn=rng.uniform(150, 240), scale=.7)
@@ -420,6 +458,7 @@ def trailer(s, b, busy):
     x, y, z = place(a, c)
     s.tube(x, y, z - 6, z + 26, 5, GREY)
     s.tube(x, y, z + 26, z + 31, 8, DARK)
+    s.lift = 0
 
 
 def window(s, w, a, wide, low, high, trim, kind):
@@ -445,6 +484,7 @@ def open_window(s, r):
     home, side = next((b, side) for b in L.TRAILERS for side in "SENW" if (b.name, side) not in JOINED
                       and {"S": r[1] == b.y1, "N": r[3] == b.y2, "W": r[0] == b.x1, "E": r[2] == b.x2}[side] and b.x1 <= r[0] and r[2] <= b.x2 and b.y1 <= r[1] and r[3] <= b.y2)
     w, trim = Wall(home[1:5], side), STYLES[home.name].trim
+    s.lift = L.LIFT.get(home.name, 0)
     a0, a1 = (r[0] - home.x1, r[2] - home.x1) if side in "SN" else (r[1] - home.y1, r[3] - home.y1)
     low, high = L.FLOOR + 32, L.FLOOR + 96
     for box in ((a0 - 5, a0, low - 5, high + 5), (a1, a1 + 5, low - 5, high + 5), (a0, a1, high, high + 5)):  # the frame, outside then inside
@@ -466,6 +506,7 @@ def open_window(s, r):
         d0, z0, d1, z1 = 3 + out * q0, high + 3 - down * q0, 3 + out * q1, high + 3 - down * q1
         s.prism([(base + away * d0, z0), (base + away * d1, z1), (base + away * d1, z1 + thick), (base + away * d0, z0 + thick)], "x" if flat else "y", start + p0, start + p1, paint)
     if r == places.HATCH:  # the bar has an awning here instead
+        s.lift = 0
         return
     slab(a0 + 3, a1 - 3, .06, .94, .5, "t7_glass_dirty_streaks_02")
     for box in ((a0, a1, 0, .06), (a0, a1, .94, 1), (a0, a0 + 3, .06, .94), (a1 - 3, a1, .06, .94)):
@@ -480,6 +521,7 @@ def open_window(s, r):
         for k in range(5):
             p = a + (to - a) * k / 5
             s.box(w.box(p, p + (to - a) / 5, low - 12, high + 7, -12.6 - k % 2 * 1.2, -11.4 - k % 2 * 1.2), cloth)
+    s.lift = 0
 
 
 def railing(s, r, z=L.FLOOR):
@@ -517,11 +559,6 @@ def porch(s, b):
         s.box(w.box(*box, 0, 2.6), look.trim)
     s.box(w.box(a + 12, a + 32, 96, 116, 1.4, 2), BLACK)
     s.box(w.box(a + 34, a + 37, 84, 87, 1.4, 4), DARK)
-    for k in (0, 1):  # propane
-        x, y, _ = w.spot(a + 96 + 17 * k, 0, 9)
-        s.tube(x, y, 3, 38, 7.4, WHITE)
-        s.tube(x, y, 38, 43, 4, WHITE)
-        s.tube(x, y, 0, 3, 6, DARK)
 
 
 # --- Fences and what grows ----------------------------------------------------------------
@@ -566,12 +603,12 @@ def plants(s, scene):
     ground, rng = scene["open_ground"], s.rng
     clear = [(i.x, i.y, 80) for i in L.ITEMS] + [(g.x, g.y, 64) for g in L.GUNS]
     clear += [((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 72) for r in [*L.WINDOWS.values(), *(d[1:] for d in L.DOORWAYS)]]
-    solid = L.TRAILERS + L.PROPS + L.RAISED + L.STEPS
+    solid = L.TRAILERS + [b._replace(**dict(zip(("x1", "y1", "x2", "y2"), L.box_round(b)))) for b in L.PROPS] + L.RAISED + L.STEPS + L.SHEDS + [y for y in L.YARDS]
     for d in L.DOORS:
         clear += [((d.x1 + d.x2) / 2 + a, (d.y1 + d.y2) / 2 + b, 90) for a in range((d.x1 - d.x2) // 2, (d.x2 - d.x1) // 2 + 1, 64) for b in range((d.y1 - d.y2) // 2, (d.y2 - d.y1) // 2 + 1, 64)]
     free = lambda x, y: not any(hypot(x - a, y - b) < r for a, b, r in clear) and not any(b.x1 - 4 < x < b.x2 + 4 and b.y1 - 4 < y < b.y2 + 4 for b in solid) and not (PIER[0] - 40 < x and PIER[1] - 20 < y < PIER[3] + 20)
     middle = lambda c: (L.GX + 8 * c[0] + 4, L.GY + 8 * c[1] + 4)
-    dusty = scene["ground"]["dump_zone"] | scene["ground"]["still_zone"]
+    dusty = scene["ground"]["dump_zone"] | scene["ground"]["still_zone"] | scene["ground"]["lane_zone"]
     kinds = ("foliage_grass_tall_cluster_sml", "foliage_grass_tussock_green_2", "3arc_park_grass", "foliage_grass_tall_cluster_sml", "foliage_fern_sword_medium", "foliage_grass_flowers")
     for c in sorted(ground):
         i, j = c
@@ -584,62 +621,6 @@ def plants(s, scene):
         elif not near and c not in dusty and rng.random() < .0035 and free(x, y) and not any(q[0] - 10 < x < q[2] + 10 and q[1] - 10 < y < q[3] + 10 for q in ROADS):
             kind = rng.choice(("foliage_grass_tussock_green_2", "3arc_park_grass", "foliage_grass_flowers", "foliage_plant_clover_patch_01", "foliage_plant_clover_patch_01"))
             s.prop(kind, x, y, 0, rng.uniform(0, 360), rng.uniform(.5, .95) if "clover" not in kind else rng.uniform(.8, 1.5))
-
-
-def leftovers(s, busy):
-    """Tires, crates, bikes and buckets left against the trailers. They are shallow, so nobody trips over them."""
-    rng = s.rng
-    guns = [(g.x, g.y) for g in L.GUNS] + [(i.x, i.y) for i in L.ITEMS]
-    for b in L.TRAILERS:
-        for side in "SENW":
-            w, a = Wall(b[1:5], side), rng.uniform(20, 60)
-            out = {"S": (0, -1), "N": (0, 1), "W": (-1, 0), "E": (1, 0)}[side]
-            while a < w.long - 40:
-                x, y, _ = w.spot(a, 0, 24)
-                shut = any(g0 - 40 < a < g1 + 40 for g0, g1 in busy.get((b.name, side), [])) or any(hypot(x - p, y - q) < 90 for p, q in guns)
-                porch_near = any(q.kind in ("porch", "vending", "grill", "trash", "bar", "gym", "bag", *models.LOOKS) and q.x1 - 60 < x < q.x2 + 60 and q.y1 - 60 < y < q.y2 + 60 for q in L.PROPS)
-                room = not any(q.x1 <= x + out[0] * 20 <= q.x2 and q.y1 <= y + out[1] * 20 <= q.y2 for q in L.TRAILERS + L.PROPS)
-                if not shut and not porch_near and room and rng.random() < .72:
-                    leave(s, w, a, rng)
-                a += rng.uniform(70, 170)
-
-
-def leave(s, w, a, rng):
-    kind, f = rng.choice(("tire", "tires", "crates", "bucket", "keg", "cooler", "drum", "sheet", "bike", "logs", "chair", "barrel", "planks", "tire")), w.yaw
-    put = lambda k, d, z=0, turn=0, scale=1, along=0.0: s.prop(k, *w.spot(a + along, z, d), (turn[0], turn[1] + f, turn[2]) if isinstance(turn, tuple) else turn + f, scale)
-    if kind == "tire":
-        put("tire_rubber_worn", 8, 12.5, (-14, 0, 0))
-        if rng.random() < .5:
-            put("tire_rubber_worn", 13, 12.5, (-18, 8, 0), 1, 17)
-    elif kind == "tires":
-        for k in range(rng.randint(2, 4)):
-            put("tire_rubber_worn", 14 + rng.uniform(-1, 1), 3.5 + 6.4 * k, (90, rng.uniform(0, 360), 0))
-    elif kind == "crates":
-        for k in range(rng.randint(1, 3)):
-            put(f"crate_milk_plastic_{rng.choice(('red', 'green', 'grey'))}", 10, 13 * k, rng.uniform(-12, 12))
-        put("crate_milk_plastic_green", 10, 0, rng.uniform(-20, 20), 1, 20)
-    elif kind == "bucket":
-        put("bucket_plastic_small_white_dirty", 9, 0, rng.uniform(0, 360))
-        put("bucket_plastic_small_blue_dirty", 10, 0, rng.uniform(0, 360), 1, 17)
-    elif kind == "keg":
-        put("barrel_keg_beer_metal_rusty", 13)
-    elif kind == "cooler":
-        put("ac_unit_metal_med", 12, 0, 90)
-    elif kind == "drum":
-        put(rng.choice(("barrel_metal_55gal_blue", "barrel_metal_55gal_green_drk", "barrel_plastic_blue")), 14, 0, rng.uniform(0, 360), .95)
-    elif kind == "sheet":
-        put(rng.choice(("corrugated_sheet_metal_rust_02", "corrugated_sheet_metal_rust_04")), 9, 25, (0, 90, 11), .55 if rng.random() < .5 else .9)
-    elif kind == "bike":
-        put(rng.choice(("bicycle_red_dirty", "bicycle_blue_dirty", "bicycle_yellow_dirty")), 14, 0, (0, 90, 5), .95)
-    elif kind == "logs":
-        put("log_wood_pile_01", 17, 0, rng.choice((0, 180)))
-    elif kind == "chair":
-        put("chair_folding", 13, 0, rng.uniform(60, 120))
-    elif kind == "barrel":
-        put("barrel_vintage_wood_curvy", 14, 0, rng.uniform(0, 360))
-    elif kind == "planks":
-        for k in range(3):
-            put("wood_plank_rustic01_2x12x96", 8 + k * 2.4, 6.5, (0, 90, 82), .9, rng.uniform(-10, 10))
 
 
 ROADS = [(-176, -1872, 176, 2432), (-2432, 512, -160, 768), (-736, -240, -160, 96), (-2016, -2848, 992, -1888), (1104, -2864, 2096, -2064),
@@ -844,16 +825,21 @@ def shed(p, paint, roof, trim, sign=""):
 
 
 def dress_prop(s, b):
-    p, rng, kind = Local(s, b, L.FLOOR if any(t.kind == "open" and t.x1 <= b.x1 and b.x2 <= t.x2 and t.y1 <= b.y1 and b.y2 <= t.y2 for t in L.TRAILERS) else 0), s.rng, b.kind
+    indoors = any(t.kind == "open" and t.x1 <= b.x1 and b.x2 <= t.x2 and t.y1 <= b.y1 and b.y2 <= t.y2 for t in L.TRAILERS)
+    p, rng, kind = Local(s, b, L.floor_at(b.x1 + 4, b.y1 + 4) if indoors else 0), s.rng, b.kind
     n, w, h = p.long, p.wide, b.height
     if kind in models.LOOKS:
-        turn = NOSE.get(b.name, rng.choice((0, 180))) + rng.uniform(-1.2, 1.2)
+        turn = NOSE.get(b.name, rng.choice((0, 180))) + b.turn + rng.uniform(-1.2, 1.2)
         p.prop("dea_" + kind, n * .5, w * .5, 0, turn)
         s.prop("debris_clothing_piles_01", *p.at(n * .5, w * .5), 54, 30, .8) if kind == "sedan_sage" else None
     elif kind in places.PLACES:
         places.PLACES[kind](s, b)
     elif kind in clutter.KINDS:
         clutter.KINDS[kind](s, b)
+    elif kind in SETS:
+        SETS[kind](s, b)
+    elif kind == "shedwall":
+        pass  # tools/grounds.py draws each shed at once
     elif kind == "boards":
         pass  # tools/places.py draws the whole guest shed at once
     elif kind == "rowboat":
@@ -939,7 +925,7 @@ def dress_prop(s, b):
         if rng.random() < .5:
             s.tube(b.x1 + 8, b.y1 - 6, 240, 276, 8, GREY)
     elif kind == "sofa":
-        p.prop("couch_modern_leather_dirty", n * .5, w * .5 + 2, 0, 0 if b.y2 % 16 == 8 else 180, .96)
+        p.prop("couch_modern_leather_dirty", n * .5, w * .5 + 1, 0, {"N": 180, "S": 0}.get(homes.near_wall(b), 0) + 180, min(.96, n / 130))
     elif kind == "kitchen":
         p.box(0, n, 4, w, 0, 34, own("paint_cream"))
         p.box(0, n, 2, w, 34, 37, DARK_WOOD)
@@ -1053,8 +1039,6 @@ def dress_prop(s, b):
                 s.beam("x" if not p.along else "y", (b.y1 + a + 11, L.FLOOR + z) if not p.along else (b.x1 + a + 11, L.FLOOR + z), b.x2 - 2 if not p.along else b.y2 - 2, b.x2 - 1 if not p.along else b.y2 - 1, r, GREY, 12)
     elif kind == "bookcase":
         p.prop("bookcase_wood_3_shelves", n * .5, w * .5, 0, (180 if b.y2 % 64 else 0) if p.along else 180)
-    elif kind == "vending":
-        p.prop("machine_vending_food", n * .5, w * .5, 0, 0)
     elif kind == "desk":
         p.box(0, n, 0, w, 30, 33, DARK_WOOD)
         for a in (2, n - 24):
@@ -1113,12 +1097,13 @@ def inside(s):
     """Lights and windows for the trailers you can enter."""
     for x1, y1, x2, y2 in L.ROOMS:
         size = f"{(x2 - x1) / 2:g} {(y2 - y1) / 2:g} {(L.CEILING - L.FLOOR) / 2:g}"  # tells the game how light bounces in here
-        s.things.append(M.entity(s.name("probe"), {**PROBE, "origin": f"{(x1 + x2) / 2:g} {(y1 + y2) / 2:g} {(L.FLOOR + L.CEILING) / 2:g}", "size_min": size, "size_max": size}))
+        up = L.floor_at((x1 + x2) / 2, (y1 + y2) / 2) - L.FLOOR
+        s.things.append(M.entity(s.name("probe"), {**PROBE, "origin": f"{(x1 + x2) / 2:g} {(y1 + y2) / 2:g} {up + (L.FLOOR + L.CEILING) / 2:g}", "size_min": size, "size_max": size}))
         n = max(1, round((x2 - x1) / 260))
         for k in range(n):
             x, y = x1 + (x2 - x1) * (k + .5) / n, (y1 + y2) / 2
-            s.box((x - 14, y - 4, L.CEILING - 4, x + 14, y + 4, L.CEILING), "t7_plastic_base_clean")
-            s.things.append(M.entity(s.name("light"), {**LIGHT, "origin": f"{x:g} {y:g} {L.CEILING - 14}"}))
+            s.box((x - 14, y - 4, up + L.CEILING - 4, x + 14, y + 4, up + L.CEILING), "t7_plastic_base_clean")
+            s.things.append(M.entity(s.name("light"), {**LIGHT, "origin": f"{x:g} {y:g} {up + L.CEILING - 14}"}))
     for r in L.GLASS:
         open_window(s, r)
 
@@ -1137,7 +1122,7 @@ def rooms(s):
     """Things on the walls indoors. All of it is shallow enough to walk past."""
     rng, floor = s.rng, L.FLOOR
     at = lambda r, side, x: (Wall(r, side), x - r[0])
-    home, _, studio, salon, office = L.ROOMS
+    home, _, studio, salon, office = L.ROOMS[:5]
 
     def hang(r, side, x, wide, low, high, deep, paint, frame=None):
         """side is the wall it hangs on. x is where its left end is."""
@@ -1189,6 +1174,7 @@ def build(scene):
     first = [b for b in L.PROPS if b.kind in ("bar", "gym", "bag")]  # these hang things on a trailer, so they choose their spots before the windows do
     for b in first:
         dress_prop(s, b)
+    homes.outside(s)
     for b in L.TRAILERS:
         trailer(s, b, busy)
     for kind, r in scene["fences"]:
@@ -1203,18 +1189,20 @@ def build(scene):
         s.box((*pen.room[:2], 0, *pen.room[2:], .5), PLYWOOD)
     signs(s)
     for r in L.RAILS:
-        railing(s, r)
+        railing(s, r[:4], r[4] if len(r) > 4 else L.FLOOR)
     places.extras(s)
+    for part in (setpieces, grounds, homes):
+        part.extras(s)
     for i in L.ITEMS:  # a stand for the mystery box: two crates and some boards
         if i.kind == "box":
             x1, y1, x2, y2 = L.footprint(i)
-            z = L.FLOOR if any(b.kind == "open" and b.x1 <= i.x <= b.x2 and b.y1 <= i.y <= b.y2 for b in L.TRAILERS) else 0
+            z = L.floor_at(i.x, i.y)
             s.box((x1, y1, z + 11, x2, y2, z + 14), PLANKS)
             wide = x2 - x1 > y2 - y1
             for k in (0, 1):
                 low = (x1 + 4 + k * 64) if wide else (y1 + 4 + k * 64)
                 s.box((low, y1 + 3, z, low + 24, y2 - 3, z + 11) if wide else (x1 + 3, low, z, x2 - 3, low + 24, z + 11), DARK_WOOD)
-    leftovers(s, busy)
+    yards.dress(s)
     clutter.dress(s, scene, busy, ROADS)
     plants(s, scene)
     outside(s, scene)
@@ -1225,5 +1213,11 @@ def build(scene):
     return M.document([first, *s.things]), ", ".join(f"{v} {k}s" if not k.endswith("s") else f"{v} {k}" for k, v in s.count.items())
 
 
-import places  # noqa: E402  these two need what is above, so they come last
+import places  # noqa: E402  these need what is above, so they come last
 import clutter  # noqa: E402
+import yards  # noqa: E402
+import setpieces  # noqa: E402
+import grounds  # noqa: E402
+import homes  # noqa: E402
+
+SETS = {**setpieces.KINDS, **grounds.KINDS, **homes.KINDS}

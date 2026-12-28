@@ -275,7 +275,6 @@ def guest_shed(s):
     for side in (-1, 1):
         s.prop("barrel_vintage_wood_curvy", ax + side * 62, y1 - 14, 0, 30, .62)
         s.prop("foliage_grass_flowers", ax + side * 62, y1 - 14, 18, 60, .55)
-    s.prop("bathtub_clawfoot_01", x2 - 46, y2 + 20, 0, 90, .8)
     wire(s, (x1 - 2, y2 + 2, 96), (x1 - 150, y2 + 60, 88), 8)
 
 

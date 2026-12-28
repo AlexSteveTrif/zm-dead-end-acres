@@ -230,8 +230,8 @@ class Ground:
     """Where small things can go: on open ground, clear of doors, machines and anything solid."""
     def __init__(self, scene, roads):
         self.cells, self.roads = scene["open_ground"], roads
-        self.dusty = scene["ground"]["dump_zone"] | scene["ground"]["still_zone"]
-        self.solid = [b[1:5] for b in L.TRAILERS + L.PROPS + L.RAISED + L.STEPS]
+        self.dusty = scene["ground"]["dump_zone"] | scene["ground"]["still_zone"] | scene["ground"]["lane_zone"]
+        self.solid = [b[1:5] for b in L.TRAILERS + L.RAISED + L.STEPS] + [L.box_round(b) for b in L.PROPS] + [y[:4] for y in L.YARDS] + [h[1:5] for h in L.SHEDS] + [q[1:] for q in L.PADS]
         self.keep = [(i.x, i.y, 70) for i in L.ITEMS] + [(g.x, g.y, 60) for g in L.GUNS]
         self.keep += [((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 66) for r in [*L.WINDOWS.values(), *(d[1:] for d in L.DOORWAYS)]]
 
@@ -304,7 +304,7 @@ def ground(s, g):
         if rng.random() < .0042:
             x, y = middle(c)
             if g.open(x, y, 8) and (g.edge(x, y) or rng.random() < .16):
-                kind = rng.choice(("debris_junkyard_scrap_bit_01", "debris_junkyard_scrap_bit_02", "debris_junkyard_scrap_bit_03", "debris_junkyard_scrap_bit_08", "tire_rubber_worn", "debris_brick_pile_01_sml_red", "debris_cardboard_flat_05", "corrugated_sheet_metal_rust_02"))
+                kind = rng.choice(("tire_rubber_worn", "debris_wood_board_cluster_01", "debris_wood_board_cluster_03", "debris_cardboard_flat_05", "corrugated_sheet_metal_rust_02", "debris_cardboard_flat_03", "debris_clothing_piles_01", "debris_wood_board_2x8x64"))
                 flat = "tire" in kind or "sheet" in kind  # these are made standing up, so lay them down
                 s.prop(kind, x, y, 3.5 if "tire" in kind else .8, (90, rng.uniform(0, 360), 0) if flat else rng.uniform(0, 360), rng.uniform(.5, .85))
 
@@ -346,22 +346,6 @@ def fences(s, scene, g):
                     wide = 40 if name in ("sign_out", "sign_lot") else 24 if name == "sign_slow" else 17
                     tall = wide * s.shape_of(name) / 100
                     s.picture(name, w, a, a + wide, 44, 44 + tall, 1.6 if kind == "wood" else 2.4, None)
-                elif use < .56:  # something leaning
-                    what = rng.choice(("pallet_wood_damaged", "corrugated_sheet_metal_rust_02", "bed_mattress_barrack", "tires", "table_folding_vintage_folded", "wheel", "chair_folding_folded", "hub"))
-                    lean = w.spot(a + 24, 0, 13)
-                    if what == "tires":
-                        tire_stack(s, lean[0], lean[1], rng.randint(2, 4))
-                    elif what in ("wheel", "hub"):
-                        s.prop("tire_rubber_worn", lean[0], lean[1], 12.6, (-16, w.yaw + rng.uniform(-8, 8), 0))
-                    elif what == "bed_mattress_barrack":
-                        s.prop(rng.choice(("dea_mattress_stripe", "dea_mattress_plain", "dea_mattress_flower")), *w.spot(a + 24, 21, 13)[:3], (0, w.yaw + 90, 76))
-                    elif what == "pallet_wood_damaged":
-                        s.prop(what, *w.spot(a + 24, 20, 11), (0, w.yaw + 90, 78))
-                    elif what == "corrugated_sheet_metal_rust_02":
-                        s.prop(what, *w.spot(a + 24, 25, 9), (0, w.yaw + 90, 80), .6)
-                    else:
-                        s.prop(what, *w.spot(a + 20, 0, 6), w.yaw + 180 if "chair" in what else w.yaw)
-                    wide = max(wide, 48)
                 elif use < .62 and kind == "wood":  # hub caps and number plates, nailed up in a row
                     for k in range(rng.randint(2, 4)):
                         c = w.spot(a + 8 + 15 * k, rng.uniform(52, 66), 0)
@@ -377,6 +361,7 @@ def trailers(s, busy, g):
     for b in L.TRAILERS:
         if b.kind == "burned":
             continue
+        s.lift = L.LIFT.get(b.name, 0)
         for side in "SENW":
             if (b.name, side) in (("Julian's", "W"), ("Julian's addition", "E")):
                 continue
@@ -436,6 +421,7 @@ def trailers(s, busy, g):
                 elif thing == "dish" and s.free(w, a, a + 20, 128, 156):
                     s.claim(w, "dish", a, a + 20, 128, 156)
                     s.prop("civ_sat_dish", *w.spot(a + 10, 136, 6), 200 + rng.uniform(-20, 20), .55)
+        s.lift = 0
         # The steel tongue it was towed in on, still sticking out of one end
         side = "W" if b.x2 - b.x1 > b.y2 - b.y1 else "S"
         w = Wall(b[1:5], side)
@@ -444,7 +430,7 @@ def trailers(s, busy, g):
             for e in (-1, 1):
                 s.pole(w.spot(w.long / 2 + e * 34, 16, 0), w.spot(w.long / 2 + e * 3, 16, 44), 2.4, RUSTY)
         # A blue sheet over whatever leaks
-        if rng.random() < .4:
+        if rng.random() < .4 and not L.LIFT.get(b.name):
             x1, y1, x2, y2 = b[1:5]
             along = x2 - x1 >= y2 - y1
             lo, hi, c0, c1 = (x1, x2, y1, y2) if along else (y1, y2, x1, x2)
@@ -465,78 +451,6 @@ def trailers(s, busy, g):
             for t, u in ((.05, .1), (.95, .1), (.05, .9), (.95, .9), (.5, .5)):
                 c, p = mid + side * (half + 8) * (.06 + .9 * u), a + 86 * t
                 s.prop("tire_rubber_worn", *((p, c) if along else (c, p)), 171 + 17 * (1 - abs(c - mid) / (half + 8)) + 5, (90, rng.uniform(0, 360), 0), .9)
-
-
-# --- Yards --------------------------------------------------------------------------------
-
-def yards(s, busy, g):
-    """Lawn ornaments, planters, chairs and rubbish bags, kept close to the trailers."""
-    rng = s.rng
-    for b in L.TRAILERS:
-        if b.kind == "burned":
-            continue
-        for side in "SENW":
-            w = Wall(b[1:5], side)
-            a = rng.uniform(10, 60)
-            while a < w.long - 24:
-                d = rng.uniform(16, 34)
-                x, y, _ = w.spot(a, 0, d)
-                blocked = any(g0 - 24 < a < g1 + 24 for g0, g1 in busy.get((b.name, side), []))
-                if not blocked and g.open(x, y, 14):
-                    ornament(s, x, y, w.yaw, rng)
-                a += rng.uniform(44, 120)
-
-
-def ornament(s, x, y, yaw, rng):
-    kind = rng.choice(("flamingo", "flamingos", "gnome", "chair", "chairs", "planter", "tire planter", "bags", "bricks", "watering", "bike", "cans", "rug", "toys", "boxes"))
-    turn = lambda by=30: yaw + rng.uniform(-by, by)
-    if kind == "flamingo":
-        s.prop("dea_flamingo", x, y, 0, rng.uniform(0, 360), rng.uniform(.9, 1.05))
-    elif kind == "flamingos":
-        for k in range(3):
-            s.prop("dea_flamingo", x + rng.uniform(-14, 14), y + rng.uniform(-14, 14), rng.uniform(-3, 0), (rng.uniform(-9, 9), rng.uniform(0, 360), 0), rng.uniform(.8, 1.05))
-    elif kind == "gnome":
-        s.prop("dea_gnome", x, y, 0, turn(), rng.uniform(.8, 1.1))
-    elif kind == "chair":
-        s.prop(rng.choice(("dea_chair_white", "dea_chair_green", "dea_chair_white")), x, y, 0, turn(40))
-        s.prop("dea_can_red", x + 14, y + 6, 0, 0)
-    elif kind == "chairs":  # stacked, or one on its side
-        if rng.random() < .5:
-            for k in range(3):
-                s.prop("dea_chair_white", x - k * .8, y, k * 4.4, turn(4))
-        else:
-            s.prop("dea_chair_white", x, y, 11, (0, rng.uniform(0, 360), 88))
-    elif kind == "planter":
-        s.prop("barrel_vintage_wood_curvy", x, y, 0, rng.uniform(0, 360), .52)
-        s.prop("foliage_grass_flowers", x, y, 15, rng.uniform(0, 360), .55)
-    elif kind == "tire planter":
-        s.prop("tire_rubber_worn", x, y, 3.8, (90, rng.uniform(0, 360), 0), 1.05)
-        s.prism(on_ellipse(x, y, 8.4, 8.4, 10), "z", 0, 5, SOIL)
-        s.prop("foliage_plant_lion_ear_flower_medium" if rng.random() < .5 else "foliage_grass_flowers", x, y, 4, rng.uniform(0, 360), .55)
-    elif kind == "bags":
-        for k in range(rng.randint(2, 4)):
-            s.prop(rng.choice(("trash_bag_large_01_green", "trash_bag_large_02_green", "trash_bag_large_03_green", "trash_bag_small_01_white", "trash_bag_small_02_white")), x + rng.uniform(-15, 15), y + rng.uniform(-10, 10), 0, rng.uniform(0, 360), rng.uniform(.75, 1))
-    elif kind == "bricks":
-        s.prop(rng.choice(("debris_brick_pile_01_sml_red", "debris_brick_pile_01_sml_tan")), x, y, -1, rng.uniform(0, 360), .55)
-    elif kind == "watering":
-        s.prop("farm_tools_wateringcan", x, y, 0, rng.uniform(0, 360), .85)
-        s.prop("bucket_plastic_small_blue_dirty", x + 14, y + 4, 0, 0)
-    elif kind == "bike":
-        s.prop(rng.choice(("bicycle_red_dirty", "bicycle_blue_dirty", "bicycle_yellow_dirty")), x, y, 7, (0, rng.uniform(0, 360), 80), .85)  # dropped on its side
-    elif kind == "cans":
-        s.prop("crate_milk_plastic_grey", x, y, 0, turn())
-        for k in range(6):
-            s.prop("dea_can_red", x + rng.uniform(-12, 12), y + rng.uniform(-12, 12), 13 if k < 2 else 0, 0)
-    elif kind == "rug":
-        s.box((x - 15, y - 10, 0, x + 15, y + 10, .7), rng.choice(("t7_cloth_carpet_backing", "dea_carpet_red")))
-        s.prop("box_cardboard_food_01", x, y, .7, turn(), .6)
-    elif kind == "toys":
-        s.prop("ball_rubber_gym_01_small_red", x, y, 5, 0, .6)
-        s.prop("ball_rubber_gym_01_small", x + 15, y - 6, 4, 0, .5)
-        s.prop("bucket_plastic_small_blue_dirty", x - 12, y + 5, 5, (90, 40, 0), .6)
-    elif kind == "boxes":
-        s.prop("box_cardboard_a_open01", x, y, 0, turn(), .7)
-        s.prop("box_cardboard_d_closed", x + 18, y + 3, 0, turn(), .8)
 
 
 # --- Overhead, and a few set-piece corners ------------------------------------------------
@@ -583,20 +497,16 @@ def corners(s):
     from looks import PIER
     for k in (1, 3):
         s.prop("boat_life_preserver_dirty", PIER[0] + 24 + k * (PIER[2] - PIER[0] - 40) / 5, PIER[3] + 1, 20, 0, .85)
-    s.prop("fishing_nets_pile", 1440, 1660, 0, 20, .42)
     s.prop("fishing_nets_float_02", 1764, 1350, 76, 0, .8)
     for x, y in ((1786, 1462), (1892, 1460)):
         for k in range(4):
             s.prism(on_ellipse(x, y, 10 - k * 1.2, 10 - k * 1.2, 12), "z", k * 1.5, k * 1.5 + 1.5, ROPE)
-    for x, y, z in ((-1200, -40, 74), (-1000, 420, 60), (-2300, -540, 84)):
-        s.prop("clothes_hanging_02_clothesline_tshirt", x, y, z, 90, .9) if False else None
 
 
 def dress(s, scene, busy, roads):
     g = Ground(scene, roads)
     trailers(s, busy, g)
     fences(s, scene, g)
-    yards(s, busy, g)
     overhead(s)
     corners(s)
     ground(s, g)

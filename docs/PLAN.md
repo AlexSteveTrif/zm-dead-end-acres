@@ -118,6 +118,9 @@ I played the full park to round 25 and liked it. These are the changes I asked f
 | [ ] | 12. Pay 2,000 to be safe in the wrestling ring for 60 seconds | A time-out you buy at the ring. The crowd waits outside the ropes |
 | [ ] | 13. Four cheeseburgers to unlock Pack-a-Punch | After the power is on, find four hidden burgers and feed the man who has the fuse |
 | [ ] | 14. Traps in doors and around the park | Electric gateways and a grease fire, bought with points once the power is on |
+| [ ] | 15. Something big to run round in every area, like a huge pile of garbage at the Dump | A detailed garbage mountain, taller than the trailers. The other areas have cars, boats, sheds and a giant bean can |
+| [ ] | 16. A raised trailer at the Dump, packed with garbage bags and dumped cars | High Rent stands on crushed cars, with stairs at both ends. Bags and stacked cars fill the edges |
+| [ ] | 17. A truck's sleeper cab somebody lives in | The Long Nap, on an island of its own at the Dump |
 
 New places, cars and people in this list are our own designs, with their own names, shapes and colours.
 
