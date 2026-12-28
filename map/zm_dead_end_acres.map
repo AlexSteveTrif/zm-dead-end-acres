@@ -254,11 +254,11 @@ guid "{46fdd4de-1f2d-4922-b0e3-98932373fc66}"
 {
 guid "{474ce6b6-aef0-4a06-8dec-27901e0c5394}"
 "classname" "volume_sun"
-"ssi" "default_day"
+"ssi" "dea_afternoon"
 "grid_density" "32"
 "shadowBiasScale" "1"
 "shadowSplitDistance" "2000"
-"ssi1" "default_day"
+"ssi1" "dea_afternoon"
 "streamLighting" "1"
 // brush 0
 {

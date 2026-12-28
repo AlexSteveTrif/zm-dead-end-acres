@@ -172,8 +172,8 @@ def own(name):
 
 
 def listing(tools, wears):
-    """The text of our .gdt file: our colours, pictures, painted materials and models. wears says which materials each model uses."""
-    entry = stock(tools, sorted({*(p.relative_to(tools).as_posix() for p in Path(tools, "texture_assets").glob("*.gdt")), LIKE["model"][0]}))
+    """The text of our .gdt file: our colours, sun, pictures, painted materials and models. wears says which materials each model uses."""
+    entry = stock(tools, sorted({*(p.relative_to(tools).as_posix() for p in Path(tools, "texture_assets").glob("*.gdt")), LIKE["model"][0], "source_data/ssi.gdt"}))
     like = {k: entry(name) for k, (_, name) in LIKE.items()}
     out = []
 
@@ -182,6 +182,8 @@ def listing(tools, wears):
         out.append(f'\t"{name}" ( "{kind}.gdf" )\n\t{{\n' + "".join(f'\t\t"{k}" "{v}"\n' for k, v in rows.items()) + "\t}\n")
     for name, (base, *rgb) in looks.TINTS.items():
         add(own(name), "material", entry(base), colorTint=" ".join(f"{v:g}" for v in rgb) + " 1", **looks.CHANGES.get(name, {}))
+    for name, (base, changes) in looks.SUN.items():
+        add(own(name), "ssi", entry(base), **changes)
     for name in pictures():
         add("i_" + own(name), "image", like[name[-1]], baseImage=rf"texture_assets\\{NAME}\\{name}.png")
     plain = dict(colorTint="1 1 1 1", occMap="$white_ao", specColorMap="$spec_simple", tilingWidth=1024, tilingHeight=1024)

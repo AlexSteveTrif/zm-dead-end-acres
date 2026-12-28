@@ -69,6 +69,11 @@ TINTS = {
 # Other settings to change in a few of them. Treyarch's pool water shines like polished metal, so all you see in it is the sky
 CHANGES = {"pool_water": dict(specColorTint="0.05 0.05 0.05 1", glossRangeMin=4, glossRangeMax=12, reflectionProbeAmount=.2)}
 
+# A low sun late on a summer afternoon: Treyarch's default day, but 36 degrees up instead of 55, which is also where the sun
+# is in that sky, and warmer. The main map's sun volume asks for it by name. HAZE is their own, from a sunny multiplayer map
+SUN = {"afternoon": ("default_day", dict(pitch=144, colorSRGB="1 0.93 0.80 1"))}
+HAZE = "mp_sector_atmospheric"
+
 
 def own(name):
     assert name in TINTS, name
@@ -1204,6 +1209,14 @@ def signs(s):
     s.picture("sign_park", Wall((x + 1, y1, x + 7, y2), "E"), 0, y2 - y1, low, high, .4)
 
 
+def haze():
+    """Summer haze over the whole park, set up the way Treyarch's own maps do it. Far things go soft and pale."""
+    x1, y1, x2, y2 = WORLD
+    keys = {"BANK_1": 1, "BANK_2": 1, "BANK_3": 1, "DISABLE_FOG": 0, "ENABLE_SUN_FOG": 1, "AUTO_PRIORITY": 1, "LIGHTSTATE_1": 1, "LIGHTSTATE_2": 0, "LIGHTSTATE_3": 0, "LIGHTSTATE_4": 0,
+            "fsi": HAZE, "fsi_1": HAZE, "fsi_2": HAZE, "fsi_3": HAZE, "fsi_4": "default", "fogtime": 1, "spawnflags": 6663}
+    return M.entity("looks haze", {"classname": "volume_worldfog", **keys}, [M.block("looks haze", (x1 + 8, y1 + 8, -120, x2 - 8, y2 - 8, 1528), "fog")])
+
+
 def build(scene):
     """The text of looks.map, and a line saying what is in it."""
     s = Scene()
@@ -1245,6 +1258,7 @@ def build(scene):
     clutter.dress(s, scene, busy, ROADS)
     plants(s, scene)
     outside(s, scene)
+    s.things.append(haze())
     problems = s.overlaps()
     if problems:
         sys.exit("PROBLEMS, so nothing was written:\n  " + "\n  ".join(problems))

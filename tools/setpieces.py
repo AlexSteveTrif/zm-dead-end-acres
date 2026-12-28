@@ -500,8 +500,24 @@ def spruce(s, b):
 KINDS = {"mountain": mountain, "carstack": carstack, "bags": bags, "sleeper": sleeper, "yardfence": yardfence, "barshack": barshack, "truckseat": truckseat, "burnbarrel": burnbarrel, "halfhouse": halfhouse, "spruce": spruce}
 
 
+def air(s):
+    """The small moving things that make it a summer afternoon: butterflies over the flowers, leaves drifting down, and dust in the light indoors."""
+    bed, stand = (next(b for b in L.PROPS if b.kind == k) for k in ("flowers", "ornaments"))
+    spots = [(bed.x1 + 90, bed.y1 + 90), (bed.x2 - 110, bed.y2 - 70), ((stand.x1 + stand.x2) / 2, (stand.y1 + stand.y2) / 2)]
+    spots += [((y.x1 + y.x2) / 2, (y.y1 + y.y2) / 2) for y in L.YARDS if y.theme in ("flowers", "garden", "tire garden", "flower boat")][:6]
+    for x, y in spots:
+        effect(s, "animals/fx_bio_butterfly_freerun", x, y, 34, s.rng.uniform(0, 360))
+    for y in L.YARDS:
+        if y.theme == "shade tree":
+            effect(s, "foliage/fx_fol_leaves_tree_fall_sm", (y.x1 + y.x2) / 2, (y.y1 + y.y2) / 2, 230)
+    for b in L.TRAILERS:
+        if b.kind == "open" and b.x2 - b.x1 > 300 and b.name not in ("The Ice Box", "Suds and Snacks"):
+            effect(s, "dirt/fx_dust_motes_hot_50x50", (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, L.LIFT.get(b.name, 0) + L.FLOOR + 50)
+
+
 def extras(s):
     """The parts that don't belong to one box."""
+    air(s)
     high_rent(s)
     backdrop(s)
     back_forty(s)
