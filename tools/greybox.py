@@ -196,7 +196,7 @@ def build():
         add("deck", b[1:5], 0, b.height, K.SOFT if b.kind == "ring" else K.DECK)
     for b in L.STEPS:
         for k in range(6):
-            near, far = 16 * k, 16 * k + 16
+            near, far = 16 * k, 16 * k + 16 if k < 5 else max(b.x2 - b.x1 if b.kind in "ew" else b.y2 - b.y1, 96)
             r = {"w": (b.x2 - far, b.y1, b.x2 - near, b.y2), "n": (b.x1, b.y1 + near, b.x2, b.y1 + far),
                  "s": (b.x1, b.y2 - far, b.x2, b.y2 - near), "e": (b.x1 + near, b.y1, b.x1 + far, b.y2)}[b.kind]
             add("step", r, 0, 8 * k + 8, K.DECK)

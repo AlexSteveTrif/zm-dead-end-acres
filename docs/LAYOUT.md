@@ -285,7 +285,7 @@ Four assault rifles, three SMGs and a shotgun, spread out so every new area has 
 
 ## Sizes
 
-Trailer floors and Julian's deck are 48 above the ground. That's six steps, each 8 high and 16 deep. Rooms are 112 high inside, walls are 8 thick, and doorways are 64 wide and 96 high.
+Trailer floors and Julian's deck are 48 above the ground. That's six steps, each 8 high and 16 deep. Rooms are 112 high inside, walls are 8 thick, and doorways are 96 wide and 96 high, so two zombies fit through at once. The top step is a landing, and there are at least 112 units of clear ground outside every window zombies climb out of.
 
 <!-- sizes:start -->
 | What | X from, to | Y from, to | Size | Height |

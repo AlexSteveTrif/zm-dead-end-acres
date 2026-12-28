@@ -22,7 +22,7 @@ WALK_FILE = ROOT / "docs" / "sunnyvale-3d.html"
 WALK_TEMPLATE = ROOT / "tools" / "walk.html"
 
 Zone = namedtuple("Zone", "key name colour ground")
-Box = namedtuple("Box", "name x1 y1 x2 y2 height kind")
+Box = namedtuple("Box", "name x1 y1 x2 y2 height kind turn", defaults=(0,))  # turn: the way it faces, or how far it is turned
 Door = namedtuple("Door", "n a b cost x1 y1 x2 y2 only", defaults=("",))  # only: the one area it can be bought from
 Spot = namedtuple("Spot", "name x y how where")
 Route = namedtuple("Route", "key name zone closed points")
@@ -131,16 +131,16 @@ RAISED = [
     Box("Guest shed floor", -2184, -824, -1912, -616, 16, "deck"),
     Box("Mattress ring", -896, 2064, -640, 2320, FLOOR, "ring"),
 ]
-# Steps climb six rises of 8 toward the side given.
+# Steps climb six rises of 8 toward the side given. The top one is a landing as deep as whatever is left.
 STEPS = [
-    Box("Bar steps", -448, -32, -352, 64, FLOOR, "w"),
-    Box("Julian's side steps", -960, -160, -832, -64, FLOOR, "n"),
-    Box("J-Roc's front steps", -448, -960, -320, -864, FLOOR, "s"),
-    Box("J-Roc's back steps", -960, -1248, -832, -1152, FLOOR, "n"),
-    Box("Salon steps, lane end", -448, 1152, -320, 1248, FLOOR, "s"),
-    Box("Salon steps, far end", -960, 1152, -832, 1248, FLOOR, "s"),
-    Box("Office front steps", -704, 1376, -576, 1472, FLOOR, "n"),
-    Box("Office back steps", -960, 1664, -832, 1760, FLOOR, "s"),
+    Box("Bar steps", -448, -32, -320, 64, FLOOR, "w"),
+    Box("Julian's side steps", -960, -192, -832, -64, FLOOR, "n"),
+    Box("J-Roc's front steps", -448, -960, -320, -832, FLOOR, "s"),
+    Box("J-Roc's back steps", -960, -1280, -832, -1152, FLOOR, "n"),
+    Box("Salon steps, lane end", -448, 1152, -320, 1280, FLOOR, "s"),
+    Box("Salon steps, far end", -960, 1152, -832, 1280, FLOOR, "s"),
+    Box("Office front steps", -704, 1344, -576, 1472, FLOOR, "n"),
+    Box("Office back steps", -960, 1664, -832, 1792, FLOOR, "s"),
     Box("Ring steps, lane side", -640, 2144, -544, 2240, FLOOR, "w"),
     Box("Ring steps, far side", -992, 2144, -896, 2240, FLOOR, "e"),
 ]
@@ -148,8 +148,8 @@ STEPS = [
 PROPS = [
     Box("Ricky's car", -672, -304, -448, -208, 56, "sedan_sage"),
     Box("Tyrone's car", 160, -256, 256, -32, 66, "wagon_tan"),
-    Box("Hockey net, west", -1152, 592, -1104, 688, 48, "net"),
-    Box("Hockey net, east", -448, 592, -400, 688, 48, "net"),
+    Box("Hockey net, west", -1152, 592, -1104, 688, 48, "net", 0),
+    Box("Hockey net, east", -448, 592, -400, 688, 48, "net", 180),
     Box("Picnic table, yard", 448, 512, 576, 576, 32, "table"),
     Box("Phil's taxi", 160, -976, 256, -752, 63, "sedan_cab"),
     Box("Roc Pile van", -576, -1248, -368, -1152, 90, "van_brown"),
@@ -263,12 +263,12 @@ PROPS = [
     # What makes it look lived in
     *(Box(f"Streetlight {n + 1}", x, y, x + 16, y + 16, 248, "streetlight") for n, (x, y) in enumerate(((-256, -912), (-256, 1216), (-752, 816), (1456, -432), (-1296, 960), (240, 232), (-256, 1840)))),
     Box("Yard sale, first table", 448, 264, 560, 304, 40, "sale"),
-    Box("Yard sale, second table", 304, 536, 408, 576, 40, "sale"),
+    Box("Yard sale, second table", 464, 400, 568, 440, 40, "sale"),
     Box("White chairs, row", 288, -1040, 384, -976, 36, "seats"),
     Box("White chairs, behind Marguerite's", 704, 992, 800, 1056, 36, "seats"),
     Box("White chairs, field", -1536, -1784, -1440, -1720, 36, "seats"),
     Box("Swing set", 816, -1712, 976, -1632, 92, "swings"),
-    Box("Doghouse", 848, -512, 912, -448, 44, "doghouse"),
+    Box("Doghouse", 936, -512, 1000, -448, 44, "doghouse"),
     Box("Vegetable garden", -800, -952, -608, -904, 24, "garden"),
     Box("Bean rows", -2424, -704, -2320, -584, 60, "garden"),
     Box("Ringside chairs, back", -832, 2504, -704, 2552, 36, "row"),
@@ -291,21 +291,21 @@ ROOMS = [
     (-1016, -1144, -264, -968),
     (-1016, 968, -264, 1144), (-1016, 1480, -264, 1656),
 ]
-DOORWAYS = [  # 64 wide, 96 high
-    ("Julian's deck door", -928, 128, -864, 136),
-    ("Addition door", -1032, 0, -1024, 64),
-    ("Julian's to addition", -1032, 192, -1016, 256),
-    ("J-Roc's front door", -416, -968, -352, -960),
-    ("J-Roc's back door", -928, -1152, -864, -1144),
-    ("Salon door, lane end", -416, 1144, -352, 1152),
-    ("Salon door, far end", -928, 1144, -864, 1152),
-    ("Office front door", -672, 1472, -608, 1480),
-    ("Office back door", -928, 1656, -864, 1664),
+DOORWAYS = [  # 96 wide and 96 high, so two zombies fit through side by side
+    ("Julian's deck door", -944, 128, -848, 136),
+    ("Addition door", -1032, -32, -1024, 64),
+    ("Julian's to addition", -1032, 176, -1016, 272),
+    ("J-Roc's front door", -432, -968, -336, -960),
+    ("J-Roc's back door", -944, -1152, -848, -1144),
+    ("Salon door, lane end", -432, 1144, -336, 1152),
+    ("Salon door, far end", -944, 1144, -848, 1152),
+    ("Office front door", -688, 1472, -592, 1480),
+    ("Office back door", -944, 1656, -848, 1664),
 ]
 INNER_WALLS = [  # pairs, with an opening between each pair
     (-520, 136, -512, 176), (-520, 272, -512, 312),
-    (-520, -1144, -512, -1128), (-520, -1064, -512, -968),
-    (-776, -1144, -768, -1048), (-776, -984, -768, -968),
+    (-520, -1144, -512, -1136), (-520, -1040, -512, -968),
+    (-776, -1144, -768, -1080), (-776, -984, -768, -968),
     (-648, 968, -640, 1008), (-648, 1104, -640, 1144),
     (-776, 1480, -768, 1520), (-776, 1616, -768, 1656),
 ]
@@ -479,6 +479,7 @@ GUNS = [
 
 # Black Ops III scale standards, in units.
 PLAYER_WIDTH, LANE, PINCH = 32, 160, 96
+DOORWAY, LANDING = 96, 112  # how wide a doorway is, and how much clear ground a zombie needs outside its window
 
 # --- Checks -------------------------------------------------------------------------------
 
@@ -614,6 +615,19 @@ def inside(route, x, y):
     return hit
 
 
+def landing(name):
+    """The ground a zombie climbs out onto from this window."""
+    x1, y1, x2, y2 = WINDOWS[name]
+    b = next(b for b in TRAILERS if b.x1 <= x1 and x2 <= b.x2 and b.y1 <= y1 and y2 <= b.y2)
+    if y1 == b.y1 or y2 == b.y2:
+        low = y1 - LANDING if y1 == b.y1 else y2
+        area = x1 - 8, low, x2 + 8, low + LANDING
+    else:
+        low = x1 - LANDING if x1 == b.x1 else x2
+        area = low, y1 - 8, low + LANDING, y2 + 8
+    return [(x + 4, y + 4) for x in range(area[0], area[2], STEP) for y in range(area[1], area[3], STEP)]
+
+
 def home_of(key):
     """A known open spot in each zone."""
     return {"start_zone": (0, 0), "row_zone": (0, -608), "gate_zone": (-1500, 768), "field_zone": (-1488, -640), "office_zone": (0, 1312),
@@ -669,6 +683,15 @@ def check():
     for name, r in WINDOWS.items():
         if not any(b.kind != "open" and b.x1 <= r[0] and r[2] <= b.x2 and b.y1 <= r[1] and r[3] <= b.y2 for b in TRAILERS):
             problems.append(f"Window {name} is not in the wall of a closed trailer")
+            continue
+        if not all(at(open_grid, x, y) for x, y in landing(name)):
+            problems.append(f"Something stands in front of window {name}, so zombies would get stuck climbing out")
+    for name, *r in DOORWAYS:
+        if max(r[2] - r[0], r[3] - r[1]) < DOORWAY:
+            problems.append(f"{name} is too narrow, so zombies would jam in it")
+    for a, b in zip(INNER_WALLS[::2], INNER_WALLS[1::2]):
+        if b[1] - a[3] < DOORWAY:
+            problems.append(f"The gap in the inner wall at {a[:2]} is too narrow, so zombies would jam in it")
 
     for s in STARTS:
         if not at(reach["start_zone"], s.x, s.y):
