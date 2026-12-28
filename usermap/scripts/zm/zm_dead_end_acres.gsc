@@ -79,8 +79,21 @@ function usermap_test_zone_init()
 	level flag::init( "always_on" );
 	level flag::set( "always_on" );
 
-	// Buying Door 1 lets zombies use the lane beyond it
+	// Buying a door joins the two areas on either side of it, so zombies can come from both
 	zm_zonemgr::add_adjacent_zone( "start_zone", "row_zone", "door_1_open" );
+	zm_zonemgr::add_adjacent_zone( "start_zone", "office_zone", "door_2_open" );
+	zm_zonemgr::add_adjacent_zone( "start_zone", "gate_zone", "door_3_open" );
+	zm_zonemgr::add_adjacent_zone( "gate_zone", "field_zone", "door_4_open" );
+	zm_zonemgr::add_adjacent_zone( "row_zone", "field_zone", "door_5_open" );
+	zm_zonemgr::add_adjacent_zone( "row_zone", "dump_zone", "door_6_open" );
+	zm_zonemgr::add_adjacent_zone( "field_zone", "dump_zone", "door_7_open" );
+	zm_zonemgr::add_adjacent_zone( "office_zone", "docks_zone", "door_8_open" );
+	zm_zonemgr::add_adjacent_zone( "docks_zone", "row_zone", "door_9_open" );
+	zm_zonemgr::add_adjacent_zone( "gate_zone", "office_zone", "door_10_open" );
+	zm_zonemgr::add_adjacent_zone( "dump_zone", "still_zone", "door_11_open" );
+	zm_zonemgr::add_adjacent_zone( "gate_zone", "camp_zone", "door_12_open" );
+	zm_zonemgr::add_adjacent_zone( "camp_zone", "office_zone", "door_13_open" );
+	zm_zonemgr::add_adjacent_zone( "row_zone", "still_zone", "door_14_open" );
 }	
 
 function custom_add_weapons()
