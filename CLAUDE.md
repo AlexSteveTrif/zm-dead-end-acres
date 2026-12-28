@@ -13,6 +13,7 @@ The folder is still called `zm-last-service`. Leave that name alone.
 | Path | What | Edit? |
 |---|---|---|
 | `docs/PLAN.md` | Current plan, phase by phase | When the plan changes |
+| `docs/LORE.md` | Story, characters and signs. Check every sign, line, quest step and prop against it, and flag contradictions | When the story changes |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |
@@ -76,7 +77,7 @@ These match the phases in `docs/PLAN.md`.
 
 - [x] 0. GitHub
 - [x] 1. Project setup
-- [ ] 2. Lore
+- [x] 2. Lore
 - [ ] 3. Layout
 - [ ] 4. References
 - [ ] 5. First playable test: Front Gate, Trailer Row and one buyable door
