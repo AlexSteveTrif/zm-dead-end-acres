@@ -2,7 +2,7 @@
 #   where          show the folders it found, and change nothing
 #   import         first time only: copy the new template map into this project
 #   from-game      copy the Radiant .map file into this project (run after saving in Radiant)
-#   to-game        copy scripts, zone files and generated blocks to the Mod Tools (run before building)
+#   to-game        copy scripts, zone files, generated blocks and our own colours to the Mod Tools (run before building)
 #   map-to-game    copy the .map file to the Mod Tools (close Radiant first; keeps a .bak)
 #   built-to-game  copy the built map to the game, ready to play (run after building)
 # Steam may put the Mod Tools in the game's folder or in a folder of their own. This finds either.
@@ -49,10 +49,12 @@ if (-not $Game) { throw 'Black Ops III was not found. Install it, or put its ful
 $ToolsUser = "$Tools\usermaps\$MapName"
 $ToolsMap = "$Tools\map_source\zm\$MapName.map"
 $ToolsBlocks = "$Tools\map_source\_prefabs\zm\$MapName"
+$ToolsPaints = "$Tools\source_data"  # Treyarch's lists live here too. Ours is one extra file with our map's name
 $GameUser = "$Game\usermaps\$MapName"
 $RepoUser = "$Repo\usermap"
 $RepoMap = "$Repo\map\$MapName.map"
 $RepoBlocks = "$Repo\map\prefabs"
+$RepoPaints = "$Repo\map\materials"
 # Made by the build, so it never moves between the project and the Mod Tools
 $BuildOutput = '^(zone|english|sound\\zone|zone_source\\[^\\]+)\\'
 
@@ -103,6 +105,7 @@ switch ($Action) {
         Need $ToolsUser $hintNew
         Copy-Folder $RepoUser $ToolsUser $BuildOutput
         if (Test-Path -LiteralPath $RepoBlocks) { Copy-Folder $RepoBlocks $ToolsBlocks }
+        if (Test-Path -LiteralPath "$RepoPaints\$MapName.gdt") { Copy-Item -LiteralPath "$RepoPaints\$MapName.gdt" -Destination $ToolsPaints -Force }
     }
     'map-to-game' {
         Need $RepoMap 'Run import first.'
