@@ -2,3 +2,6 @@ game-path.txt
 usermap/zone/
 *.ff
 *.xpak
+# Reference images stay on this PC. Only the README is tracked.
+reference/*
+!reference/README.md
