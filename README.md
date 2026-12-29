@@ -6,7 +6,7 @@ A custom Zombies map for **Call of Duty: Black Ops III**, set in a rundown Nova 
 
 ![Four spots in the park: the bar and gym, the burger RV, the guest shed and the mattress wrestling ring](docs/park.jpg)
 
-![Six newer places: the garbage mountain, the rink, the resort, the Back Forty, half a house across the road, and the driveway](docs/new-places.jpg)
+![Six newer places: the garbage mountain, the rink, the cat daycare, the Back Forty, half a house across the road, and the driveway](docs/new-places.jpg)
 
 *These are previews drawn outside the game. The lighting looks different when you play.*
 
@@ -58,7 +58,7 @@ Someone poured a whole drum of cattle growth formula on a field that used to be 
 | **Areas** | 10, each with at least two ways out and a loop for training zombies |
 | **Doors** | 15, from 750 to 1,250 points |
 | **Perks** | Quick Revive, Juggernog, Speed Cola, Double Tap, Stamin-Up, Mule Kick and Deadshot |
-| **Pack-a-Punch** | 2 machines. Both need the power, and a fuse you trade four cheeseburgers for |
+| **Pack-a-Punch** | 2 machines. Both start with the power |
 | **Mystery box** | 8 spots |
 | **Guns on walls** | 8 |
 | **Zombie spawns** | 76: 12 windows they climb out of, and 64 patches of ground |
@@ -70,7 +70,7 @@ A few things to look for:
 
 - **The Last Round**, a bar and gym on the deck where you start
 - **The Grease Trap**, a burger RV in the middle of the entrance lot
-- **Bed & Beans**, a guest shed you can run straight through
+- **Catnap Acres**, a cat daycare with an obstacle course you can run: hoops, jumps and a tunnel
 - **Mattress Mayhem**, a backyard wrestling ring that you can run around or over. Pay for a time-out there and nothing can touch you for 60 seconds
 - **The Ice Box**, a trailer with a hockey rink inside, and goldfish in the ice
 - **The garbage mountain**, taller than the trailers, with one path round it
@@ -86,28 +86,25 @@ A few things to look for:
 | **Julian's** | Where you start. The bar deck, Quick Revive, the first mystery box spot, a Pack-a-Punch inside the trailer, and three doors out. Two cars have run into each other on the lane |
 | **Trailer Row** | The long lane by the lake, blocked by half a house. Three trailers to run through, one of them a recording studio. Double Tap |
 | **Front Gate** | The entrance and the burger RV |
-| **Bubbles' Field** | A run-down resort: six open sheds, a hot tub and a giant can of beans. Stamin-Up |
+| **Catnap Acres** | A cat daycare with an obstacle course, five cat rooms and a giant can of cat food. Stamin-Up |
 | **Supervisor's Office** | The office, a hair salon, the wrestling ring and Mule Kick |
 | **The Docks** | A quiet shore path. Narrow and risky. Speed Cola |
-| **Low Rent Lane** | A hockey rink and a laundromat to run through, and the locked trailer where the last fuse is. Juggernog |
+| **Low Rent Lane** | A hockey rink and a laundromat to run through, and Randy, who turns the power on. Juggernog |
 | **The Dump** | The garbage mountain, a trailer up on crushed cars, and a hangout called the Back Forty |
-| **Lahey's Still** | The power switch, the second Pack-a-Punch and one end of the lander ride |
+| **Lahey's Still** | The second Pack-a-Punch and one end of the lander ride |
 | **The Campground** | A clearing in the woods with a motorhome to run around. Deadshot, and the other end of the lander ride |
 
 [docs/LAYOUT.md](docs/LAYOUT.md) has every size, door, spawn and route.
 
 ## How to play it
 
-**Getting the power on.** The shortest way costs 3,000 points:
+**Getting the power on.** There's no switch. Only Randy can do it, and he wants lunch first:
 
-1. Turn around at the start, walk to the lane and turn right. Buy **Door 1** (750).
-2. Go to the far end of the lane, past the half a house, and buy the gate into **the Dump** (1,000).
-3. Head east across the Dump and buy the gate into **Lahey's Still** (1,250).
-4. The switch is on the far side of the brick pump house.
+1. Find four different cheeseburgers. Each one is in another area and glows green, and the game tells you which areas to look in.
+2. Take them to the yellow trailer with the teal door on Low Rent Lane. You can hand them over one at a time.
+3. After the fourth, the power comes on for everything: perks, both Pack-a-Punch machines, the traps and the lander.
 
-From inside the Still, a 750 gate opens a short way back to the lake path.
-
-**Getting Pack-a-Punch on.** With the power on, find four cheeseburgers around the park, never two in the same area. Take them to the yellow trailer on Low Rent Lane.
+You never need to open more than five doors to do it, and the burgers are somewhere else every game. In co-op they're shared.
 
 **Guns on the walls**
 
@@ -119,14 +116,14 @@ From inside the Still, a 750 gate opens a short way back to the lake path.
 | Vesper | SMG | 1,250 | Front Gate, by the gate to the field |
 | VMP | SMG | 1,300 | Supervisor's Office, on the front of the office |
 | KN-44 | Assault rifle | 1,400 | Trailer Row, further down the lane |
-| M8A7 | Assault rifle | 1,500 | Bubbles' Field |
+| M8A7 | Assault rifle | 1,500 | Catnap Acres |
 | HVK-30 | Assault rifle | 1,600 | The Docks |
 
 **Tips**
 
 - Every door in the park is a big yellow gate with its price on it.
 - You can shoot out of the start trailer's windows, and no zombies come in through them.
-- Small loops, like the one around the car at the start, are for early rounds. Fast zombies cut the corners. Later on, use the bigger ones round the campground, the resort, the mattress ring or the garbage mountain.
+- Small loops, like the one around the car at the start, are for early rounds. Fast zombies cut the corners. Later on, use the bigger ones round the campground, the obstacle course, the mattress ring or the garbage mountain.
 
 ## What you need
 
@@ -429,6 +426,9 @@ powershell -ExecutionPolicy Bypass -File tools/test/run.ps1
 | `from-game` | Copies the main map file back into this project, after saving in Radiant |
 | `build` | Compiles, lights and links the map |
 | `built-to-game` | Copies the finished map to the game |
+| `save-build` | Keeps a copy of the version you have, in a folder named by date and time. After the first one, every new build is kept too. Each takes about 2 GB |
+| `builds` | Lists the versions you've kept |
+| `load-build 2` | Puts a kept version back in the game, by its number in that list |
 | `import` | Only for starting a project from scratch |
 
 ## What's done and what's next
@@ -440,7 +440,7 @@ powershell -ExecutionPolicy Bypass -File tools/test/run.ps1
 - [x] Tighter, busier paths and a harder game
 - [x] More trailers you can go into, and a second lane
 - [x] Traps, and a ride across the map
-- [x] A short quest for Pack-a-Punch
+- [x] A short quest to turn the power on
 - [ ] A long playtest of all of that
 - [ ] A bigger quest
 - [ ] Sound, and more work on the lighting

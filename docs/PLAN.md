@@ -55,7 +55,7 @@ Write `docs/LAYOUT.md` with a top-down ASCII map, zone names, doors, costs, spaw
 | Julian's | `start_zone` | Start. Julian's trailer and driveway, Ricky's car, and three doors out |
 | Trailer Row | `row_zone` | Long lane by the lake, with loops around the trailers. J-Roc's studio is a shortcut |
 | Front Gate | `gate_zone` | Entrance, Sunnyvale sign, Dirty Burger truck to circle |
-| Bubbles' Field | `field_zone` | Biggest open space. The main spot for training zombies |
+| Catnap Acres, once Bubbles' Field | `field_zone` | Biggest open space. The main spot for training zombies |
 | Supervisor's Office | `office_zone` | Power switch, inside Lahey's trailer. Lucy and Sarah's salon |
 | The Docks | `docks_zone` | Quiet shore path. Narrow and risky |
 | The Dump | `dump_zone` | Wide gravel yard with junk to weave around. Juggernog |
@@ -97,7 +97,7 @@ Pass test: zombies spawn at Julian's, the door takes points and opens, then zomb
 
 I played the full park to round 25 and liked it. These are the changes I asked for, and how each one gets built. Tick each one when it is in the map and has passed its checks.
 
-**All of it is built and has passed its checks, and is waiting for its first test in the game.** `docs/BUILD.md` has the test list. Three more came out of the building: the middle of the rink is slippery, there's a dirt trail along every loop, and the sun is lower and warmer.
+**All of it was in the version I played next.** Three more came out of the building: the middle of the rink is slippery, there's a dirt trail along every loop, and the sun is lower and warmer.
 
 **The rule for all of it:** the map keeps its size. Every area keeps its outer edges. It should feel narrower, busier and more finished, closer to a big-budget game, and be harder.
 
@@ -125,6 +125,26 @@ I played the full park to round 25 and liked it. These are the changes I asked f
 | [x] | 17. A truck's sleeper cab somebody lives in | The Long Nap, on an island of its own at the Dump |
 
 New places, cars and people in this list are our own designs, with their own names, shapes and colours.
+
+## Second playtest notes, 28 December
+
+I played the version above and sent these. **All of them are built and have passed their checks, and are waiting for their first test in the game.**
+
+| | My note | What was wrong, and how it's fixed |
+|---|---|---|
+| [x] | An invisible wall in Julian's trailer, between the two rooms with the mystery box | A yard of plants had grown under the floor, and its block came up through the room. It's gone, nothing can grow inside a trailer any more, and a new test walks through every doorway |
+| [x] | Some gates can only be bought from one side | Each gate had two buttons, one off to each side. Now it has one in the middle, the way Treyarch does it. Door 14 was one-way on purpose, and isn't any more |
+| [x] | The burger trailer is invisible | A cheeseburger model had the same name, so the game drew that in its place. The trailer is back, and solid |
+| [x] | The power is off at the start. Four different cheeseburgers, five doors at most, bring them to Randy | Rebuilt that way. The hints name the areas to look in |
+| [x] | The cheeseburgers can't be picked up | The game only lets you use a button if you can see its middle, and ours were buried under the tables. Every button now hangs in open air, and holding the use button close to a burger works as well |
+| [x] | Make sure there are only four cheeseburgers | The fifth was the one drawn in place of the burger trailer. Building stops now if one is ever placed as scenery |
+| [x] | A rounder rink, and slippery ice | Rounded corners with curved boards, and all of the ice is slippery. The mats at the doors grip |
+| [x] | Turn Bubbles' Field into a kitty land with obstacles | Catnap Acres: a cat daycare with a tunnel, four hoops, six jumps, five cat rooms and about 140 cats |
+| [x] | A window on the back of Julian's, next to the mystery box | It looks over the fence at the street hockey. Zombies can't use it |
+| [x] | You can see through the wall of the bathtub kart | Its lining was inside out. So were the wheel arches of every car, and a few boats and chairs. A new check looks at every model from all sides |
+| [x] | Signs that are off-center | The price on six of the gates sat beside a brace in the middle. Every price is on a board in the middle now, and seven other signs have been moved |
+| [x] | Save every build by date and time, so I can load an old one | `sync.ps1` keeps each build in `H:\Sunnyvale builds`, and `load-build` puts one back in the game |
+| [x] | Brown flames on the lander, and a funnier message while it waits | Brown flames from all three boosters, a splatter when it leaves and lands, and it fills up before it can go again |
 
 ## Later phases
 

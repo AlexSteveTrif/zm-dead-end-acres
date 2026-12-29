@@ -138,6 +138,24 @@ powershell -ExecutionPolicy Bypass -File sync.ps1 built-to-game
 
 If the Mod Tools are inside the game folder, it says there is nothing to do.
 
+**Keeping old versions (optional).** This keeps a copy of the version you have now, in a folder named by date and time on the same drive as the game:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File sync.ps1 save-build
+```
+
+From then on, every build is kept as soon as it's done. Each one takes about 2 GB, so delete the folders you don't need. To see them, and to put one back in the game by its number:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File sync.ps1 builds
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File sync.ps1 load-build 2
+```
+
+Close Black Ops III before you copy or load a version. It keeps the map's files open while it runs.
+
 ## 6. Play it
 
 1. Start Black Ops III from Steam.
@@ -148,14 +166,7 @@ You start in a driveway, with a long deck and a bar on your right. The README ha
 
 ## Known problems in this version
 
-The map builds without errors, but playing it turned up a few bugs. Fixes are on the way.
-
-| Problem | What it means for you |
-|---|---|
-| The cheeseburgers can't be picked up | You can't finish the quest, so neither Pack-a-Punch turns on. The perk machines still work once the power is on |
-| Some gates can only be bought from one side | If a gate won't open from where you are, you may have to go round to its other side |
-| The burger RV at the front gate is invisible | You can still bump into it |
-| One room is blocked | You can't get into it |
+The bugs from the last playtest are fixed: the cheeseburgers that couldn't be picked up, the gates you could only buy from one side, the invisible burger RV and the blocked room. The fixes have passed every automatic check, but nobody has played this version for long yet. If one of those still happens, or you find something new, please [open an issue](https://github.com/AlexSteveTrif/zm-dead-end-acres/issues).
 
 ## What to try first
 
@@ -167,26 +178,36 @@ This covers most of the map in about 15 minutes, and it's a good way to check th
 |---|---|
 | Look around when you start | A bar deck under a sign that says LAST ROUND. Two old cars and a bathtub on wheels on your left |
 | Look into the distance | A low, warm sun, long shadows, and a light haze over the far trees |
+| Look at a gate from both sides | Its price on a board in the middle. You can buy it from either side |
+| Wait a few seconds into the first round | A message that the power is out, and the four areas that have a cheeseburger in them |
 | Walk to the lane | A white van and a yellow car nose to nose, with dirt trails worn around them |
 | Go through Door 1 and down the lane | Half a house parked across the road. Go round it, or through the trailers beside it |
 | Play a few rounds | Zombies climb out of closed trailers and out of the ground, and walk around cars and junk instead of through them |
 | Open the gate into the Dump | A garbage mountain taller than the trailers, with one path round it |
 | Climb the stairs at the back of the Dump | A purple trailer standing on crushed cars. You can run in one end and out the other |
-| Go west into Low Rent Lane | A hockey rink inside a trailer. The ice is slippery and the black mats aren't |
-| Open the field | Six sheds with open doors, a hot tub and a giant can of beans |
+| Go west into Low Rent Lane | A hockey rink inside a trailer, with rounded corners. All of the ice is slippery, and the black mats aren't |
+| Open Catnap Acres | A cat daycare with an obstacle course. You can run through the tunnel and the hoops, and over the poles, without stopping |
 | Shoot a paddling pool | It splashes |
+
+**Getting the power on**
+
+| Try this | You should see |
+|---|---|
+| Find a cheeseburger. They glow green | "Hold to take" and which one it is. Hold the use button and it's yours |
+| Take one or more to the yellow trailer with the teal door on Low Rent Lane | "Hold to give Randy" and how many you have |
+| Hand over the fourth | Sparks, and the power comes on |
 
 **With the power on**
 
 | Try this | You should see |
 |---|---|
-| Buy a perk | The perk machines work now |
+| Buy a perk, or use a Pack-a-Punch | They work now |
 | Pull a trap switch, 1,000 points | Sparks or flames between the posts. Zombies that walk in die, and so can you |
 | Buy the time-out in the mattress ring, 2,000 points | The ropes close, and nothing can hurt you for 60 seconds |
-| Ride the lander from the campground, 500 points | It lifts off, flies over the park and lands by the power switch |
+| Ride the lander from the campground, 500 points | It lifts off on brown flames, flies over the park and lands by the old pump house |
 | Try a snack machine, 500 points | Something random: speed, health, grenades, 1,500 points or nothing |
 
-![Six places in the park: the garbage mountain, the rink, the sheds, a backyard bar, half a house across the road, and the driveway](new-places.jpg)
+![Six places in the park: the garbage mountain, the rink, the cat daycare, a backyard bar, half a house across the road, and the driveway](new-places.jpg)
 
 *These are previews drawn outside the game. The lighting looks different when you play.*
 
@@ -210,8 +231,8 @@ The park is generated. `blocks.map` and `looks.map` in `map/prefabs/` are writte
 |---|---|
 | Where things are, doors, prices, spawns, perks and guns | `tools/layout.py` |
 | Textures, colours, roofs, fences and trees | `tools/looks.py` |
-| The big set pieces and the junk in the yards | `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py`, `tools/yards.py` and `tools/clutter.py` |
-| Our own 3D models, and the paint and signs | `tools/models.py` and `tools/paint.html` |
+| The big set pieces and the junk in the yards | `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py`, `tools/catnap.py`, `tools/yards.py` and `tools/clutter.py` |
+| Our own 3D models, the paint and signs, and the lander's flames | `tools/models.py`, `tools/paint.html` and `tools/effects.py` |
 | How the game behaves | The scripts in `usermap/scripts/zm/` |
 
 After an edit:
@@ -274,9 +295,9 @@ The README covers [more error messages](../README.md#if-something-goes-wrong).
 | Check | What it makes sure of |
 |---|---|
 | `tools/greybox.py` | Every block is closed and none overlap. You can reach every area and nowhere else. Shut doors keep you in, and you can't jump out. Every spot is inside a zone, every spawn is somewhere sensible, and the map script joins up every door. No door, window or sign overlaps another on the same wall |
-| `tools/fit.py` | No prop sticks out where zombies walk, and every model and texture exists. It measures the real shape of each one |
+| `tools/fit.py` | No prop sticks out where zombies walk, every model and texture exists, and none of our own models has a wall you can see through. It measures the real shape of each one |
 | `tools/check_scripts.py` | Every call in the scripts matches the game's own scripts, and everything they ask for is packed with the map |
-| `tools/test/run.ps1` | Test bots run every loop, go into every trailer and try to escape. They train 24 zombies on every loop, and one zombie from every spawn has to reach every area |
+| `tools/test/run.ps1` | Test bots run every loop, go into every trailer and through every doorway, and try to escape. They train 24 zombies on every loop, and one zombie from every spawn has to reach every area |
 
 `to-game` runs the second and third for you.
 

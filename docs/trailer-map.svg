@@ -134,9 +134,6 @@
 <rect x="824" y="3688" width="80" height="40" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="1072" y="3776" width="24" height="96" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="824" y="3824" width="40" height="56" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
-<rect x="600" y="3584" width="48" height="48" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
-<rect x="576" y="3888" width="128" height="96" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
-<rect x="576" y="4016" width="96" height="144" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="2784" y="768" width="448" height="288" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="4280" y="1952" width="96" height="240" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="4408" y="1904" width="96" height="240" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
@@ -197,7 +194,6 @@
 <rect x="824" y="2600" width="96" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="2760" y="1656" width="16" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="3488" y="528" width="128" height="64" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
-<rect x="576" y="4688" width="48" height="128" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="576" y="1216" width="48" height="96" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="4696" y="1352" width="40" height="200" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="4864" y="5872" width="128" height="64" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
@@ -220,10 +216,8 @@
 <rect x="3472" y="2632" width="104" height="40" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="3520" y="4048" width="96" height="64" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="3664" y="2224" width="96" height="64" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
-<rect x="1472" y="4792" width="96" height="64" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="3824" y="4704" width="160" height="80" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="2208" y="3976" width="192" height="48" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
-<rect x="584" y="3656" width="104" height="120" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="2176" y="520" width="128" height="48" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="2176" y="1160" width="128" height="48" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="4248" y="1224" width="160" height="64" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
@@ -296,9 +290,45 @@
 <rect x="1288" y="3584" width="160" height="8" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="1280" y="3584" width="8" height="160" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="1448" y="3584" width="8" height="160" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1104" y="3704" width="32" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1248" y="3704" width="32" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1200" y="4368" width="32" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1344" y="4368" width="32" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="784" y="4384" width="40" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="936" y="4384" width="40" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="976" y="4600" width="32" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1120" y="4600" width="32" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1104" y="3816" width="8" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1232" y="3816" width="8" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="688" y="3712" width="8" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="808" y="3712" width="8" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1552" y="4208" width="8" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1656" y="4208" width="8" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="880" y="4856" width="16" height="8" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="880" y="4688" width="16" height="8" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1080" y="4056" width="8" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1224" y="4056" width="8" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1472" y="3192" width="8" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1592" y="3192" width="8" height="16" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1600" y="3104" width="16" height="192" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1712" y="3104" width="16" height="192" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1472" y="2768" width="8" height="8" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1720" y="2768" width="8" height="8" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="976" y="4200" width="224" height="208" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="936" y="4040" width="144" height="48" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="1232" y="3936" width="144" height="144" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
-<rect x="976" y="4040" width="112" height="48" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1616" y="3632" width="48" height="120" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1552" y="3992" width="16" height="128" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1432" y="4472" width="80" height="80" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="768" y="3512" width="96" height="56" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="576" y="3656" width="112" height="120" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="576" y="3888" width="128" height="96" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="576" y="4016" width="96" height="144" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="576" y="4456" width="96" height="144" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="576" y="4600" width="56" height="232" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="576" y="3560" width="72" height="72" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1016" y="4824" width="96" height="40" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
+<rect x="1472" y="4800" width="96" height="64" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="600" y="4352" width="88" height="40" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="808" y="4640" width="88" height="40" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
 <rect x="1160" y="4592" width="40" height="88" rx="0" fill="#75808a" stroke="none" stroke-width="0" opacity="0.35"/>
@@ -527,7 +557,7 @@
 <text x="1382.0" y="5248.0" font-size="72" fill="#1f2933" text-anchor="middle" dominant-baseline="central" font-weight="700">The Ice Box</text>
 <rect x="2166.0" y="5195.0" width="124.0" height="106.0" rx="18" fill="#ffffff" stroke="#1f2933" stroke-width="12" />
 <text x="2228" y="5251.18" font-size="89.03999999999999" fill="#1f2933" text-anchor="middle" dominant-baseline="central" font-weight="800">19</text>
-<text x="2075.0" y="5248.0" font-size="42" fill="#1f2933" text-anchor="middle" dominant-baseline="central" font-weight="700">Wattie's</text>
+<text x="2075.0" y="5248.0" font-size="42" fill="#1f2933" text-anchor="middle" dominant-baseline="central" font-weight="700">Randy's</text>
 <rect x="1980.0" y="5589.0" width="176.0" height="150.0" rx="18" fill="#ffffff" stroke="#1f2933" stroke-width="12" />
 <text x="2068" y="5668.5" font-size="126.0" fill="#1f2933" text-anchor="middle" dominant-baseline="central" font-weight="800">20</text>
 <text x="1702.0" y="5664.0" font-size="60" fill="#1f2933" text-anchor="middle" dominant-baseline="central" font-weight="700">Suds and Snacks</text>
@@ -540,7 +570,7 @@
 <text x="3008" y="2742" font-size="80" fill="#52606d" text-anchor="middle" dominant-baseline="central" font-weight="600" transform="rotate(-90 3008 2742)" stroke="#ffe9b8" stroke-width="26" stroke-linejoin="round" paint-order="stroke">Julian's</text>
 <text x="3008" y="4202" font-size="80" fill="#52606d" text-anchor="middle" dominant-baseline="central" font-weight="600" transform="rotate(-90 3008 4202)" stroke="#d5efc4" stroke-width="26" stroke-linejoin="round" paint-order="stroke">Trailer Row</text>
 <text x="1152" y="2222" font-size="80" fill="#52606d" text-anchor="middle" dominant-baseline="central" font-weight="600" stroke="#fbd9b5" stroke-width="26" stroke-linejoin="round" paint-order="stroke">Front Gate</text>
-<text x="1120" y="4422" font-size="80" fill="#52606d" text-anchor="middle" dominant-baseline="central" font-weight="600" stroke="#bfe3a0" stroke-width="26" stroke-linejoin="round" paint-order="stroke">Bubbles' Field</text>
+<text x="1120" y="4422" font-size="80" fill="#52606d" text-anchor="middle" dominant-baseline="central" font-weight="600" stroke="#bfe3a0" stroke-width="26" stroke-linejoin="round" paint-order="stroke">Catnap Acres</text>
 <text x="2208" y="1112" font-size="80" fill="#52606d" text-anchor="middle" dominant-baseline="central" font-weight="600" stroke="#d9e4f5" stroke-width="26" stroke-linejoin="round" paint-order="stroke">Supervisor's Office</text>
 <text x="4388" y="1572" font-size="80" fill="#52606d" text-anchor="middle" dominant-baseline="central" font-weight="600" stroke="#c8e8ee" stroke-width="26" stroke-linejoin="round" paint-order="stroke">The Docks</text>
 <text x="1508" y="5484" font-size="80" fill="#52606d" text-anchor="middle" dominant-baseline="central" font-weight="600" stroke="#e9d8c0" stroke-width="26" stroke-linejoin="round" paint-order="stroke">Low Rent Lane</text>
@@ -682,7 +712,7 @@
 <rect x="5628.0" y="3624.0" width="130.0" height="96.0" rx="18" fill="#ffffff" stroke="#1f2933" stroke-width="12" />
 <text x="5693" y="3674.88" font-size="80.64" fill="#1f2933" text-anchor="middle" dominant-baseline="central" font-weight="800">19</text>
 <rect x="5788" y="3636" width="130" height="72" rx="0" fill="#d6b86b" stroke="#1f2933" stroke-width="6" />
-<text x="5968" y="3672" font-size="78" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="600">Wattie's</text>
+<text x="5968" y="3672" font-size="78" fill="#1f2933" text-anchor="start" dominant-baseline="central" font-weight="600">Randy's</text>
 <text x="6918" y="3672" font-size="72" fill="#3e4c59" text-anchor="start" dominant-baseline="central" font-weight="400">Butter</text>
 <text x="7488" y="3672" font-size="72" fill="#3e4c59" text-anchor="start" dominant-baseline="central" font-weight="400">Closed</text>
 <text x="7868" y="3672" font-size="72" fill="#3e4c59" text-anchor="start" dominant-baseline="central" font-weight="400">27 x 16 ft</text>
