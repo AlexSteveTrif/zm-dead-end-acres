@@ -22,12 +22,15 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | `tools/scene.py`, `tools/walk.html` | The 3D version, from the planning stage. It shows the park as of 27 December. `py tools/layout.py 3d` would rebuild `docs/sunnyvale-3d.html` | Only when asked |
 | `tools/greybox.py`, `tools/mapfile.py` | Turn the layout into the real map for Radiant, and check it. Run `py tools/greybox.py`, then `to-game` | Yes |
 | `tools/looks.py` | What everything looks like: textures, colours, roofs, fences, trees and junk. Used by `tools/greybox.py` | Yes |
-| `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py` | The big things: the bar and gym, burger RV and mattress ring, the garbage mountain and the rest of the Dump, the resort, docks and camp, and the inside and signs of the newer trailers. Used by `tools/looks.py` | Yes |
+| `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py` | The big things: the bar and gym, burger RV and mattress ring, the garbage mountain and the rest of the Dump, the docks and camp, and the inside and signs of the newer trailers. Used by `tools/looks.py` | Yes |
+| `tools/catnap.py` | Catnap Acres: the obstacle course, the cat rooms, the cats and their clutter. Used by `tools/looks.py` | Yes |
+| `tools/yards.json` | Where every yard and island stands, so they stay put between versions. `py tools/layout.py grow field_zone` clears one area and grows it again | Through that command |
 | `tools/yards.py`, `tools/clutter.py` | What fills the yards along every wall and fence, the things to run round in the open, and the small litter everywhere. Used by `tools/looks.py` | Yes |
 | `tools/models.py`, `tools/paint.html` | Our own 3D models, such as the cars, and the paint and signs that go on them. All original designs | Yes |
-| `tools/art.py` | Turns those two into files the Mod Tools can read. `sync.ps1 to-game` runs it. Nothing it makes goes on GitHub | Yes |
-| `tools/fit.py`, `tools/check_scripts.py` | Checks that `to-game` runs before it sends anything: props standing where zombies walk, missing models and textures, and script calls that don't match the stock scripts | Yes |
-| `tools/test/` | Tests that walk every route, try to escape the map, send zombies everywhere and train them on every loop. They play the finished `blocks.map`, so run `py tools/greybox.py` first, then `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1`, after every layout change | Yes |
+| `tools/effects.py` | Our own effects: the lander's brown flames, its splatter and its fumes | Yes |
+| `tools/art.py` | Turns those three into files the Mod Tools can read. `sync.ps1 to-game` runs it. Nothing it makes goes on GitHub | Yes |
+| `tools/fit.py`, `tools/check_scripts.py` | Checks that `to-game` runs before it sends anything: props standing where zombies walk, missing models and textures, models with a wall you can see through, and script calls that don't match the stock scripts | Yes |
+| `tools/test/` | Tests that walk every route and doorway, try to escape the map, send zombies everywhere and train them on every loop. They play the finished `blocks.map`, so run `py tools/greybox.py` first, then `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1`, after every layout change | Yes |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |
@@ -49,7 +52,12 @@ Run as: `powershell -ExecutionPolicy Bypass -File sync.ps1 <action>`
 | `to-game` | After script, zone, block, look or model changes, before I build. It also makes our own art, which takes about a minute the first time |
 | `map-to-game` | Only after you edited the .map and I confirm Radiant is closed |
 | `build` | Instead of the Launcher's Build button. Compile (Full), Light (Low) and Link. Radiant must be closed, and Claude asks me before running it |
-| `built-to-game` | After each build, if the Mod Tools have their own folder. Copies the built map to the game |
+| `built-to-game` | After each build. Saves the version it replaces, then copies the new one to the game. The game has to be closed |
+| `save-build` | Saves the version in the game and the newest build. `build` and `built-to-game` do this by themselves |
+| `builds` | Lists the saved versions, newest first |
+| `load-build 2` | Puts a saved version back in the game, by its number in that list or its name |
+
+**After every build that finishes without errors, save it and copy it to my game, without asking.** `build` saves it in `H:\Sunnyvale builds`, in a folder named by date and time. Then run `built-to-game`. If the game is open, tell me to close it and copy it once it's closed. Never delete a saved version unless I ask. They stay out of this folder because OneDrive would upload 2 GB for each one.
 
 Scripts are edited here, never in the game folder: `to-game` overwrites the game's copy.
 The .map is edited in Radiant: always run `from-game` before touching it here.
@@ -77,15 +85,15 @@ The .map is edited in Radiant: always run `from-game` before touching it here.
 
 | Area | Name in scripts | Role |
 |---|---|---|
-| Julian's | `start_zone` (from the template) | Start. Julian's trailer and driveway, a bar and gym on the deck, parked cars, and three doors out. Pack-a-Punch inside, which needs the power and a fuse |
+| Julian's | `start_zone` (from the template) | Start. Julian's trailer and driveway, a bar and gym on the deck, parked cars, and three doors out. Pack-a-Punch inside |
 | Trailer Row | `row_zone` | Long lane by the lake, blocked by half a house. Three trailers to run through. Double Tap |
 | Front Gate | `gate_zone` | Entrance, park sign, burger RV to circle |
-| Bubbles' Field | `field_zone` | A run-down resort of six open sheds round a giant bean can. The main spot for training zombies. Stamin-Up |
+| Catnap Acres, my Kittyland | `field_zone` | A cat daycare with an obstacle course to run, five cat rooms and a guest shed, round a giant can of cat food. The main spot for training zombies. Stamin-Up |
 | Supervisor's Office | `office_zone` | Lahey's trailer, with a mystery box spot and Mule Kick. Lucy and Sarah's salon. A mattress ring that sells a 60-second time-out |
 | The Docks | `docks_zone` | Quiet shore path. Narrow and risky. Speed Cola |
-| Low Rent Lane | `lane_zone` | West half of the old Dump. A hockey rink and a laundromat to run through, and Wattie's locked door. Juggernog |
+| Low Rent Lane | `lane_zone` | West half of the old Dump. A slippery hockey rink and a laundromat to run through. Randy, behind a locked door, turns the power on for four cheeseburgers. Juggernog |
 | The Dump | `dump_zone` | A garbage mountain to circle, a raised trailer on crushed cars, a sleeper cab and the Back Forty |
-| Lahey's Still | `still_zone` | Power switch on the back of the pump house, at least three doors from the start. Second Pack-a-Punch. Lander pad |
+| Lahey's Still | `still_zone` | The old pump house, without its breaker box. Second Pack-a-Punch. Lander pad |
 | The Campground | `camp_zone` | Clearing in the woods with a motorhome to run around. Deadshot. Lander pad |
 
 Every area has at least two ways out and a loop for training zombies. Keep it that way.

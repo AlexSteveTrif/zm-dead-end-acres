@@ -6,11 +6,15 @@
 #   map-to-game    copy the .map file to the Mod Tools (close Radiant first; keeps a .bak)
 #   build          the same as the Launcher's Build button: Compile (Full), Light (Low) and Link (close Radiant first)
 #   built-to-game  copy the built map to the game, ready to play (run after building)
+#   save-build     keep a copy of the version in the game and of the newest build, each in a folder named by date and time
+#   builds         list the saved versions
+#   load-build     put a saved version back in the game, by its number in that list or its name:  sync.ps1 load-build 2
 # Steam may put the Mod Tools in the game's folder or in a folder of their own. This finds either.
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('where', 'import', 'from-game', 'to-game', 'map-to-game', 'build', 'built-to-game')]
-    [string]$Action
+    [ValidateSet('where', 'import', 'from-game', 'to-game', 'map-to-game', 'build', 'built-to-game', 'save-build', 'builds', 'load-build')]
+    [string]$Action,
+    [string]$Which  # for load-build: the number or the name of a saved version
 )
 $ErrorActionPreference = 'Stop'
 $MapName = 'zm_dead_end_acres'
@@ -72,12 +76,94 @@ function Copy-Folder($from, $to, $skip) {
     }
 }
 
+# --- Saved versions: one folder each, named by when it was built. They go on the game's drive, because each one is about 2 GB.
+# Nobody gets these without asking: once you have saved one, every build is kept from then on, as soon as it is done
+$Builds = (Split-Path -Qualifier $Game) + '\Sunnyvale builds'
+$English = [Globalization.CultureInfo]::InvariantCulture
+
+function Get-BuildTime($folder) {
+    # When the version in this folder was built, or nothing if there isn't one
+    $ff = Get-Item -LiteralPath "$folder\zone\$MapName.ff" -ErrorAction SilentlyContinue
+    if ($ff) { $ff.LastWriteTime }
+}
+
+function Get-Builds {
+    # The saved versions, newest first. A copy that was cut short keeps "(not finished)" in its name and doesn't count
+    @(Get-ChildItem -LiteralPath $Builds -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike '*(not finished)' -and (Get-BuildTime $_.FullName) } | Sort-Object { Get-BuildTime $_.FullName } -Descending)
+}
+
+function Assert-GameClosed {
+    foreach ($f in Get-ChildItem -Path "$GameUser\zone\*" -Include *.ff, *.xpak -File -ErrorAction SilentlyContinue) {
+        try { ([IO.File]::Open($f.FullName, 'Open', 'ReadWrite', 'None')).Close() }
+        catch { throw "The game has the map open, so its files can't be replaced yet. Close Black Ops III and run this again. Nothing was changed." }
+    }
+}
+
+function Save-Build($from) {
+    # Keeps the version in this folder, unless it has been kept already. Returns the name of its own folder
+    $when = Get-BuildTime $from
+    if (-not $when) { return }
+    $name = $when.ToString('yyyy-MM-dd h.mm tt', $English)
+    if (Test-Path -LiteralPath "$Builds\$name") { return $name }
+    $size = (Get-ChildItem -LiteralPath $from -Recurse -File | Measure-Object Length -Sum).Sum
+    $room = (Get-PSDrive -Name $Builds.Substring(0, 1)).Free
+    if ($room -lt $size + 1GB) { throw ("There isn't room to save this version. It needs {0:N1} GB and {1} has {2:N1} GB free. Delete an old folder from {3} first." -f ($size / 1GB), $Builds.Substring(0, 2), ($room / 1GB), $Builds) }
+    $part = "$Builds\$name (not finished)"
+    New-Item -ItemType Directory -Force -Path $part | Out-Null
+    Copy-Folder $from $part
+    foreach ($f in Get-ChildItem -LiteralPath "$from\zone" -File) {
+        if ((Get-Item -LiteralPath "$part\zone\$($f.Name)").Length -ne $f.Length) { throw "$($f.Name) didn't copy in full, so this version was not saved." }
+    }
+    $about = @("Built $($when.ToString('dddd, MMMM d, yyyy, h:mm tt', $English))")
+    if (Get-Command git -ErrorAction SilentlyContinue) {
+        # The last change to the map before it was built, to tell the versions apart
+        $about += @(& git -C $Repo log -1 --no-merges "--before=$($when.ToString('yyyy-MM-ddTHH:mm:ss', $English))" '--format=%s (%h)' -- map usermap tools)
+    }
+    Set-Content -LiteralPath "$part\about.txt" -Encoding utf8 -Value $about
+    Rename-Item -LiteralPath $part -NewName $name
+    $name
+}
+
 if ($Action -eq 'where') {
     $tell = if (-not $Tools) { 'not installed, or still downloading' } elseif ($Tools -eq $Game) { 'inside the game folder' } else { $Tools }
     $made = if ($Tools -and (Test-Path -LiteralPath $ToolsMap)) { $ToolsMap } else { 'not created yet' }
     Write-Host "Game:      $Game"
     Write-Host "Mod Tools: $tell"
     Write-Host "Your map:  $made"
+    $kept = Get-Builds
+    if ($kept) { Write-Host "Saved:     $($kept.Count) in $Builds" }
+    return
+}
+if ($Action -eq 'save-build') {
+    $from = @($GameUser, $ToolsUser) | Where-Object { Get-BuildTime $_ } | Select-Object -Unique
+    if (-not $from) { throw 'Nothing has been built yet, so there is nothing to save.' }
+    Write-Host 'Saving. Each version is about 2 GB, so this can take a minute or two...'
+    $from | ForEach-Object { Save-Build $_ } | Select-Object -Unique | ForEach-Object { Write-Host "Saved in $Builds\$_" }
+    return
+}
+if ($Action -eq 'builds' -or ($Action -eq 'load-build' -and -not $Which)) {
+    $now, $n = (Get-BuildTime $GameUser), 0
+    $kept = Get-Builds
+    if (-not $kept) { Write-Host "Nothing is saved yet. Run:  powershell -ExecutionPolicy Bypass -File sync.ps1 save-build"; return }
+    Write-Host "Saved in $Builds, newest first:"
+    foreach ($b in $kept) {
+        $n++
+        $when = Get-BuildTime $b.FullName
+        $note = Get-Content -LiteralPath "$($b.FullName)\about.txt" -Encoding utf8 -ErrorAction SilentlyContinue | Select-Object -Skip 1 -First 1
+        Write-Host ('{0,3}.  {1,-20} {2}{3}' -f $n, $b.Name, $(if ($now -and [Math]::Abs(($when - $now).TotalSeconds) -lt 3) { '[in the game now]  ' }), $note)
+    }
+    Write-Host 'To play one:  powershell -ExecutionPolicy Bypass -File sync.ps1 load-build 1   (with its number or its name)'
+    return
+}
+if ($Action -eq 'load-build') {
+    $kept = Get-Builds
+    $pick = if ($Which -match '^\d{1,3}$') { $kept | Select-Object -Skip ([int]$Which - 1) -First 1 } else { $kept | Where-Object { $_.Name -eq $Which.Trim() } | Select-Object -First 1 }
+    if (-not $pick -or $Which -eq '0') { throw "There is no saved version called '$Which'. Run sync.ps1 builds to see them." }
+    Assert-GameClosed
+    $was = Save-Build $GameUser  # so the version it replaces is never lost
+    Copy-Folder $pick.FullName $GameUser '^about\.txt$'
+    Write-Host "Loaded $($pick.Name) into the game."
+    if ($was -and $was -ne $pick.Name) { Write-Host "The version it replaced is saved as $was" }
     return
 }
 
@@ -160,6 +246,10 @@ switch ($Action) {
                 throw "The build stopped at $($s[0].Trim()). Everything it said is in build.log."
             }
         }
+        if (Test-Path -LiteralPath $Builds) {
+            Write-Host 'Saving this version. It can take a minute or two...'
+            Write-Host "Saved in $Builds\$(Save-Build $ToolsUser)"
+        }
     }
     'built-to-game' {
         if ($Tools -eq $Game) {
@@ -170,6 +260,9 @@ switch ($Action) {
         if (-not (Get-ChildItem -Path "$ToolsUser\zone\*.ff" -ErrorAction SilentlyContinue)) {
             throw 'The map has not been built yet. In the Mod Tools Launcher, select it and press Build.'
         }
+        Assert-GameClosed
+        $keep = Test-Path -LiteralPath $Builds
+        if ($keep) { $was = Save-Build $GameUser }
         Copy-Folder $ToolsUser $GameUser
         # The game's menu reads this file. It is only made once, so you can edit it
         if (-not (Test-Path -LiteralPath "$GameUser\usermap.info")) {
@@ -178,6 +271,10 @@ switch ($Action) {
                 'isZombieMap 1', 'maxPlayers 4', 'isModMap 0')
         }
         Write-Host "Copied to $GameUser"
+        if ($keep) {
+            if ($was) { Write-Host "The version it replaced is saved as $was" }
+            Write-Host "This one is saved as $(Save-Build $ToolsUser)"
+        }
     }
 }
 Write-Host "Done: $Action (Mod Tools folder: $Tools)"
