@@ -8,7 +8,12 @@ What's new in each version of Sunnyvale, newest first.
 
 ## 0.5: Signs you can read
 
-*Being made*
+*28 December 2026, 7:36 PM*
+
+**New**
+
+- The version number is in the game's menu, after the map's name.
+- The warning signs at the traps stand out more, with their light on top.
 
 **Fixed**
 

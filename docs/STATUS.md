@@ -2,21 +2,23 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 28 December 2026, 7:20 PM
+**Last changed:** 28 December 2026, 7:38 PM
 
 ## In my game
 
-**Version 0.4,** built on 28 December at 6:16 PM. It has everything except the signs below.
+**Version 0.5,** built on 28 December at 7:36 PM. It has everything that's in the project.
 
 Nobody has tried these in the game yet:
 
-- **All 15 gates can be bought again, from both sides.** Test this first. In the two builds before it, none of them could.
+- **All 15 gates can be bought, from both sides.** Test this first. In 0.3 and 0.3.1, none of them could.
+- **Every sign shows its whole picture,** with nothing in front of it. LAST ROUND is on its board once, with BAR + GYM under it, and TONIGHT has five lines. There are also tire tracks on the lanes and single oil stains under the cars, which didn't show up before.
 - The mystery box starts at a random spot, two or three doors from the start.
+- The version number after the map's name in the game's menu.
 - Everything behind the gates from my second list of notes: the four cheeseburgers and Randy turning the power on, Catnap Acres, the slippery rink, and the lander's brown flames.
 
 ## Made, but not in my game yet
 
-**Version 0.5, so far: the signs, from my third list of notes.** All 56 pictures we painted were cut off or doubled in the game. They're whole now, and about 20 have moved out from behind posts, trees and walls. Every check passes, and it needs a full build.
+Nothing.
 
 ## Next
 

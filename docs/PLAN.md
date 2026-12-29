@@ -148,7 +148,7 @@ I played the version above and sent these. **All of them are built and have pass
 
 ## Third playtest notes, 28 December
 
-My notes from playing the 5:47 PM build. **The first two are in version 0.4, waiting for their first test in the game. The signs are fixed and checked, and go in 0.5.** I'm still adding to the list.
+My notes from playing the 5:47 PM build. **All three are in version 0.5, waiting for their first test in the game.** I'm still adding to the list.
 
 | | My note | What was wrong, and how it's fixed |
 |---|---|---|
