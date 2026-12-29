@@ -388,11 +388,12 @@ Most of this map isn't drawn by hand in Radiant. Python scripts hold every size,
 | `tools/models.py`, `tools/paint.html`, `tools/art.py` | Our own 3D models, the paint and signs on them, and the script that turns both into files the Mod Tools can read |
 | `tools/fit.py`, `tools/check_scripts.py` | Find props that stick out where zombies walk, missing models and textures, and script calls the game doesn't have. `to-game` runs both first |
 | `tools/trailer_map.py` | Draws the map with the numbered trailers |
+| `tools/preview/` | Takes pictures of the map, the models and the effects without starting the game |
 | `tools/test/` | Walks every route in the finished map, tries to escape, and trains zombies on the loops |
 | `map/zm_dead_end_acres.map` | The main map file |
 | `map/prefabs/` | Made by `tools/greybox.py`. Don't edit these by hand |
 | `usermap/` | The map's scripts, zone file and sound settings |
-| `docs/` | The [plan](docs/PLAN.md), [layout](docs/LAYOUT.md), [story](docs/LORE.md) and [build notes](docs/BUILD.md) |
+| `docs/` | The [plan](docs/PLAN.md), [work log](docs/LOG.md), [layout](docs/LAYOUT.md), [story](docs/LORE.md) and [build notes](docs/BUILD.md) |
 
 The scripts only use what comes with Python, so there's nothing else to install.
 

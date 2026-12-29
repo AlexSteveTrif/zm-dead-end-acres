@@ -128,12 +128,12 @@ New places, cars and people in this list are our own designs, with their own nam
 
 ## Second playtest notes, 28 December
 
-I played the version above and sent these. **All of them are built and have passed their checks, and are waiting for their first test in the game.**
+I played the version above and sent these. **All of them are built and have passed their checks.** Most are still waiting for their first test, because the gates in the two builds after this list couldn't be bought.
 
 | | My note | What was wrong, and how it's fixed |
 |---|---|---|
 | [x] | An invisible wall in Julian's trailer, between the two rooms with the mystery box | A yard of plants had grown under the floor, and its block came up through the room. It's gone, nothing can grow inside a trailer any more, and a new test walks every room from end to end |
-| [x] | Some gates can only be bought from one side | Each gate had two buttons, one off to each side. Now it has one in the middle, the way Treyarch does it. Door 14 was one-way on purpose, and isn't any more |
+| [x] | Some gates can only be bought from one side | Each gate had two buttons, one off to each side. Now it has one in the middle. That went wrong at first, see the third list. Door 14 was one-way on purpose, and isn't any more |
 | [x] | The burger trailer is invisible | A cheeseburger model had the same name, so the game drew that in its place. The trailer is back, and solid |
 | [x] | The power is off at the start. Four different cheeseburgers, five doors at most, bring them to Randy | Rebuilt that way. The hints name the areas to look in |
 | [x] | The cheeseburgers can't be picked up | The game only lets you use a button if you can see its middle, and ours were buried under the tables. Every button now hangs in open air, and holding the use button close to a burger works as well |
@@ -148,11 +148,11 @@ I played the version above and sent these. **All of them are built and have pass
 
 ## Third playtest notes, 28 December
 
-My notes from playing the 5:47 PM build. **These are made, but not built yet.** I'm still adding to the list.
+My notes from playing the 5:47 PM build. **The first two are in the 6:16 PM build, waiting for their first test in the game.** I'm still adding to the list.
 
 | | My note | What was wrong, and how it's fixed |
 |---|---|---|
-| [x] | The 750 gate behind the hockey nets can't be bought | None of the 15 gates could be. The game only sells you something if you can see the middle of its button, and moving the button to the middle of each gate put it inside the metal. Every gate has a gap to look through now, and the button hangs in it. A new check looks at every gate from both sides |
+| [x] | The 750 gate behind the hockey nets can't be bought, and then none of the gates near the start | None of the 15 gates could be. The game only sells you something if you can see the middle of its button, and moving the button to the middle of each gate put it inside the metal. Every gate has a gap to look through now, and the button hangs in it. A new check looks at every gate from both sides |
 | [x] | No mystery box in the first area. Two or three doors away, and somewhere else every game | It starts at one of five spots, picked at random. Julian's spot is gone, with a sofa in its place |
 
 ## Later phases

@@ -350,7 +350,7 @@ Every trap costs 1,000 points and needs the power. Each one has a red switch at 
 - **Snack machines** cost 500 points and give you something at random. There are two in Suds and Snacks and one each in Tyrone's, Marguerite's and the office.
 - **The mattress ring** sells a time-out for 2,000 points. For 60 seconds nothing can hurt anyone standing in the ring, and the zombies crowd round outside. Then it needs two minutes before the next one.
 - **The Loo-nar Lander** flies between the campground and the still. It costs 500 to ride, or 250 to call it over from the other pad, and it needs the power.
-- **The rink** is slippery down the middle. The rubber mats along both sides aren't.
+- **The rink** is slippery all over. The rubber mats at the doors aren't.
 
 ## Guns on the walls
 
