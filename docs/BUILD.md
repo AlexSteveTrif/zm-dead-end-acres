@@ -1,8 +1,22 @@
-# Building the map, step by step
+# Building the map
 
-This covers getting the map into the game so you can play it. Steps marked **You** need the Mod Tools or the game. Steps marked **Claude** happen in this project: just say you're ready.
+This guide takes you from a fresh Windows PC to playing the map, then shows you how to look around in the level editor, change things and test your changes. You don't need any mapping experience.
 
-The first builds were a greybox: the real sizes, doors and zombie spawns as plain blocks. Now the whole park is in, with textures and props.
+If you only want to install and play, the [README](../README.md#install-it-step-by-step) has a shorter version of steps 1 to 6.
+
+- [Words you'll meet](#words-youll-meet)
+- [1. Get everything ready](#1-get-everything-ready)
+- [2. Create an empty map](#2-create-an-empty-map)
+- [3. Test your setup (optional)](#3-test-your-setup-optional)
+- [4. Copy the map into the Mod Tools](#4-copy-the-map-into-the-mod-tools)
+- [5. Build it](#5-build-it)
+- [6. Play it](#6-play-it)
+- [Known problems in this version](#known-problems-in-this-version)
+- [What to try first](#what-to-try-first)
+- [Look around in Radiant](#look-around-in-radiant)
+- [Change the map](#change-the-map)
+- [If something goes wrong](#if-something-goes-wrong)
+- [What gets checked, and what doesn't](#what-gets-checked-and-what-doesnt)
 
 ## Words you'll meet
 
@@ -18,151 +32,252 @@ The first builds were a greybox: the real sizes, doors and zombie spawns as plai
 | Light | Works out the sunlight and shadows |
 | Link | Packs everything into the final map files |
 
-## 1. Install the Mod Tools (You)
+## 1. Get everything ready
 
-1. In Steam, open your Library and click the button above the search bar. Tick **Software**.
-2. Find **Call of Duty: Black Ops III – Mod Tools** and install it to `H:`. It's a 25 GB download and takes up about 28 GB.
-3. When it has finished, check that this project can find it:
+You need Black Ops III on Steam, about 140 GB of free space, and these:
+
+| What | Where to get it |
+|---|---|
+| **Black Ops III Mod Tools** | In your Steam Library, click the button above the search bar, tick **Software**, and install **Call of Duty: Black Ops III - Mod Tools**. About a 25 GB download |
+| **Additional Assets** | Right-click the Mod Tools in your Library, choose **Properties**, then **DLC**, and tick **BOIII Mod Tools - Additional Assets**. About a 98 GB download |
+| **Python 3** | [python.org](https://www.python.org/downloads/). The project was built with version 3.14 |
+| **Git** (optional) | [git-scm.com](https://git-scm.com/downloads/win). It makes updating easier |
+
+Don't skip Additional Assets. The trees, fridges, bikes and a lot of the junk come from it. Steam may not open the Mod Tools until it has finished downloading, so it's a good one to leave running overnight.
+
+Download the project and go into its folder:
+
+```powershell
+git clone https://github.com/AlexSteveTrif/zm-dead-end-acres.git
+```
+
+```powershell
+cd zm-dead-end-acres
+```
+
+Without Git, use **Code**, then **Download ZIP** on the project's GitHub page, unzip it, and open PowerShell in that folder.
+
+Run every command in this guide from the project folder. Start with this one, which changes nothing and shows whether the project can find the game:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File sync.ps1 where
 ```
 
-You should see a folder, or "inside the game folder", next to `Mod Tools:`.
+| Line | What it should say |
+|---|---|
+| `Game:` | Your Black Ops III folder |
+| `Mod Tools:` | A folder of their own, or `inside the game folder`. Steam does it either way |
+| `Your map:` | `not created yet`, until you've done step 2 |
 
-Steam also has an extra pack called **Additional Assets**, with more building pieces from the game's own maps. It's another 98 GB download. The map now uses it, so it has to be installed before you build. To add it, right-click the Mod Tools in your Library, choose **Properties**, then **DLC**, and tick **BOIII Mod Tools - Additional Assets**. Do it when you've finished testing for the day: it takes a while, and Steam usually won't open the Mod Tools until it's done.
+If it can't find one of them, make a text file called `game-path.txt` in the project folder. Put the game's folder on the first line and the Mod Tools' folder on the second. If they share a folder, one line is enough.
 
-## 2. Create the map (You)
+## 2. Create an empty map
 
-1. Start the Mod Tools from Steam. A black window opens first, then the Launcher. The first start or first build also has to make a list of everything in the tools, so give it a few minutes if it seems busy.
+The Mod Tools have to set up a blank map first. Step 4 fills it.
+
+1. Start the Mod Tools from Steam. A black window opens first, then the Launcher. The first start makes a list of everything in the tools, so give it a few minutes.
 2. Click **New** in the top toolbar. A window called **New Map or Mod** opens.
 3. Type the name exactly: `zm_dead_end_acres`
 4. Next to **Template**, pick **ZM Mod Level**, then press **OK**.
 5. Check that `zm_dead_end_acres` is now in the Launcher's list of maps.
 
-## 3. Test 1: play the template unchanged (You)
+## 3. Test your setup (optional)
 
-This proves the tools work on your PC before any of our work is involved.
+You can build and play the empty template before adding anything. If something breaks later, you'll know your tools weren't the cause.
 
 1. In the Launcher, select `zm_dead_end_acres`.
-2. Tick **Compile**, **Light** and **Link**. Set Compile to **Full**. A low Light setting is fine for testing. Leave **Run** unticked: on new installs it [can't find the game](https://steamcommunity.com/app/455130/discussions/0/796716542888891348/), so you start the game yourself in step 5.
+2. Tick **Compile**, **Light** and **Link**. Set Compile to **Full**. A low Light setting is fine. Leave **Run** unticked, because on new installs it [can't find the game](https://steamcommunity.com/app/455130/discussions/0/796716542888891348/).
 3. Press **Build** and wait. The text at the bottom ends with `Linking` and `done`.
-4. Copy the built map to the game. If the Mod Tools are inside the game folder, this just says there is nothing to do:
+4. Copy the result to the game:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File sync.ps1 built-to-game
+   ```
+
+5. Start Black Ops III, go to **Zombies**, then **Solo Game**, and pick **Dead End Acres**.
+
+You should be in a small test room where you can move, shoot and buy things. Stop by round 4: the template has dog rounds switched on but no dogs in it, so its first dog round never ends. The real map has them switched off.
+
+## 4. Copy the map into the Mod Tools
+
+Close Radiant first if it's open. Then send the scripts, the park and its art:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File sync.ps1 built-to-game
+powershell -ExecutionPolicy Bypass -File sync.ps1 to-game
 ```
 
-5. Start Black Ops III, go to Zombies, then Solo Game, and pick **Dead End Acres**.
+The first time takes a few minutes. Before it copies anything, it checks every script, model and texture against your Mod Tools, and sends nothing if one is missing. Then it makes the map's own signs, colours and 3D models, using Microsoft Edge out of sight to paint them.
 
-What to look for:
+Next, send the main map file, which places everything and sets the sun:
 
-- The map loads and you can move, shoot and buy things.
-- Zombies climb in through the boarded-up window. Ours are built the same way, so tell me if they don't.
-- Stop by round 4. The template has dog rounds switched on but no dogs in it, so its first dog round never ends. Our version switches them off.
+```powershell
+powershell -ExecutionPolicy Bypass -File sync.ps1 map-to-game
+```
 
-## 4. Send our map over (Claude)
+**You need both.** Without the second one, you'll build the template's test room. Each ends with a line that starts with `Done:`.
 
-Close Radiant, then say you're ready. I will:
+You don't need the `import` command. It was only used once, to start the project.
 
-1. Rebuild the map from the layout and check it (`py tools/greybox.py`).
-2. Send the blocks, looks and scripts to the Mod Tools, and make our own signs, colours and 3D models there (`sync.ps1 to-game`). It checks everything first, and sends nothing if a script, model or texture is wrong or a prop stands where zombies walk.
-3. If the main map file changed, send that too (`sync.ps1 map-to-game`). I'll always ask first, because Radiant must be closed. This version changes it: that's where the new sun is set.
+## 5. Build it
 
-This version needs the **Additional Assets** pack from step 1. The trees, fridges, bikes and a lot of the junk come from it.
-
-## 5. Look around in Radiant (You)
-
-1. In the Launcher, select the map and press the button with the big **R**, labelled Level Editor.
-2. The top left is the 3D view. Hold the right mouse button and drag to turn and to move forwards and back. Hold Ctrl as well to slide up, down and sideways, or Ctrl and Shift to look around. If it moves differently for you, the choices are under **View**, **Camera**, **Camera Movement Mode**.
-3. The top right is the same place from above.
-4. Hold Shift and click a block to select it. Everything of ours lights up together, because it is one prefab. That way I can rebuild it after your feedback without touching anything you add yourself.
-5. Press **N** to show the window with an entity's settings.
-
-Nothing needs changing here yet. Have a look, then close it without saving.
-
-## 6. Play the whole park (You)
-
-Build and copy it as in step 3, or run these two instead of opening the Launcher. Close Radiant first:
+Close Radiant, then run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File sync.ps1 build
 ```
 
+It does the same as the Launcher's **Build** button, in four steps: `List`, `Compile`, `Light` and `Link`. Each prints how long it took and `done`. The first build takes the longest, because every texture and prop has to be converted once.
+
+You can use the Launcher instead, with the settings from step 3.
+
+Then copy the finished map to the game. Do this after every build:
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File sync.ps1 built-to-game
 ```
 
-The first build of a new version takes longer, because every new texture and prop has to be converted once. This one has a lot of new ones.
+If the Mod Tools are inside the game folder, it says there is nothing to do.
 
-This version changes nearly everything, so it needs the full build: **Compile, Light and Link**. Play it in this order. The first table takes about 15 minutes, and most of what can go wrong will show there.
+## 6. Play it
+
+1. Start Black Ops III from Steam.
+2. Go to **Zombies**, then **Solo Game**.
+3. Pick **Dead End Acres**. It may also show up as `zm_dead_end_acres`.
+
+You start in a driveway, with a long deck and a bar on your right. The README has [the way to the power, the guns on the walls and some tips](../README.md#how-to-play-it).
+
+## Known problems in this version
+
+The map builds without errors, but playing it turned up a few bugs. Fixes are on the way.
+
+| Problem | What it means for you |
+|---|---|
+| The cheeseburgers can't be picked up | You can't finish the quest, so neither Pack-a-Punch turns on. The perk machines still work once the power is on |
+| Some gates can only be bought from one side | If a gate won't open from where you are, you may have to go round to its other side |
+| The burger RV at the front gate is invisible | You can still bump into it |
+| One room is blocked | You can't get into it |
+
+## What to try first
+
+This covers most of the map in about 15 minutes, and it's a good way to check that your build worked.
 
 **Before the power**
 
 | Try this | You should see |
 |---|---|
-| Look around when you start | The bar deck on your right, under a sign that says LAST ROUND. On your left, a black coupe next to the rusty green car, and a bathtub on wheels on the lawn |
-| Look at the light | A lower, warmer sun and long shadows. Far trees a little hazy. Tell me if it's too dark, too orange or too foggy |
-| Walk to the lane | A white van and a yellow car nose to nose, with dirt trails worn into the ground around them |
-| Go through Door 1 and down the lane | Half a house parked across the road. The way past is around J-Roc's or Phil's, or straight through either one |
-| Play two or three rounds here | Zombies climb out of the closed trailers and keep coming. None should stop in a window or doorway |
-| Watch zombies near cars and junk | They walk around everything. None should walk through anything taller than your knee |
-| Open the gate into the Dump | A garbage mountain taller than the trailers, with one path round it. Run laps and see if they line up behind you |
-| Climb the stairs at the back of the Dump | High Rent, a purple trailer standing on crushed cars. You can run in one end and out the other |
-| Go west into Low Rent Lane | A pale blue trailer called The Ice Box and a coral one called Suds and Snacks, both open |
-| Run down the middle of the rink | You slide. The black mats along both sides grip like normal floor. Juggernog is at the far end |
+| Look around when you start | A bar deck under a sign that says LAST ROUND. Two old cars and a bathtub on wheels on your left |
+| Look into the distance | A low, warm sun, long shadows, and a light haze over the far trees |
+| Walk to the lane | A white van and a yellow car nose to nose, with dirt trails worn around them |
+| Go through Door 1 and down the lane | Half a house parked across the road. Go round it, or through the trailers beside it |
+| Play a few rounds | Zombies climb out of closed trailers and out of the ground, and walk around cars and junk instead of through them |
+| Open the gate into the Dump | A garbage mountain taller than the trailers, with one path round it |
+| Climb the stairs at the back of the Dump | A purple trailer standing on crushed cars. You can run in one end and out the other |
+| Go west into Low Rent Lane | A hockey rink inside a trailer. The ice is slippery and the black mats aren't |
 | Open the field | Six sheds with open doors, a hot tub and a giant can of beans |
-| Shoot a paddling pool, then look into it | It splashes, and you can see a printed floor under the water |
-| Look at the hockey nets by the entrance road | They face each other |
+| Shoot a paddling pool | It splashes |
 
-**With the power on.** It's still behind the Dump, on the far side of the brick pump house.
+**With the power on**
 
 | Try this | You should see |
 |---|---|
-| Wait a few seconds after pulling the switch | Two messages: Pack-a-Punch needs a fuse, and Wattie wants four cheeseburgers for it |
-| Try either Pack-a-Punch | It says there's no fuse. The perk machines do work |
-| Find a cheeseburger | They sit on tables, beds and counters, never two in the same area. [All the hiding places](LAYOUT.md#perks-power-and-the-box) are in the layout |
-| Take them to the yellow trailer on Low Rent Lane | Hold the use button at the teal door. After four, sparks, and both Pack-a-Punch machines start |
-| Pull a trap switch, 1,000 points | Sparks or flames between the posts. Zombies that walk in die. So can you |
-| Buy the time-out in the mattress ring, 2,000 points | The ropes close, nothing can hurt you for 60 seconds, and zombies crowd round outside |
-| Ride the lander from the campground, 500 points | It lifts off with fire and smoke, flies over the park and lands by the power. You can't be hurt on the way |
+| Buy a perk | The perk machines work now |
+| Pull a trap switch, 1,000 points | Sparks or flames between the posts. Zombies that walk in die, and so can you |
+| Buy the time-out in the mattress ring, 2,000 points | The ropes close, and nothing can hurt you for 60 seconds |
+| Ride the lander from the campground, 500 points | It lifts off, flies over the park and lands by the power switch |
 | Try a snack machine, 500 points | Something random: speed, health, grenades, 1,500 points or nothing |
 
-![Six of the new places, in Claude's own preview. The game's lighting will look different](new-places.jpg)
+![Six places in the park: the garbage mountain, the rink, the sheds, a backyard bar, half a house across the road, and the driveway](new-places.jpg)
 
-Where the guns are:
+*These are previews drawn outside the game. The lighting looks different when you play.*
 
-| Gun | Type | Cost | Where |
-|---|---|---|---|
-| KRM-262 | Shotgun | 750 | On the start trailer, past the bar steps, on your right when the game starts |
-| Sheiva | Assault rifle | 500 | Turn around, walk to the wide lane and turn left. It's on the end of the second trailer on your right |
-| Kuda | SMG | 1250 | Through Door 1, on the end of the first trailer on your right |
-| KN-44 | Assault rifle | 1400 | Through Door 1 and down the lane, on the end of the second trailer on your left |
-| Vesper | SMG | 1250 | The front gate, on the end of a trailer beside the yellow gate to the field |
-| M8A7 | Assault rifle | 1500 | The field, on the back end of the middle trailer |
-| VMP | SMG | 1300 | The office yard, on the front of the white trailer with green trim |
-| HVK-30 | Assault rifle | 1600 | The docks, on the lilac trailer |
+## Look around in Radiant
 
-Questions worth answering while you play: is it narrow enough now, and is it too tight anywhere? Is it hard enough? Which loop is best for training? Do any zombies get stuck, and where? Does the lander make a sound? Does anything look wrong, like a purple and black pattern, a floating prop or an error sign? Which area needs more to look at?
+You don't need Radiant to build or play the map, but it's a good way to see how it's put together.
+
+1. In the Launcher, select the map and press the button with the big **R**, labelled Level Editor.
+2. The top left is the 3D view. Hold the right mouse button and drag to turn and to move forwards and back. Hold Ctrl as well to slide up, down and sideways, or Ctrl and Shift to look around. If it moves differently for you, look under **View**, **Camera**, **Camera Movement Mode**.
+3. The top right is the same place from above.
+4. Hold Shift and click a block to select it. The whole park lights up together, because it's one prefab.
+5. Press **N** to show the settings of whatever you've selected.
+
+Close it without saving when you're done.
+
+## Change the map
+
+The park is generated. `blocks.map` and `looks.map` in `map/prefabs/` are written by Python scripts, so edit the scripts and not those two files. Anything you change in them by hand is lost the next time the scripts run.
+
+| To change | Edit |
+|---|---|
+| Where things are, doors, prices, spawns, perks and guns | `tools/layout.py` |
+| Textures, colours, roofs, fences and trees | `tools/looks.py` |
+| The big set pieces and the junk in the yards | `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py`, `tools/yards.py` and `tools/clutter.py` |
+| Our own 3D models, and the paint and signs | `tools/models.py` and `tools/paint.html` |
+| How the game behaves | The scripts in `usermap/scripts/zm/` |
+
+After an edit:
+
+1. Check the layout and redraw the map in `docs/`:
+
+   ```powershell
+   py tools/layout.py
+   ```
+
+2. Write the map files. This takes under a minute, and writes nothing if a check fails:
+
+   ```powershell
+   py tools/greybox.py
+   ```
+
+3. If you changed the layout, let the test bots play it. This takes about 20 seconds and should end with `All good.`:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File tools/test/run.ps1
+   ```
+
+4. Run `to-game`, build, and run `built-to-game`, as in steps 4 and 5. You only need `map-to-game` again if `map/zm_dead_end_acres.map` changed.
+
+**Which build you need**
+
+| What you changed | Build |
+|---|---|
+| Only scripts | Just **Link**, in the Launcher |
+| Anything you can see or bump into | The full build: **Compile**, **Light** and **Link** |
+
+**A new script or asset** also needs a line in `usermap/zone_source/zm_dead_end_acres.zone`, which lists what gets packed into the map. `to-game` tells you if a script needs something that isn't there.
+
+**If you add things in Radiant,** put them in the main map and not in the prefab. Then copy the main map back into the project after saving:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File sync.ps1 from-game
+```
+
+Rebuilding the park never touches what's in the main map, but `map-to-game` replaces it with the project's copy. It keeps the one it replaced as `zm_dead_end_acres.map.bak`, next to the original.
 
 ## If something goes wrong
 
 | What happens | Try this |
 |---|---|
-| The build stops with an error | Copy the text from the first line that says `ERROR` and paste it to me. Later errors are often caused by the first |
-| The map isn't in the game's list | Run `sync.ps1 built-to-game` again. It has to run after every build |
-| You start in empty space, or fall | Tell me, and don't change anything. The blocks file probably isn't where the map expects it |
-| Zombies stand still | Note where they are and where you were |
-| Something has a purple and black pattern | That texture didn't make it into the build. Tell me what it is on, or send a screenshot |
+| `to-game` says nothing was sent | Read the lines above it. If it lists models or textures that the Mod Tools don't have, check that Additional Assets has finished downloading |
+| The build stops with an error | Open `build.log` in the project folder and find the first error. Later ones are often caused by it |
+| The map isn't in the game's list | Run `built-to-game` again. It has to run after every build |
+| You're in a small test room | Run `map-to-game`, then build again |
+| You start in empty space, or fall | The park is missing from the build. Run `to-game`, then build again |
+| Something has a purple and black pattern | That texture didn't make it into the build. Check Additional Assets, then build again |
+| Zombies stand still or get stuck | That's probably a bug in the map. Please report it |
 
-## What has been checked, and what hasn't
+The README covers [more error messages](../README.md#if-something-goes-wrong).
 
-`tools/greybox.py` reads its own file back and walks around in it. It checks that every block is closed and none overlap, that you can reach everywhere in the layout and nowhere else, that shut doors keep you in, that you can't jump out, that every spot is inside a zone, that every spawn is in a sensible place, that you can walk up to every gun and machine, and that the map script joins every door. The looks are checked too: building stops if a door, window, sign or patch overlaps another one on the same wall.
+**To report a problem,** [open an issue](https://github.com/AlexSteveTrif/zm-dead-end-acres/issues). Say where you were, what you expected and what happened. A screenshot helps, and so does the first error from `build.log`. Take your Windows user name out of any folder paths first.
 
-`tools/fit.py` measures the real shape of every prop and stops if one sticks out where zombies walk. It also looks up every model and texture by name. `tools/check_scripts.py` compares every call in our scripts with Treyarch's own.
+## What gets checked, and what doesn't
 
-`tools/test/run.ps1` plays the finished map without the game. A player runs every loop and into every trailer, jumps around at random trying to get out, and trains 24 zombies on every loop. One zombie from every spawn has to reach every area and every trailer.
+| Check | What it makes sure of |
+|---|---|
+| `tools/greybox.py` | Every block is closed and none overlap. You can reach every area and nowhere else. Shut doors keep you in, and you can't jump out. Every spot is inside a zone, every spawn is somewhere sensible, and the map script joins up every door. No door, window or sign overlaps another on the same wall |
+| `tools/fit.py` | No prop sticks out where zombies walk, and every model and texture exists. It measures the real shape of each one |
+| `tools/check_scripts.py` | Every call in the scripts matches the game's own scripts, and everything they ask for is packed with the map |
+| `tools/test/run.ps1` | Test bots run every loop, go into every trailer and try to escape. They train 24 zombies on every loop, and one zombie from every spawn has to reach every area |
 
-I've also checked the template, stock pieces, textures and scripts it relies on against your installed Mod Tools. Its windows are named the way Treyarch names them in its own map, The Giant.
+`to-game` runs the second and third for you.
 
-Only the game can show the rest: how it looks and sounds, how bright the new sun is, whether real zombies find their way, whether the ice, the traps, the ring, the lander and the burger quest work, and whether it's fun. This version built without errors on 28 December, but nobody has played it yet.
+Only playing the map shows the rest: how it looks and sounds, how real zombies move through it, whether everything you can use works, and whether it's fun. The [known problems](#known-problems-in-this-version) above all passed the automatic checks and were found by playing. Online co-op hasn't been tested yet.
