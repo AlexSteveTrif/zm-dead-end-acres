@@ -31,6 +31,8 @@ Spot = namedtuple("Spot", "name x y how where")
 Route = namedtuple("Route", "key name zone closed points")
 Item = namedtuple("Item", "name kind zone x y yaw")
 Shed = namedtuple("Shed", "name x1 y1 x2 y2 door at paint")  # door: the side it is on. at: where along that side it starts
+Hoop = namedtuple("Hoop", "x y wide fire")  # you run through it going north or south. wide: how wide the lane is there
+Jump = namedtuple("Jump", "x1 y1 x2 y2 style")  # a line of poles at shin height, between two posts
 Yard = namedtuple("Yard", "x1 y1 x2 y2 back theme wall")  # a solid strip of clutter. back: the side the wall or fence is on. wall: the trailer, or the zone whose fence it is
 Gun = namedtuple("Gun", "name kind piece cost zone x y yaw where")
 
@@ -63,7 +65,7 @@ ZONES = [
     Zone("gate_zone", "Front Gate", "#fbd9b5", [
         (-2432, 448, -1280, 1472),
     ]),
-    Zone("field_zone", "Bubbles' Field", "#bfe3a0", [
+    Zone("field_zone", "Catnap Acres", "#bfe3a0", [
         (-2432, -1792, -1344, -320),
         (-1536, -320, -1280, 384),   # path down from the entrance road
     ]),
@@ -185,14 +187,38 @@ STEPS = [
     Box("High Rent stairs, west", -480, -2816, -256, -2720, FLOOR + 64, "e"),
     Box("High Rent stairs, east", 320, -2816, 544, -2720, FLOOR + 64, "w"),
 ]
-# Guest sheds with one open doorway, 96 wide. The first one, with two, is built from boxes below
+# The cats' rooms: sheds with one open doorway, 96 wide. The guest shed, with two, is built from boxes below
 SHEDS = [
-    Shed("The Penthouse", -2416, -1328, -2224, -1136, "E", -1280, "boards_red"),
-    Shed("The Economy", -2208, -1616, -2032, -1456, "N", -2168, "boards_green"),
-    Shed("The Honeymoon", -1856, -1616, -1680, -1456, "N", -1816, "boards_pink"),
-    Shed("The Lake View", -1632, -1296, -1456, -1120, "W", -1256, "boards_yellow"),
-    Shed("The Quiet One", -1728, -672, -1552, -512, "S", -1688, "boards_teal"),
+    Shed("The Nap Room", -2416, -1328, -2224, -1136, "E", -1280, "boards_plum"),
+    Shed("The Snack Bar", -2208, -1616, -2032, -1456, "N", -2168, "boards_yellow"),
+    Shed("Zoomies", -1856, -1616, -1680, -1456, "N", -1816, "boards_pink"),
+    Shed("Spa Day", -1632, -1296, -1456, -1120, "W", -1256, "boards_teal"),
+    Shed("Time Out", -1728, -672, -1552, -512, "S", -1688, "boards_green"),
 ]
+# The obstacle course. Hoops and poles stop nobody. Only the stands that hold them up are solid
+HOOPS = [Hoop(-1816, -640, 176, False), Hoop(-1720, -1304, 176, False), Hoop(-2128, -1320, 192, False), Hoop(-1944, -1536, 176, True)]
+CLEAR = 112  # how much of a hoop is open
+JUMPS = [Jump(-1904, -752, -1768, -752, "poles"), Jump(-2320, -648, -2192, -648, "brush"), Jump(-1456, -1144, -1344, -1144, "poles"), Jump(-2120, -1792, -2120, -1616, "spread"),
+         Jump(-1928, -992, -1776, -992, "spread"), Jump(-1536, -128, -1408, -128, "brush")]
+TUNNEL = (-1408, -224, -1280, -32)  # 96 wide inside
+ARCH_Y = 300  # the sign over the path, just inside Door 4
+
+
+def course():
+    """The solid parts of the course."""
+    for n, h in enumerate(HOOPS):
+        for side, x1, x2 in (("left", h.x - h.wide // 2, h.x - CLEAR // 2), ("right", h.x + CLEAR // 2, h.x + h.wide // 2)):
+            yield Box(f"Hoop {n + 1}, {side} stand", x1, h.y - 8, x2, h.y + 8, 92, "hoop")
+    for n, j in enumerate(JUMPS):
+        flat = j.y1 == j.y2
+        for side, a in (("first", 0), ("second", 1)):
+            at = ((j.x1, j.x2 - 8) if flat else (j.y1, j.y2 - 8))[a]
+            yield Box(f"Jump {n + 1}, {side} post", *((at, j.y1 - 8, at + 8, j.y1 + 8) if flat else (j.x1 - 8, at, j.x1 + 8, at + 8)), 50, "jump")
+    x1, y1, x2, y2 = TUNNEL
+    yield Box("Play tunnel, west side", x1, y1, x1 + 16, y2, 110, "tunnel")
+    yield Box("Play tunnel, east side", x2 - 16, y1, x2, y2, 110, "tunnel")
+    yield Box("Arch, west post", -1536, ARCH_Y - 4, -1528, ARCH_Y + 4, 208, "arch")
+    yield Box("Arch, east post", -1288, ARCH_Y - 4, -1280, ARCH_Y + 4, 208, "arch")
 
 
 def shed_walls(s):
@@ -237,9 +263,6 @@ PROPS = [
     Box("Bunk bed", -2184, -656, -2104, -616, 76, "bunk"),
     Box("Shelves", -1936, -800, -1912, -704, 76, "shelves"),
     Box("Camp stove", -2184, -808, -2144, -752, 40, "stove"),
-    Box("Bean fire", -2408, -560, -2360, -512, 24, "beans"),
-    Box("Shopping carts", -2432, -912, -2304, -816, 40, "carts"),
-    Box("Tractor", -2432, -1088, -2336, -944, 105, "tractor"),
     Box("Barb's flower bed", -224, 2016, 224, 2304, 24, "flowers"),
     Box("Boat on the shore", 1272, 880, 1368, 1120, 53, "boat_green"),
     Box("Second boat", 1400, 928, 1496, 1168, 34, "upturned"),
@@ -300,7 +323,6 @@ PROPS = [
     Box("Mailboxes", -2184, 456, -2088, 472, 56, "mailboxes"),
     Box("Flagpole", -248, 1400, -232, 1416, 288, "flagpole"),
     Box("Picnic table, end of the lane", 480, 2480, 608, 2544, 32, "table"),
-    Box("Firewood, field", -2432, -1744, -2384, -1616, 40, "logs"),
     Box("Firewood, camp", -2432, 1760, -2384, 1856, 40, "logs"),
     Box("Kayaks", 1688, 1520, 1728, 1720, 40, "kayaks"),
     Box("Pallets, power yard", 1856, -2864, 1984, -2800, 48, "pallets"),
@@ -316,10 +338,8 @@ PROPS = [
     Box("Yard sale, second table", 464, 400, 568, 440, 40, "sale"),
     Box("White chairs, row", 512, -1040, 608, -976, 36, "seats"),
     Box("White chairs, behind Marguerite's", 656, 784, 752, 848, 36, "seats"),
-    Box("White chairs, field", -1536, -1784, -1440, -1720, 36, "seats"),
     Box("Swing set", 816, -1712, 976, -1632, 92, "swings"),
     Box("Vegetable garden", -800, -952, -608, -904, 24, "garden"),
-    Box("Bean rows", -2424, -704, -2320, -584, 60, "garden"),
     Box("Ringside chairs, back", -832, 2504, -704, 2552, 36, "row"),
     Box("Ringside chairs, front", -832, 1864, -704, 1912, 36, "row"),
     Box("Lobster traps, shore", 1240, 1784, 1400, 1848, 52, "traps"),
@@ -371,17 +391,30 @@ PROPS = [
     Box("Trampoline", 336, 2336, 480, 2480, 44, "trampoline"),
     Box("Potting bench", 712, 2080, 768, 2240, 60, "pottingbench"),
     Box("Lawn ornament stand", 400, 2064, 560, 2224, 60, "ornaments"),
-    # Bed & Beans
+    # Catnap Acres
     *(w for s in SHEDS for w in shed_walls(s)),
-    Box("Giant bean can", -2032, -1336, -1808, -1128, 200, "beancan"),  # with the fire and the benches round its foot
-    Box("Hot tub", -1776, -1008, -1632, -864, 44, "hottub"),
-    Box("Front desk", -2032, -1016, -1920, -968, 84, "frontdesk"),
-    Box("Penthouse bed", -2408, -1320, -2320, -1280, 40, "cot"),
-    Box("Economy bed", -2200, -1608, -2112, -1568, 40, "cot"),
-    Box("Honeymoon bed, his", -1848, -1608, -1808, -1520, 40, "cot"),
-    Box("Honeymoon bed, hers", -1728, -1608, -1688, -1520, 40, "cot"),
-    Box("Lake View bed", -1504, -1288, -1464, -1200, 40, "cot"),
-    Box("Quiet One bed", -1720, -560, -1632, -520, 40, "cot"),
+    *course(),
+    Box("Giant can of cat food", -2032, -1336, -1808, -1128, 200, "catcan"),  # with its bowl beside it
+    Box("Ramps", -2072, -1016, -1928, -968, 92, "aframe"),
+    Box("The Sandbox", -1776, -1008, -1632, -864, 104, "litter"),
+    Box("Check-in desk", -1392, -680, -1344, -560, 124, "checkin"),
+    Box("Weave poles", -1456, -1048, -1440, -920, 54, "weave"),
+    Box("Giant ball of yarn", -1576, -1480, -1496, -1400, 116, "bigyarn"),
+    Box("Giant mouse", -2240, -496, -2144, -440, 68, "bigmouse"),
+    Box("Catnip patch", -2432, -704, -2320, -584, 60, "catnip"),
+    Box("Cat Bus", -2432, -912, -2304, -816, 54, "catcarts"),
+    Box("Tractor", -2432, -1088, -2336, -944, 105, "cattractor"),
+    Box("The High-Rise", -2432, -1528, -2336, -1384, 180, "cattower"),
+    Box("Cat stands", -2432, -1760, -2376, -1528, 100, "catstand"),
+    Box("Yarn pile", -2432, -560, -2360, -488, 90, "yarnpile"),
+    Box("Winners' podium", -1992, -1792, -1896, -1752, 60, "podium"),
+    Box("Judges' table", -1536, -1792, -1440, -1728, 60, "judges"),
+    Box("Cat bunks", -2408, -1320, -2320, -1280, 40, "catbeds"),
+    Box("Snack counter", -2200, -1608, -2112, -1568, 60, "snackbar"),
+    Box("Cat wheel", -1848, -1608, -1808, -1520, 84, "catwheel"),
+    Box("Toy bin", -1728, -1608, -1688, -1520, 40, "toybin"),
+    Box("Tin bath", -1504, -1288, -1464, -1200, 40, "washtub"),
+    Box("Naughty step", -1720, -560, -1632, -520, 44, "timeout"),
     # The Back Forty
     Box("Back Forty fence, north left", 640, -2600, 768, -2584, 72, "yardfence"),
     Box("Back Forty fence, north right", 896, -2600, 1024, -2584, 72, "yardfence"),
@@ -523,7 +556,7 @@ SPAWNS = {
         Spot("D5", -1840, -448, "ground", "Behind the guest shed"),
         Spot("D6", -2256, -1040, "ground", "By the tractor"),
         Spot("D7", -1408, 240, "ground", "On the path"),
-        Spot("D8", -1408, -1232, "ground", "Behind the Lake View"),
+        Spot("D8", -1408, -1232, "ground", "Behind Spa Day"),
     ],
     "office_zone": [
         Spot("E1", -1120, 1760, "ground", "Behind the office"),
@@ -589,9 +622,9 @@ ROUTES = [  # found by a path finder: every one is at least 96 wide
     Route("20", "Around Tyrone's, and through it", "row_zone", True, [(896, -528), (528, -536), (440, -568), (384, -464), (400, -392), (728, -336), (760, -280), (808, -160), (824, -144), (1064, -224), (1112, -424), (1088, -504), (992, -536)]),
     Route("4", "Around Mrs. Peterson's", "row_zone", True, [(208, -1376), (192, -1216), (672, -1144), (1016, -1144), (1112, -1328), (1080, -1520), (960, -1568), (480, -1600), (200, -1536)]),
     Route("5", "Around J-Roc's, and through it", "row_zone", True, [(-1104, -1000), (-1096, -1184), (-960, -1272), (-896, -1152), (-880, -1096), (-792, -1040), (-480, -1088), (-392, -992), (-416, -880), (-496, -816), (-872, -816), (-1088, -904)]),
-    Route("6", "Around the giant bean can", "field_zone", True, [(-1768, -1208), (-1776, -1384), (-2008, -1400), (-2096, -1360), (-2104, -1128), (-2040, -1080), (-1808, -1080), (-1768, -1104)]),
-    Route("21", "Around the Honeymoon shed", "field_zone", True, [(-1768, -1664), (-1904, -1656), (-1920, -1456), (-1864, -1400), (-1664, -1400), (-1624, -1496), (-1648, -1664)]),
-    Route("7", "Around the guest shed", "field_zone", True, [(-2048, -568), (-1864, -576), (-1848, -840), (-1912, -904), (-2176, -904), (-2248, -856), (-2256, -592), (-2176, -560)]),
+    Route("6", "Around the giant can", "field_zone", True, [(-1768, -1208), (-1776, -1088), (-2016, -1080), (-2096, -1112), (-2120, -1352), (-2072, -1400), (-1832, -1400), (-1736, -1352), (-1752, -1224)]),
+    Route("21", "Around Zoomies, and through the ring of fire", "field_zone", True, [(-1768, -1664), (-1904, -1656), (-1936, -1536), (-1896, -1416), (-1696, -1400), (-1632, -1440), (-1632, -1640), (-1672, -1664)]),
+    Route("7", "Around the guest shed", "field_zone", True, [(-2048, -568), (-2240, -576), (-2256, -848), (-2176, -904), (-1904, -904), (-1840, -816), (-1840, -592), (-1936, -560)]),
     Route("8", "Around the burger RV", "gate_zone", True, [(-2160, 1144), (-2152, 1272), (-1800, 1296), (-1520, 1240), (-1544, 1008), (-1680, 896), (-2032, 896), (-2120, 944), (-2168, 1072)]),
     Route("9", "Around Barb's flower bed", "office_zone", True, [(-272, 2160), (-264, 1968), (96, 1936), (272, 1984), (256, 2344), (-104, 2368), (-272, 2336)]),
     Route("16", "Around the mattress ring", "office_zone", True, [(-768, 2016), (-504, 2024), (-512, 2360), (-856, 2376), (-1040, 2352), (-1032, 2016)]),
@@ -604,16 +637,16 @@ ROUTES = [  # found by a path finder: every one is at least 96 wide
     Route("14", "Around the pump house", "still_zone", True, [(1424, -2464), (1432, -2296), (1696, -2264), (1784, -2328), (1784, -2592), (1728, -2672), (1464, -2672), (1416, -2600)]),
     Route("15", "Around the motorhome", "camp_zone", True, [(-2072, 2048), (-2064, 2152), (-1816, 2176), (-1632, 2136), (-1648, 1936), (-1896, 1896), (-2072, 1952)]),
     Route("N", "North lap", "Julian's, Front Gate, Supervisor's Office", True, [(-200, 688), (80, 800), (80, 1208), (-248, 1312), (-1224, 1312), (-1448, 1216), (-1424, 744), (-1224, 640), (-248, 688)]),
-    Route("W", "West lap", "Julian's, Trailer Row, Bubbles' Field, Front Gate", True, [(-200, 600), (-152, 456), (-56, 240), (-200, -120), (-168, -808), (-1392, -760), (-1440, -424), (-1408, 616), (-384, 688)]),
+    Route("W", "West lap", "Julian's, Trailer Row, Catnap Acres, Front Gate", True, [(-200, 600), (-152, 456), (-56, 240), (-200, -120), (-168, -808), (-1392, -776), (-1472, -640), (-1456, 48), (-1360, 640), (-296, 648)]),
     Route("E", "Lake lap", "Julian's, Supervisor's Office, The Docks, Trailer Row", True, [(-200, 688), (72, 792), (144, 1272), (200, 1312), (224, 1392), (520, 1408), (656, 1336), (1056, 1328), (1160, 1168), (1168, 704), (1120, 616), (1120, 440), (1200, 232), (1072, -200), (1112, -472), (880, -648), (760, -656), (680, -688), (488, -680), (24, -504), (-88, -480), (-200, -80), (-32, 288), (-224, 584)]),
-    Route("S", "South lap", "Trailer Row, The Dump, Low Rent Lane, Bubbles' Field", True, [(128, -1824), (8, -1992), (-408, -2128), (-544, -2384), (-760, -2440), (-784, -2720), (-920, -2744), (-1448, -2752), (-1472, -2696), (-1456, -2632), (-968, -2544), (-976, -2456), (-1072, -2432), (-1096, -2408), (-1112, -2008), (-1640, -1976), (-1744, -1872), (-1680, -1688), (-1408, -1312), (-1408, -864), (-1256, -800), (-1136, -984), (-1088, -1312), (-152, -1336), (64, -1432)]),
+    Route("S", "South lap", "Trailer Row, The Dump, Low Rent Lane, Catnap Acres", True, [(128, -1824), (8, -1992), (-408, -2128), (-544, -2384), (-760, -2440), (-784, -2720), (-920, -2744), (-1448, -2752), (-1472, -2696), (-1456, -2632), (-968, -2544), (-976, -2456), (-1072, -2432), (-1096, -2408), (-1112, -2008), (-1640, -1976), (-1744, -1872), (-1680, -1680), (-1448, -1512), (-1400, -1096), (-1392, -848), (-1176, -848), (-1080, -1312), (-152, -1336), (64, -1432)]),
     Route("C", "Campground lap", "Julian's, Supervisor's Office, The Campground, Front Gate", True, [(-200, 688), (72, 792), (96, 1192), (-200, 1312), (-640, 1328), (-656, 1544), (-880, 1592), (-1040, 2056), (-1248, 2224), (-1648, 2168), (-1640, 1944), (-1832, 1784), (-1920, 1416), (-1760, 1296), (-1488, 1248), (-1384, 656)]),
-    Route("28", "Round the resort", "field_zone", True, [(-1952, -552), (-1816, -600), (-1832, -1040), (-1728, -1160), (-1784, -1400), (-2128, -1368), (-2248, -808), (-2232, -560)]),
+    Route("28", "Round the obstacle course", "field_zone", True, [(-1952, -552), (-1816, -600), (-1824, -1048), (-1720, -1168), (-1744, -1392), (-2128, -1376), (-2256, -752), (-2240, -568)]),
     Route("29", "Round the campground", "camp_zone", True, [(-1392, 2208), (-1504, 1680), (-1968, 1632), (-2048, 1720), (-2080, 2208), (-1808, 2352)]),
     Route("30", "Round the still", "still_zone", True, [(1376, -2464), (1464, -2232), (1936, -2344), (1936, -2720), (1464, -2696), (1392, -2520)]),
     Route("P", "Power lap", "Trailer Row, The Dump, Lahey's Still", True, [(128, -1824), (264, -2056), (816, -2088), (912, -2240), (952, -2464), (1392, -2416), (1392, -2200), (1328, -1984), (1304, -1576), (1192, -1528), (288, -1568), (112, -1576), (112, -1808)]),
     Route("13", "Through J-Roc's studio", "row_zone", False, [(-384, -792), (-392, -1064), (-576, -1088), (-792, -1040), (-896, -1112), (-896, -1336)]),
-    Route("17", "Through the guest shed", "field_zone", False, [(-2048, -880), (-1872, -880), (-1864, -576), (-1976, -544)]),
+    Route("17", "Through the guest shed", "field_zone", False, [(-2048, -880), (-1864, -872), (-1824, -608), (-1944, -544), (-1976, -544)]),
     Route("18", "Over the mattress ring", "office_zone", False, [(-480, 2192), (-1064, 2192)]),
     Route("25", "Through the office", "office_zone", False, [(-640, 1304), (-656, 1544), (-872, 1584), (-896, 1656), (-896, 1824)]),
     Route("26", "Through Marguerite's", "docks_zone", False, [(464, 1440), (472, 1192), (800, 1144), (800, 920)]),
@@ -877,7 +910,7 @@ def landing(name):
 
 def home_of(key):
     """A known open spot in each zone."""
-    return {"start_zone": (0, 0), "row_zone": (-160, -720), "gate_zone": (-1408, 640), "field_zone": (-1424, -640), "office_zone": (0, 1280),
+    return {"start_zone": (0, 0), "row_zone": (-160, -720), "gate_zone": (-1408, 640), "field_zone": (-1464, -640), "office_zone": (0, 1280),
             "docks_zone": (1144, 1240), "dump_zone": (128, -1984), "still_zone": (1152, -2464), "lane_zone": (-1088, -2016),
             "camp_zone": (-1500, 1760)}[key]
 
@@ -899,7 +932,7 @@ BURGERS = [  # four of these get used in each game, never two in one area
     Burger(-512, 84, 66, "start_zone", "On the weight bench"), Burger(472, 416, 30, "start_zone", "On a yard sale table"),
     Burger(880, -418, 85, "row_zone", "On the counter in Tyrone's"), Burger(-120, -1040, 35, "row_zone", "On the floor of the half house, by the edge"),
     Burger(-2000, 976, 32, "gate_zone", "On a picnic table by the burger RV"), Burger(-1748, 1384, 31, "gate_zone", "On the smoker's table"),
-    Burger(-2136, -1590, 24, "field_zone", "On the bed in the Economy"), Burger(-1948, -1012, 43, "field_zone", "On the front desk"),
+    Burger(-2136, -1590, 24, "field_zone", "On the counter in the Snack Bar"), Burger(-1376, -620, 43, "field_zone", "On the check-in desk"),
     Burger(-548, 1626, 81, "office_zone", "On the desk in the office"), Burger(-704, 2456, 19, "office_zone", "On the bleachers"),
     Burger(1612, 1810, 36, "docks_zone", "On the fish table"), Burger(696, 1402, 41, "docks_zone", "On the bait stand"),
     Burger(916, -2816, 43, "dump_zone", "On the bar in the Back Forty"), Burger(600, -2296, 17, "dump_zone", "On the sleeper's porch"),
@@ -909,7 +942,7 @@ BURGERS = [  # four of these get used in each game, never two in one area
 ]
 SNACKS = [(-908, -2660), (-908, -2612), (300, -332), (580, 1204), (-460, 1400)]  # the spot in front of each machine
 RANDY = -872, -2336  # where you stand to talk to him through the door
-AREAS = {"start_zone": "Julian's", "row_zone": "Trailer Row", "gate_zone": "the front gate", "field_zone": "Bubbles' Kittyland", "office_zone": "the supervisor's office", "docks_zone": "the docks",
+AREAS = {"start_zone": "Julian's", "row_zone": "Trailer Row", "gate_zone": "the front gate", "field_zone": "Catnap Acres", "office_zone": "the supervisor's office", "docks_zone": "the docks",
          "lane_zone": "Low Rent Lane", "dump_zone": "the Dump", "still_zone": "Lahey's still", "camp_zone": "the campground"}  # what the hints call each one
 MOST_DOORS = 5  # as many as you ever have to buy to find all four burgers and take them to Randy
 
@@ -941,7 +974,7 @@ FENCE = ("weeds", "firewood", "tires", "lumber", "trash", "shrubs", "drums", "ap
 SCRAP = ("scrap", "tires", "drums", "pipes", "carparts", "trash", "appliances", "scrap")
 SHORE = ("reeds", "traps", "rocks", "nets", "reeds", "driftpile")
 WOODS = ("weeds", "rocks", "firewood", "shrubs", "ferns", "stumps")
-FIELD = ("flowers", "weeds", "shrubs", "hay", "firewood", "ferns")
+FIELD = ("scratchers", "wool", "boxes", "bowls", "nip", "toybox")
 
 
 def themes(zone, wall, x, y):
@@ -957,7 +990,7 @@ def themes(zone, wall, x, y):
 
 ISLES = {  # what stands out in the open, to run round
     "start_zone": ("picnic", "spool", "shade tree", "grill", "lounge"), "row_zone": ("rotary line", "picnic", "spool", "shade tree", "sandbox", "flower boat", "lounge"),
-    "gate_zone": ("picnic", "shade tree", "tire garden", "spool", "grill", "barrels"), "field_zone": ("haystack", "shade tree", "tire garden", "spool", "flower boat", "woodpile"),
+    "gate_zone": ("picnic", "shade tree", "tire garden", "spool", "grill", "barrels"), "field_zone": ("cat tree", "cat fort", "shade tree"),
     "office_zone": ("shade tree", "tire garden", "picnic", "rotary line", "lounge", "sandbox"), "docks_zone": ("flower boat", "trap heap", "spool", "barrels", "shade tree"),
     "lane_zone": ("lounge", "bag heap", "tire tower", "rotary line", "fridges"), "dump_zone": ("bag heap", "tire tower", "fridges", "barrels", "junk heap"),
     "still_zone": ("barrels", "tire tower", "junk heap"), "camp_zone": ("shade tree", "woodpile", "boulders", "shade tree", "spool"),
@@ -1348,7 +1381,7 @@ def text_map():
     code = {"Julian's": "JJ", "Julian's addition": "JJ", "J-Roc's": "RR", "Lucy and Sarah's": "SS", "Lahey and Randy's": "LL"}
     for b in TRAILERS:
         fill(b[1:5], code.get(b.name, "##"))
-    look = {"burger": "BB", "beancan": "BB", "mountain": "oo", "carstack": "oo", "sleeper": "oo", "flowers": "oo", "halfhouse": "XX", "spruce": "XX", **{k: "CC" for k in ("sedan_sage", "sedan_gold", "coupe_black", "van_white", "wagon_tan")}}
+    look = {"burger": "BB", "catcan": "BB", "mountain": "oo", "carstack": "oo", "sleeper": "oo", "flowers": "oo", "halfhouse": "XX", "spruce": "XX", **{k: "CC" for k in ("sedan_sage", "sedan_gold", "coupe_black", "van_white", "wagon_tan")}}
     for b in PROPS:
         if b.kind in look:
             fill(b[1:5], look[b.kind])
@@ -1498,7 +1531,7 @@ def picture():
     for b, words, dx, dy, anchor in ((PROPS[0], "Ricky's car", 0, 0, "middle"),):
         s.text((b.x1 + b.x2) / 2 + dx, (b.y1 + b.y2) / 2 + dy, words, 50, "#fff", anchor, 700)
     for name, words in (("Motorhome", "Motorhome"), ("Pump house", "Pump house"), ("Burger RV", "Burger RV"), ("Garbage mountain", "Garbage mountain"), ("The Long Nap", "Sleeper"),
-                        ("Half a house", "Half a house"), ("Fallen spruce", "Fallen spruce"), ("Giant bean can", "Beans")):
+                        ("Half a house", "Half a house"), ("Fallen spruce", "Fallen spruce"), ("Giant can of cat food", "Giant can")):
         b = next(p for p in PROPS if p.name == name)
         s.text((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, words, 66 if len(words) < 9 else 62, "#fff", weight=700)
 

@@ -1,233 +1,14 @@
-"""The rest of the park's set pieces: the Bed & Beans resort, the roadside, ringside, the shore, the camp and the power yard.
+"""The rest of the park's set pieces: the roadside, ringside, the shore, the camp and the power yard.
 Our own designs, with their own names and signs. Each one sits inside an invisible block from tools/layout.py.
 """
 from math import cos, hypot, pi, sin
 
 import layout as L
 from clutter import soft
-from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, POOL, RUBBER, RUST, RUSTY, SHINGLES, SOIL, WHITE, Local, Wall, on_ellipse, own, patch, trap_points)
-from places import BRASS, CANVAS, ROPE, STEEL, bunting, gable, lamp, post_sign, string_lights, wire
-from setpieces import COPPER, SCRAP, effect, tilt
+from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, RUBBER, RUSTY, SOIL, WHITE, Local, Wall, on_ellipse, own, patch, trap_points)
+from places import BRASS, CANVAS, STEEL, lamp, post_sign, string_lights, wire
+from setpieces import COPPER, effect, tilt
 from yards import BAGS, FLOWERS, GRASSES, toolbox
-
-
-# --- Bed & Beans --------------------------------------------------------------------------
-
-THEMES = {  # rug, wall picture, what hangs over the bed, and what the sign calls it
-    "The Penthouse": ("sin_wool_blanket_flat_01_red", "sign_band", "cai_lantern_round_b_gold"), "The Economy": ("debris_cardboard_flat_05", "sign_out", None),
-    "The Honeymoon": ("sin_wool_blanket_flat_01_red", "sign_dog", "cai_lantern_round_d_copper"), "The Lake View": ("sin_wool_blanket_flat_01_blue", "sign_lake", "cai_lantern_round_a_copper"),
-    "The Quiet One": ("sin_wool_blanket_flat_01_green", "sign_slow", "cai_lantern_round_c_copper"),
-}
-
-
-def shed(s, k, h):
-    """One guest shed: board walls, a pitched roof, its door hooked open, and a room somebody made an effort with."""
-    paint, inn, high, rng = own(h.paint), ("t7_wood_plywood_dirty", 128), 104, s.rng
-    x1, y1, x2, y2 = h[1:5]
-    mid = (x1 + x2) / 2, (y1 + y2) / 2
-    for b in L.shed_walls(h):
-        face = b.name.split(", ")[1][0]
-        looks_in = {"S": 3, "N": 1, "W": 2, "E": 4}[face]  # which of top, south, east, north, west, bottom is indoors
-        s.box((*b[1:3], 0, *b[3:5], high), tuple(inn if n == looks_in else paint for n in range(6)), True)
-    s.box((x1 + 8, y1 + 8, 0, x2 - 8, y2 - 8, .6), PLANKS)
-    w = Wall((x1, y1, x2, y2), h.door)
-    a0 = h.at - (x1 if h.door in "SN" else y1)
-    a1 = a0 + 96
-    s.box(w.box(a0, a1, 92, high, -8, 0), paint, True)
-    for q in ((a0 - 5, a0, 0, 97), (a1, a1 + 5, 0, 97), (a0 - 5, a1 + 5, 92, 98)):
-        s.box(w.box(*q, 0, 1.6), WHITE)
-    s.box(w.box(a0, a1, 0, 1.2, -8, 6), CONCRETE)
-    # The doors are folded right back against the wall, so nobody has to open them
-    for lo, hi in ((max(2, a0 - 46), a0 - 6), (a1 + 6, min(w.long - 2, a1 + 46))):
-        if hi - lo > 14:
-            s.claim(w, "shed door", lo, hi, 0, 92)
-            s.box(w.box(lo, hi, 3, 90, .4, 2.6), OLD_PLANKS)
-            for z in (14, 70):
-                s.box(w.box(lo + 1, hi - 1, z, z + 6, 2.6, 3.6), WHITE)
-    for side in "SENW":
-        v = Wall((x1, y1, x2, y2), side)
-        for a in (-1.2, v.long - 4):
-            s.box(v.box(a, a + 5.2, 0, high, 0, 1.4), WHITE)
-        for a in range(18, int(v.long) - 12, 20):  # strips over the joins
-            if side != h.door or not a0 - 52 < a < a1 + 50:
-                s.box(v.box(a, a + 2.2, 2, high - 1, 0, .8), paint)
-        if side not in (h.door,) and v.long > 150 and s.free(v, v.long / 2 - 24, v.long / 2 + 24, 44, 84):  # a window with a box of flowers
-            m = v.long / 2
-            s.claim(v, "window", m - 24, m + 24, 40, 86)
-            s.box(v.box(m - 18, m + 18, 50, 80, 0, .9), "dea_glass_dark")
-            for q in ((m - 21, m - 18, 47, 83), (m + 18, m + 21, 47, 83), (m - 18, m + 18, 47, 50), (m - 18, m + 18, 80, 83), (m - 1, m + 1, 50, 80)):
-                s.box(v.box(*q, 0, 1.9), WHITE)
-    gable(s, x1, y1, x2, y2, high, 40, "y" if h.door in "SN" else "x", paint, (RUST, SHINGLES)[k % 2], 9, 4)
-    # Its name over the door, a lamp beside it, and a mat
-    s.words(w, h.name.upper().replace("THE ", ""), (a0 + a1) / 2, 100 + 6, 8.4, 1.2)
-    lx, ly, _ = w.spot(a1 + 3, 0, 5)
-    s.prop("lamp_old_wall_pan_01_on", *w.spot((a0 + a1) / 2, 0, 0)[:2], 128, w.yaw, .7)
-    mx, my, _ = w.spot((a0 + a1) / 2, 0, 20)
-    s.prop("door_mat_coir_0" + str(1 + k % 3), mx, my, .5, w.yaw, 1.1)
-    # Inside: a rug, a lantern, a picture, a crate by the bed and a towel folded into something that was meant to be a swan
-    rug, art, light = THEMES[h.name]
-    s.prop(rug, *mid, .4, 90 * k + 8, 1.05)
-    if light:
-        s.prop(light, *mid, high - 12, 0, 1.2)
-        s.tube(*mid, high - 3, high + 22, .3, DARK, 5)
-    else:
-        s.prop("light_led_bulb_on", *mid, high - 8, 0, 1)
-    lamp(s, *mid, high - 24, 170, "1 0.74 0.45", 6.2)
-    back = {"S": "N", "N": "S", "E": "W", "W": "E"}[h.door]
-    inner = {"N": (x1 + 8, y2 - 8, x2 - 8, y2), "S": (x1 + 8, y1, x2 - 8, y1 + 8), "E": (x2 - 8, y1 + 8, x2, y2 - 8), "W": (x1, y1 + 8, x1 + 8, y2 - 8)}[back]
-    v = Wall(inner, h.door)
-    m = v.long / 2
-    s.picture(art, v, m + 8, m + 32, 46, 46 + 24 * s.shape_of(art) / 100, .5)
-    for z in range(8, int(high), 48):
-        s.box(v.box(0, v.long, z, z + 3, 0, 1.6), DARK_WOOD)
-
-
-def cot(s, b):
-    """A narrow bed: a frame, one of our mattresses, a pillow and a folded blanket."""
-    p, rng = Local(s, b, .6), s.rng
-    n, w = p.long, p.wide
-    for a in (1, n - 4):
-        for c in (2, w - 5):
-            p.box(a, a + 3, c, c + 3, 0, 22 if a > 4 else 30, DARK_WOOD)
-        p.box(a, a + 2, 4, w - 4, 10, 20 if a > 4 else 29, OLD_PLANKS)
-    p.box(3, n - 3, 3, w - 3, 11, 13.6, OLD_PLANKS)
-    p.prop("dea_mattress_" + rng.choice(("stripe", "plain")), n / 2, w / 2, 13.4, 0, min(.96, (n - 6) / 76))
-    p.prop("bed_pillow_barrack", 14, w / 2, 24, 90, .74)
-    p.prop("sin_wool_blanket_folded_01_" + rng.choice(("blue", "red", "tan")), n - 18, w / 2, 21.4, 90, .8)
-
-
-def beancan(s, b):
-    """The World's Second Largest Can of Beans. The largest is in another province, and nobody here will say its name."""
-    x, y, rng = (b.x1 + b.x2) / 2 + 14, (b.y1 + b.y2) / 2, s.rng
-    r, low, high = 60, 18, 176
-    for k in range(4):  # it stands on a crib of railway ties
-        for off in (-52, -18, 16, 50):
-            box = (x - 66, y + off - 6, x + 66, y + off + 6) if k % 2 == 0 else (x + off - 6, y - 66, x + off + 6, y + 66)
-            s.box((*box[:2], 4.4 * k, *box[2:], 4.4 * k + 4.4), DARK_WOOD if k % 2 else OLD_PLANKS, True)
-    s.tube(x, y, low, high, r - 1, STEEL, 28, True)
-    n = 40
-    for zz, rr in ((low, r + 1.6), (low + 5, r + .6), (low + 24, r + .9), (low + 30, r + .9), (high - 32, r + .9), (high - 26, r + .9), (high - 6, r + .6), (high - 1, r + 1.6)):
-        s.tube(x, y, zz, zz + 2.4, rr, STEEL, 28)
-    z0, z1 = low + 33, high - 33
-    for half in (0, 1):  # the label goes all the way round, in two pieces
-        rows = []
-        for i in range(n // 2 + 1):
-            t = -pi / 2 - pi * 2 * (i + half * n / 2) / n
-            rows.append([(x + (r + .4) * cos(t), y + (r + .4) * sin(t), z, 255, (1 - i / (n / 2)) * 64 + 64 * (1 - half), v) for z, v in ((z0, 32), (z1, 0))])
-        s.sheet("dea_label_beans", rows[::-1])
-    # The lid is peeled back, and something red and lumpy has set hard inside
-    s.tube(x, y, high - 9, high - 4, r - 3, own("beans"), 28, True)
-    for _ in range(46):
-        t, q = rng.uniform(0, 2 * pi), (r - 10) * rng.random() ** .5
-        s.prism(on_ellipse(x + q * cos(t), y + q * sin(t), rng.uniform(4, 6), rng.uniform(3, 4), 8, t), "z", high - 5, high - 3 + rng.uniform(0, 2.4), own("beans"))
-    for face, off in ((1, 0), (-1, .6)):  # a round lid, bent up from its hinge
-        q = r - 3
-        rows = []
-        for k in range(13):
-            t = -1 + 2 * k / 12
-            half, rise = q * max(0, 1 - t * t) ** .5, (t + 1) / 2
-            rows.append([(x + q * .72 + 26 * rise ** 1.6 + off, y + half * (j / 4 - 1), high - 4 + 2 * q * rise * .94, 255, q * t, half * (j / 4 - 1)) for j in range(9)])
-        s.sheet(STEEL, rows[::face])
-    # Its plaque, and the fire people sit round at night
-    post_sign(s, "sign_can", b.x1 + 58, b.y1 + 9, "S", 64, 20)
-    fx, fy = b.x1 + 34, y + 6
-    s.prop("camp_fire_pit_bricks", fx, fy, 0, 20, .92, True)
-    s.prop("camp_fire_pit_burnt_logs", fx, fy, 2, 0, 1)
-    effect(s, "fire/fx_fire_line_xxsm_evb", fx, fy, 8)
-    effect(s, "smoke/fx_smk_tendril_md_gray_lt_os", fx, fy, 24)
-    lamp(s, fx, fy, 34, 230, "1 0.5 0.18", 6.6)
-    for lx, ly, turn in ((b.x1 + 34, b.y1 + 34, 0), (b.x1 + 34, b.y2 - 22, 0)):
-        s.beam("x", (ly, 13), lx - 26, lx + 26, 7.4, DARK_WOOD, 10, True)
-        s.beam("x", (ly, 6), lx - 16, lx - 8, 5, OLD_PLANKS, 8, True)
-        s.beam("x", (ly, 6), lx + 8, lx + 16, 5, OLD_PLANKS, 8, True)
-    for px, py in ((b.x1 + 8, b.y1 + 60), (b.x1 + 9, b.y2 - 54)):
-        s.prop("dea_chair_green", px + 6, py, 0, 0, .95, True)
-    string_lights(s, (x - 20, y - r, high), (b.x1 + 6, b.y1 + 6, 74), 8)
-    string_lights(s, (x - 20, y + r, high), (b.x1 + 6, b.y2 - 6, 74), 8)
-    for py in (b.y1 + 6, b.y2 - 6):
-        s.tube(b.x1 + 6, py, 0, 78, 1.8, DARK_WOOD, 6, True)
-
-
-def hottub(s, b):
-    """The Spa: a cattle trough on a deck, with a wood stove to warm it and strict rules."""
-    x, y, rng = (b.x1 + b.x2) / 2 + 8, (b.y1 + b.y2) / 2, s.rng
-    s.box((b.x1 + 2, b.y1 + 2, 0, b.x2 - 2, b.y2 - 2, 9), PLANKS, True)
-    r = 49
-    s.tube(x, y, 9, 12, r + .6, STEEL, 26, True)
-    rim, bed = on_ellipse(x, y, r, r, 26), on_ellipse(x, y, r - 2.6, r - 2.6, 26)
-    for k in range(26):
-        q = (k + 1) % 26
-        s.prism([rim[k], rim[q], bed[q], bed[k]], "z", 9, 39, STEEL, True)
-    disc = lambda q, z: [[(x + side * (q * q - (q * k / 7) ** 2) ** .5, y + q * k / 7, z, 255, 40 * side, -40 * k / 7) for k in range(-7, 8)] for side in (-1, 1)]
-    s.sheet(own("paint_teal"), disc(r - 3, 24))
-    s.water(POOL, disc(r - 2.8, 34))
-    effect(s, "steam/fx_steam_sm_leak_spire", x, y, 35)
-    effect(s, "dlc0/factory/fx_fog_ground_light_md_factory", x, y, 36)
-    s.box((b.x1 + 6, b.y1 + 8, 9, b.x1 + 26, b.y1 + 34, 34), DARK, True)  # the stove
-    s.tube(b.x1 + 16, b.y1 + 20, 34, 92, 3, DARK, 8)
-    s.tube(b.x1 + 16, b.y1 + 20, 92, 95, 5, DARK, 8)
-    effect(s, "smoke/fx_smk_barrel_30x30", b.x1 + 16, b.y1 + 20, 94)
-    s.box((b.x1 + 15, y - 16, 9, b.x1 + 27, y + 16, 20), OLD_PLANKS, True)  # a step up
-    s.prop("bucket_plastic_small_blue_dirty", b.x2 - 12, b.y1 + 12, 9, 0, 1, True)
-    s.prop("ball_rubber_gym_01_small_red", x + 22, y - 16, 38, 0, .5)
-    s.prop("sin_wool_blanket_folded_01_tan", b.x1 + 16, b.y2 - 16, 9, 20, .7, True)
-    s.prop("dea_flamingo", b.x2 - 8, b.y2 - 9, 9, 220, 1)
-    post_sign(s, "sign_spa", b.x2 - 26, b.y2 - 4, "N", 38, 24)
-
-
-def frontdesk(s, b):
-    """Reception: a counter, a bell nobody answers, a rack of keys that all open the same lock."""
-    x1, y1, x2, y2 = b[1:5]
-    rng = s.rng
-    s.box((x1 + 2, y1 + 4, 0, x2 - 2, y1 + 8, 40), own("boards_teal"), True)
-    s.box((x1 + 2, y1 + 1, 40, x2 - 2, y1 + 18, 42.6), PLANKS, True)
-    for x in (x1 + 2, x2 - 6):
-        s.box((x, y1 + 4, 0, x + 4, y1 + 8, 86), WHITE, True)
-        s.box((x, y2 - 6, 0, x + 4, y2 - 2, 94), WHITE, True)
-    s.box((x1 + 6, y2 - 5, 0, x2 - 6, y2 - 3, 92), OLD_PLANKS, True)
-    s.prism([(y1 - 6, 84), (y2 + 2, 95), (y2 + 2, 98), (y1 - 6, 87)], "x", x1 - 6, x2 + 6, RUST, True)
-    w = Wall((x1 + 6, y2 - 5, x2 - 6, y2 - 3), "S")
-    s.box(w.box(8, 44, 50, 76, 0, 1.4), DARK_WOOD)
-    for k in range(10):
-        s.box(w.box(12 + 7 * (k % 5), 13.4 + 7 * (k % 5), 56 + 10 * (k // 5), 61 + 10 * (k // 5), 1.4, 2.2), BRASS)
-    s.picture("sign_rates", w, 52, 92, 44, 44 + 40 * s.shape_of("sign_rates") / 100, .6)
-    s.tube(x1 + 22, y1 + 9, 42.6, 44, 2.6, BRASS, 12)
-    s.tube(x1 + 22, y1 + 9, 44, 45.4, .7, DARK, 6)
-    for kind, x, z, t in (("nt_2020_books_row02", 66, 42.6, 270), ("foliage_flower_bouquet_jar_dead", 90, 42.6, 0), ("dea_bean_tin", 40, 42.6, 0), ("dea_bean_tin", 45, 42.6, 60)):
-        s.prop(kind, x1 + x, y1 + 10, z, t, .8)
-    s.prop("barstool_modern_02_red", x1 + 56, y2 - 16, 0, 20, .9, True)
-    s.picture("sign_desk", Wall((x1 + 14, y1 - 6, x2 - 14, y1 - 5), "S"), 0, x2 - x1 - 28, 70, 70 + (x2 - x1 - 28) * s.shape_of("sign_desk") / 100, .5)
-    lamp(s, (x1 + x2) / 2, y1 + 24, 76, 170)
-
-
-def resort(s):
-    """The sheds themselves, and everything that joins them up: a path of planks, lanterns, signposts and a hammock."""
-    rng = s.rng
-    for k, h in enumerate(L.SHEDS):
-        shed(s, k, h)
-    paths = [((-1976, -1040), (-1976, -850)), ((-2100, -1090), (-2222, -1230)), ((-1990, -1360), (-2116, -1450)), ((-1830, -1360), (-1770, -1450)), ((-1790, -1210), (-1636, -1210)), ((-1840, -900), (-1650, -690)), ((-1420, -800), (-1620, -1000))]
-    for (xa, ya), (xb, yb) in paths:  # duckboards, laid straight on the grass
-        long = hypot(xb - xa, yb - ya)
-        dx, dy = (xb - xa) / long, (yb - ya) / long
-        for k in range(int(long // 13)):
-            cx, cy = xa + dx * (13 * k + 6) + rng.uniform(-2, 2), ya + dy * (13 * k + 6) + rng.uniform(-2, 2)
-            wide, deep = 24 + rng.uniform(-3, 3), 4.8
-            turn = rng.uniform(-.06, .06)
-            ax, ay = dx * cos(turn) - dy * sin(turn), dx * sin(turn) + dy * cos(turn)
-            s.prism([(cx + ax * e * deep - ay * f * wide, cy + ay * e * deep + ax * f * wide) for e, f in ((-1, -1), (1, -1), (1, 1), (-1, 1))], "z", 0, 1.3 + rng.uniform(0, .5), rng.choice((OLD_PLANKS, PLANKS, OLD_PLANKS)))
-    for x, y in ((-2010, -872), (-2166, -1108), (-1700, -1100), (-1680, -960), (-1900, -1420), (-1560, -906)):
-        s.tube(x, y, 0, 6, 3.4, DARK_WOOD, 8)
-        s.prop("cai_lantern_round_e_copper", x, y, 6, rng.uniform(0, 360), 1.4)
-    # A signpost that points at everything at once
-    x, y = -1690, -1052
-    s.tube(x, y, 0, 96, 2.4, DARK_WOOD, 8)
-    for k, (text, paint) in enumerate((("SPA", "paint_sea"), ("BEANS", "paint_orange"), ("BED", "paint_cream"), ("EXIT", "paint_maroon"))):
-        z, side = 84 - 13 * k, 1 if k % 2 else -1
-        w = Wall((min(x, x + side * 38), y - 3.4, max(x, x + side * 38), y - 2.2), "S")
-        s.box((w.rect[0], y - 3.4, z - 1.4, w.rect[2], y - 2.2, z + 9), own(paint))
-        s.words(w, text, 19, z + .6, 6.4, .3)
-    for a, b in (((-1700, -520, 96), (-1540, -330, 100)), ((-2190, -616, 104), (-2420, -430, 96)), ((-1904, -720, 108), (-1728, -640, 100))):
-        string_lights(s, a, b, 14)
 
 
 # --- The roadside -------------------------------------------------------------------------
@@ -654,11 +435,10 @@ def traps(s):
             soft(s, "t7_decal_grunge_charred_stain_02", mx, my, 62, z + 1.5, 220)
 
 
-KINDS = {"trampoline": trampoline, "pottingbench": pottingbench, "cot": cot, "beancan": beancan, "hottub": hottub, "frontdesk": frontdesk, "stack": stack, "skip": skip, "roadblock": roadblock, "smoker": smoker, "announcer": announcer, "bleachers": bleachers, "gazebo": gazebo,
+KINDS = {"trampoline": trampoline, "pottingbench": pottingbench, "stack": stack, "skip": skip, "roadblock": roadblock, "smoker": smoker, "announcer": announcer, "bleachers": bleachers, "gazebo": gazebo,
          "ornaments": ornaments, "netrack": netrack, "driftwood": driftwood, "boatribs": boatribs, "baitstand": baitstand, "logwall": logwall, "tree": tree, "copperstill": copperstill}
 
 
 def extras(s):
-    resort(s)
     pads(s)
     traps(s)

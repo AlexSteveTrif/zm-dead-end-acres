@@ -180,5 +180,22 @@
 [1184, -1168, 1232, -1120, "O", "shade tree", "row_zone"],
 [1080, 904, 1128, 952, "O", "barrels", "docks_zone"],
 [1856, -2672, 1904, -2624, "O", "barrels", "still_zone"],
-[-2416, 2384, -2408, 2488, "S", "weeds", "camp_zone"]
+[-2416, 2384, -2408, 2488, "S", "weeds", "camp_zone"],
+[-2376, -1792, -2216, -1744, "S", "toybox", "field_zone"],
+[-2208, -1792, -2128, -1760, "S", "bowls", "field_zone"],
+[-2104, -1792, -2016, -1760, "S", "scratchers", "field_zone"],
+[-1656, -1792, -1552, -1744, "S", "nip", "field_zone"],
+[-1440, -1792, -1344, -1752, "S", "wool", "field_zone"],
+[-2432, -344, -2304, -320, "N", "crates", "For rent too"],
+[-1920, -360, -1736, -320, "N", "toybox", "field_zone"],
+[-2432, -816, -2400, -704, "W", "wool", "field_zone"],
+[-2432, -480, -2384, -344, "W", "scratchers", "field_zone"],
+[-1536, -312, -1504, -224, "W", "appliances", "Sam Losco's"],
+[-1536, 320, -1512, 384, "W", "flamingos", "Sam Losco's"],
+[-1368, -544, -1344, -368, "E", "nip", "field_zone"],
+[-1320, -312, -1280, -224, "E", "toybox", "field_zone"],
+[-1328, -24, -1280, 144, "E", "nip", "field_zone"],
+[-1320, 224, -1280, 296, "E", "toybox", "field_zone"],
+[-1320, 304, -1280, 384, "E", "scratchers", "field_zone"],
+[-2416, -1776, -2384, -1768, "S", "weeds", "field_zone"]
 ]

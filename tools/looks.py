@@ -38,10 +38,12 @@ LETTERS, NUMBERS = "t7_decal_signage_letters_upper_stencil", "t7_decal_signage_n
 # Signs we painted ourselves: dots across and down, and how tall it is for every 100 across. tools/paint.html has what is on each one
 PAINTED = {"sign_bar": (2048, 512, 25), "sign_gym": (512, 512, 104), "sign_tab": (512, 512, 100), "sign_beans": (1024, 512, 42), "sign_burger": (1024, 512, 50), "sign_menu": (512, 512, 114), "sign_ring": (1024, 512, 58),
            "sign_park": (1024, 512, 52), "sign_out": (1024, 512, 50), "sign_slow": (512, 512, 100), "sign_sale": (512, 256, 58), "sign_lake": (512, 256, 60), "sign_lot": (512, 512, 78), "sign_dog": (512, 512, 124),
-           "sign_band": (512, 512, 124), "sign_cut": (512, 256, 50), "pool_floor": (512, 512, 100), "ice_rink": (2048, 512, 25), "label_beans": (2048, 512, 25),
-           "sign_nap": (512, 256, 50), "sign_zap": (256, 256, 90), "sign_grease": (256, 256, 90), "sign_high": (1024, 512, 42), "sign_forty": (1024, 512, 34), "sign_wide": (512, 256, 50), "sign_can": (512, 256, 56), "sign_spa": (512, 512, 104), "sign_rates": (512, 512, 104),
-           "sign_desk": (1024, 256, 22), "sign_closed": (512, 256, 46), "sign_bait": (1024, 256, 26), "sign_lander": (512, 512, 96), "sign_ice": (1024, 512, 40), "sign_suds": (1024, 512, 42), "sign_lint": (512, 512, 100),
-           "sign_rent": (512, 512, 92), "sign_randy": (1024, 512, 46), "sign_ask": (512, 256, 50), "ad_glove": (512, 256, 38), "ad_beans": (512, 256, 38), "ad_tow": (512, 256, 38)}
+           "sign_band": (512, 512, 124), "sign_cut": (512, 256, 50), "pool_floor": (512, 512, 100), "ice_rink": (2048, 512, 25), "label_cat": (2048, 512, 25),
+           "sign_nap": (512, 256, 50), "sign_zap": (256, 256, 90), "sign_grease": (256, 256, 90), "sign_high": (1024, 512, 42), "sign_forty": (1024, 512, 34), "sign_wide": (512, 256, 50), "sign_can": (512, 256, 56),            "sign_closed": (512, 256, 46), "sign_bait": (1024, 256, 26), "sign_lander": (512, 512, 96), "sign_ice": (1024, 512, 40), "sign_suds": (1024, 512, 42), "sign_lint": (512, 512, 100),
+           "sign_rent": (512, 512, 92), "sign_catnap": (2048, 1024, 44), "sign_back": (1024, 256, 25), "sign_tail": (512, 512, 96), "sign_sandbox": (512, 256, 50), "sign_checkin": (1024, 256, 19), "sign_catrates": (512, 512, 100), "sign_catnip": (512, 256, 46),
+           "sign_gary": (1024, 256, 24), "sign_judges": (512, 128, 24), "card_ten": (128, 128, 100), "card_three": (128, 128, 100), "sign_start": (1024, 256, 22), "sign_finish": (1024, 256, 22), "paw_stone": (256, 256, 100),
+           "art_fish": (256, 256, 100), "art_menu": (256, 256, 108), "art_hours": (256, 256, 100), "art_spa": (256, 256, 100), "art_lines": (256, 256, 100),
+           "sign_randy": (1024, 512, 46), "sign_ask": (512, 256, 50), "ad_glove": (512, 256, 38), "ad_beans": (512, 256, 38), "ad_tow": (512, 256, 38)}
 
 # Our own colours of Treyarch's textures. tools/art.py turns them into something the Mod Tools can read
 LAP, UPRIGHT, PAINT = "t7_metal_wall_corrugated_panel_hor", "t7_metal_wall_corrugated", "t7_metal_painted_clean_white"
@@ -63,6 +65,12 @@ TINTS = {
     "plastic_white": ("t7_plastic_base_clean", .70, .68, .62), "plastic_green": ("t7_plastic_base_clean", .10, .26, .16), "plastic_pink": ("t7_plastic_base_clean", .84, .30, .38),
     "boards_yellow": ("t7_wood_worn_painted_white", .78, .56, .24), "boards_red": ("t7_wood_worn_painted_white", .50, .13, .10),
     "bag_black": ("t7_plastic_base_clean_glossy_black", .030, .030, .033), "bag_green": ("t7_plastic_base_clean_glossy_black", .035, .085, .050),
+    **{f"fur_{n}": ("t7_cloth_cotton_01_grey", *c) for n, c in {"orange": (1, .42, .10), "black": (.045, .045, .05), "grey": (.42, .45, .50), "brown": (.42, .26, .15)}.items()},
+    "fur_white": ("t7_plaster_smooth_light_01", .93, .90, .84), "fur_cream": ("t7_plaster_smooth_light_01", .90, .70, .46),
+    **{f"wool_{n}": ("t7_cloth_cotton_01_grey", *c) for n, c in {"pink": (1, .30, .48), "pink_2": (1, .46, .60), "blue": (.16, .46, .86), "blue_2": (.28, .60, .96), "yellow": (1, .70, .10), "yellow_2": (1, .80, .30), "green": (.26, .66, .24), "green_2": (.42, .78, .36)}.items()},
+    "cat_eye": ("t7_plastic_base_clean", .62, .74, .10), "plush_coral": ("t7_cloth_carpet_wool_thick", .84, .30, .24), "plush_teal": ("t7_cloth_carpet_wool_thick", .16, .46, .46), "plush_cream": ("t7_cloth_carpet_wool_thick", .88, .76, .54),
+    "paint_plum": (PAINT, .30, .13, .29), "paint_sun": (PAINT, .92, .62, .10), "paint_coral": (PAINT, .86, .28, .20), "paint_mint": (PAINT, .40, .72, .56), "boards_plum": ("t7_wood_worn_painted_white", .40, .24, .40), "roof_plum": ("t7_rubber_roof_granular", .34, .20, .33),
+    "tuna": (PAINT, .58, .34, .26), "kibble": (PAINT, .34, .19, .09), "cardboard": ("t7_plaster_smooth_light_01", .62, .44, .26),
     "bun": (PAINT, .74, .42, .15), "patty": (PAINT, .13, .06, .03), "cheese": (PAINT, .95, .60, .07), "lettuce": (PAINT, .26, .50, .12),
     "vinyl": ("t7_cloth_leather_black", .035, .032, .03), "plastic_sheet": ("t7_plastic_tarp_flat", .52, .56, .56), "rust_red": ("t7_metal_corrugated_01", .75, .55, .48), "ruts": ("t7_decal_tire_marks_03_sand_blend", .30, .25, .19), "pool_water": ("t7_water_sector_opacity_40", .74, .92, 1), "netting": ("t7_metal_chainlink_worn", 1, 1, .95), "netting_brown": ("t7_metal_chainlink_worn", .46, .36, .24),
 }
@@ -265,10 +273,10 @@ class Scene:
             x, y, z = (v - scale * m for v, m in zip((x, y, z), turned(turn, (*MIDDLE[kind], 0))))
         kind = kind if kind.startswith(("veh_", "vehicle_", "p6_", "nt_", "dea_", "aml_")) else "p7_" + kind
         assert kind not in BROKEN, kind
+        assert kind != "dea_cheeseburger", "the only burgers in the park are the four you can pick up"
         self.things.append(M.model(self.name("prop"), kind, (x, y, z + self.lift), turn, scale, solid))
 
     @staticmethod
-        assert kind != "dea_cheeseburger", "the only burgers in the park are the four you can pick up"
     def shape_of(name):
         """How tall one of our signs is, for every 100 across."""
         return PAINTED[name][2]
@@ -329,13 +337,13 @@ def name_on_wall(g):
 
 # --- Doors --------------------------------------------------------------------------------
 
+PRICE = 30  # how tall the numbers on a gate are
+
+
 def gate(d):
     """A bright yellow gate with its price on a board in the middle of both sides, so nobody mistakes it for a fence."""
     across = d.x2 - d.x1 > d.y2 - d.y1
     long, middle = (d.x2 - d.x1, (d.y1 + d.y2) / 2) if across else (d.y2 - d.y1, (d.x1 + d.x2) / 2)
-PRICE = 30  # how tall the numbers on a gate are
-
-
     put = lambda a0, a1, z0, z1, half: ((d.x1 + a0, middle - half, z0, d.x1 + a1, middle + half, z1) if across else (middle - half, d.y1 + a0, z0, middle + half, d.y1 + a1, z1))
     name, out = f"gate {d.n}", []
     add = lambda what, box, paint: out.append(M.block(f"{name} {what}", box, paint))
@@ -626,7 +634,7 @@ def plants(s, scene):
     solid = L.TRAILERS + [b._replace(**dict(zip(("x1", "y1", "x2", "y2"), L.box_round(b)))) for b in L.PROPS] + L.RAISED + L.STEPS + L.SHEDS + [y for y in L.YARDS]
     for d in L.DOORS:
         clear += [((d.x1 + d.x2) / 2 + a, (d.y1 + d.y2) / 2 + b, 90) for a in range((d.x1 - d.x2) // 2, (d.x2 - d.x1) // 2 + 1, 64) for b in range((d.y1 - d.y2) // 2, (d.y2 - d.y1) // 2 + 1, 64)]
-    free = lambda x, y: not any(hypot(x - a, y - b) < r for a, b, r in clear) and not any(b.x1 - 4 < x < b.x2 + 4 and b.y1 - 4 < y < b.y2 + 4 for b in solid) and not (PIER[0] - 40 < x and PIER[1] - 20 < y < PIER[3] + 20)
+    free = lambda x, y: not any(hypot(x - a, y - b) < r for a, b, r in clear) and not any(b.x1 - 12 < x < b.x2 + 12 and b.y1 - 12 < y < b.y2 + 12 for b in L.SHEDS) and not any(b.x1 - 4 < x < b.x2 + 4 and b.y1 - 4 < y < b.y2 + 4 for b in solid) and not (PIER[0] - 40 < x and PIER[1] - 20 < y < PIER[3] + 20)
     middle = lambda c: (L.GX + 8 * c[0] + 4, L.GY + 8 * c[1] + 4)
     dusty = scene["ground"]["dump_zone"] | scene["ground"]["still_zone"] | scene["ground"]["lane_zone"]
     kinds = ("foliage_grass_tall_cluster_sml", "foliage_grass_tussock_green_2", "3arc_park_grass", "foliage_grass_tall_cluster_sml", "foliage_fern_sword_medium", "foliage_grass_flowers")
@@ -640,7 +648,8 @@ def plants(s, scene):
             s.prop(kind, x + a * rng.uniform(-6, 5) + rng.uniform(-4, 4), y + b * rng.uniform(-6, 5) + rng.uniform(-4, 4), 0, rng.uniform(0, 360), rng.uniform(.55, 1.05))
         elif not near and c not in dusty and rng.random() < .0035 and free(x, y) and not any(q[0] - 10 < x < q[2] + 10 and q[1] - 10 < y < q[3] + 10 for q in ROADS):
             kind = rng.choice(("foliage_grass_tussock_green_2", "3arc_park_grass", "foliage_grass_flowers", "foliage_plant_clover_patch_01", "foliage_plant_clover_patch_01"))
-            s.prop(kind, x, y, 0, rng.uniform(0, 360), rng.uniform(.5, .95) if "clover" not in kind else rng.uniform(.8, 1.5))
+            if "clover" not in kind or not any(b.x1 - 46 < x < b.x2 + 46 and b.y1 - 46 < y < b.y2 + 46 for b in L.SHEDS):  # clover spreads, and would come up through the floor
+                s.prop(kind, x, y, 0, rng.uniform(0, 360), rng.uniform(.5, .95) if "clover" not in kind else rng.uniform(.8, 1.5))
 
 
 ROADS = [(-176, -1872, 176, 2432), (-2432, 512, -160, 768), (-736, -240, -160, 96), (-2016, -2848, 992, -1888), (1104, -2864, 2096, -2064),
@@ -1262,7 +1271,7 @@ def build(scene):
     for r in L.RAILS:
         railing(s, r[:4], r[4] if len(r) > 4 else L.FLOOR)
     places.extras(s)
-    for part in (setpieces, grounds, homes):
+    for part in (setpieces, grounds, homes, catnap):
         part.extras(s)
     for i in L.ITEMS:  # a stand for the mystery box: two crates and some boards
         if i.kind == "box":
@@ -1291,7 +1300,8 @@ import yards  # noqa: E402
 import setpieces  # noqa: E402
 import grounds  # noqa: E402
 import homes  # noqa: E402
+import catnap  # noqa: E402
 
-SETS = {**setpieces.KINDS, **grounds.KINDS, **homes.KINDS}
+SETS = {**setpieces.KINDS, **grounds.KINDS, **homes.KINDS, **catnap.KINDS}
 for _kind in {**places.PLACES, **clutter.KINDS, **SETS}:  # a model with the same name would be drawn in its place
     assert _kind not in models.LOOKS, f"{_kind} is the name of a model and of something bigger"

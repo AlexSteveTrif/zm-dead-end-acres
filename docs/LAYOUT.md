@@ -49,9 +49,9 @@ For comparison, the same bot took 57 hits running round Ricky's car on the first
 | 20 | Around Tyrone's, and through it. Trailer Row | 1940 units, about 49 m | 96 |
 | 4 | Around Mrs. Peterson's. Trailer Row | 2450 units, about 62 m | 136 |
 | 5 | Around J-Roc's, and through it. Trailer Row | 2010 units, about 51 m | 96 |
-| 6 | Around the giant bean can. Bubbles' Field | 1200 units, about 30 m | 112 |
-| 21 | Around the Honeymoon shed. Bubbles' Field | 1010 units, about 26 m | 120 |
-| 7 | Around the guest shed. Bubbles' Field | 1370 units, about 35 m | 112 |
+| 6 | Around the giant can. Catnap Acres | 1250 units, about 32 m | 112 |
+| 21 | Around Zoomies, and through the ring of fire. Catnap Acres | 1010 units, about 26 m | 104 |
+| 7 | Around the guest shed. Catnap Acres | 1380 units, about 35 m | 112 |
 | 8 | Around the burger RV. Front Gate | 1840 units, about 47 m | 128 |
 | 9 | Around Barb's flower bed. Supervisor's Office | 1800 units, about 46 m | 96 |
 | 16 | Around the mattress ring. Supervisor's Office | 1730 units, about 44 m | 128 |
@@ -64,16 +64,16 @@ For comparison, the same bot took 57 hits running round Ricky's car on the first
 | 14 | Around the pump house. Lahey's Still | 1390 units, about 35 m | 112 |
 | 15 | Around the motorhome. The Campground | 1270 units, about 32 m | 136 |
 | N | North lap. Julian's, Front Gate, Supervisor's Office | 4000 units, about 102 m | 128 |
-| W | West lap. Julian's, Trailer Row, Bubbles' Field, Front Gate | 5300 units, about 135 m | 144 |
+| W | West lap. Julian's, Trailer Row, Catnap Acres, Front Gate | 5310 units, about 135 m | 112 |
 | E | Lake lap. Julian's, Supervisor's Office, The Docks, Trailer Row | 6240 units, about 158 m | 96 |
-| S | South lap. Trailer Row, The Dump, Low Rent Lane, Bubbles' Field | 7420 units, about 188 m | 96 |
+| S | South lap. Trailer Row, The Dump, Low Rent Lane, Catnap Acres | 7430 units, about 189 m | 96 |
 | C | Campground lap. Julian's, Supervisor's Office, The Campground, Front Gate | 6170 units, about 157 m | 96 |
-| 28 | Round the resort. Bubbles' Field | 2440 units, about 62 m | 112 |
+| 28 | Round the obstacle course. Catnap Acres | 2470 units, about 63 m | 112 |
 | 29 | Round the campground. The Campground | 2360 units, about 60 m | 144 |
 | 30 | Round the still. Lahey's Still | 1830 units, about 46 m | 112 |
 | P | Power lap. Trailer Row, The Dump, Lahey's Still | 3980 units, about 101 m | 112 |
 | 13 | Through J-Roc's studio (a shortcut, not a loop). Trailer Row | 1030 units, about 26 m | 96 |
-| 17 | Through the guest shed (a shortcut, not a loop). Bubbles' Field | 600 units, about 15 m | 136 |
+| 17 | Through the guest shed (a shortcut, not a loop). Catnap Acres | 620 units, about 16 m | 112 |
 | 18 | Over the mattress ring (a shortcut, not a loop). Supervisor's Office | 580 units, about 15 m | 96 |
 | 25 | Through the office (a shortcut, not a loop). Supervisor's Office | 700 units, about 18 m | 96 |
 | 26 | Through Marguerite's (a shortcut, not a loop). The Docks | 800 units, about 20 m | 96 |
@@ -112,17 +112,17 @@ The game's own guideline is at least 160 wide for a lane you fight in, with shor
 | 1 | Julian's and Trailer Row | 750 points |
 | 2 | Julian's and Supervisor's Office | 750 points |
 | 3 | Julian's and Front Gate | 750 points |
-| 4 | Front Gate and Bubbles' Field | 1000 points |
-| 5 | Trailer Row and Bubbles' Field | 1000 points |
+| 4 | Front Gate and Catnap Acres | 1000 points |
+| 5 | Trailer Row and Catnap Acres | 1000 points |
 | 6 | Trailer Row and The Dump | 1000 points |
-| 7 | Bubbles' Field and Low Rent Lane | 1000 points |
+| 7 | Catnap Acres and Low Rent Lane | 1000 points |
 | 8 | Supervisor's Office and The Docks | 1000 points |
 | 9 | The Docks and Trailer Row | 1000 points |
 | 10 | Front Gate and Supervisor's Office | 1000 points |
 | 11 | The Dump and Lahey's Still | 1250 points |
 | 12 | Front Gate and The Campground | 1000 points |
 | 13 | The Campground and Supervisor's Office | 1000 points |
-| 14 | Trailer Row and Lahey's Still | 750 points, only from Lahey's Still |
+| 14 | Trailer Row and Lahey's Still | 750 points |
 | 15 | Low Rent Lane and The Dump | 1000 points |
 <!-- doors:end -->
 
@@ -226,16 +226,16 @@ Blank squares are off the map: trees, fences and back yards.
 | C3 | Front Gate | Ground | West side of the lot | -2240, 1400 |
 | C4 | Front Gate | Ground | Behind the burger RV | -1472, 1280 |
 | C5 | Front Gate | Ground | South side of the entrance road | -1824, 512 |
-| W10 | Bubbles' Field | Window | Out of the back end of Sam Losco's | -1632, -240 |
-| W11 | Bubbles' Field | Window | Out of the side of Sam Losco's, onto the path | -1616, 64 |
-| D1 | Bubbles' Field | Ground | North-west corner | -2336, -416 |
-| D2 | Bubbles' Field | Ground | South-east corner | -1440, -1664 |
-| D3 | Bubbles' Field | Ground | South-west corner | -2320, -1696 |
-| D4 | Bubbles' Field | Ground | North-east corner | -1424, -480 |
-| D5 | Bubbles' Field | Ground | Behind the guest shed | -1840, -448 |
-| D6 | Bubbles' Field | Ground | By the tractor | -2256, -1040 |
-| D7 | Bubbles' Field | Ground | On the path | -1408, 240 |
-| D8 | Bubbles' Field | Ground | Behind the Lake View | -1408, -1232 |
+| W10 | Catnap Acres | Window | Out of the back end of Sam Losco's | -1632, -240 |
+| W11 | Catnap Acres | Window | Out of the side of Sam Losco's, onto the path | -1616, 64 |
+| D1 | Catnap Acres | Ground | North-west corner | -2336, -416 |
+| D2 | Catnap Acres | Ground | South-east corner | -1440, -1664 |
+| D3 | Catnap Acres | Ground | South-west corner | -2320, -1696 |
+| D4 | Catnap Acres | Ground | North-east corner | -1424, -480 |
+| D5 | Catnap Acres | Ground | Behind the guest shed | -1840, -448 |
+| D6 | Catnap Acres | Ground | By the tractor | -2256, -1040 |
+| D7 | Catnap Acres | Ground | On the path | -1408, 240 |
+| D8 | Catnap Acres | Ground | Behind Spa Day | -1408, -1232 |
 | E1 | Supervisor's Office | Ground | Behind the office | -1120, 1760 |
 | E2 | Supervisor's Office | Ground | Behind the mattress ring | -768, 2384 |
 | E3 | Supervisor's Office | Ground | North-east corner | 672, 2368 |
@@ -256,7 +256,7 @@ Blank squares are off the map: trees, fences and back yards.
 | L1 | Low Rent Lane | Ground | North-west corner | -1984, -1968 |
 | L2 | Low Rent Lane | Ground | North-east corner | -768, -1936 |
 | L3 | Low Rent Lane | Ground | Between the trailers | -1664, -2592 |
-| L4 | Low Rent Lane | Ground | Between the Ice Box and Wattie's | -1088, -2176 |
+| L4 | Low Rent Lane | Ground | Between the Ice Box and Randy's | -1088, -2176 |
 | L5 | Low Rent Lane | Ground | South-east corner | -768, -2832 |
 | G1 | The Dump | Ground | West side, by the gate to the lane | -416, -2432 |
 | G2 | The Dump | Ground | Below High Rent | -96, -2584 |
@@ -287,8 +287,8 @@ Blank squares are off the map: trees, fences and back yards.
 | Mystery box, first spot | Julian's | -1144, 288 |
 | Mystery box spot | Trailer Row | 984, -80 |
 | Double Tap | Trailer Row | 984, -864 |
-| Stamin-Up | Bubbles' Field | -2160, -704 |
-| Mystery box spot | Bubbles' Field | -1376, -1520 |
+| Stamin-Up | Catnap Acres | -2160, -704 |
+| Mystery box spot | Catnap Acres | -1376, -1520 |
 | Mystery box spot | Supervisor's Office | -1000, 1568 |
 | Mule Kick | Supervisor's Office | -440, 1632 |
 | Speed Cola | The Docks | 288, 1184 |
@@ -297,7 +297,6 @@ Blank squares are off the map: trees, fences and back yards.
 | Mystery box spot | Low Rent Lane | -2032, -2784 |
 | Mystery box spot | The Dump | 32, -2840 |
 | Pack-a-Punch | Julian's | -388, 286 |
-| Power switch | Lahey's Still | 1736, -2464 |
 | Second Pack-a-Punch | Lahey's Still | 2064, -2464 |
 | Deadshot | The Campground | -2408, 2048 |
 | Mystery box spot | The Campground | -1600, 2536 |
@@ -316,8 +315,8 @@ Five of the seven perks are inside a trailer or a shed. Quick Revive is on the b
 | Trailer Row | On the floor of the half house, by the edge |
 | Front Gate | On a picnic table by the burger RV |
 | Front Gate | On the smoker's table |
-| Bubbles' Field | On the bed in the Economy |
-| Bubbles' Field | On the front desk |
+| Catnap Acres | On the counter in the Snack Bar |
+| Catnap Acres | On the check-in desk |
 | Supervisor's Office | On the desk in the office |
 | Supervisor's Office | On the bleachers |
 | The Docks | On the fish table |
@@ -364,7 +363,7 @@ Four assault rifles, three SMGs and a shotgun, spread over the first six areas y
 | Kuda | SMG | 1250 | Trailer Row | On the end of Jacob's, just past Door 1 |
 | KN-44 | Assault rifle | 1400 | Trailer Row | On the end of Mrs. Peterson's |
 | Vesper | SMG | 1250 | Front Gate | On the end of Sam Losco's, by Door 4 |
-| M8A7 | Assault rifle | 1500 | Bubbles' Field | On the back end of the rental trailer |
+| M8A7 | Assault rifle | 1500 | Catnap Acres | On the back end of the rental trailer |
 | VMP | SMG | 1300 | Supervisor's Office | Front of the office |
 | HVK-30 | Assault rifle | 1600 | The Docks | Back of Marguerite's |
 <!-- guns:end -->
@@ -394,7 +393,7 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | For rent | -2112, -1920 | -320, 448 | 192 x 768 | 168 |
 | For rent too | -2496, -2304 | -320, 448 | 192 x 768 | 168 |
 | The Ice Box | -1920, -1152 | -2272, -2080 | 768 x 192 | 168 |
-| Wattie's | -1024, -704 | -2272, -2080 | 320 x 192 | 168 |
+| Randy's | -1024, -704 | -2272, -2080 | 320 x 192 | 168 |
 | Suds and Snacks | -1600, -832 | -2688, -2496 | 768 x 192 | 168 |
 | For rent, as is | -2048, -1728 | -2688, -2496 | 320 x 192 | 168 |
 | High Rent | -160, 224 | -2864, -2672 | 384 x 192 | 168 |
@@ -461,9 +460,6 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Bunk bed | -2184, -2104 | -656, -616 | 80 x 40 | 76 |
 | Shelves | -1936, -1912 | -800, -704 | 24 x 96 | 76 |
 | Camp stove | -2184, -2144 | -808, -752 | 40 x 56 | 40 |
-| Bean fire | -2408, -2360 | -560, -512 | 48 x 48 | 24 |
-| Shopping carts | -2432, -2304 | -912, -816 | 128 x 96 | 40 |
-| Tractor | -2432, -2336 | -1088, -944 | 96 x 144 | 105 |
 | Barb's flower bed | -224, 224 | 2016, 2304 | 448 x 288 | 24 |
 | Boat on the shore | 1272, 1368 | 880, 1120 | 96 x 240 | 53 |
 | Second boat | 1400, 1496 | 928, 1168 | 96 x 240 | 34 |
@@ -529,7 +525,6 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Mailboxes | -2184, -2088 | 456, 472 | 96 x 16 | 56 |
 | Flagpole | -248, -232 | 1400, 1416 | 16 x 16 | 288 |
 | Picnic table, end of the lane | 480, 608 | 2480, 2544 | 128 x 64 | 32 |
-| Firewood, field | -2432, -2384 | -1744, -1616 | 48 x 128 | 40 |
 | Firewood, camp | -2432, -2384 | 1760, 1856 | 48 x 96 | 40 |
 | Kayaks | 1688, 1728 | 1520, 1720 | 40 x 200 | 40 |
 | Pallets, power yard | 1856, 1984 | -2864, -2800 | 128 x 64 | 48 |
@@ -552,10 +547,8 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Yard sale, second table | 464, 568 | 400, 440 | 104 x 40 | 40 |
 | White chairs, row | 512, 608 | -1040, -976 | 96 x 64 | 36 |
 | White chairs, behind Marguerite's | 656, 752 | 784, 848 | 96 x 64 | 36 |
-| White chairs, field | -1536, -1440 | -1784, -1720 | 96 x 64 | 36 |
 | Swing set | 816, 976 | -1712, -1632 | 160 x 80 | 92 |
 | Vegetable garden | -800, -608 | -952, -904 | 192 x 48 | 24 |
-| Bean rows | -2424, -2320 | -704, -584 | 104 x 120 | 60 |
 | Ringside chairs, back | -832, -704 | 2504, 2552 | 128 x 48 | 36 |
 | Ringside chairs, front | -832, -704 | 1864, 1912 | 128 x 48 | 36 |
 | Lobster traps, shore | 1240, 1400 | 1784, 1848 | 160 x 64 | 52 |
@@ -603,40 +596,76 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Trampoline | 336, 480 | 2336, 2480 | 144 x 144 | 44 |
 | Potting bench | 712, 768 | 2080, 2240 | 56 x 160 | 60 |
 | Lawn ornament stand | 400, 560 | 2064, 2224 | 160 x 160 | 60 |
-| The Penthouse, S wall 1 | -2408, -2232 | -1328, -1320 | 176 x 8 | 104 |
-| The Penthouse, N wall 1 | -2408, -2232 | -1144, -1136 | 176 x 8 | 104 |
-| The Penthouse, W wall 1 | -2416, -2408 | -1328, -1136 | 8 x 192 | 104 |
-| The Penthouse, E wall 1 | -2232, -2224 | -1328, -1280 | 8 x 48 | 104 |
-| The Penthouse, E wall 2 | -2232, -2224 | -1184, -1136 | 8 x 48 | 104 |
-| The Economy, S wall 1 | -2200, -2040 | -1616, -1608 | 160 x 8 | 104 |
-| The Economy, N wall 1 | -2200, -2168 | -1464, -1456 | 32 x 8 | 104 |
-| The Economy, N wall 2 | -2072, -2040 | -1464, -1456 | 32 x 8 | 104 |
-| The Economy, W wall 1 | -2208, -2200 | -1616, -1456 | 8 x 160 | 104 |
-| The Economy, E wall 1 | -2040, -2032 | -1616, -1456 | 8 x 160 | 104 |
-| The Honeymoon, S wall 1 | -1848, -1688 | -1616, -1608 | 160 x 8 | 104 |
-| The Honeymoon, N wall 1 | -1848, -1816 | -1464, -1456 | 32 x 8 | 104 |
-| The Honeymoon, N wall 2 | -1720, -1688 | -1464, -1456 | 32 x 8 | 104 |
-| The Honeymoon, W wall 1 | -1856, -1848 | -1616, -1456 | 8 x 160 | 104 |
-| The Honeymoon, E wall 1 | -1688, -1680 | -1616, -1456 | 8 x 160 | 104 |
-| The Lake View, S wall 1 | -1624, -1464 | -1296, -1288 | 160 x 8 | 104 |
-| The Lake View, N wall 1 | -1624, -1464 | -1128, -1120 | 160 x 8 | 104 |
-| The Lake View, W wall 1 | -1632, -1624 | -1296, -1256 | 8 x 40 | 104 |
-| The Lake View, W wall 2 | -1632, -1624 | -1160, -1120 | 8 x 40 | 104 |
-| The Lake View, E wall 1 | -1464, -1456 | -1296, -1120 | 8 x 176 | 104 |
-| The Quiet One, S wall 1 | -1720, -1688 | -672, -664 | 32 x 8 | 104 |
-| The Quiet One, S wall 2 | -1592, -1560 | -672, -664 | 32 x 8 | 104 |
-| The Quiet One, N wall 1 | -1720, -1560 | -520, -512 | 160 x 8 | 104 |
-| The Quiet One, W wall 1 | -1728, -1720 | -672, -512 | 8 x 160 | 104 |
-| The Quiet One, E wall 1 | -1560, -1552 | -672, -512 | 8 x 160 | 104 |
-| Giant bean can | -2032, -1808 | -1336, -1128 | 224 x 208 | 200 |
-| Hot tub | -1776, -1632 | -1008, -864 | 144 x 144 | 44 |
-| Front desk | -2032, -1920 | -1016, -968 | 112 x 48 | 84 |
-| Penthouse bed | -2408, -2320 | -1320, -1280 | 88 x 40 | 40 |
-| Economy bed | -2200, -2112 | -1608, -1568 | 88 x 40 | 40 |
-| Honeymoon bed, his | -1848, -1808 | -1608, -1520 | 40 x 88 | 40 |
-| Honeymoon bed, hers | -1728, -1688 | -1608, -1520 | 40 x 88 | 40 |
-| Lake View bed | -1504, -1464 | -1288, -1200 | 40 x 88 | 40 |
-| Quiet One bed | -1720, -1632 | -560, -520 | 88 x 40 | 40 |
+| The Nap Room, S wall 1 | -2408, -2232 | -1328, -1320 | 176 x 8 | 104 |
+| The Nap Room, N wall 1 | -2408, -2232 | -1144, -1136 | 176 x 8 | 104 |
+| The Nap Room, W wall 1 | -2416, -2408 | -1328, -1136 | 8 x 192 | 104 |
+| The Nap Room, E wall 1 | -2232, -2224 | -1328, -1280 | 8 x 48 | 104 |
+| The Nap Room, E wall 2 | -2232, -2224 | -1184, -1136 | 8 x 48 | 104 |
+| The Snack Bar, S wall 1 | -2200, -2040 | -1616, -1608 | 160 x 8 | 104 |
+| The Snack Bar, N wall 1 | -2200, -2168 | -1464, -1456 | 32 x 8 | 104 |
+| The Snack Bar, N wall 2 | -2072, -2040 | -1464, -1456 | 32 x 8 | 104 |
+| The Snack Bar, W wall 1 | -2208, -2200 | -1616, -1456 | 8 x 160 | 104 |
+| The Snack Bar, E wall 1 | -2040, -2032 | -1616, -1456 | 8 x 160 | 104 |
+| Zoomies, S wall 1 | -1848, -1688 | -1616, -1608 | 160 x 8 | 104 |
+| Zoomies, N wall 1 | -1848, -1816 | -1464, -1456 | 32 x 8 | 104 |
+| Zoomies, N wall 2 | -1720, -1688 | -1464, -1456 | 32 x 8 | 104 |
+| Zoomies, W wall 1 | -1856, -1848 | -1616, -1456 | 8 x 160 | 104 |
+| Zoomies, E wall 1 | -1688, -1680 | -1616, -1456 | 8 x 160 | 104 |
+| Spa Day, S wall 1 | -1624, -1464 | -1296, -1288 | 160 x 8 | 104 |
+| Spa Day, N wall 1 | -1624, -1464 | -1128, -1120 | 160 x 8 | 104 |
+| Spa Day, W wall 1 | -1632, -1624 | -1296, -1256 | 8 x 40 | 104 |
+| Spa Day, W wall 2 | -1632, -1624 | -1160, -1120 | 8 x 40 | 104 |
+| Spa Day, E wall 1 | -1464, -1456 | -1296, -1120 | 8 x 176 | 104 |
+| Time Out, S wall 1 | -1720, -1688 | -672, -664 | 32 x 8 | 104 |
+| Time Out, S wall 2 | -1592, -1560 | -672, -664 | 32 x 8 | 104 |
+| Time Out, N wall 1 | -1720, -1560 | -520, -512 | 160 x 8 | 104 |
+| Time Out, W wall 1 | -1728, -1720 | -672, -512 | 8 x 160 | 104 |
+| Time Out, E wall 1 | -1560, -1552 | -672, -512 | 8 x 160 | 104 |
+| Hoop 1, left stand | -1904, -1872 | -648, -632 | 32 x 16 | 92 |
+| Hoop 1, right stand | -1760, -1728 | -648, -632 | 32 x 16 | 92 |
+| Hoop 2, left stand | -1808, -1776 | -1312, -1296 | 32 x 16 | 92 |
+| Hoop 2, right stand | -1664, -1632 | -1312, -1296 | 32 x 16 | 92 |
+| Hoop 3, left stand | -2224, -2184 | -1328, -1312 | 40 x 16 | 92 |
+| Hoop 3, right stand | -2072, -2032 | -1328, -1312 | 40 x 16 | 92 |
+| Hoop 4, left stand | -2032, -2000 | -1544, -1528 | 32 x 16 | 92 |
+| Hoop 4, right stand | -1888, -1856 | -1544, -1528 | 32 x 16 | 92 |
+| Jump 1, first post | -1904, -1896 | -760, -744 | 8 x 16 | 50 |
+| Jump 1, second post | -1776, -1768 | -760, -744 | 8 x 16 | 50 |
+| Jump 2, first post | -2320, -2312 | -656, -640 | 8 x 16 | 50 |
+| Jump 2, second post | -2200, -2192 | -656, -640 | 8 x 16 | 50 |
+| Jump 3, first post | -1456, -1448 | -1152, -1136 | 8 x 16 | 50 |
+| Jump 3, second post | -1352, -1344 | -1152, -1136 | 8 x 16 | 50 |
+| Jump 4, first post | -2128, -2112 | -1792, -1784 | 16 x 8 | 50 |
+| Jump 4, second post | -2128, -2112 | -1624, -1616 | 16 x 8 | 50 |
+| Jump 5, first post | -1928, -1920 | -1000, -984 | 8 x 16 | 50 |
+| Jump 5, second post | -1784, -1776 | -1000, -984 | 8 x 16 | 50 |
+| Jump 6, first post | -1536, -1528 | -136, -120 | 8 x 16 | 50 |
+| Jump 6, second post | -1416, -1408 | -136, -120 | 8 x 16 | 50 |
+| Play tunnel, west side | -1408, -1392 | -224, -32 | 16 x 192 | 110 |
+| Play tunnel, east side | -1296, -1280 | -224, -32 | 16 x 192 | 110 |
+| Arch, west post | -1536, -1528 | 296, 304 | 8 x 8 | 208 |
+| Arch, east post | -1288, -1280 | 296, 304 | 8 x 8 | 208 |
+| Giant can of cat food | -2032, -1808 | -1336, -1128 | 224 x 208 | 200 |
+| Ramps | -2072, -1928 | -1016, -968 | 144 x 48 | 92 |
+| The Sandbox | -1776, -1632 | -1008, -864 | 144 x 144 | 104 |
+| Check-in desk | -1392, -1344 | -680, -560 | 48 x 120 | 124 |
+| Weave poles | -1456, -1440 | -1048, -920 | 16 x 128 | 54 |
+| Giant ball of yarn | -1576, -1496 | -1480, -1400 | 80 x 80 | 116 |
+| Giant mouse | -2240, -2144 | -496, -440 | 96 x 56 | 68 |
+| Catnip patch | -2432, -2320 | -704, -584 | 112 x 120 | 60 |
+| Cat Bus | -2432, -2304 | -912, -816 | 128 x 96 | 54 |
+| Tractor | -2432, -2336 | -1088, -944 | 96 x 144 | 105 |
+| The High-Rise | -2432, -2336 | -1528, -1384 | 96 x 144 | 180 |
+| Cat stands | -2432, -2376 | -1760, -1528 | 56 x 232 | 100 |
+| Yarn pile | -2432, -2360 | -560, -488 | 72 x 72 | 90 |
+| Winners' podium | -1992, -1896 | -1792, -1752 | 96 x 40 | 60 |
+| Judges' table | -1536, -1440 | -1792, -1728 | 96 x 64 | 60 |
+| Cat bunks | -2408, -2320 | -1320, -1280 | 88 x 40 | 40 |
+| Snack counter | -2200, -2112 | -1608, -1568 | 88 x 40 | 60 |
+| Cat wheel | -1848, -1808 | -1608, -1520 | 40 x 88 | 84 |
+| Toy bin | -1728, -1688 | -1608, -1520 | 40 x 88 | 40 |
+| Tin bath | -1504, -1464 | -1288, -1200 | 40 x 88 | 40 |
+| Naughty step | -1720, -1632 | -560, -520 | 88 x 40 | 44 |
 | Back Forty fence, north left | 640, 768 | -2600, -2584 | 128 x 16 | 72 |
 | Back Forty fence, north right | 896, 1024 | -2600, -2584 | 128 x 16 | 72 |
 | Bar shack | 880, 1008 | -2872, -2808 | 128 x 64 | 100 |
@@ -649,7 +678,7 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Bags, behind High Rent east | 224, 544 | -2880, -2816 | 320 x 64 | 64 |
 | Crushed cars, north | -496, -256 | -1968, -1856 | 240 x 112 | 110 |
 | Bags, west gate | -640, -560 | -2624, -2480 | 80 x 144 | 56 |
-| Wattie's porch | -904, -824 | -2320, -2272 | 80 x 48 | 48 |
+| Randy's porch | -904, -824 | -2320, -2272 | 80 x 48 | 48 |
 | Copper still | 1440, 1664 | -2880, -2768 | 224 x 112 | 110 |
 | Crates, power yard | 1232, 1360 | -2368, -2240 | 128 x 128 | 72 |
 | Log wall | -1760, -1568 | 1712, 1776 | 192 x 64 | 60 |
