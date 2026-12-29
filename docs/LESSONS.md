@@ -1,0 +1,59 @@
+# Lessons
+
+What we found out the hard way. Every session reads this page before it starts, so keep it short.
+Add a line when something breaks, or when the game turns out to work differently than expected: what happened, then the rule.
+
+## How the game works
+
+- **Buttons.** The game only lets you use a buy button if you can see its middle from about 128 units away or less. Anything solid in between blocks it. The invisible `clip` texture doesn't. Buttons inside a gate, a table or the ground never work, and that broke all the gates once and all the cheeseburgers once. `dea_button::make(floor, radius)` hangs one in open air. The gap under a gate's top rail (`SLOT` in `tools/looks.py`) has to stay empty.
+- **Names.** Two models with the same name: the game draws one of them in both places. That's how the burger trailer went missing.
+- **Mystery box.** Treyarch's script shuffles the spots, then starts at the first one with `start_chest` in its name. Every spot needs its own name, and a `<name>_zbarrier` to go with it.
+- **Scripts.** Everything a script asks for has to be packed with the map, or the map won't start ("Error linking script"). `tools/check_scripts.py` looks for that.
+- **Stock props.** Some point to physics settings that don't exist, which gives red errors in the build. `tools/fit.py` knows them.
+- **Round blocks.** "Convex hull has too many vertices" at Compile comes from round blocks that touch exactly, like a lid lying on a can. Leave a gap of 0.2.
+- **Effects** (`.efx`) are plain text. Z is up. Glowing pictures can't look brown. The ones with `lit` in their name can.
+- **Model walls.** Our own models are only visible from the outside of each face. A tub or a boat needs faces on the inside too.
+- **The game holds on to the map's files** the whole time it runs. Copying a build needs it closed.
+
+## Building
+
+- The order is always the same, and each step stops if something is wrong:
+
+  | Step | Takes about |
+  |---|---|
+  | `py tools/layout.py`, then `py tools/greybox.py` | 30 seconds |
+  | `tools/test/run.ps1` | 30 seconds |
+  | `sync.ps1 to-game` | 30 seconds |
+  | `sync.ps1 build`, which also saves the version | 5 minutes |
+  | `sync.ps1 built-to-game`, with the game closed | 1 minute |
+
+- I'm often playing while you work. Run anything heavy at low priority, and one heavy thing at a time: `(Get-Process -Id $PID).PriorityClass = 'BelowNormal'` before it, in PowerShell.
+- Link always ends with a complaint about spaces in the folder's name. It's harmless. What counts is that it says `done`.
+- After a build, `usermaps/zm_dead_end_acres/zone_source/all/assetlist/zm_dead_end_acres.csv` in the Mod Tools folder lists everything that was packed. Use it to check that something new is really in there.
+- Pushing needs `git -c http.postBuffer=209715200 push origin main`, because the map files are big.
+- The README and `docs/BUILD.md` also get changed from other sessions. Run `git fetch` and read them again before editing.
+
+## Checking
+
+- **"Finished" isn't "passed".** Read what a check printed, and its exit code. The tests once crashed for hours without anybody noticing, and a build once "completed" that had failed at Compile.
+- **Try a new check on the old mistake.** Put the bug back in a copy and see if the check finds it. The first test for invisible walls didn't.
+- **When something players use gets moved, check how it's used, not only how it looks.** The gates broke because their buttons were moved to look tidier.
+- **None of the checks can see the game.** Say so, and say exactly what to test and what I should see.
+- **Commit after every change.** Splitting a pile of changes into commits afterwards once cut a function in half.
+
+## Pictures of the map
+
+Look at every new thing from a player's height before it's built, from both sides:
+
+```powershell
+py tools/preview/shots.py gate "-1000,640,60,180,-2" "-1410,640,60,0,-2"
+```
+
+The first time takes a few minutes, after a change to the map about 30 seconds, and otherwise 5. `tools/preview/closeup.py` shows our models up close, `flames.py` our effects and `plan.py` the layout from above. `stock.py find barrel` lists the props the Mod Tools have. Each one explains itself when you run it without anything after it.
+
+## Design rules I've given
+
+- The map keeps its size, and every area keeps its outer edges. Make it busier inside them.
+- No open areas. Give people something to run round, with at least two ways out.
+- Every car, place, sign, cat and person we add is our own design, with its own name, shape and colours, and never a copy from the show or a real brand.
+- The hash driveway slows everybody down. It never speeds anyone up. It's an idea for later.

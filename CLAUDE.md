@@ -8,16 +8,33 @@ Setting: Sunnyvale, the Nova Scotia trailer park from Trailer Park Boys, on a ho
 This project folder is separate from the game. `sync.ps1` copies files between them.
 The park is called Sunnyvale everywhere players can see it. These older names stay as they are: the map `zm_dead_end_acres`, the GitHub repo `zm-dead-end-acres` and this folder, `zm-last-service`.
 
+## Sessions
+
+Long conversations fill up, get slow and lose details, so I work in short ones. A new session gets everything it needs from two pages that load by themselves:
+
+@docs/STATUS.md
+@docs/LESSONS.md
+
+- **At the start,** tell me in two or three lines what's in my game, what isn't yet, and what's next. Then get going. Don't read the whole project first. `docs/LOG.md` has the history when you need it.
+- **One batch per session:** one list of playtest notes, or one feature.
+- **Suggest a new session** once a batch is in my game and pushed, when I bring up something unrelated, or when the conversation has been summarized to make room. One line will do: "Good moment for a new session. Type `/wrap-up`." Finish what's half done first, and don't keep repeating it.
+- **Write things down as you go,** not only at the end. Change `docs/STATUS.md` after every build and every copy to my game, and put my notes in `docs/PLAN.md` as soon as I send them. A session can stop at any moment, and the next one only knows what's in the files.
+- **`/wrap-up`** does the rest: the log, the lessons, the commits, and handing over to a new session.
+
 ## Where things live
 
 | Path | What | Edit? |
 |---|---|---|
 | `docs/PLAN.md` | Current plan, phase by phase | When the plan changes |
+| `docs/STATUS.md` | Where things stand: what's in my game, what's waiting and what's next. Under 60 lines | After every build, and when I send notes |
+| `docs/LOG.md` | Work log: everything done so far, newest first | A new entry when a session wraps up |
+| `docs/LESSONS.md` | How the game really works, and mistakes not to make twice | When something breaks or surprises us |
 | `docs/IDEAS.txt` | My ideas for later. Add each new one here. Don't build any of them until I say so | When I give a new idea |
 | `docs/BUILD.md` | Step by step: installing the tools, building, and what to test | When a step changes |
 | `docs/LORE.md` | Story, characters and signs. Check every sign, line, quest step and prop against it, and flag contradictions | When the story changes |
 | `docs/LAYOUT.md` | Top-down map, sizes, doors, spawns and routes | Text only. The map and tables come from `tools/layout.py` |
 | `tools/layout.py` | Every size and position. Run `py tools/layout.py` after a change to check the layout and redraw it | Yes |
+| `tools/routes.py` | Finds the training loops again after something has moved. `py tools/routes.py write` puts them in the layout | Yes |
 | `tools/trailer_map.py` | Draws `docs/trailer-map.svg` and `.png`: a numbered address on every trailer, for talking about changes. Run it again after moving or repainting a trailer | Yes |
 | `tools/scene.py`, `tools/walk.html` | The 3D version, from the planning stage. It shows the park as of 27 December. `py tools/layout.py 3d` would rebuild `docs/sunnyvale-3d.html` | Only when asked |
 | `tools/greybox.py`, `tools/mapfile.py` | Turn the layout into the real map for Radiant, and check it. Run `py tools/greybox.py`, then `to-game` | Yes |
@@ -30,7 +47,9 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | `tools/effects.py` | Our own effects: the lander's brown flames, its splatter and its fumes | Yes |
 | `tools/art.py` | Turns those three into files the Mod Tools can read. `sync.ps1 to-game` runs it. Nothing it makes goes on GitHub | Yes |
 | `tools/fit.py`, `tools/check_scripts.py` | Checks that `to-game` runs before it sends anything: props standing where zombies walk, missing models and textures, models with a wall you can see through, and script calls that don't match the stock scripts | Yes |
+| `tools/preview/` | Pictures of the map, our models and our effects without starting the game. Each tool explains itself when you run it with nothing after it. What they make stays in the temporary folder | Yes |
 | `tools/test/` | Tests that walk every route, room and doorway, try to escape the map, send zombies everywhere and train them on every loop. They play the finished `blocks.map`, so run `py tools/greybox.py` first, then `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1`, after every layout change | Yes |
+| `.claude/skills/wrap-up/` | The `/wrap-up` command | When the routine changes |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |
