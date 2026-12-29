@@ -9,7 +9,7 @@ Mappers call the first part a greybox: the real sizes, doors and spawns. The loo
 Both commands check their own work and write nothing if something is wrong.
 """
 import sys
-from math import atan2, cos, degrees, radians, sin
+from math import atan2, cos, degrees, hypot, radians, sin
 
 import layout as L
 import looks as K
@@ -244,10 +244,10 @@ def build():
         thing("script_brushmodel", f"{name} clip", [M.block(f"{name} clip", (*r[:2], 0, *r[2:], CLIP_TOP), CLIP)], script_noteworthy="clip", **solid)
         across = d.x2 - d.x1 > d.y2 - d.y1
         start, end = (d.x1, d.x2) if across else (d.y1, d.y2)
-        # One button, with its middle in the middle of the gate, the way Treyarch does it. The game looks for the button you are
-        # facing, so two of them, one on each side, don't work when you stand close
+        # One button for both sides, the way Treyarch does it. Its middle hangs in the gap under the gate's top rail, because the
+        # game only sells you something if you can see the middle of its button. check() makes sure of that
         a, b = (d.y1 - REACH, d.y2 + REACH) if across else (d.x1 - REACH, d.x2 + REACH)
-        box = (start, a, 0, end, b, EDGE_TOP) if across else (a, start, 0, b, end, EDGE_TOP)
+        box = (start, a, 0, end, b, sum(K.SLOT)) if across else (a, start, 0, b, end, sum(K.SLOT))
         thing("trigger_use", name, [M.block(f"{name} trigger", box, "trigger")], script_flag=f"{name}_open",
               target=name, targetname="zombie_debris", zombie_cost=d.cost, cursorhint="HINT_ACTIVATE")
 
@@ -402,6 +402,58 @@ class Walker:
         return {c: heights for c, heights in seen.items() if heights}
 
 
+UNSEEN = {CLIP, HIDDEN, "clip_slick", "trigger", "volume"}  # what you see straight through
+
+
+def sees(eye, spot, boxes):
+    """Whether nothing solid is between the two."""
+    for b in boxes:
+        near, far = 0.0, 1.0
+        for k in range(3):
+            way = spot[k] - eye[k]
+            if abs(way) < 1e-9:
+                if not b[k] < eye[k] < b[k + 3]:
+                    break
+                continue
+            a, c = sorted(((b[k] - eye[k]) / way, (b[k + 3] - eye[k]) / way))
+            near, far = max(near, a), min(far, c)
+            if near >= far:
+                break
+        else:
+            return False
+    return True
+
+
+def check_buttons(entities, keys):
+    """The game only lets you use something if you can see the middle of its button, from no more than 128 away. So look at every
+    gate from both sides, and at every trap switch, standing and crouching. Our gates once had theirs inside the metal, and
+    nobody could leave the first area."""
+    solid, middles, problems = [], {}, []
+    for e, k in zip(entities, keys):
+        if k["classname"] in ("worldspawn", "script_brushmodel"):
+            solid += [M.bounds(c) for c, textures in M.blocks_of(e) if set(textures) - UNSEEN]
+        elif k["classname"] == "trigger_use":
+            b = M.bounds(M.blocks_of(e)[0][0])
+            middles.setdefault(k.get("target") or k["targetname"], []).append(tuple((b[n] + b[n + 3]) / 2 for n in range(3)))
+
+    def clear(x, y, middle):
+        floor = L.level_at(x, y)
+        return all(hypot(x - middle[0], y - middle[1], floor + up - middle[2]) < 120 and sees((x, y, floor + up), middle, solid) for up in (40, 60))
+    for d in L.DOORS:
+        across = d.x2 - d.x1 > d.y2 - d.y1
+        for side, name in ((-1, "south" if across else "west"), (1, "north" if across else "east")):
+            edge, along = ((d.y1, d.y2) if across else (d.x1, d.x2))[side > 0], ((d.x1 + d.x2) if across else (d.y1 + d.y2)) / 2
+            spots = [(along + off, edge + side * back) for off in (-48, -24, 0, 24, 48) for back in (17, 30, 44)]
+            if not any(all(clear(*(s if across else s[::-1]), middle) for s in spots) for middle in middles.get(f"door_{d.n}", [])):
+                problems.append(f"Door {d.n} can't be bought from its {name} side, because you can't see the middle of its button")
+    for t in L.TRAPS:
+        for x, y, yaw in t.switches:
+            dx, dy = step(yaw)
+            if not any(clear(x + n * dx, y + n * dy, m) for m in middles.get(t.key, []) for n in (30, 44) if hypot(m[0] - x, m[1] - y) < 40):
+                problems.append(f"The switch for {t.key} at ({x}, {y}) can't be used, because you can't see the middle of its button")
+    return problems
+
+
 def check(text):
     """Problems with the finished file. Must be empty."""
     problems = []
@@ -416,6 +468,7 @@ def check(text):
                 problems.append(f"A block in {k['classname']} is not a closed box: {box}")
             if k["classname"] == "worldspawn" and CLIP not in textures:
                 solid.append(box)
+    problems += check_buttons(entities, keys)
     if problems:
         return problems, seen, {}  # no point walking around in a broken file
     for n, a in enumerate(solid):

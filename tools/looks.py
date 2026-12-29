@@ -338,30 +338,36 @@ def name_on_wall(g):
 # --- Doors --------------------------------------------------------------------------------
 
 PRICE = 30  # how tall the numbers on a gate are
+# A gap to look through, under the top rail. The game only sells you a gate if you can see the middle of its button, so the
+# button's middle hangs in this gap, where you see it from both sides. Never put anything solid in it
+SLOT = 66, 84
 
 
 def gate(d):
-    """A bright yellow gate with its price on a board in the middle of both sides, so nobody mistakes it for a fence."""
+    """A bright yellow gate with its price on a board in the middle of both sides, so nobody mistakes it for a fence, and a gap
+    under its top rail to look through."""
     across = d.x2 - d.x1 > d.y2 - d.y1
     long, middle = (d.x2 - d.x1, (d.y1 + d.y2) / 2) if across else (d.y2 - d.y1, (d.x1 + d.x2) / 2)
     put = lambda a0, a1, z0, z1, half: ((d.x1 + a0, middle - half, z0, d.x1 + a1, middle + half, z1) if across else (middle - half, d.y1 + a0, z0, middle + half, d.y1 + a1, z1))
     name, out = f"gate {d.n}", []
     add = lambda what, box, paint: out.append(M.block(f"{name} {what}", box, paint))
-    add("panel", put(12, long - 12, 8, 84, 3), ("t7_metal_panels_painted_2x1_yellow", 128))
+    (low, high), middle_of_board = SLOT, 35
+    add("panel", put(12, long - 12, 8, low - 4, 3), ("t7_metal_panels_painted_2x1_yellow", 128))
     for k, a in enumerate((0, long - 12)):
         add(f"post {k}", put(a, a + 12, 0, 100, 8), DARK)
-    add("top rail", put(12, long - 12, 84, 92, 5), DARK)
+    add("top rail", put(12, long - 12, high, 92, 5), DARK)
+    add("middle rail", put(12, long - 12, low - 4, low, 5), DARK)
     add("bottom rail", put(12, long - 12, 2, 8, 5), DARK)
     braces = max(1, round(long / 128))
     for k in range(1, braces):
-        add(f"brace {k}", put(long * k / braces - 4, long * k / braces + 4, 8, 84, 5), DARK)
+        add(f"brace {k}", put(long * k / braces - 4, long * k / braces + 4, 8, low - 4, 5), DARK)
     rect = (d.x1, middle - 3, d.x2, middle + 3) if across else (middle - 3, d.y1, middle + 3, d.y2)
     for side in ("SN" if across else "WE"):
         wall = Wall(rect, side)
         half = letters_long(str(d.cost), PRICE) / 2 + 9  # the board covers the brace, if there is one behind it
-        out.append(M.block(f"{name} board edge {side}", wall.box(long / 2 - half - 2.5, long / 2 + half + 2.5, 46 - PRICE / 2 - 9.5, 46 + PRICE / 2 + 9.5, 0, 3), DARK))
-        out.append(M.block(f"{name} board {side}", wall.box(long / 2 - half, long / 2 + half, 46 - PRICE / 2 - 7, 46 + PRICE / 2 + 7, 3, 4), own("paint_cream")))
-        out += stencil(f"{name} price {side}", wall, str(d.cost), long / 2, 46 - PRICE / 2, PRICE, 4.2)
+        out.append(M.block(f"{name} board edge {side}", wall.box(long / 2 - half - 2.5, long / 2 + half + 2.5, middle_of_board - PRICE / 2 - 9.5, middle_of_board + PRICE / 2 + 9.5, 0, 3), DARK))
+        out.append(M.block(f"{name} board {side}", wall.box(long / 2 - half, long / 2 + half, middle_of_board - PRICE / 2 - 7, middle_of_board + PRICE / 2 + 7, 3, 4), own("paint_cream")))
+        out += stencil(f"{name} price {side}", wall, str(d.cost), long / 2, middle_of_board - PRICE / 2, PRICE, 4.2)
     return out
 
 
