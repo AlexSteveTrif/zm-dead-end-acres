@@ -284,7 +284,8 @@ def build():
             file, turn, up = MACHINES[i.name]
             piece(i.name, file, i.x, i.y, z + up, i.yaw + turn, script_string="zclassic_perks_start_room")
             continue
-        chest = "start_chest" if i.name == "Mystery box, first spot" else f"{i.zone}_chest"
+        # The game shuffles these when it starts, then puts the box at the first one with "start_chest" in its name
+        chest = f"start_chest_{i.zone}" if i in L.box_starts() else f"{i.zone}_chest"
         place = {"angles": f"0 {(i.yaw + 270) % 360} 0", "origin": f"{i.x} {i.y} {z + STAND}"}
         add(f"{chest} stand clip", L.footprint(i), z, z + 144, CLIP)
         thing("script_struct", chest, script_noteworthy=chest, targetname="treasure_chest_use", zombie_cost=950, **place)

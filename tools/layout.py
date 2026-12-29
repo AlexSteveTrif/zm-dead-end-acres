@@ -290,6 +290,9 @@ PROPS = [
     Box("Fridge, start trailer", -904, 272, -864, 312, 82, "fridge"),
     Box("Dresser, start trailer", -624, 136, -560, 160, 40, "dresser"),
     Box("Bed, start trailer", -320, 136, -264, 224, 48, "bed"),
+    Box("Sofa, Julian's addition", -1200, 272, -1104, 312, 36, "sofa"),
+    Box("Bookcase, Julian's addition", -1208, 104, -1184, 144, 48, "bookcase"),
+    Box("Television, Julian's addition", -1176, -56, -1096, -32, 60, "television"),
     Box("Speakers, studio", -1016, -1016, -984, -968, 64, "speakers"),
     Box("Sofa, studio", -400, -1144, -304, -1104, 36, "sofa"),
     Box("Bookcase, office", -320, 1632, -280, 1656, 48, "bookcase"),
@@ -655,22 +658,21 @@ ROUTES = [  # found by a path finder: every one is at least 96 wide
 
 ITEMS = [
     Item("Quick Revive", "perk", "start_zone", -600, 108, 270),
-    Item("Mystery box, first spot", "box", "start_zone", -1144, 288, 270),
-    Item("Mystery box spot", "box", "row_zone", 984, -80, 180),
+    Item("Mystery box, later", "box", "row_zone", 984, -80, 180),
     Item("Double Tap", "perk", "row_zone", 984, -864, 180),
     Item("Stamin-Up", "perk", "field_zone", -2160, -704, 0),
-    Item("Mystery box spot", "box", "field_zone", -1376, -1520, 180),
-    Item("Mystery box spot", "box", "office_zone", -1000, 1568, 0),
+    Item("Mystery box, can start here", "box", "field_zone", -1376, -1520, 180),
+    Item("Mystery box, later", "box", "office_zone", -1000, 1568, 0),
     Item("Mule Kick", "perk", "office_zone", -440, 1632, 270),
     Item("Speed Cola", "perk", "docks_zone", 288, 1184, 0),
-    Item("Mystery box spot", "box", "docks_zone", 2208, 1408, 180),
+    Item("Mystery box, can start here", "box", "docks_zone", 2208, 1408, 180),
     Item("Juggernog", "perk", "lane_zone", -1184, -2176, 180),
-    Item("Mystery box spot", "box", "lane_zone", -2032, -2784, 0),
-    Item("Mystery box spot", "box", "dump_zone", 32, -2840, 90),
+    Item("Mystery box, can start here", "box", "lane_zone", -2032, -2784, 0),
+    Item("Mystery box, can start here", "box", "dump_zone", 32, -2840, 90),
     Item("Pack-a-Punch", "pap", "start_zone", -388, 286, 270),
     Item("Second Pack-a-Punch", "pap", "still_zone", 2064, -2464, 180),
     Item("Deadshot", "perk", "camp_zone", -2408, 2048, 0),
-    Item("Mystery box spot", "box", "camp_zone", -1600, 2536, 270),
+    Item("Mystery box, can start here", "box", "camp_zone", -1600, 2536, 270),
 ]
 
 # Guns to buy off the walls. Each spot is on the wall itself, and yaw is the way the gun faces. "piece" is
@@ -944,7 +946,27 @@ SNACKS = [(-908, -2660), (-908, -2612), (300, -332), (580, 1204), (-460, 1400)] 
 RANDY = -872, -2336  # where you stand to talk to him through the door
 AREAS = {"start_zone": "Julian's", "row_zone": "Trailer Row", "gate_zone": "the front gate", "field_zone": "Catnap Acres", "office_zone": "the supervisor's office", "docks_zone": "the docks",
          "lane_zone": "Low Rent Lane", "dump_zone": "the Dump", "still_zone": "Lahey's still", "camp_zone": "the campground"}  # what the hints call each one
+BOX_DOORS = 2, 3  # how many doors away the mystery box is when a game starts. It's somewhere else every time, and never in Julian's
 MOST_DOORS = 5  # as many as you ever have to buy to find all four burgers and take them to Randy
+
+
+def doors_away():
+    """How many doors you have to buy to get into each area, going the shortest way."""
+    away, near = {"start_zone": 0}, ["start_zone"]
+    while near:
+        here = near.pop(0)
+        for d in DOORS:
+            for a, b in ((d.a, d.b), (d.b, d.a)):
+                if a == here and b not in away:
+                    away[b] = away[a] + 1
+                    near.append(b)
+    return away
+
+
+def box_starts():
+    """The spots where the mystery box can be when a game starts. Later on it moves between all of them."""
+    away = doors_away()
+    return [i for i in ITEMS if i.kind == "box" and BOX_DOORS[0] <= away[i.zone] <= BOX_DOORS[1]]
 
 
 def doors_for(areas):
@@ -1236,16 +1258,14 @@ def check():
             problems.append(f"{z.name} has only {ways} way out")
 
     # You have to buy at least three doors to reach Randy, who turns the power on
-    away, near = {"start_zone": 0}, ["start_zone"]
-    while near:
-        here = near.pop(0)
-        for d in DOORS:
-            for a, b in ((d.a, d.b), (d.b, d.a)):
-                if a == here and b not in away:
-                    away[b] = away[a] + 1
-                    near.append(b)
+    away = doors_away()
     if away[zone_at(*RANDY)] < 3:
         problems.append(f"Randy is only {away[zone_at(*RANDY)]} doors from the start")
+    if len(box_starts()) < 4 or any(i.kind == "box" and not away[i.zone] for i in ITEMS):
+        problems.append("The mystery box needs at least four places to start, and none of its spots can be in the first area")
+    for i in ITEMS:
+        if i.kind == "box" and (i in box_starts()) != ("start" in i.name):
+            problems.append(f"The mystery box spot in {names[i.zone]} has the wrong name: it is {away[i.zone]} doors from the start")
     if len(PLANS) < 20 or {k for c in PLANS for k in c} != {z.key for z in ZONES}:
         problems.append(f"Only {len(PLANS)} sets of areas work for the burgers, or some area never gets one")
 
