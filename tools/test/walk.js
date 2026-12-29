@@ -1,4 +1,4 @@
-// Every route can be run, every trailer can be walked through, and every door blocks the way until it is opened.
+// Every route can be run, every trailer and doorway can be walked through, and every door blocks the way until it is opened.
 const out = {};
 allOpen();
 for (const r of ROUTES) out[`${r.key} ${r.name}`] = go(r.closed ? [...r.points, r.points[0]] : r.points, 14, r.z);
@@ -6,6 +6,11 @@ for (const [name, x, y, z] of D.indoors) {                              // from 
   const inn = way(D.start, [x, y, z]), back = way([x, y], [...D.start, 0]);
   out[`into ${name} and back`] = inn.length && back.length ? [go([D.start, ...inn]), go([[x, y], ...back], 14, z)] : 'FAIL: no way in';
 }
+for (const [name, a, b] of D.gaps) {                                    // through every doorway, both ways
+  const there = go([a, b], 3), back = go([b, a], 3);
+  if (typeof there !== 'number' || typeof back !== 'number') out[`FAIL at ${name}`] = { there, back };
+}
+out['doorways walked through, both ways'] = D.gaps.length;
 out['along the dock'] = go([[1300, 1408], [1760, 1408], [2120, 1408]]);
 allShut();
 for (const d of D.doors) {
