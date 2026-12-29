@@ -297,11 +297,12 @@ def catcan(s, b):
             box = (x - 66, y + off - 6, x + 66, y + off + 6) if k % 2 == 0 else (x + off - 6, y - 66, x + off + 6, y + 66)
             s.box((*box[:2], 4.4 * k, *box[2:], 4.4 * k + 4.4), DARK_WOOD if k % 2 else OLD_PLANKS, True)
     s.tube(x, y, low, high - 10, r - 1, STEEL, 28, True)
-    # Its open top. Only the can is solid: the build joins solid shapes that touch, and stops when the result has too many corners
+    # Its open top hangs just clear of the can, behind a band. If they touched, their corners would be added to the can's own,
+    # and the build stops when one shape has too many
     outer, inner = on_ellipse(x, y, r - 1, r - 1, 28), on_ellipse(x, y, r - 3.6, r - 3.6, 28)
     for k in range(28):
-        s.prism([outer[k], outer[(k + 1) % 28], inner[(k + 1) % 28], inner[k]], "z", high - 10, high, STEEL)
-    for z, q in ((low, r + 1.6), (low + 5, r + .6), (low + 24, r + .9), (high - 26, r + .9), (high - 13, r + .6)):
+        s.prism([outer[k], outer[(k + 1) % 28], inner[(k + 1) % 28], inner[k]], "z", high - 9.8, high, STEEL)
+    for z, q in ((low, r + 1.6), (low + 5, r + .6), (low + 24, r + .9), (high - 26, r + .9), (high - 11.2, r + .6)):
         s.tube(x, y, z, z + 2.4, q, STEEL, 28)
     z0, z1 = low + 28, high - 28
     for half in (0, 1):  # the label goes all the way round, in two pieces
@@ -311,7 +312,7 @@ def catcan(s, b):
             rows.append([(x + (r + .4) * cos(t), y + (r + .4) * sin(t), z, 255, (1 - i / (n / 2)) * 64 + 64 * (1 - half), v) for z, v in ((z0, 32), (z1, 0))])
         s.sheet("dea_label_cat", rows[::-1])
     # The lid is peeled back. The top is still good
-    s.tube(x, y, high - 10, high - 5, r - 3.6, own("tuna"), 28)
+    s.tube(x, y, high - 9.8, high - 5, r - 3.9, own("tuna"), 28)
     for _ in range(46):
         t, q = rng.uniform(0, 2 * pi), (r - 10) * rng.random() ** .5
         s.prism(on_ellipse(x + q * cos(t), y + q * sin(t), rng.uniform(5, 9), rng.uniform(3, 6), 7, t), "z", high - 5, high - 3.4 + rng.uniform(0, 3), own("tuna"))
