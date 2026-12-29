@@ -601,7 +601,8 @@ def catroom(s, k, h):
             for q in ((m - 21, m - 18, 47, 83), (m + 18, m + 21, 47, 83), (m - 18, m + 18, 80, 83), (m - 1, m + 1, 50, 80)):
                 s.box(v.box(*q, 0, 1.9), WHITE)
             s.box(v.box(m - 23, m + 23, 45, 50, 0, 11), PLUM)
-            cat(s, *v.spot(m + rng.choice((-9, 9)), 0, 6)[:2], 50, v.yaw + rng.choice((-40, 0, 40)), rng.choice(("sit", "loaf")), .8)
+            pose = rng.choice(("sit", "loaf"))  # along the wall with its tail in, so nobody runs into it
+            s.prop("dea_cat_" + rng.choice(COATS[pose]), *v.spot(m + rng.choice((-7, 7)), 0, 5)[:2], 50, v.yaw + 90, .8)
     ridge = "y" if h.door in "SN" else "x"
     gable(s, x1, y1, x2, y2, high, 40, ridge, paint, (own("roof_plum"), SHINGLES)[k % 2], 9, 4)
     # The face: ears on the roof, eyes under it, and whiskers either side of the name
