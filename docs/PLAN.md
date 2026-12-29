@@ -146,6 +146,15 @@ I played the version above and sent these. **All of them are built and have pass
 | [x] | Save every build by date and time, so I can load an old one | `sync.ps1` keeps each build in `H:\Sunnyvale builds`, and `load-build` puts one back in the game |
 | [x] | Brown flames on the lander, and a funnier message while it waits | Brown flames from all three boosters, a splatter when it leaves and lands, and it fills up before it can go again |
 
+## Third playtest notes, 28 December
+
+My notes from playing the 5:47 PM build. **These are made, but not built yet.** I'm still adding to the list.
+
+| | My note | What was wrong, and how it's fixed |
+|---|---|---|
+| [x] | The 750 gate behind the hockey nets can't be bought | None of the 15 gates could be. The game only sells you something if you can see the middle of its button, and moving the button to the middle of each gate put it inside the metal. Every gate has a gap to look through now, and the button hangs in it. A new check looks at every gate from both sides |
+| [x] | No mystery box in the first area. Two or three doors away, and somewhere else every game | It starts at one of five spots, picked at random. Julian's spot is gone, with a sofa in its place |
+
 ## Later phases
 
 Agree the details of each one with me when we get there.

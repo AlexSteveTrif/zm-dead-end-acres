@@ -59,7 +59,7 @@ Someone poured a whole drum of cattle growth formula on a field that used to be 
 | **Doors** | 15, from 750 to 1,250 points |
 | **Perks** | Quick Revive, Juggernog, Speed Cola, Double Tap, Stamin-Up, Mule Kick and Deadshot |
 | **Pack-a-Punch** | 2 machines. Both start with the power |
-| **Mystery box** | 8 spots |
+| **Mystery box** | 7 spots. It starts at a random one, two or three doors from the start |
 | **Guns on walls** | 8 |
 | **Zombie spawns** | 76: 12 windows they climb out of, and 64 patches of ground |
 | **Traps** | 6: four electric and two fire |
@@ -83,7 +83,7 @@ A few things to look for:
 
 | Area | What's there |
 |---|---|
-| **Julian's** | Where you start. The bar deck, Quick Revive, the first mystery box spot, a Pack-a-Punch inside the trailer, and three doors out. Two cars have run into each other on the lane |
+| **Julian's** | Where you start. The bar deck, Quick Revive, a Pack-a-Punch inside the trailer, and three doors out. Two cars have run into each other on the lane |
 | **Trailer Row** | The long lane by the lake, blocked by half a house. Three trailers to run through, one of them a recording studio. Double Tap |
 | **Front Gate** | The entrance and the burger RV |
 | **Catnap Acres** | A cat daycare with an obstacle course, five cat rooms and a giant can of cat food. Stamin-Up |

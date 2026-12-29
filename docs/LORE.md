@@ -113,7 +113,7 @@ Use these for signs and hints. The details can change as each part gets built.
 | Points | Empties. Every zombie is worth a few bottles at the depot |
 | Doors | Junk piled across the road |
 | Wall weapons | Julian's price list, in chalk |
-| Mystery box | A crate Julian is holding for a guy. It moves because he keeps hiding it from Mr. Lahey |
+| Mystery box | A crate Julian is holding for a guy. It's somewhere else every time, because he keeps hiding it from Mr. Lahey, and never at his own place |
 | Perk machines | Pop machines Ricky bought at an auction and left wherever they fit |
 | The power | The park's breaker box. It was on the old pump house, until Randy took it home to keep an eye on it |
 | Reviving someone | Sam's cattle stimulant |

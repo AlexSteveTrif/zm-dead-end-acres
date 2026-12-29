@@ -444,6 +444,9 @@
 <path d="M2104 2800 L2144 2800 L2144 2760 L2104 2760 Z" fill="#75808a" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
 <path d="M2384 2936 L2448 2936 L2448 2912 L2384 2912 Z" fill="#75808a" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
 <path d="M2688 2936 L2744 2936 L2744 2848 L2688 2848 Z" fill="#75808a" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
+<path d="M1808 2800 L1904 2800 L1904 2760 L1808 2760 Z" fill="#75808a" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
+<path d="M1800 2968 L1824 2968 L1824 2928 L1800 2928 Z" fill="#75808a" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
+<path d="M1832 3128 L1912 3128 L1912 3104 L1832 3104 Z" fill="#75808a" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
 <path d="M1992 4088 L2024 4088 L2024 4040 L1992 4040 Z" fill="#75808a" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
 <path d="M2608 4216 L2704 4216 L2704 4176 L2608 4176 Z" fill="#75808a" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
 <path d="M2688 1440 L2728 1440 L2728 1416 L2688 1416 Z" fill="#75808a" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
@@ -826,8 +829,6 @@
 <circle cx="2528" cy="3184" r="30" fill="#1864ab" stroke="#fff" stroke-width="8"/>
 <circle cx="2408" cy="2964" r="40" fill="#2b8a3e" stroke="#fff" stroke-width="8"/>
 <text x="2408" y="2964" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P</text>
-<circle cx="1864" cy="2784" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
-<text x="1864" y="2784" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
 <circle cx="3992" cy="3152" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>
 <text x="3992" y="3152" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">?</text>
 <circle cx="3992" cy="3936" r="40" fill="#2b8a3e" stroke="#fff" stroke-width="8"/>

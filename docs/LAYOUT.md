@@ -84,7 +84,7 @@ The game's own guideline is at least 160 wide for a lane you fight in, with shor
 
 ## The areas
 
-**Julian's (`start_zone`).** Players start in the driveway, facing a long raised deck with a bar and a small gym on it. A black coupe is parked beside Ricky's car, and there's a bathtub kart on the lawn. On the lane, a bread van and a yellow hatchback have run into each other. Steps at each end of the deck make it part of a loop. You can look and shoot out of the trailer through five windows, one of them beside the mystery box, and no zombies come in through them. A Pack-a-Punch waits inside, and starts when the power does. Three doors lead out, all the same price, so the first choice is yours.
+**Julian's (`start_zone`).** Players start in the driveway, facing a long raised deck with a bar and a small gym on it. A black coupe is parked beside Ricky's car, and there's a bathtub kart on the lawn. On the lane, a bread van and a yellow hatchback have run into each other. Steps at each end of the deck make it part of a loop. You can look and shoot out of the trailer through five windows, and no zombies come in through them. A Pack-a-Punch waits inside, and starts when the power does. Three doors lead out, all the same price, so the first choice is yours.
 
 **Trailer Row (`row_zone`).** The long lane by the lake. Half a house is stuck across it, so you have to go around or through a trailer. J-Roc's, Tyrone's and Phil's all have a door at each end. The gaps between the lake-side trailers join the lane to the shore path.
 
@@ -284,25 +284,26 @@ Blank squares are off the map: trees, fences and back yards.
 | What | Area | X, Y |
 |---|---|---|
 | Quick Revive | Julian's | -600, 108 |
-| Mystery box, first spot | Julian's | -1144, 288 |
-| Mystery box spot | Trailer Row | 984, -80 |
+| Mystery box, later | Trailer Row | 984, -80 |
 | Double Tap | Trailer Row | 984, -864 |
 | Stamin-Up | Catnap Acres | -2160, -704 |
-| Mystery box spot | Catnap Acres | -1376, -1520 |
-| Mystery box spot | Supervisor's Office | -1000, 1568 |
+| Mystery box, can start here | Catnap Acres | -1376, -1520 |
+| Mystery box, later | Supervisor's Office | -1000, 1568 |
 | Mule Kick | Supervisor's Office | -440, 1632 |
 | Speed Cola | The Docks | 288, 1184 |
-| Mystery box spot | The Docks | 2208, 1408 |
+| Mystery box, can start here | The Docks | 2208, 1408 |
 | Juggernog | Low Rent Lane | -1184, -2176 |
-| Mystery box spot | Low Rent Lane | -2032, -2784 |
-| Mystery box spot | The Dump | 32, -2840 |
+| Mystery box, can start here | Low Rent Lane | -2032, -2784 |
+| Mystery box, can start here | The Dump | 32, -2840 |
 | Pack-a-Punch | Julian's | -388, 286 |
 | Second Pack-a-Punch | Lahey's Still | 2064, -2464 |
 | Deadshot | The Campground | -2408, 2048 |
-| Mystery box spot | The Campground | -1600, 2536 |
+| Mystery box, can start here | The Campground | -1600, 2536 |
 <!-- items:end -->
 
 Five of the seven perks are inside a trailer or a shed. Quick Revive is on the bar deck and Deadshot is at the campground.
+
+**The mystery box starts somewhere else every game.** It's always two or three doors from the start: Catnap Acres, the Docks, the Dump, the Campground or Low Rent Lane, picked at random. Trailer Row and the office are only one door away, so it can't start there, but it can move to them later. It's never in Julian's.
 
 **Randy turns the power on.** It's off when the game starts, and there is no switch. Four different cheeseburgers are out from the first round, each in another area. Take them to Randy's door on Low Rent Lane, together or one at a time, and he turns the power on: perks, both Pack-a-Punch machines, the traps and the lander. You never need more than five doors to find all four and reach him. `tools/layout.py` works out which sets of areas allow that, and every game uses one of them. These are all the hiding places:
 
@@ -493,6 +494,9 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Fridge, start trailer | -904, -864 | 272, 312 | 40 x 40 | 82 |
 | Dresser, start trailer | -624, -560 | 136, 160 | 64 x 24 | 40 |
 | Bed, start trailer | -320, -264 | 136, 224 | 56 x 88 | 48 |
+| Sofa, Julian's addition | -1200, -1104 | 272, 312 | 96 x 40 | 36 |
+| Bookcase, Julian's addition | -1208, -1184 | 104, 144 | 24 x 40 | 48 |
+| Television, Julian's addition | -1176, -1096 | -56, -32 | 80 x 24 | 60 |
 | Speakers, studio | -1016, -984 | -1016, -968 | 32 x 48 | 64 |
 | Sofa, studio | -400, -304 | -1144, -1104 | 96 x 40 | 36 |
 | Bookcase, office | -320, -280 | 1632, 1656 | 40 x 24 | 48 |
