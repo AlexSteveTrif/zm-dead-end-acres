@@ -27,7 +27,8 @@ Ideas in `docs/IDEAS.txt` wait until I say so. The hash driveway is the first.
 
 Waiting for my answer:
 
-- The board at the front gate says DEAD END ACRES. The rule is that players only ever see Sunnyvale. Which one should it say?
+- Versions. `CHANGELOG.md` is a draft of a version history, from 0.1 to the coming 0.5, and isn't committed yet. The plan: `sync.ps1 build` takes the number from its top entry and puts it on the saved build and in the game's menu, the README links to it, and every version gets an entry on the repo's Releases page, without a download. Do I want it like that?
+- The board at the front gate says DEAD END ACRES, and so does the game's menu. The rule is that players only ever see Sunnyvale. Which one should it say?
 - 225 rust and dirt streaks on the trailers have never been visible, because they face into the walls. Turning them round is one small change, in `trailer()` in `tools/looks.py`. Do I want them?
 
 ## If the gates still can't be bought

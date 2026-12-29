@@ -41,7 +41,7 @@ Add a line when something breaks, or when the game turns out to work differently
 - **Try a new check on the old mistake.** Put the bug back in a copy and see if the check finds it. The first test for invisible walls didn't.
 - **When something players use gets moved, check how it's used, not only how it looks.** The gates broke because their buttons were moved to look tidier.
 - **None of the checks can see the game.** Say so, and say exactly what to test and what I should see.
-- **Commit after every change.** Splitting a pile of changes into commits afterwards once cut a function in half.
+- **Save after every change,** by adding it to the objective's own commit (`git commit --amend`) until that's on GitHub. Splitting a pile of changes into commits afterwards once cut a function in half.
 
 ## Pictures of the map
 

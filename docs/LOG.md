@@ -5,7 +5,7 @@ Everything done on the map so far, newest first. Sessions add an entry at the to
 - `docs/STATUS.md` says where things stand right now.
 - `docs/PLAN.md` has my playtest notes one by one, with what was wrong and how each was fixed.
 - `docs/LESSONS.md` has what went wrong along the way, so it doesn't happen again.
-- `git log` has every single change.
+- `git log` has every finished objective.
 
 **An entry has:** what I asked for, what changed, which build it went into, and what's left over. Keep it under 25 lines.
 

@@ -93,7 +93,9 @@ The .map is edited in Radiant: always run `from-game` before touching it here.
 ## Workflow
 
 - One feature at a time: edit, run `to-game`, I build and test in game, then commit.
-- Commit each specific change separately. Push them together after every working step.
+- **One commit for each finished objective:** a feature, a round of my notes, or a new tool. Its guides, plan and tests go in with it, and small fixes never get a commit of their own. The first line says what was achieved, and a short list under it says what changed. That's a handful on most days, and 25 to 35 on a very big one.
+- **Save as you go.** Start an objective's commit early and add every change to it with `git commit --amend`. The work is safe after each step, and it still counts as one. Once a commit is on GitHub, leave it alone and start the next.
+- **Push once for each build,** after it's in my game. `/wrap-up` pushes what's left.
 - Commits are in my name only: no co-author or "Generated with" lines.
 - You cannot see the game. End each change with exact steps for me to test and what I should see.
 - This is my first map. Say what each step does and why, and explain new terms the first time they come up.
