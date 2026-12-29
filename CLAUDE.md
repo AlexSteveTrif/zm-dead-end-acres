@@ -30,7 +30,7 @@ The park is called Sunnyvale everywhere players can see it. These older names st
 | `tools/effects.py` | Our own effects: the lander's brown flames, its splatter and its fumes | Yes |
 | `tools/art.py` | Turns those three into files the Mod Tools can read. `sync.ps1 to-game` runs it. Nothing it makes goes on GitHub | Yes |
 | `tools/fit.py`, `tools/check_scripts.py` | Checks that `to-game` runs before it sends anything: props standing where zombies walk, missing models and textures, models with a wall you can see through, and script calls that don't match the stock scripts | Yes |
-| `tools/test/` | Tests that walk every route and doorway, try to escape the map, send zombies everywhere and train them on every loop. They play the finished `blocks.map`, so run `py tools/greybox.py` first, then `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1`, after every layout change | Yes |
+| `tools/test/` | Tests that walk every route, room and doorway, try to escape the map, send zombies everywhere and train them on every loop. They play the finished `blocks.map`, so run `py tools/greybox.py` first, then `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1`, after every layout change | Yes |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |
 | `usermap/zone_source/` | Zone file: lists what gets linked into the map | Yes |

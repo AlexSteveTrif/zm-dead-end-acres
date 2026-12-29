@@ -297,7 +297,7 @@ The README covers [more error messages](../README.md#if-something-goes-wrong).
 | `tools/greybox.py` | Every block is closed and none overlap. You can reach every area and nowhere else. Shut doors keep you in, and you can't jump out. Every spot is inside a zone, every spawn is somewhere sensible, and the map script joins up every door. No door, window or sign overlaps another on the same wall |
 | `tools/fit.py` | No prop sticks out where zombies walk, every model and texture exists, and none of our own models has a wall you can see through. It measures the real shape of each one |
 | `tools/check_scripts.py` | Every call in the scripts matches the game's own scripts, and everything they ask for is packed with the map |
-| `tools/test/run.ps1` | Test bots run every loop, go into every trailer and through every doorway, and try to escape. They train 24 zombies on every loop, and one zombie from every spawn has to reach every area |
+| `tools/test/run.ps1` | Test bots run every loop, walk every trailer from end to end and through every doorway, and try to escape. They train 24 zombies on every loop, and one zombie from every spawn has to reach every area |
 
 `to-game` runs the second and third for you.
 

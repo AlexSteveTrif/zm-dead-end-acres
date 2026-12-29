@@ -132,7 +132,7 @@ I played the version above and sent these. **All of them are built and have pass
 
 | | My note | What was wrong, and how it's fixed |
 |---|---|---|
-| [x] | An invisible wall in Julian's trailer, between the two rooms with the mystery box | A yard of plants had grown under the floor, and its block came up through the room. It's gone, nothing can grow inside a trailer any more, and a new test walks through every doorway |
+| [x] | An invisible wall in Julian's trailer, between the two rooms with the mystery box | A yard of plants had grown under the floor, and its block came up through the room. It's gone, nothing can grow inside a trailer any more, and a new test walks every room from end to end |
 | [x] | Some gates can only be bought from one side | Each gate had two buttons, one off to each side. Now it has one in the middle, the way Treyarch does it. Door 14 was one-way on purpose, and isn't any more |
 | [x] | The burger trailer is invisible | A cheeseburger model had the same name, so the game drew that in its place. The trailer is back, and solid |
 | [x] | The power is off at the start. Four different cheeseburgers, five doors at most, bring them to Randy | Rebuilt that way. The hints name the areas to look in |
