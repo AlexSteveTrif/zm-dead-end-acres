@@ -138,20 +138,20 @@ powershell -ExecutionPolicy Bypass -File sync.ps1 built-to-game
 
 If the Mod Tools are inside the game folder, it says there is nothing to do.
 
-**Keeping old versions (optional).** This keeps a copy of the version you have now, in a folder named by date and time on the same drive as the game:
+**Keeping old versions (optional).** This keeps a copy of the version you have now, in a folder named by version, date and time on the same drive as the game:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File sync.ps1 save-build
 ```
 
-From then on, every build is kept as soon as it's done. Each one takes about 2 GB, so delete the folders you don't need. To see them, and to put one back in the game by its number:
+From then on, every build is kept as soon as it's done. Each one takes about 2 GB, so delete the folders you don't need. If you change the map yourself, add your version at the top of [`CHANGELOG.md`](../CHANGELOG.md) before you build, because every kept build needs its own number. To see them, and to put one back in the game:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File sync.ps1 builds
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File sync.ps1 load-build 2
+powershell -ExecutionPolicy Bypass -File sync.ps1 load-build 0.4
 ```
 
 Close Black Ops III before you copy or load a version. It keeps the map's files open while it runs.
@@ -160,7 +160,7 @@ Close Black Ops III before you copy or load a version. It keeps the map's files 
 
 1. Start Black Ops III from Steam.
 2. Go to **Zombies**, then **Solo Game**.
-3. Pick **Dead End Acres**. It may also show up as `zm_dead_end_acres`.
+3. Pick **Dead End Acres**, usually with a version number after it. It may also show up as `zm_dead_end_acres`.
 
 You start in a driveway, with a long deck and a bar on your right. The README has [the way to the power, the guns on the walls and some tips](../README.md#how-to-play-it).
 

@@ -10,7 +10,7 @@ A custom Zombies map for **Call of Duty: Black Ops III**, set in a rundown Nova 
 
 *These are previews drawn outside the game. The lighting looks different when you play.*
 
-> **Status: playable, and in active development.** The whole park is in, with one short quest. The latest version is a big rebuild that has passed its automatic checks and still needs a long playtest. There's no ready-made download yet, so for now you build the map yourself with the free Mod Tools. The [install steps](#install-it-step-by-step) cover all of it, and you don't need any mapping experience.
+> **Status: playable, and in active development.** The whole park is in, with one short quest. The latest version has passed its automatic checks and still needs a long playtest. [See what's new in each version](CHANGELOG.md). There's no ready-made download yet, so for now you build the map yourself with the free Mod Tools. The [install steps](#install-it-step-by-step) cover all of it, and you don't need any mapping experience.
 
 ## Contents
 
@@ -26,6 +26,7 @@ A custom Zombies map for **Call of Duty: Black Ops III**, set in a rundown Nova 
 - [If something goes wrong](#if-something-goes-wrong)
 - [For mappers: how the project works](#for-mappers-how-the-project-works)
 - [What's done and what's next](#whats-done-and-whats-next)
+- [Version history](CHANGELOG.md)
 - [Credits and legal](#credits-and-legal)
 
 ## About the project
@@ -288,11 +289,13 @@ If the Mod Tools are inside the game folder, it says there is nothing to do. Tha
 
 1. Start Black Ops III from Steam.
 2. Go to **Zombies**, then **Solo Game**.
-3. Pick **Dead End Acres** from the map list. That's the map's name in the menu. It may also show up as `zm_dead_end_acres`.
+3. Pick **Dead End Acres** from the map list. That's the map's name in the menu, usually with a version number after it. It may also show up as `zm_dead_end_acres`.
 
 You should start in a driveway, with a long deck and a bar on your right, and a rusty green car on your left.
 
 ## Get a newer version
+
+The [version history](CHANGELOG.md) says what's new in each one, and so does the [Releases page](https://github.com/AlexSteveTrif/zm-dead-end-acres/releases).
 
 Close the Launcher and Radiant, open PowerShell in the project folder, and run these in order:
 
@@ -393,6 +396,7 @@ Most of this map isn't drawn by hand in Radiant. Python scripts hold every size,
 | `map/zm_dead_end_acres.map` | The main map file |
 | `map/prefabs/` | Made by `tools/greybox.py`. Don't edit these by hand |
 | `usermap/` | The map's scripts, zone file and sound settings |
+| `CHANGELOG.md` | What's new in each version. `build` takes the version number from its top entry |
 | `docs/` | The [plan](docs/PLAN.md), [work log](docs/LOG.md), [layout](docs/LAYOUT.md), [story](docs/LORE.md) and [build notes](docs/BUILD.md) |
 
 The scripts only use what comes with Python, so there's nothing else to install.
@@ -427,9 +431,10 @@ powershell -ExecutionPolicy Bypass -File tools/test/run.ps1
 | `from-game` | Copies the main map file back into this project, after saving in Radiant |
 | `build` | Compiles, lights and links the map |
 | `built-to-game` | Copies the finished map to the game |
-| `save-build` | Keeps a copy of the version you have, in a folder named by date and time. After the first one, every new build is kept too. Each takes about 2 GB |
+| `save-build` | Keeps a copy of the version you have, in a folder named by version, date and time. After the first one, every new build is kept too, and each needs its own entry in `CHANGELOG.md`. Each takes about 2 GB |
 | `builds` | Lists the versions you've kept |
-| `load-build 2` | Puts a kept version back in the game, by its number in that list |
+| `load-build 0.4` | Puts a kept version back in the game, by its version or its number in that list |
+| `release` | Only for the project's owner. Gives the newest version its own entry on the Releases page |
 | `import` | Only for starting a project from scratch |
 
 ## What's done and what's next

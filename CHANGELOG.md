@@ -1,0 +1,92 @@
+# Version history
+
+What's new in each version of Sunnyvale, newest first.
+
+- **0.5, 0.6 and so on:** something new to see or do.
+- **0.5.1:** a third number means fixes only.
+- **1.0:** will be the first version on the Steam Workshop.
+
+## 0.5: Signs you can read
+
+*Being made*
+
+**Fixed**
+
+- Every sign in the park shows its whole picture. They were cut off or doubled before.
+- Signs that were partly behind a post, a tree, a barrel or a wall have moved.
+- Oil stains and tire tracks show up the way they were meant to.
+
+## 0.4: Gates and the mystery box
+
+*28 December 2026, 6:16 PM*
+
+**New**
+
+- The mystery box starts in one of five spots, two or three doors from the start, and somewhere else every game.
+
+**Fixed**
+
+- All 15 gates can be bought again, from both sides.
+- The backs of air conditioners no longer stick through the walls of trailers you can enter.
+
+**Known problem:** most signs are cut off or doubled. Fixed in 0.5.
+
+## 0.3.1: An open can of cat food
+
+*28 December 2026, 5:47 PM*
+
+**Fixed**
+
+- The giant can of cat food is open at the top.
+
+**Known problem:** none of the gates can be bought. Fixed in 0.4.
+
+## 0.3: Catnap Acres
+
+*28 December 2026, 5:26 PM*
+
+**New**
+
+- Catnap Acres: a cat daycare with an obstacle course, five cat rooms, about 140 cats and a giant can of cat food to run round.
+- The power is off at the start. Bring four different cheeseburgers to Randy, and he turns it on.
+- The rink has rounded corners, and all of the ice is slippery.
+- The lander has brown flames, and it has to fill up before it can go again.
+- Julian's trailer has a back window you can shoot out of.
+
+**Fixed**
+
+- The cheeseburgers can be picked up.
+- The burger RV shows up again.
+- Nothing invisible blocks the way between the two back rooms at Julian's any more.
+- You can't see through the walls of the bathtub kart, the boats and the wheel arches any more.
+
+**Known problem:** none of the gates can be bought. Fixed in 0.4.
+
+## 0.2: Low Rent Lane and a busier park
+
+*28 December 2026, 3:23 PM*
+
+**New**
+
+- Low Rent Lane, a whole new area, with a hockey rink and a laundromat to run through.
+- The Dump has a garbage mountain to circle, a trailer on top of crushed cars, a sleeper cab and a hangout.
+- Six traps, snack machines, a ride across the map, and a 60-second time-out in the mattress ring.
+- Three more trailers to run through, and five of the seven perks moved indoors.
+- Narrower gates, blocked roads and yards along every wall, so the park is busier and harder.
+- A lower, warmer sun, a light haze, and butterflies, leaves and dust.
+
+**Fixed**
+
+- Zombies don't get stuck in windows or walk through trucks any more.
+
+**Known problems:** the cheeseburgers can't be picked up, and the burger RV is invisible. Fixed in 0.3.
+
+## 0.1: The whole park
+
+*28 December 2026, around 11:30 AM*
+
+The first complete version, played to round 25.
+
+- The whole park: nine areas and 14 doors, with zombies, power, seven perks, Pack-a-Punch, the mystery box and eight guns on the walls.
+- A bar and gym, a guest shed, a burger RV and a mattress ring, all our own designs.
+- Cars, trees, fences and furniture, water that splashes, and windows you can shoot out of.

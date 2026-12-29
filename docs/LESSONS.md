@@ -27,6 +27,7 @@ Add a line when something breaks, or when the game turns out to work differently
   | `sync.ps1 to-game` | 30 seconds |
   | `sync.ps1 build`, which also saves the version | 5 minutes |
   | `sync.ps1 built-to-game`, with the game closed | 1 minute |
+  | Commit, push, then `sync.ps1 release` | 1 minute |
 
 - I'm often playing while you work. Run anything heavy at low priority, and one heavy thing at a time: `(Get-Process -Id $PID).PriorityClass = 'BelowNormal'` before it, in PowerShell.
 - Link always ends with a complaint about spaces in the folder's name. It's harmless. What counts is that it says `done`.

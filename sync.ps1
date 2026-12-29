@@ -6,15 +6,16 @@
 #   map-to-game    copy the .map file to the Mod Tools (close Radiant first; keeps a .bak)
 #   build          the same as the Launcher's Build button: Compile (Full), Light (Low) and Link (close Radiant first)
 #   built-to-game  copy the built map to the game, ready to play (run after building)
-#   save-build     keep a copy of the version in the game and of the newest build, each in a folder named by date and time
+#   save-build     keep a copy of the version in the game and of the newest build, each in a folder named by version, date and time
 #   builds         list the saved versions
-#   load-build     put a saved version back in the game, by its number in that list or its name:  sync.ps1 load-build 2
+#   load-build     put a saved version back in the game, by its number in that list or its version:  sync.ps1 load-build 0.4
+#   release        give the newest finished version its own entry on the GitHub page (run after pushing)
 # Steam may put the Mod Tools in the game's folder or in a folder of their own. This finds either.
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('where', 'import', 'from-game', 'to-game', 'map-to-game', 'build', 'built-to-game', 'save-build', 'builds', 'load-build')]
+    [ValidateSet('where', 'import', 'from-game', 'to-game', 'map-to-game', 'build', 'built-to-game', 'save-build', 'builds', 'load-build', 'release')]
     [string]$Action,
-    [string]$Which  # for load-build: the number or the name of a saved version
+    [string]$Which  # for load-build: a saved version's number in the list, its version or its name
 )
 $ErrorActionPreference = 'Stop'
 $MapName = 'zm_dead_end_acres'
@@ -76,7 +77,51 @@ function Copy-Folder($from, $to, $skip) {
     }
 }
 
-# --- Saved versions: one folder each, named by when it was built. They go on the game's drive, because each one is about 2 GB.
+# --- Version numbers. CHANGELOG.md has an entry for every version, newest first:
+#       ## 0.5: A name for it
+#       *Being made*            the build puts the date and time here
+$History = "$Repo\CHANGELOG.md"
+$Waiting = '*Being made*'
+
+function Get-Versions {
+    # Everything in CHANGELOG.md, newest first: a number, a name, whether it has been built, and what's new in it
+    if (-not (Test-Path -LiteralPath $History)) { return }
+    $text = [IO.File]::ReadAllText($History).Replace("`r`n", "`n")
+    foreach ($m in [regex]::Matches($text, '(?ms)^## (\d+\.\d+(?:\.\d+)?): ([^\n]+)\n+(\*[^*\n]+\*)\n(.*?)(?=^## |\z)')) {
+        [pscustomobject]@{ Number = $m.Groups[1].Value; Name = $m.Groups[2].Value.Trim(); Built = $m.Groups[3].Value -ne $Waiting; Notes = $m.Groups[4].Value.Trim() }
+    }
+}
+
+function Get-BuiltLine($when) { "Built $($when.ToString('dddd, MMMM d, yyyy, h:mm tt', $English))" }
+
+function Get-Version($folder) {
+    # Which version is in this folder, such as "0.4: A name for it". Its about.txt only counts if it has the same time as the
+    # map, because the Launcher can put a newer build in its place without changing it
+    $when, $about = (Get-BuildTime $folder), (Get-Item -LiteralPath "$folder\about.txt" -ErrorAction SilentlyContinue)
+    if (-not $when -or -not $about -or [Math]::Abs(($about.LastWriteTime - $when).TotalSeconds) -ge 2) { return }
+    Get-Content -LiteralPath $about.FullName -Encoding utf8 -TotalCount 1 | Where-Object { $_ -match '^\d+\.\d+(\.\d+)?: ' }
+}
+
+function Set-Version($folder, $version, $stamp) {
+    # Writes down which version this build is, and with $stamp also in CHANGELOG.md when it was built
+    $when = Get-BuildTime $folder
+    Set-Content -LiteralPath "$folder\about.txt" -Encoding utf8 -Value @("$($version.Number): $($version.Name)", (Get-BuiltLine $when), '', $version.Notes)
+    (Get-Item -LiteralPath "$folder\about.txt").LastWriteTime = $when
+    if (-not $stamp -or $version.Built) { return }
+    $text = [IO.File]::ReadAllText($History)
+    $at = $text.IndexOf($Waiting)
+    [IO.File]::WriteAllText($History, $text.Remove($at, $Waiting.Length).Insert($at, "*$($when.ToString('d MMMM yyyy, h:mm tt', $English))*"))
+}
+
+function Set-MenuVersion($folder) {
+    # Puts the number after the map's name in the game's menu. The rest of the menu file stays the way you left it
+    $file, $version = "$folder\usermap.info", (Get-Version $folder)
+    if (-not (Test-Path -LiteralPath $file)) { return }
+    $number = if ($version) { ' ' + $version.Split(':')[0] }
+    [IO.File]::WriteAllText($file, [regex]::Replace([IO.File]::ReadAllText($file), '(?m)^(title "[^"\r\n]*?)( \d+\.\d+(\.\d+)?)?"', "`${1}$number`""))
+}
+
+# --- Saved versions: one folder each, named by its number and when it was built. They go on the game's drive, because each one is about 2 GB.
 # Nobody gets these without asking: once you have saved one, every build is kept from then on, as soon as it is done
 $Builds = (Split-Path -Qualifier $Game) + '\Sunnyvale builds'
 $English = [Globalization.CultureInfo]::InvariantCulture
@@ -103,8 +148,11 @@ function Save-Build($from) {
     # Keeps the version in this folder, unless it has been kept already. Returns the name of its own folder
     $when = Get-BuildTime $from
     if (-not $when) { return }
+    $kept = Get-Builds | Where-Object { [Math]::Abs(((Get-BuildTime $_.FullName) - $when).TotalSeconds) -lt 3 } | Select-Object -First 1
+    if ($kept) { return $kept.Name }
+    $version = Get-Version $from
     $name = $when.ToString('yyyy-MM-dd h.mm tt', $English)
-    if (Test-Path -LiteralPath "$Builds\$name") { return $name }
+    if ($version) { $name = "$($version.Split(':')[0]) ($name)" }
     $size = (Get-ChildItem -LiteralPath $from -Recurse -File | Measure-Object Length -Sum).Sum
     $room = (Get-PSDrive -Name $Builds.Substring(0, 1)).Free
     if ($room -lt $size + 1GB) { throw ("There isn't room to save this version. It needs {0:N1} GB and {1} has {2:N1} GB free. Delete an old folder from {3} first." -f ($size / 1GB), $Builds.Substring(0, 2), ($room / 1GB), $Builds) }
@@ -115,12 +163,15 @@ function Save-Build($from) {
     foreach ($f in Get-ChildItem -LiteralPath "$from\zone" -File) {
         if ((Get-Item -LiteralPath "$part\zone\$($f.Name)").Length -ne $f.Length) { throw "$($f.Name) didn't copy in full, so this version was not saved." }
     }
-    $about = @("Built $($when.ToString('dddd, MMMM d, yyyy, h:mm tt', $English))")
-    if (Get-Command git -ErrorAction SilentlyContinue) {
-        # The last change to the map before it was built, to tell the versions apart
-        $about += @(& git -C $Repo log -1 --no-merges "--before=$($when.ToString('yyyy-MM-ddTHH:mm:ss', $English))" '--format=%s (%h)' -- map usermap tools)
+    if (-not $version) {
+        $about = @(Get-BuiltLine $when)
+        if (Get-Command git -ErrorAction SilentlyContinue) {
+            # A build without a number gets the last change to the map before it was built, to tell it apart
+            $about += @(& git -C $Repo log -1 --no-merges "--before=$($when.ToString('yyyy-MM-ddTHH:mm:ss', $English))" '--format=%s (%h)' -- map usermap tools)
+        }
+        Set-Content -LiteralPath "$part\about.txt" -Encoding utf8 -Value $about
     }
-    Set-Content -LiteralPath "$part\about.txt" -Encoding utf8 -Value $about
+    Set-MenuVersion $part
     Rename-Item -LiteralPath $part -NewName $name
     $name
 }
@@ -159,22 +210,50 @@ if ($Action -eq 'builds' -or ($Action -eq 'load-build' -and -not $Which)) {
     foreach ($b in $kept) {
         $n++
         $when = Get-BuildTime $b.FullName
-        $note = Get-Content -LiteralPath "$($b.FullName)\about.txt" -Encoding utf8 -ErrorAction SilentlyContinue | Select-Object -Skip 1 -First 1
-        Write-Host ('{0,3}.  {1,-20} {2}{3}' -f $n, $b.Name, $(if ($now -and [Math]::Abs(($when - $now).TotalSeconds) -lt 3) { '[in the game now]  ' }), $note)
+        $version = Get-Version $b.FullName
+        $note = if ($version) { $version -replace '^\S+ ' } else { Get-Content -LiteralPath "$($b.FullName)\about.txt" -Encoding utf8 -ErrorAction SilentlyContinue | Select-Object -Skip 1 -First 1 }
+        Write-Host ('{0,3}.  {1,-28} {2}{3}' -f $n, $b.Name, $(if ($now -and [Math]::Abs(($when - $now).TotalSeconds) -lt 3) { '[in the game now]  ' }), $note)
     }
-    Write-Host 'To play one:  powershell -ExecutionPolicy Bypass -File sync.ps1 load-build 1   (with its number or its name)'
+    Write-Host 'To play one:  powershell -ExecutionPolicy Bypass -File sync.ps1 load-build 1   (with its number in this list, or its version, such as 0.4)'
     return
 }
 if ($Action -eq 'load-build') {
     $kept = Get-Builds
-    $pick = if ($Which -match '^\d{1,3}$') { $kept | Select-Object -Skip ([int]$Which - 1) -First 1 } else { $kept | Where-Object { $_.Name -eq $Which.Trim() } | Select-Object -First 1 }
-    if (-not $pick -or $Which -eq '0') { throw "There is no saved version called '$Which'. Run sync.ps1 builds to see them." }
+    $ask = $Which.Trim().TrimStart('v')
+    $pick = if ($ask -match '^\d{1,3}$') { $kept | Select-Object -Skip ([int]$ask - 1) -First 1 } else { $kept | Where-Object { $_.Name -eq $ask -or $_.Name.StartsWith("$ask (") } | Select-Object -First 1 }
+    if (-not $pick -or $ask -eq '0') { throw "There is no saved version called '$Which'. Run sync.ps1 builds to see them." }
     Assert-GameClosed
     $was = Save-Build $GameUser  # so the version it replaces is never lost
     # Your own menu file stays as it is, in case you have edited it
-    Copy-Folder $pick.FullName $GameUser $(if (Test-Path -LiteralPath "$GameUser\usermap.info") { '^(about\.txt|usermap\.info)$' } else { '^about\.txt$' })
+    Copy-Folder $pick.FullName $GameUser $(if (Test-Path -LiteralPath "$GameUser\usermap.info") { '^usermap\.info$' })
+    Set-MenuVersion $GameUser
     Write-Host "Loaded $($pick.Name) into the game."
     if ($was -and $was -ne $pick.Name) { Write-Host "The version it replaced is saved as $was" }
+    return
+}
+
+if ($Action -eq 'release') {
+    # There is nothing to download there, because a built map has the game's own files in it
+    if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw "This needs GitHub's own command line tool. Install it from cli.github.com, then run:  gh auth login" }
+    $newest = Get-Versions | Where-Object Built | Select-Object -First 1
+    if (-not $newest) { throw 'No version in CHANGELOG.md has been built yet.' }
+    $tag = "v$($newest.Number)"
+    Push-Location $Repo
+    try {
+        & git fetch -q --tags
+        if (& git status --porcelain -- CHANGELOG.md) { throw 'CHANGELOG.md has changes that are not committed yet. Commit and push them first.' }
+        $commit = & git rev-parse HEAD
+        if ($commit -ne (& git rev-parse '@{upstream}')) { throw 'The last commits are not on GitHub yet. Push them first.' }
+        if (& gh release list --limit 200 --json tagName --jq '.[].tagName' | Where-Object { $_ -eq $tag }) { Write-Host "$tag is on the Releases page already."; return }
+        $url = & gh repo view --json url --jq .url
+        $file = New-TemporaryFile
+        [IO.File]::WriteAllText($file.FullName, "$($newest.Notes)`n`n---`n`nThere's no ready-made download, because a built map contains the game's own files. [Here's how to install it]($url#install-it-step-by-step), and [here's what changed in every version]($url/blob/main/CHANGELOG.md).`n")
+        & gh release create $tag --title "$($newest.Number): $($newest.Name)" --notes-file $file.FullName --target $commit
+        $failed = $LASTEXITCODE
+        Remove-Item -LiteralPath $file.FullName
+        if ($failed) { throw 'GitHub said no. The message above says why.' }
+    }
+    finally { Pop-Location }
     return
 }
 
@@ -223,6 +302,12 @@ switch ($Action) {
     'build' {
         Need $ToolsMap $hintNew
         if (Get-Process radiant_modtools -ErrorAction SilentlyContinue) { throw 'Radiant is open. Save your work, close it, and run this again.' }
+        # The version at the top of CHANGELOG.md is the one being built. When builds are kept, each one needs a number of its own
+        $keep, $new = (Test-Path -LiteralPath $Builds), (Get-Versions | Select-Object -First 1)
+        if ($keep -and (-not $new -or $new.Built -and (Get-Builds | Where-Object { $_.Name.StartsWith("$($new.Number) (") }))) {
+            throw "There is no new version to build. Add one at the top of CHANGELOG.md first, with a number, a name, '$Waiting' and what's new in it."
+        }
+        if ($new) { Write-Host "Building $($new.Number): $($new.Name)" }
         $env:TA_GAME_PATH = "$Tools\"
         $env:TA_TOOLS_PATH = "$Tools\"
         $env:TA_LOCAL_ASSET_CACHE = "$Tools\share\assetconvert\"
@@ -257,7 +342,8 @@ switch ($Action) {
                 throw "The build stopped at $($s[0].Trim()). Everything it said is in build.log."
             }
         }
-        if (Test-Path -LiteralPath $Builds) {
+        if ($new) { Set-Version $ToolsUser $new $keep }
+        if ($keep) {
             Write-Host 'Saving this version. It can take a minute or two...'
             Write-Host "Saved in $Builds\$(Save-Build $ToolsUser)"
         }
@@ -276,6 +362,7 @@ switch ($Action) {
         if ($keep) { $was = Save-Build $GameUser }
         Copy-Folder $ToolsUser $GameUser
         Add-MenuFile $GameUser
+        Set-MenuVersion $GameUser
         Write-Host "Copied to $GameUser"
         if ($keep) {
             if ($was) { Write-Host "The version it replaced is saved as $was" }

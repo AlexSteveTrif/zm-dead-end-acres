@@ -27,6 +27,7 @@ Long conversations fill up, get slow and lose details, so I work in short ones. 
 |---|---|---|
 | `docs/PLAN.md` | Current plan, phase by phase | When the plan changes |
 | `docs/STATUS.md` | Where things stand: what's in my game, what's waiting and what's next. Under 60 lines | After every build, and when I send notes |
+| `CHANGELOG.md` | Version history, for everybody who looks at the project. Its top entry is the version being made | With every change players would notice |
 | `docs/LOG.md` | Work log: everything done so far, newest first | A new entry when a session wraps up |
 | `docs/LESSONS.md` | How the game really works, and mistakes not to make twice | When something breaks or surprises us |
 | `docs/IDEAS.txt` | My ideas for later. Add each new one here. Don't build any of them until I say so | When I give a new idea |
@@ -74,12 +75,19 @@ Run as: `powershell -ExecutionPolicy Bypass -File sync.ps1 <action>`
 | `built-to-game` | After each build. Saves the version it replaces, then copies the new one to the game. The game has to be closed |
 | `save-build` | Saves the version in the game and the newest build. `build` and `built-to-game` do this by themselves |
 | `builds` | Lists the saved versions, newest first |
-| `load-build 2` | Puts a saved version back in the game, by its number in that list or its name |
+| `load-build 0.4` | Puts a saved version back in the game, by its version or its number in that list |
+| `release` | After pushing a version that's in my game. Gives it its own entry on the GitHub Releases page |
 
-**After every build that finishes without errors, save it and copy it to my game, without asking.** `build` saves it in `H:\Sunnyvale builds`, in a folder named by date and time. Then run `built-to-game`. If the game is open, tell me to close it and copy it once it's closed. Never delete a saved version unless I ask. They stay out of this folder because OneDrive would upload 2 GB for each one.
+**After every build that finishes without errors, save it and copy it to my game, without asking.** `build` saves it in `H:\Sunnyvale builds`, in a folder named by version, date and time. Then run `built-to-game`. If the game is open, tell me to close it and copy it once it's closed. Never delete a saved version unless I ask. They stay out of this folder because OneDrive would upload 2 GB for each one.
 
 Scripts are edited here, never in the game folder: `to-game` overwrites the game's copy.
 The .map is edited in Radiant: always run `from-game` before touching it here.
+
+## Versions
+
+- **Every build gets a number.** The middle one goes up for something new to see or do, a third one is for fixes only, and 1.0 is the Steam Workshop release. The number can still change until the build is made.
+- **`CHANGELOG.md` has the number.** Its top entry is the version being made, marked `*Being made*`. Add what players would notice as soon as it's done, in plain words. `build` stops without such an entry, fills in the date and time when it's done, and puts the number on the saved build. `built-to-game` puts it in the game's menu.
+- **After each build is in my game:** commit, push, and run `release`. I've said yes to a public entry for every version. Never put a built map there, because it contains the game's own files.
 
 ## Hard rules
 

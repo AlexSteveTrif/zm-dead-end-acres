@@ -14,12 +14,13 @@ What I want to pass on, if I typed anything: $ARGUMENTS
 
 3. **Write it down.**
    - `docs/STATUS.md`: bring all of it up to date. What's in my game, what's made but not in it yet, what nobody has tried in the game, which of my notes are open, and what comes next. Under 60 lines.
+   - `CHANGELOG.md`: is everything players would notice in the entry for its version?
    - `docs/LOG.md`: a new entry at the top, in the shape of the others.
    - `docs/LESSONS.md`: a line for anything that broke or surprised us. Take out what turned out to be wrong.
    - `docs/PLAN.md`: tick what's done, and add any of my notes that aren't in it.
    - Scripts in the temporary folder that would be missed: move them into `tools/`. The next session can't see that folder.
 
-4. **Commit and push.** One commit for each finished objective, not for each change, in my name only. If there are several unpushed commits for the same objective, fold them into one first. Run `git fetch` first. Leave files that aren't ours alone, such as `AGENTS.md`.
+4. **Commit and push.** One commit for each finished objective, not for each change, in my name only. If there are several unpushed commits for the same objective, fold them into one first. Run `git fetch` first. If a version went into my game, run `sync.ps1 release` after the push. Leave files that aren't ours alone, such as `AGENTS.md`.
 
 5. **Hand over.** If I asked for a new session, start it in this same folder and not in a worktree, because `game-path.txt` and the reference images aren't in Git. Give it a short brief: what to do first, and anything from this conversation that isn't in the files. If you can't start one, tell me to open a new session in this folder and type "carry on".
 

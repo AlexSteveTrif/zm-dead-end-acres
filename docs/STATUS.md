@@ -2,11 +2,11 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 28 December 2026, 7:00 PM
+**Last changed:** 28 December 2026, 7:20 PM
 
 ## In my game
 
-**The build from 28 December, 6:16 PM**, number 1 in `sync.ps1 builds`. It has everything except the signs below.
+**Version 0.4,** built on 28 December at 6:16 PM. It has everything except the signs below.
 
 Nobody has tried these in the game yet:
 
@@ -16,7 +16,7 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-**The signs, from my third list of notes.** All 56 pictures we painted were cut off or doubled in the game. They're whole now, and about 20 have moved out from behind posts, trees and walls. Every check passes, and it needs a full build.
+**Version 0.5, so far: the signs, from my third list of notes.** All 56 pictures we painted were cut off or doubled in the game. They're whole now, and about 20 have moved out from behind posts, trees and walls. Every check passes, and it needs a full build.
 
 ## Next
 
@@ -27,13 +27,12 @@ Ideas in `docs/IDEAS.txt` wait until I say so. The hash driveway is the first.
 
 Waiting for my answer:
 
-- Versions. `CHANGELOG.md` is a draft of a version history, from 0.1 to the coming 0.5, and isn't committed yet. The plan: `sync.ps1 build` takes the number from its top entry and puts it on the saved build and in the game's menu, the README links to it, and every version gets an entry on the repo's Releases page, without a download. Do I want it like that?
 - The board at the front gate says DEAD END ACRES, and so does the game's menu. The rule is that players only ever see Sunnyvale. Which one should it say?
 - 225 rust and dirt streaks on the trailers have never been visible, because they face into the walls. Turning them round is one small change, in `trailer()` in `tools/looks.py`. Do I want them?
 
 ## If the gates still can't be bought
 
-The version from 28 December, 3:23 PM has gates that work. They had two buttons each, hanging in open air on either side of the gate. `load-build` puts that version back, but its cheeseburgers can't be picked up. Then give the gates two buttons again: `tools/greybox.py`, where it says "One button for both sides".
+Version 0.2 has gates that work. They had two buttons each, hanging in open air on either side of the gate. `load-build 0.2` puts it back, but its cheeseburgers can't be picked up. Then give the gates two buttons again: `tools/greybox.py`, where it says "One button for both sides".
 
 ## Good to know
 
