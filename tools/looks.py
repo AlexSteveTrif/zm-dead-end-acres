@@ -449,7 +449,7 @@ def trailer(s, b, busy):
         for a in gaps(s, w, 78, 126, 44):
             s.claim(w, "window", a - 4, a + 48, 78, 126)
             window(s, w, a, 44, 82, 122, look.trim, "burned" if burned else rng.choice(("blinds", "blinds", "dark", "curtain", "curtain", "boards")))
-            if not burned and rng.random() < .2 and s.free(w, a + 2, a + 42, 48, 77):
+            if not burned and rng.random() < .2 and s.free(w, a + 2, a + 42, 48, 77) and b.kind != "open":  # its back would show indoors
                 s.claim(w, "air conditioner", a + 2, a + 42, 48, 77)
                 s.prop("ac_unit_wall_mount_01", *w.spot(a + 22, 62, -15), turn=w.yaw + 90)  # most of it is inside the wall
         for _ in range(round(w.long / 70)):
