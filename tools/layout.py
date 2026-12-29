@@ -617,7 +617,7 @@ SPAWNS = {
 
 STARTS = [Spot(f"P{i + 1}", x, -112, "", "") for i, x in enumerate((-288, -352, -416, -480))]
 
-ROUTES = [  # found by a path finder: every one is at least 96 wide
+ROUTES = [  # found by tools/routes.py: every one is at least 96 wide
     Route("1", "Around the parked cars", "start_zone", True, [(-784, -256), (-776, -400), (-552, -400), (-464, -384), (-448, -160), (-520, -120), (-744, -120), (-784, -144)]),
     Route("19", "Around the pile-up", "start_zone", True, [(-200, 560), (-192, 664), (16, 744), (96, 728), (152, 488), (112, 320), (-64, 320)]),
     Route("2", "Over the bar deck and round the lot", "start_zone", True, [(-640, -112), (-800, -144), (-840, -184), (-880, -64), (-864, -8), (-624, 0), (-384, 8), (-336, -32), (-440, -120)]),
