@@ -33,6 +33,8 @@ Add a line when something breaks, or when the game turns out to work differently
 - Link always ends with a complaint about spaces in the folder's name. It's harmless. What counts is that it says `done`.
 - After a build, `usermaps/zm_dead_end_acres/zone_source/all/assetlist/zm_dead_end_acres.csv` in the Mod Tools folder lists everything that was packed. Use it to check that something new is really in there.
 - Pushing needs `git -c http.postBuffer=209715200 push origin main`, because the map files are big.
+- Other sessions push from this folder too. Before you amend a commit, run `git fetch` and check that it isn't on GitHub yet. One already was, so the next one went up unfinished.
+- Changes to `sync.ps1` get tried in a pretend game folder first, with `tools/test/versions.ps1`. That found two builds in the same minute being mixed up.
 - The README and `docs/BUILD.md` also get changed from other sessions. Run `git fetch` and read them again before editing.
 
 ## Checking
@@ -40,7 +42,7 @@ Add a line when something breaks, or when the game turns out to work differently
 - **"Finished" isn't "passed".** Read what a check printed, and its exit code. The tests once crashed for hours without anybody noticing, and a build once "completed" that had failed at Compile.
 - **The previews can share our mistakes.** They drew every sign whole while the game cut them all off, because they used the same wrong rule. When I send a screenshot, first draw the same spot and make the preview show the same fault. Only then can it judge the fix.
 - **Try a new check on the old mistake.** Put the bug back in a copy and see if the check finds it. The first test for invisible walls didn't.
-- **When something players use gets moved, check how it's used, not only how it looks.** The gates broke because their buttons were moved to look tidier.
+- **When something players use gets moved, check how it's used, not only how it looks.** The gates broke because their buttons were moved to look tidier. `tools/preview/changes.py` shows that nothing else moved along with it.
 - **None of the checks can see the game.** Say so, and say exactly what to test and what I should see.
 - **Save after every change,** by adding it to the objective's own commit (`git commit --amend`) until that's on GitHub. Splitting a pile of changes into commits afterwards once cut a function in half.
 

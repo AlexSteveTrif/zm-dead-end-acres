@@ -2,7 +2,7 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 28 December 2026, 7:38 PM
+**Last changed:** 28 December 2026, 7:55 PM
 
 ## In my game
 
@@ -22,7 +22,7 @@ Nothing.
 
 ## Next
 
-1. **My third playtest notes.** I'm playing now and I'll send what I find. Put each note in `docs/PLAN.md` under "Third playtest notes" as soon as it arrives, then fix them together in one build.
+1. **My notes from playing 0.5.** Put each one in `docs/PLAN.md` as soon as it arrives, under a new heading, "Fourth playtest notes". Then fix them together in the next version, which needs an entry of its own at the top of `CHANGELOG.md`.
 2. Then the later phases in `docs/PLAN.md`: a bigger quest, sound and lighting, and an online test. Ask me before starting one.
 
 Ideas in `docs/IDEAS.txt` wait until I say so. The hash driveway is the first.
@@ -30,6 +30,7 @@ Ideas in `docs/IDEAS.txt` wait until I say so. The hash driveway is the first.
 Waiting for my answer:
 
 - The board at the front gate says DEAD END ACRES, and so does the game's menu. The rule is that players only ever see Sunnyvale. Which one should it say?
+- Do I want the commit rule in a settings file that all my projects read, for games I make later?
 - 225 rust and dirt streaks on the trailers have never been visible, because they face into the walls. Turning them round is one small change, in `trailer()` in `tools/looks.py`. Do I want them?
 
 ## If the gates still can't be bought
@@ -40,4 +41,5 @@ Version 0.2 has gates that work. They had two buttons each, hanging in open air 
 
 - When I ask for a fix to be put in the game, that's a yes to building it. Otherwise ask me before a build.
 - I'm often playing while you work. The build runs fine next to the game, and only `built-to-game` needs it closed. Tell me when, and have the copy start by itself once the game is closed.
+- `share/` has a package about the map for my friend, from another session. Git doesn't track it. Leave it alone unless I ask.
 - `AGENTS.md` in this folder is an older copy of `CLAUDE.md`, made for Codex. Git doesn't track it. Leave it alone unless I ask.

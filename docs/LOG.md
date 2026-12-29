@@ -9,6 +9,23 @@ Everything done on the map so far, newest first. Sessions add an entry at the to
 
 **An entry has:** what I asked for, what changed, which build it went into, and what's left over. Keep it under 25 lines.
 
+## 28 December 2026, night: signs, fewer commits, and version numbers
+
+**I asked for:** signs that aren't cut off at the edges, far fewer commits, version numbers with a history on GitHub, and then 0.5 in my game.
+
+**What changed**
+
+- **Every sign is whole.** The game counts 1,024 as one whole copy of any picture on a flat sheet. All 56 of ours were laid out by their own size, so they were cut off or doubled. The oil stains and tire tracks had the same mistake.
+- Seven paintings stay clear of their own edges now, and about 20 signs came out from behind posts, trees, barrels and walls.
+- **Checks:** `tools/greybox.py` stops if a sign is cut off, doubled, stretched, back to front, covered by a block or hung in a window. `tools/preview/signs.py` shows every sign from where a player reads it, and `tools/preview/changes.py` what's different in the map since a commit.
+- **Commits:** one for each finished objective, and one push for each build.
+- **Versions:** `CHANGELOG.md` has the history from 0.1 on. `sync.ps1 build` takes the number from its top entry and puts it on the saved build and in the game's menu, and `release` gives it an entry on the Releases page. `tools/test/versions.ps1` tests all of that in a pretend game folder.
+- The saved builds have their numbers in their names, and 0.1 to 0.5 are on the Releases page.
+
+**Build:** 0.5, at 7:36 PM. No errors, and it's in my game. Nobody has tried it yet.
+
+**Left over:** the questions in `docs/STATUS.md` that are waiting for my answer.
+
 ## 28 December 2026, evening: gates, mystery box and this log
 
 **I asked for:** a gate that can't be bought (it turned out to be all of them), no mystery box in the first area and a random start every game, and a way to start new sessions without losing anything.
@@ -22,7 +39,7 @@ Everything done on the map so far, newest first. Sessions add an entry at the to
 - The preview tools moved into `tools/preview/`, and the route finder into `tools/routes.py`. Until now they were in a temporary folder.
 - New: `docs/STATUS.md`, this log, `docs/LESSONS.md` and the `/wrap-up` command.
 
-**Build:** 6:16 PM. No errors, and it's in my game. Nobody has tried it yet.
+**Build:** 0.4, at 6:16 PM. No errors, and it's in my game. Nobody has tried it yet.
 
 ## 28 December 2026, late afternoon: second playtest notes
 
@@ -39,7 +56,7 @@ Everything done on the map so far, newest first. Sessions add an entry at the to
 - **Saved builds:** `sync.ps1` keeps every build in a folder named by date and time, and can put one back in the game.
 - **Tests:** the bots walk every doorway both ways and every room from end to end. `tools/fit.py` finds models with see-through walls.
 
-**Builds:** 5:26 PM and 5:47 PM. No gate can be bought in either of them. That's what the entry above fixes.
+**Builds:** 0.3 at 5:26 PM and 0.3.1 at 5:47 PM. No gate can be bought in either of them. That's what the entry above fixes.
 
 ## 28 December 2026, afternoon: first playtest notes
 
@@ -56,7 +73,7 @@ Everything done on the map so far, newest first. Sessions add an entry at the to
 - Dirt trails along every loop, a lower and warmer sun, a light haze, and butterflies, leaves and dust.
 - **Tests:** bots that walk, try to escape and train zombies in the finished map. New checks for props in the way, missing assets and script calls.
 
-**Build:** 3:23 PM. Its gates work, but its cheeseburgers can't be picked up.
+**Build:** 0.2, at 3:23 PM. Its gates work, but its cheeseburgers can't be picked up.
 
 ## 28 December 2026, morning: the whole park, and the first builds
 
@@ -68,7 +85,7 @@ Everything done on the map so far, newest first. Sessions add an entry at the to
 - `sync.ps1 build` runs the whole build with one command.
 - `docs/trailer-map.png` gives every trailer an address, and `docs/IDEAS.txt` holds ideas for later. The first one is the hash driveway.
 
-**Build:** the first full one without errors was finished around 11:30 AM. I played it to round 25.
+**Build:** 0.1, the first full one without errors, finished around 11:30 AM. I played it to round 25.
 
 ## 27 December 2026: plan, story and layout
 

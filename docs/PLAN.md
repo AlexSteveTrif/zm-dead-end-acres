@@ -148,7 +148,7 @@ I played the version above and sent these. **All of them are built and have pass
 
 ## Third playtest notes, 28 December
 
-My notes from playing the 5:47 PM build. **All three are in version 0.5, waiting for their first test in the game.** I'm still adding to the list.
+My notes from playing 0.3.1 and 0.4. **All three are in version 0.5, waiting for their first test in the game.**
 
 | | My note | What was wrong, and how it's fixed |
 |---|---|---|
