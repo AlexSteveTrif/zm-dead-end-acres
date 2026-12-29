@@ -51,7 +51,7 @@ def roadblock(s, b):
     """ROAD CLOSED, MOSTLY."""
     x, y, rng = (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, s.rng
     for k, px in enumerate((b.x1 + 14, b.x2 - 14, b.x1 + 46)):
-        s.prop("barrel_traffic_plastic_01", px, y + (0, 0, -18)[k], 0, rng.uniform(0, 360), .9, True)
+        s.prop("barrel_traffic_plastic_01", px, y + (0, 0, 18)[k], 0, rng.uniform(0, 360), .9, True)  # the third one behind it, clear of the sign
     for z in (18, 32):  # a striped sawhorse
         for k in range(10):
             s.box((x - 40 + 8 * k, y - 1, z, x - 32 + 8 * k, y + 1, z + 9), own("paint_orange") if k % 2 else WHITE, True)
@@ -411,9 +411,11 @@ def traps(s):
             s.prop("zm_der_trap_control_box", x - dx, y - dy, up + 48, yaw)
             s.prop("zm_der_trap_control_conduit", x + dx, y + dy, up + 64, yaw)
             name = "sign_zap" if t.kind == "electric" else "sign_grease"
-            s.picture(name, w, 2, 26, up + 78, up + 78 + 24 * s.shape_of(name) / 100, 1.8, None)
+            top = up + 78 + 24 * s.shape_of(name) / 100
+            s.box(w.box(1.4, 26.6, up + 77.4, top + .6, 0, 5.4), DARK)  # a box that sticks out further than the posts of a fence do
+            s.picture(name, w, 2, 26, up + 78, top, 5.6, None)
             s.tube(x + 1.6 * dx, y + 1.6 * dy, up, up + 24, 1, GREY, 6)
-            s.prop("light_led_bulb_on", x + 4 * dx, y + 4 * dy, up + 94, 0, 1)
+            s.prop("light_led_bulb_on", x + 4 * dx, y + 4 * dy, top + .6, (180, 0, 0), 1)  # standing on the box, not in front of the picture
         if t.kind == "electric":
             ends = [(t.x1 + 1, my), (t.x2 - 1, my)] if across else [(mx, t.y1 + 1), (mx, t.y2 - 1)]
             for k, (x, y) in enumerate(ends):

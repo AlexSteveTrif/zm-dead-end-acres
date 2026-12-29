@@ -7,7 +7,7 @@ from math import asin, cos, degrees, pi, sin
 
 import layout as L
 import mapfile as M
-from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, RUBBER, RUST, RUSTY, SOIL, WHITE, on_ellipse, own, patch)
+from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, RUBBER, RUST, RUSTY, SOIL, WHITE, hides_the_board, on_ellipse, own, patch)
 
 STEEL = "t7_metal_bare_chrome_brushed"
 
@@ -389,8 +389,9 @@ def weeds(p):
 def sapling(p, u):
     """A tree at the back of a yard, reaching over the path."""
     kind, low, high, deep = p.rng.choice((("foliage_tree_birch_sml_green", .8, 1.15, 6), ("foliage_tree_birch_med_green", .5, .7, 40), ("foliage_tree_spruce_norway_medium", .8, 1.2, 14)))
-    scale = p.rng.uniform(low, high)
-    p.prop(kind, u, min(12, p.deep * .4), -deep * scale, p.rng.uniform(0, 360), scale)
+    scale, turn, v = p.rng.uniform(low, high), p.rng.uniform(0, 360), min(12, p.deep * .4)
+    if not hides_the_board(*p.at(u, v)):
+        p.prop(kind, u, v, -deep * scale, turn, scale)
 
 
 def shrubs(p):
@@ -623,6 +624,8 @@ def spool(q):
 def shade_tree(q):
     """A tree in a ring of painted stones, with a tire swing or a bench if there is room."""
     kind, deep, low, high = q.rng.choice((("foliage_tree_birch_med_green", 46, .72, .95), ("foliage_tree_spruce_norway_tall", 46, .8, 1.15), ("foliage_tree_birch_med_green", 46, .66, .9), ("foliage_tree_ponderosa_pine_tall", 46, .6, .82)))
+    if hides_the_board(q.x, q.y):  # nothing with branches down to the ground, so you can read it past the trunk
+        kind, deep, low, high = "foliage_tree_birch_med_green", 46, .85, .95
     scale = q.rng.uniform(low, high)
     q.s.prop(kind, q.x, q.y, -deep * scale, q.rng.uniform(0, 360), scale, True)
     r = q.r - 5

@@ -38,7 +38,7 @@ def sale(s, b):
         if 30 + 36 * k < p.long - 16:
             p.prop(kind, 24 + 36 * k, p.wide / 2, 0, rng.uniform(-20, 20) + 90, .72)
     if "first" in b.name:
-        post_sign(s, "sign_sale", b.x1 - 30, b.y1 + 4, "W", 40, 26)
+        post_sign(s, "sign_sale", b.x1 - 30, b.y1 + 13, "W", 36, 46)  # clear of the wall, and over the firewood
 
 
 def seats(s, b):
@@ -311,6 +311,18 @@ def ground(s, g):
 
 # --- Fences -------------------------------------------------------------------------------
 
+def between_posts(s, w, kind, a, wide, z0, z1):
+    """The nearest place to a on a fence where a sign misses the posts, which stick out further than it does, and the gates."""
+    n, half = max(1, round(w.long / 96)), 3.6 if kind == "wood" else 2.6  # looks.fence puts the posts in the same places
+    taken = [(p - half, p + half) for p in (min(max(w.long * k / n, 3), w.long - 3) for k in range(n + 1))]
+    x1, y1, _, x2, y2, _ = w.box(0, w.long, 0, 1, 0, 14)
+    for d in L.DOORS:
+        if d.x1 < x2 and x1 < d.x2 and d.y1 < y2 and y1 < d.y2:
+            taken.append((d.x1 - x1 - 1, d.x2 - x1 + 1) if w.side in "SN" else (d.y1 - y1 - 1, d.y2 - y1 + 1))
+    fits = lambda at: 1 <= at <= w.long - 1 - wide and not any(at < q and p < at + wide for p, q in taken) and s.free(w, at, at + wide, z0, z1)
+    return min(filter(fits, [a, *(p - wide for p, _ in taken), *(q for _, q in taken)]), key=lambda at: abs(at - a), default=None)
+
+
 def fences(s, scene, g):
     """Patch the fences with whatever was lying around, and lean things against them."""
     rng = s.rng
@@ -345,7 +357,10 @@ def fences(s, scene, g):
                     name = rng.choice(signs)
                     wide = 40 if name in ("sign_out", "sign_lot") else 24 if name == "sign_slow" else 17
                     tall = wide * s.shape_of(name) / 100
-                    s.picture(name, w, a, a + wide, 44, 44 + tall, 1.6 if kind == "wood" else 2.4, None)
+                    low = min(44, 73 - tall)  # under the middle rail
+                    at = between_posts(s, w, kind, a, wide, low, low + tall)
+                    if at is not None:
+                        s.picture(name, w, at, at + wide, low, low + tall, 1.6 if kind == "wood" else 2.4, None)
                 elif use < .62 and kind == "wood":  # hub caps and number plates, nailed up in a row
                     for k in range(rng.randint(2, 4)):
                         c = w.spot(a + 8 + 15 * k, rng.uniform(52, 66), 0)
@@ -476,9 +491,9 @@ def overhead(s):
 def corners(s):
     """Signs on sticks where people come and go, and what floats on the lake."""
     post_sign(s, "sign_slow", -236, -1500, "E", 26, 34)
-    post_sign(s, "sign_slow", -1204, 824, "S", 26, 34)
+    post_sign(s, "sign_slow", -1200, 824, "S", 26, 34)
     post_sign(s, "sign_lake", 1486, -560, "W", 46, 30)
-    post_sign(s, "sign_lake", 1716, 1300, "W", 46, 30)
+    post_sign(s, "sign_lake", 1716, 1300, "W", 46, 46)  # over the driftwood
     post_sign(s, "sign_lot", -1932, 456, "N", 40, 22)
     post_sign(s, "sign_band", -240, 1300, "E", 18, 34)
     rng = s.rng

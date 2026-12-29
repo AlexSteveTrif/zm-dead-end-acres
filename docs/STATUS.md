@@ -2,11 +2,11 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 28 December 2026, 6:27 PM
+**Last changed:** 28 December 2026, 7:00 PM
 
 ## In my game
 
-**The build from 28 December, 6:16 PM**, number 1 in `sync.ps1 builds`. It has everything that's in the project.
+**The build from 28 December, 6:16 PM**, number 1 in `sync.ps1 builds`. It has everything except the signs below.
 
 Nobody has tried these in the game yet:
 
@@ -16,7 +16,7 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-Nothing.
+**The signs, from my third list of notes.** All 56 pictures we painted were cut off or doubled in the game. They're whole now, and about 20 have moved out from behind posts, trees and walls. Every check passes, and it needs a full build.
 
 ## Next
 
@@ -24,6 +24,11 @@ Nothing.
 2. Then the later phases in `docs/PLAN.md`: a bigger quest, sound and lighting, and an online test. Ask me before starting one.
 
 Ideas in `docs/IDEAS.txt` wait until I say so. The hash driveway is the first.
+
+Waiting for my answer:
+
+- The board at the front gate says DEAD END ACRES. The rule is that players only ever see Sunnyvale. Which one should it say?
+- 225 rust and dirt streaks on the trailers have never been visible, because they face into the walls. Turning them round is one small change, in `trailer()` in `tools/looks.py`. Do I want them?
 
 ## If the gates still can't be bought
 

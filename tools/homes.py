@@ -87,7 +87,7 @@ def ice_box(s):
     x1, y1, x2, y2, z, rng = r.x1, r.y1, r.x2, r.y2, r.z, s.rng
     # The ice, with its lines and everything that froze into it, is one long painted sheet. It lies just over the slippery clip
     n = 12
-    s.sheet("dea_ice_rink", [[(x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * j / 4, z + 1.15, 255, 128 * i / n, 32 * (1 - j / 4)) for j in range(5)] for i in range(n + 1)])
+    s.whole("dea_ice_rink", [[(x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * j / 4, z + 1.15, 255, i / n, 1 - j / 4) for j in range(5)] for i in range(n + 1)])
     gates = [(m[0], m[2], (m[1] + m[3]) / 2 > (y1 + y2) / 2) for m in L.MATS]  # from, to, and whether it is on the north side
 
     def rim(inside, outside, low, high, paint, solid=False):
@@ -150,8 +150,9 @@ def ice_box(s):
         for _ in range(round(w.long / 9)):
             a = rng.uniform(3, w.long - 3)
             x, y, _ = w.spot(a, 0, -rng.uniform(2, 5))
-            long = rng.uniform(4, 15)
-            s.prism(on_ellipse(x, y, rng.uniform(.7, 1.5), rng.uniform(.7, 1.5), 5), "z", z + 112 - long, z + 112, own("ice"))
+            long, icicle = rng.uniform(4, 15), on_ellipse(x, y, rng.uniform(.7, 1.5), rng.uniform(.7, 1.5), 5)
+            if not (side == "N" and 286 < a < 364):  # not in front of the sign
+                s.prism(icicle, "z", z + 112 - long, z + 112, own("ice"))
     # The scoreboard, a rack of sticks up on the wall, and two lamps in cages
     s.box((x1, (y1 + y2) / 2 - 36, z + 78, x1 + 4, (y1 + y2) / 2 + 36, z + 108), BLACK)
     r.words("HOME 2", "W", 88, 96, 8, False)
@@ -162,7 +163,7 @@ def ice_box(s):
         s.pole(p, q, .8, own(("boards_yellow", "paint_red", "boards_teal", "paint_cream")[k % 4]))
         s.pole(r.spot("N", a, 40, 5), r.spot("N", a - 8, 38, 6.4), .9, DARK)
     r.hang("N", 494, 66, 77, 80, 3, OLD_PLANKS)
-    r.art("sign_ice", "E", 36, 104, 78)
+    r.art("sign_ice", "N", 290, 70, 80)
     for k in range(5):
         s.prop("ball_rubber_gym_01_small_red" if k == 0 else "dea_can_flat", x1 + 120 + 96 * k, y1 + rng.uniform(34, y2 - y1 - 34), z + (4 if k == 0 else 1.4), 0, .28 if k == 0 else 1)
     for x in (x1 + 190, x1 + 420, x1 + 630):
@@ -206,7 +207,7 @@ def suds(s):
     r = Room(s, "Suds and Snacks")
     rng = s.rng
     r.skirting(own("paint_cream"))
-    r.art("sign_suds", "S", 480, 96, 50)
+    r.art("sign_suds", "S", 480, 96, 67)
     r.art("sign_lint", "N", 420, 40, 44)
     r.words("NO DYE", "N", 260, 84, 9)
     r.words("NO MUD", "N", 130, 84, 9)
@@ -285,7 +286,7 @@ def tyrones(s):
     r.skirting()
     for k, (side, a, wide, low, paint) in enumerate((("S", 300, 26, 52, "paint_teal"), ("S", 334, 18, 56, "paint_orange"), ("N", 380, 34, 50, "paint_maroon"), ("N", 620, 22, 54, "paint_sea"))):
         r.hang(side, a, wide, low, low + wide * .8, 1, own(paint), DARK_WOOD)
-    r.art("sign_band", "E", 118, 26, 46)
+    r.art("sign_band", "S", 420, 26, 46)
     s.box((r.x1 + 180, r.y1 + 52, r.z, r.x1 + 316, r.y1 + 128, r.z + .7), "dea_carpet_red")
 
 

@@ -179,6 +179,7 @@ This covers most of the map in about 15 minutes, and it's a good way to check th
 | Look around when you start | A bar deck under a sign that says LAST ROUND. Two old cars and a bathtub on wheels on your left |
 | Look into the distance | A low, warm sun, long shadows, and a light haze over the far trees |
 | Look at a gate from both sides | Its price on a board in the middle. You can buy it from either side |
+| Read the signs as you go | Every one is whole: not cut off, not doubled, and nothing in front of it |
 | Wait a few seconds into the first round | A message that the power is out, and the four areas that have a cheeseburger in them |
 | Walk to the lane | A white van and a yellow car nose to nose, with dirt trails worn around them |
 | Go through Door 1 and down the lane | Half a house parked across the road. Go round it, or through the trailers beside it |
@@ -294,7 +295,7 @@ The README covers [more error messages](../README.md#if-something-goes-wrong).
 
 | Check | What it makes sure of |
 |---|---|
-| `tools/greybox.py` | Every block is closed and none overlap. You can reach every area and nowhere else. Shut doors keep you in, and you can't jump out. Every spot is inside a zone, every spawn is somewhere sensible, and the map script joins up every door. No door, window or sign overlaps another on the same wall |
+| `tools/greybox.py` | Every block is closed and none overlap. You can reach every area and nowhere else. Shut doors keep you in, and you can't jump out. Every spot is inside a zone, every spawn is somewhere sensible, and the map script joins up every door. No door, window or sign overlaps another on the same wall. Every sign shows its whole picture, and no block stands in front of it |
 | `tools/fit.py` | No prop sticks out where zombies walk, every model and texture exists, and none of our own models has a wall you can see through. It measures the real shape of each one |
 | `tools/check_scripts.py` | Every call in the scripts matches the game's own scripts, and everything they ask for is packed with the map |
 | `tools/test/run.ps1` | Test bots run every loop, walk every trailer from end to end and through every doorway, and try to escape. They train 24 zombies on every loop, and one zombie from every spawn has to reach every area |

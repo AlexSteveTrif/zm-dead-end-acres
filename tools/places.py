@@ -124,7 +124,7 @@ def bar(s, b):
         s.tube(x, b.y1 + 2, z, z + 3, 4, DARK, 8)
     w = Wall(home(b)[1:5], "S")
     off = b.x1 - home(b).x1
-    s.picture("sign_tab", w, off - 43, off - 5, z + 50, z + 88, 1.6, DARK_WOOD)
+    s.picture("sign_tab", w, off - 43, off - 5, z + 44, z + 82, 1.6, DARK_WOOD)  # low enough to miss the lamp
     for a in (-6, long + 6):
         s.prop("lamp_old_wall_pan_01_on", b.x1 + a, wall, z + 97, 90)
     lamp(s, b.x1 + long / 2, b.y1 + 26, z + 80, 210)
@@ -164,7 +164,7 @@ def gym(s, b):
     off = b.x1 - w.rect[0]
     s.picture("sign_gym", w, off + 3, off + 45, z + 48, z + 91.7, 1.2, DARK_WOOD)
     for n, kind in enumerate(("boxing_gloves_lt", "boxing_gloves_rt")):  # hung from the corner of the sign
-        s.prop(kind, b.x1 + 10 + 8 * n, b.y2 - 5, z + 47, 90 + 14 * n, 1)
+        s.prop(kind, b.x1 + 10 + 8 * n, b.y2 - 5, z + 40, 90 + 14 * n, 1)
 
 
 def bag(s, b):
@@ -258,7 +258,7 @@ def guest_shed(s):
             x, y, _ = w.spot(a + 6 + (b - a - 12) * k / 3, 0, 5)
             s.prop("foliage_grass_flowers", x, y, 45, s.rng.uniform(0, 360), .38)
     gable(s, x1, y1, x2, y2, high, 54, "y", out, RUST)
-    s.picture("sign_beans", front, front.long / 2 - 40, front.long / 2 + 40, high + 6, high + 39.6, 1, None)
+    s.picture("sign_beans", front, front.long / 2 - 40, front.long / 2 + 40, high + 3, high + 36.6, 1, None)
     # Inside
     z = f.height
     for y in range(int(f.y1) + 34, int(f.y2), 48):
@@ -266,7 +266,7 @@ def guest_shed(s):
     s.prop("sin_wool_blanket_flat_01_red", (f.x1 + f.x2) / 2 + 20, (f.y1 + f.y2) / 2, z - 1.4, 12, 1.1)
     s.prop("sin_hanging_lamp_01", (f.x1 + f.x2) / 2 - 10, (f.y1 + f.y2) / 2 - 30, high - 4, 0, .8)
     lamp(s, (f.x1 + f.x2) / 2 - 10, (f.y1 + f.y2) / 2, high - 26, 220, "1 0.74 0.45")
-    for k, (x, y, name) in enumerate(((f.x1 + .4, -716, "sign_band"), (f.x1 + .4, -742, "sign_dog"))):
+    for k, (x, y, name) in enumerate(((f.x1 + .4, -746, "sign_band"), (f.x1 + .4, -772, "sign_dog"))):
         s.picture(name, Wall((x - 1, y - 9, x, y + 9), "E"), 0, 18, z + 44, z + 66, .3)
     string_lights(s, (x1 - 10, y1 - 12, high - 6), (x2 + 10, y1 - 12, high - 6), 8)
     # Out the front: a doormat, wellies' worth of mud, a tub to wash in and a board on the path
@@ -381,7 +381,7 @@ def burger(s, b):
     side = y - 47  # the side facing the customers
     hatch = (x - 72, x + 36)
     # The big sign on the roof
-    wide, low = 116, 114
+    wide, low = 116, 130  # high enough to see over the open hatch
     w = Wall((x - 78, side + 14, x - 78 + wide, side + 18), "S")
     s.box((*w.rect[:2], low, *w.rect[2:], low + 58), PLYWOOD, True)
     s.picture("sign_burger", w, 0, wide, low, low + 58, .4, None)

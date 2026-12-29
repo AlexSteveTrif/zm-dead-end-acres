@@ -5,9 +5,10 @@ changes how the map plays: what it adds can be walked through, is out of reach, 
 block that was already there. The trailers, vehicles and signs are our own designs.
 """
 import random
+import re
 import sys
 from collections import Counter, namedtuple
-from math import cos, hypot, pi, radians, sin
+from math import cos, dist, hypot, pi, radians, sin
 
 import layout as L
 import mapfile as M
@@ -30,6 +31,7 @@ CONCRETE, BRICK = ("t7_concrete_bare_weathered_01", 128), "t7_brick_worn_dirty_r
 LINK = ("t7_metal_chainlink_worn", 32)
 GRAVEL_OVER, DIRT_OVER = "dea_gravel_over", "t7_dirt_rocky_01_blend"
 RUTS, OIL = "dea_ruts", "t7_decal_grunge_oil_stain_01"
+# Stains that run down a wall: the texture, and how wide and tall one is in inches
 STREAKS = (("t7_decal_grunge_leaking_02", 32, 64), ("t7_decal_grunge_leakage_01", 64, 32), ("t7_decal_grunge_rust_01", 64, 32), ("t7_decal_grunge_leaking_01", 64, 16))
 LAKE, POOL = "t7_water_pond", "dea_pool_water"  # the lake ripples and flows. Both splash when they are shot
 NETTING = "dea_netting"
@@ -264,6 +266,10 @@ class Scene:
             rows = [[(x, y, z + self.lift, *more) for x, y, z, *more in row] for row in rows]
         self.world.append(M.sheet(self.name("sheet"), texture, rows, scale))
 
+    def whole(self, texture, rows):
+        """A sheet with one whole picture on it, from edge to edge. Across and down go from 0 to 1 here."""
+        self.sheet(texture, M.whole(rows))
+
     def water(self, texture, rows, scale=1):
         """Water that bullets hit, set up the way Treyarch's maps do it. The game adds the splash and the ripples."""
         self.world.append(M.sheet(self.name("water"), texture, rows, scale, "umbraTarget"))
@@ -283,12 +289,11 @@ class Scene:
 
     def picture(self, name, wall, a0, a1, z0, z1, d=1.2, frame=DARK_WOOD):
         """One of our own signs, flat on a wall."""
-        across, down, _ = PAINTED[name]
         self.claim(wall, name, a0, a1, z0, z1)
         if frame:
             self.box(wall.box(a0 - 1.6, a1 + 1.6, z0 - 1.6, z1 + 1.6, 0, d - .15), frame)
-        ends = ((a1, 0), (a0, across / 16)) if wall.side in "NW" else ((a0, 0), (a1, across / 16))
-        self.sheet("dea_" + name, [[(*wall.spot(a, z, d), 255, u, v) for z, v in ((z0, down / 16), (z1, 0))] for a, u in ends])
+        ends = ((a1, 0), (a0, 1)) if wall.side in "NW" else ((a0, 0), (a1, 1))
+        self.whole("dea_" + name, [[(*wall.spot(a, z, d), 255, u, v) for z, v in ((z0, 1), (z1, 0))] for a, u in ends])
 
     def words(self, wall, text, a, z, tall, d=2.0, dark=True):
         """Stencil letters on a wall. a is the middle of the line and z the bottom."""
@@ -457,8 +462,8 @@ def trailer(s, b, busy):
             big, a = rng.uniform(.9, 1.5), rng.uniform(6, max(7, w.long - 80))
             low = max(32, 158 - tall * big)
             if a + wide_ * big < w.long - 5 and s.free(w, a, a + wide_ * big, low, 158):
-                rows = [[(*w.spot(e, z, .9), 255, u, v) for z, v in ((low, tall), (158, 0))] for e, u in ((a + wide_ * big, 0), (a, wide_))]
-                s.sheet(texture, rows[:: -1 if side in "NW" else 1])
+                rows = [[(*w.spot(e, z, .9), 255, u, v) for z, v in ((low, 1), (158, 0))] for e, u in ((a + wide_ * big, 0), (a, 1))]
+                s.whole(texture, rows[:: -1 if side in "NW" else 1])
         for r in L.WINDOWS.values():  # a rough frame round the ones zombies climb out of
             x1, y1, _, x2, y2, _ = w.box(0, w.long, 0, 1, -8, 0)
             if x1 <= r[0] and y1 <= r[1] and x2 >= r[2] and y2 >= r[3]:
@@ -680,15 +685,16 @@ def ground_cover(s):
         for off in (-34, 34):
             line = [(lo + (hi - lo) * k / n, middle + off + 14 * sin(k * .55) + rng.uniform(-2, 2)) for k in range(n + 1)]
             solid = lambda k, side: 0 if k in (0, n) or abs(side) > 9 else 130
+            tread = lambda side: M.COPY * (.5 + side / 26.7)  # the picture is one tire wide, so one copy goes across each track
             if along == "y":
-                rows = [[(m + side, a, .55, solid(k, side), 8 + side * .6, -a) for k, (a, m) in enumerate(line)] for side in (-15, -7, 7, 15)]
+                rows = [[(m + side, a, .55, solid(k, side), tread(side), -a, side, -a) for k, (a, m) in enumerate(line)] for side in (-15, -7, 7, 15)]
             else:
-                rows = [[(a, m + side, .55, solid(k, side), 8 + side * .6, a) for side in (-15, -7, 7, 15)] for k, (a, m) in enumerate(line)]
+                rows = [[(a, m + side, .55, solid(k, side), tread(side), a, side, a) for side in (-15, -7, 7, 15)] for k, (a, m) in enumerate(line)]
             s.sheet(RUTS, rows)
     for b in L.PROPS:
         if b.kind in models.LOOKS and b.kind not in ("boat_red", "boat_green", "camper_mint"):
             x, y, r = (b.x1 + b.x2) / 2 + rng.uniform(-30, 30), (b.y1 + b.y2) / 2 + rng.uniform(-20, 20), rng.uniform(40, 62)
-            s.sheet(OIL, [[(x + a * r, y + c * r, .6, 255, 64 + a * 64, 64 - c * 64) for c in (-1, 1)] for a in (-1, 1)])
+            s.whole(OIL, [[(x + a * r, y + c * r, .6, 255, (1 + a) / 2, (1 - c) / 2) for c in (-1, 1)] for a in (-1, 1)])
     # Bare dirt round the steps, porches, tables and machines, and here and there on the grass
     worn = [((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, 110) for b in L.STEPS + [p for p in L.PROPS if p.kind in ("porch", "table", "fire", "beans", "hut", "burger", *models.LOOKS)]]
     worn += [(i.x, i.y, 80) for i in L.ITEMS if i.kind == "perk"] + [((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 90) for r in L.WINDOWS.values()]
@@ -1027,7 +1033,7 @@ def dress_prop(s, b):
             s.prism([rim[k], rim[q], bed[q], bed[k]], "z", 0, 13 + k % 2 * .6, own("paint_blue"), True)
         s.prism(on_ellipse(x, y, 28, 28, 16), "z", 2, 5, own("paint_teal"), True)
         disc = lambda r, z, across, down: [[(x + side * (r * r - (r * k / 6) ** 2) ** .5, y + r * k / 6, z, 255, across * (1 + side * (1 - (k / 6) ** 2) ** .5) / 2, down * (1 - k / 6) / 2) for k in range(-6, 7)] for side in (-1, 1)]
-        s.sheet("dea_pool_floor", disc(28.3, 5.3, 32, 32))  # a printed floor, close under the water, so you can see how shallow it is
+        s.whole("dea_pool_floor", disc(28.3, 5.3, 1, 1))  # a printed floor, close under the water, so you can see how shallow it is
         s.water(POOL, disc(28.5, 10, 56, 56))
         s.prop("ball_rubber_gym_01_small_red", x + 9, y - 7, 16, 0, .5)
     elif kind == "grill":
@@ -1233,12 +1239,21 @@ def rooms(s):
         s.words(w, text, a, 146, 11, 1.2)
 
 
+ENTRANCE = -2424, 868, 1048  # the board at the front gate: where its back is, and its two ends
+
+
+def hides_the_board(x, y):
+    """Whether something tall here would stand in front of the board at the front gate."""
+    back, y1, y2 = ENTRANCE
+    return back - 20 < x < back + 330 and y1 - 110 < y < y2 + 110
+
+
 def signs(s):
-    """The board at the entrance, and a few hand-painted ones."""
-    x, y1, y2 = -2424, 868, 1048
+    """The board at the entrance."""
+    x, y1, y2 = ENTRANCE
     low, high = 56, 56 + (y2 - y1) * s.shape_of("sign_park") / 100
     for y in (y1 + 8, y2 - 20):
-        s.box((x, y, 0, x + 8, y + 12, high + 6), DARK_WOOD)
+        s.box((x, y, 0, x + 6, y + 12, high + 6), DARK_WOOD)  # no further forward than the board, or they would hide part of it
     s.box((x + 1, y1, low, x + 7, y2, high), PLYWOOD)
     s.picture("sign_park", Wall((x + 1, y1, x + 7, y2), "E"), 0, y2 - y1, low, high, .4)
 
@@ -1249,6 +1264,65 @@ def haze():
     keys = {"BANK_1": 1, "BANK_2": 1, "BANK_3": 1, "DISABLE_FOG": 0, "ENABLE_SUN_FOG": 1, "AUTO_PRIORITY": 1, "LIGHTSTATE_1": 1, "LIGHTSTATE_2": 0, "LIGHTSTATE_3": 0, "LIGHTSTATE_4": 0,
             "fsi": HAZE, "fsi_1": HAZE, "fsi_2": HAZE, "fsi_3": HAZE, "fsi_4": "default", "fogtime": 1, "spawnflags": 6663}
     return M.entity("looks haze", {"classname": "volume_worldfog", **keys}, [M.block("looks haze", (x1 + 8, y1 + 8, -120, x2 - 8, y2 - 8, 1528), "fog")])
+
+
+PIECES = {"dea_label_cat": 2}  # pictures that go round something, in this many parts
+
+
+def cut_off(text):
+    """Our own pictures, and the stains we use, that the game wouldn't show whole and the right way round. Reads the finished
+    map the way the game does. Must be empty."""
+    shapes = {**{"dea_" + n: v[2] for n, v in PAINTED.items()}, **{n: 100 * tall / wide for n, wide, tall in STREAKS}, OIL: 100}
+    bad = []
+    for name, rows in M.sheets_of(text):
+        if name not in shapes:
+            continue
+        points, n = [p for row in rows for p in row], PIECES.get(name, 1)
+        (left, right), (top, bottom) = ((min(p[k] for p in points), max(p[k] for p in points)) for k in (3, 4))
+        long = lambda line: sum(dist(p[:3], q[:3]) for p, q in zip(line, line[1:]))
+        wide, tall = n * max(map(long, zip(*rows))), max(dist(row[0][:3], row[-1][:3]) for row in rows)
+        i, j = (len(rows) - 1) // 2, (len(rows[0]) - 1) // 2
+        p, q, r = rows[i][j], rows[i + 1][j], rows[i][j + 1]
+        wrong = [f"{(right - left) * n:.2g} x {bottom - top:.2g} copies of it instead of one"] if abs((right - left) * n - 1) > .01 or abs(bottom - top - 1) > .01 else []
+        wrong += ["part of it starts in the wrong place"] if not wrong and (abs(left * n - round(left * n)) > .01 or abs(top) > .01) else []
+        wrong += [f"it is {100 * tall / wide:.0f} tall for every 100 across, and the picture is {shapes[name]:.0f}"] if abs(100 * tall / wide / shapes[name] - 1) > .1 else []  # less than that, nobody can tell
+        wrong += ["it is back to front"] if name.startswith("dea_") and (q[3] - p[3]) * (r[4] - p[4]) - (q[4] - p[4]) * (r[3] - p[3]) > 0 else []  # nobody can tell with a stain
+        bad += [f"{name} at {tuple(round(sum(p[k] for p in points) / len(points)) for k in range(3))}: {' and '.join(wrong)}"] if wrong else []
+    return bad
+
+
+UNSEEN = re.compile(r"clip|trigger|traverse|volume|fog|caulk|sky|portal|sun_")  # blocks the game doesn't draw
+
+
+def covered(looks, blocks):
+    """Our signs with something right in front of them, such as a fence post, with nothing behind them, or in an open window. Reads
+    both finished maps. Must be empty. It only knows blocks, not props: tools/preview/signs.py shows you those."""
+    lift = lambda r: next((L.LIFT.get(b.name, 0) for b in L.TRAILERS if b.x1 <= r[0] and r[2] <= b.x2 and b.y1 <= r[1] and r[3] <= b.y2), 0)
+    holes = [(*r, L.FLOOR + lift(r) + low, L.FLOOR + lift(r) + high) for group, low, high in ((L.GLASS, 32, 96), ([d[1:] for d in L.DOORWAYS], 0, 98), (L.WINDOWS.values(), -22, 66)) for r in group]
+    signs = []
+    for name, rows in M.sheets_of(looks):
+        if name[4:] in PAINTED and name != "dea_paw_stone" and len(rows) == len(rows[0]) == 2:
+            (p, r), (q, _) = ([c[:3] for c in row] for row in rows)
+            out = M.cross(M.minus(q, p), M.minus(r, p))
+            out = tuple(v / M.dot(out, out) ** .5 for v in out)
+            at = lambda u, v: tuple(p[k] + (q[k] - p[k]) * u + (r[k] - p[k]) * v for k in range(3))
+            signs.append((name, at(.5, .5), out, [at(.02 + .08 * i, .03 + .1175 * j) for i in range(13) for j in range(9)], dist(q, r) / 2 + 14, set(), set()))
+    for planes, textures in [*M.sides_of(looks), *M.sides_of(blocks)]:
+        if all(map(UNSEEN.match, textures)):
+            continue
+        planes = [(tuple(v / size for v in out), far / size) for out, far in planes for size in [M.dot(out, out) ** .5]]
+        for _, middle, out, spots, reach, front, back in signs:
+            if all(M.dot(way, middle) - far < reach for way, far in planes):
+                front.update(k for k, p in enumerate(spots) if M.goes_through(planes, p, out, .03, 14))
+                back.update(k for k, p in enumerate(spots) if M.goes_through(planes, p, out, -6, 0))
+    bad = []
+    for name, middle, out, spots, _, front, back in signs:
+        behind = [tuple(v - 4 * w for v, w in zip(p, out)) for p in spots]
+        wrong = [f"something in front of it hides {len(front) / len(spots):.0%}"] if front else []
+        wrong += [f"there is nothing behind {1 - len(back) / len(spots):.0%} of it"] if len(back) < .8 * len(spots) else []
+        wrong += ["it hangs in a window or a doorway"] if any(x1 < x < x2 and y1 < y < y2 and low < z < high for x, y, z in behind for x1, y1, x2, y2, low, high in holes) else []
+        bad += [f"{name} at {tuple(map(round, middle))}: {' and '.join(wrong)}"] if wrong else []
+    return bad
 
 
 def build(scene):
@@ -1293,11 +1367,12 @@ def build(scene):
     plants(s, scene)
     outside(s, scene)
     s.things.append(haze())
-    problems = s.overlaps()
+    first = M.entity("looks world", {"classname": "worldspawn", "fsi": "default", "gravity": 800, "lutmaterial": "luts_t7_default"}, s.world)
+    text = M.document([first, *s.things])
+    problems = s.overlaps() + cut_off(text)
     if problems:
         sys.exit("PROBLEMS, so nothing was written:\n  " + "\n  ".join(problems))
-    first = M.entity("looks world", {"classname": "worldspawn", "fsi": "default", "gravity": 800, "lutmaterial": "luts_t7_default"}, s.world)
-    return M.document([first, *s.things]), ", ".join(f"{v} {k}s" if not k.endswith("s") else f"{v} {k}" for k, v in s.count.items())
+    return text, ", ".join(f"{v} {k}s" if not k.endswith("s") else f"{v} {k}" for k, v in s.count.items())
 
 
 import places  # noqa: E402  these need what is above, so they come last

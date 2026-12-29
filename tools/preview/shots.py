@@ -16,6 +16,7 @@ from math import cos, radians, sin
 import stock as S
 
 MINE = {}  # our own models and signs: the picture each one wears
+COPY = 1024  # one whole copy of a picture on a sheet, such as a sign, both ways. The game counts it like this for every picture, whatever its size in dots
 HIDE = re.compile(r"^(clip.*|traverse|sky|volume|trigger|sun_volume|umbra_volume|volume_fpstool|fog|t7_decal_grunge_water_puddle_blend|caulk|shadowcaster|lightmap_gray|.*portal.*|mtl_radiant.*)$")
 FACE = re.compile(r"^\s*\(\s*(\S+) (\S+) (\S+)\s*\) \(\s*(\S+) (\S+) (\S+)\s*\) \(\s*(\S+) (\S+) (\S+)\s*\) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+)")
 V = re.compile(r"^\s*v (\S+) (\S+) (\S+)(?: c \d+ \d+ \d+ (\d+))? t (\S+) (\S+)")
@@ -65,8 +66,8 @@ def load(text, R, T, depth, top):
             if re.search(r"(?m)^\s*(mesh|curve)\s*$", part):
                 m = re.search(r"toolFlags;\s*(?:\S+;\s*)*\s*(\S+)\s+\S+\s+\d+ \d+ ", part); rows = [[V.match(l) for l in g.splitlines() if V.match(l)] for g in re.split(r"(?m)^\s*\(\s*$", part)[1:]]
                 if not m or HIDE.match(m[1]): continue
-                mat = m[1].lower(); s = float(S.stock()["mats"].get(mat, {}).get("tilingWidth", "1024").replace("<auto>", "1024") or 1024); s2 = float(S.stock()["mats"][mat]["tilingHeight"]) if mat in MINE else s; out = world.setdefault(mat, array("f"))
-                g = [[(tuple(a+b for a, b in zip(app(R, tuple(float(x[k]) for k in (1,2,3))), T)), float(x[5])/s, float(x[6])/s2, float(x[4] or 255)/255) for x in r] for r in rows]
+                mat = m[1].lower(); out = world.setdefault(mat, array("f"))
+                g = [[(tuple(a+b for a, b in zip(app(R, tuple(float(x[k]) for k in (1,2,3))), T)), float(x[5])/COPY, float(x[6])/COPY, float(x[4] or 255)/255) for x in r] for r in rows]
                 for i in range(len(g)-1):
                     for j in range(len(g[i])-1):
                         a, b, c2, d = g[i][j], g[i+1][j], g[i+1][j+1], g[i][j+1]; n = cross(sub(b[0], a[0]), sub(d[0], a[0])); l = dot(n, n) ** .5 or 1
@@ -89,7 +90,7 @@ def export():
     for n in ours:
         I["models"][n] = {}
         if S.our_picture(n[4:]): MINE[n] = S.our_picture(n[4:]); I["mats"][n] = {"materialType": "lit"}  # the others only wear plain colours
-    for n, (w, h, _) in looks.PAINTED.items(): MINE["dea_" + n] = S.our_picture(n); I["mats"]["dea_" + n] = {"materialType": "lit", "tilingWidth": str(w), "tilingHeight": str(h)}
+    for n in looks.PAINTED: MINE["dea_" + n] = S.our_picture(n); I["mats"]["dea_" + n] = {"materialType": "lit"}
     load((S.REPO / "map/prefabs/blocks.map").read_text(encoding="utf-8"), ONE, (0, 0, 0), 0, True)
     infos = S.models(sorted(n for n in models if n not in ours)) | {n: S.our_model(n[4:]) for n in models if n in ours}
     S.textures(({*world} | {p[0] for i in infos.values() for p in i.get("parts", [])}) - {*MINE})
@@ -109,10 +110,14 @@ def scene():
     f = S.CACHE / "view" / "scene.json"
     with S.alone("map"): return was["scene"] if f.exists() and (was := json.loads(f.read_text()))["made"] == made_from() else export()
 
+def picture(name, views, cols=2):
+    """One picture with all of these views, each a list of numbers"""
+    w, h = (960, 540) if cols < 3 else (720, 405)
+    page = (S.REPO / "tools/preview/park.html").read_text(encoding="utf-8").replace("/*SCENE*/null", json.dumps(scene())).replace("/*VIEWS*/[]", json.dumps(views)).replace("/*C*/2", str(cols)).replace("/*W*/960", str(w)).replace("/*H*/540", str(h))
+    S.take(name, page, cols * w, -(-len(views) // cols) * h)
+
 if __name__ == "__main__":
     name, *views = sys.argv[1:] or [""]; cols = 2
     if views and re.fullmatch(r"-\d", views[0]): cols = int(views.pop(0)[1:])
     if not views: sys.exit(__doc__)
-    views = [[float(x) for x in v.split(",")] for v in views]; w, h = (960, 540) if cols < 3 else (720, 405)
-    page = (S.REPO / "tools/preview/park.html").read_text(encoding="utf-8").replace("/*SCENE*/null", json.dumps(scene())).replace("/*VIEWS*/[]", json.dumps(views)).replace("/*C*/2", str(cols)).replace("/*W*/960", str(w)).replace("/*H*/540", str(h))
-    S.take(name, page, cols * w, -(-len(views) // cols) * h)
+    picture(name, [[float(x) for x in v.split(",")] for v in views], cols)

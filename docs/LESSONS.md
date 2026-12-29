@@ -6,6 +6,7 @@ Add a line when something breaks, or when the game turns out to work differently
 ## How the game works
 
 - **Buttons.** The game only lets you use a buy button if you can see its middle from about 128 units away or less. Anything solid in between blocks it. The invisible `clip` texture doesn't. Buttons inside a gate, a table or the ground never work, and that broke all the gates once and all the cheeseburgers once. `dea_button::make(floor, radius)` hangs one in open air. The gap under a gate's top rail (`SLOT` in `tools/looks.py`) has to stay empty.
+- **Signs and stains.** On a flat sheet, 1,024 is one whole copy of any picture, whatever its size in dots. Laying them out by their own size cut off all 56 of our pictures. `s.whole()` takes care of it: across and down go from 0 to 1.
 - **Names.** Two models with the same name: the game draws one of them in both places. That's how the burger trailer went missing.
 - **Mystery box.** Treyarch's script shuffles the spots, then starts at the first one with `start_chest` in its name. Every spot needs its own name, and a `<name>_zbarrier` to go with it.
 - **Scripts.** Everything a script asks for has to be packed with the map, or the map won't start ("Error linking script"). `tools/check_scripts.py` looks for that.
@@ -36,6 +37,7 @@ Add a line when something breaks, or when the game turns out to work differently
 ## Checking
 
 - **"Finished" isn't "passed".** Read what a check printed, and its exit code. The tests once crashed for hours without anybody noticing, and a build once "completed" that had failed at Compile.
+- **The previews can share our mistakes.** They drew every sign whole while the game cut them all off, because they used the same wrong rule. When I send a screenshot, first draw the same spot and make the preview show the same fault. Only then can it judge the fix.
 - **Try a new check on the old mistake.** Put the bug back in a copy and see if the check finds it. The first test for invisible walls didn't.
 - **When something players use gets moved, check how it's used, not only how it looks.** The gates broke because their buttons were moved to look tidier.
 - **None of the checks can see the game.** Say so, and say exactly what to test and what I should see.
@@ -49,7 +51,7 @@ Look at every new thing from a player's height before it's built, from both side
 py tools/preview/shots.py gate "-1000,640,60,180,-2" "-1410,640,60,0,-2"
 ```
 
-The first time takes a few minutes, after a change to the map about 30 seconds, and otherwise 5. `tools/preview/closeup.py` shows our models up close, `flames.py` our effects and `plan.py` the layout from above. `stock.py find barrel` lists the props the Mod Tools have. Each one explains itself when you run it without anything after it.
+The first time takes a few minutes, after a change to the map about 30 seconds, and otherwise 5. `tools/preview/signs.py` shows every sign from where a player reads it, `closeup.py` our models up close, `flames.py` our effects and `plan.py` the layout from above. `stock.py find barrel` lists the props the Mod Tools have. Each one explains itself when you run it without anything after it.
 
 ## Design rules I've given
 

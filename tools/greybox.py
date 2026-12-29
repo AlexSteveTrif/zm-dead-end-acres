@@ -636,6 +636,9 @@ def main():
     if problems:
         sys.exit("PROBLEMS, so nothing was written:\n  " + "\n  ".join(problems))
     looks, count = K.build(scene)
+    hidden = K.covered(looks, text)
+    if hidden:
+        sys.exit("PROBLEMS, so nothing was written:\n  " + "\n  ".join(hidden))
     BLOCKS.parent.mkdir(parents=True, exist_ok=True)
     BLOCKS.write_text(text, encoding="utf-8", newline="\r\n")
     LOOKS.write_text(looks, encoding="utf-8", newline="\r\n")

@@ -6,12 +6,18 @@ The rest are things like spawns, triggers and doors. Some of those have blocks o
 import re
 import uuid
 from itertools import combinations
+from math import dist
 
 HEADER = 'iwmap 4\n"script_startingnumber" 0\n"000_Global" flags expanded  active\n"The Map" flags expanded \n'
 IDS = uuid.UUID("5d0b6a5e-7c1f-4f0e-9b7e-2f6c3c1d8a41")
 POINT = r"\(\s*(\S+)\s+(\S+)\s+(\S+)\s*\)"
 FACE = re.compile(rf"^\s*{POINT}\s*{POINT}\s*{POINT}\s*(\S+)\s")
 KEY = re.compile(r'(?m)^"([^"]+)"\s+"([^"]*)"')
+SHEET = re.compile(r"toolFlags;\s+(\S+)\s+lightmap_gray\s+(\d+) (\d+) ")
+SPOT = re.compile(r"(?m)^\s*v (\S+) (\S+) (\S+)(?: c \d+ \d+ \d+ \d+)? t (\S+) (\S+)")
+# How many of a sheet's inches one whole copy of a picture covers, across and down. The game counts every picture like this,
+# whatever its size in dots. Laying signs out by their own size is what cut them all off once
+COPY = 64
 
 
 def new_id(name):
@@ -135,18 +141,29 @@ def pole(name, p, q, r, paint, ghost=True):
 
 def sheet(name, texture, rows, scale=1, contents="nonColliding"):
     """A bendy sheet for blended ground, wires, signs and water. rows are lists of points
-    (x, y, z, how solid 0 to 255, across, down). Across and down are inches along the picture. It faces the side
+    (x, y, z, how solid 0 to 255, across, down). Across and down are inches along the picture, which starts again after
+    every 64 (COPY). For one whole picture, such as a sign, send the rows through whole() first. It faces the side
     you get by turning from the way the rows are stacked to the way each row runs, so east then north is up.
     Everything passes through it, bullets too, unless contents says otherwise."""
     k = 16 / scale
     out = f'{{\n guid "{new_id(name)}"\n mesh\n {{\n contents {contents};\n toolFlags;\n  {texture}\n  lightmap_gray\n  {len(rows)} {len(rows[0])} 0 8\n'
     for row in rows:
         out += "  (\n"
-        for x, y, z, solid, u, v in row:
+        for x, y, z, solid, u, v, *light in row:
             shade = "" if solid >= 255 else f" c 255 255 255 {max(0, round(solid))}"
-            out += f"\tv {x:g} {y:g} {z:g}{shade} t {u * k:g} {v * k:g} {u / 16:g} {v / 16:g}\n"
+            a, b = light or (u, v)  # the light on a sheet is worked out for every 16 inches
+            out += f"\tv {x:g} {y:g} {z:g}{shade} t {u * k:g} {v * k:g} {a / 16:g} {b / 16:g}\n"
         out += "  )\n"
     return out + " }\n}\n"
+
+
+def whole(rows):
+    """Rows for a sheet that shows one whole picture from edge to edge, such as a sign or a stain. Across and down go from
+    0 to 1 here. The rows are stacked across the picture, and each one runs up or down it."""
+    def inches(line, k):  # how long this line would be with the whole picture on it
+        return sum(dist(p[:3], q[:3]) for p, q in zip(line, line[1:])) / max(abs(line[-1][k] - line[0][k]), 1e-6)
+    wide, tall = max(inches(line, 4) for line in zip(*rows)), max(inches(row, 5) for row in rows)
+    return [[(*p[:4], p[4] * COPY, p[5] * COPY, p[4] * wide, p[5] * tall) for p in row] for row in rows]
 
 
 def model(name, kind, at, turn=0, scale=1, solid=False):
@@ -206,10 +223,9 @@ def with_blocks(entity_text, blocks):
     return settings(entity_text) + numbered(blocks) + "}\n"
 
 
-def blocks_of(entity_text):
-    """Each block as (corners, textures). The file only stores the sides, so find where they meet."""
-    found = []
-    for part in re.split(r"(?m)^// brush \d+ *\n", entity_text)[1:]:
+def sides_of(text):
+    """Each block as (sides, textures). A side is the way it faces and how far out it is."""
+    for part in re.split(r"(?m)^// brush \d+ *\n", text)[1:]:
         planes, textures = [], []
         for line in part.splitlines():
             m = FACE.match(line)
@@ -218,8 +234,14 @@ def blocks_of(entity_text):
                 out = cross(minus(a, b), minus(c, b))  # points away from the block
                 planes.append((out, dot(out, a)))
                 textures.append(m[10])
-        if not planes:
-            continue  # a painted sheet, not a block
+        if planes:  # or it's a painted sheet, not a block
+            yield planes, textures
+
+
+def blocks_of(entity_text):
+    """Each block as (corners, textures). The file only stores the sides, so find where they meet."""
+    found = []
+    for planes, textures in sides_of(entity_text):
         corners = set()
         for (n1, d1), (n2, d2), (n3, d3) in combinations(planes, 3):
             size = dot(n1, cross(n2, n3))
@@ -230,6 +252,34 @@ def blocks_of(entity_text):
                     corners.add(tuple(round(v, 3) + 0.0 for v in p))
         found.append((corners, textures))
     return found
+
+
+def sheets_of(text):
+    """Each sheet as (texture, rows of points). A point is (x, y, z, across, down), in whole copies of the picture."""
+    found = []
+    for part in re.split(r"(?m)^// brush \d+ *\n", text)[1:]:
+        m = SHEET.search(part)
+        if m:
+            points, n = [tuple(map(float, p)) for p in SPOT.findall(part)], int(m[3])
+            points = [(*p[:3], p[3] / COPY / 16, p[4] / COPY / 16) for p in points]
+            found.append((m[1], [points[k:k + n] for k in range(0, len(points), n)]))
+    return found
+
+
+def goes_through(planes, p, way, low, high):
+    """Whether the line p + t * way, from t = low to high, goes through a block."""
+    for out, far in planes:
+        a, b = dot(out, way), far - dot(out, p)
+        if abs(a) < 1e-9:
+            if b < 0:
+                return False
+        elif a > 0:
+            high = min(high, b / a)
+        else:
+            low = max(low, b / a)
+        if low > high:
+            return False
+    return True
 
 
 def bounds(corners):

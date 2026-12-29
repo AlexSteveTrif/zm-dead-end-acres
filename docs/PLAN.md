@@ -148,12 +148,13 @@ I played the version above and sent these. **All of them are built and have pass
 
 ## Third playtest notes, 28 December
 
-My notes from playing the 5:47 PM build. **The first two are in the 6:16 PM build, waiting for their first test in the game.** I'm still adding to the list.
+My notes from playing the 5:47 PM build. **The first two are in the 6:16 PM build, waiting for their first test in the game. The signs are fixed and checked, and go in the next build.** I'm still adding to the list.
 
 | | My note | What was wrong, and how it's fixed |
 |---|---|---|
 | [x] | The 750 gate behind the hockey nets can't be bought, and then none of the gates near the start | None of the 15 gates could be. The game only sells you something if you can see the middle of its button, and moving the button to the middle of each gate put it inside the metal. Every gate has a gap to look through now, and the button hangs in it. A new check looks at every gate from both sides |
 | [x] | No mystery box in the first area. Two or three doors away, and somewhere else every game | It starts at one of five spots, picked at random. Julian's spot is gone, with a sofa in its place |
+| [x] | Signs are still cut off at the edges. LAST ROUND is on its board twice, and half of TONIGHT is missing from the chalkboard | Every picture we painted had this, 56 in all. We laid each one out by its own size, and the game counts 1,024 as one whole copy of any picture. They're whole now, and so are the oil stains and tire tracks, which had the same mistake. Seven signs also had artwork running off their own edge, and about 20 were partly behind something: a post, a tree, a barrel, a wall. Those have moved. The build stops now if a sign is ever cut off or covered by a block |
 
 ## Later phases
 

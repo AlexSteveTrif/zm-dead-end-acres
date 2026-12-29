@@ -102,7 +102,7 @@ def slab(s, x, y, turn):
     c, d = cos(turn), sin(turn)
     at = lambda a, b: (x + a * c - b * d, y + a * d + b * c)
     s.prism([at(*q) for q in ((-12, -12), (12, -12), (12, 12), (-12, 12))], "z", 0, 1.5, CONCRETE)
-    s.sheet("dea_paw_stone", [[(*at(a * 11.6, b * 11.6), 1.62, 255, 8 + 8 * a, 8 - 8 * b) for b in (-1, 1)] for a in (-1, 1)])
+    s.whole("dea_paw_stone", [[(*at(a * 11.6, b * 11.6), 1.62, 255, (1 + a) / 2, (1 - b) / 2) for b in (-1, 1)] for a in (-1, 1)])
 
 
 # --- The course ---------------------------------------------------------------------------
@@ -309,8 +309,8 @@ def catcan(s, b):
         rows = []
         for i in range(n // 2 + 1):
             t = -pi / 2 - pi * 2 * (i + half * n / 2) / n
-            rows.append([(x + (r + .4) * cos(t), y + (r + .4) * sin(t), z, 255, (1 - i / (n / 2)) * 64 + 64 * (1 - half), v) for z, v in ((z0, 32), (z1, 0))])
-        s.sheet("dea_label_cat", rows[::-1])
+            rows.append([(x + (r + .4) * cos(t), y + (r + .4) * sin(t), z, 255, 1 - (i / (n / 2) + half) / 2, v) for z, v in ((z0, 1), (z1, 0))])
+        s.whole("dea_label_cat", rows[::-1])
     # The lid is peeled back. The top is still good
     s.tube(x, y, high - 9.8, high - 5, r - 3.9, own("tuna"), 28)
     for _ in range(46):
