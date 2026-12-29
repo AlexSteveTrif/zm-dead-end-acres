@@ -111,6 +111,7 @@ function Save-Build($from) {
     $part = "$Builds\$name (not finished)"
     New-Item -ItemType Directory -Force -Path $part | Out-Null
     Copy-Folder $from $part
+    Add-MenuFile $part  # the Mod Tools don't make one, and without it a saved version can't be given to anybody else
     foreach ($f in Get-ChildItem -LiteralPath "$from\zone" -File) {
         if ((Get-Item -LiteralPath "$part\zone\$($f.Name)").Length -ne $f.Length) { throw "$($f.Name) didn't copy in full, so this version was not saved." }
     }
@@ -122,6 +123,15 @@ function Save-Build($from) {
     Set-Content -LiteralPath "$part\about.txt" -Encoding utf8 -Value $about
     Rename-Item -LiteralPath $part -NewName $name
     $name
+}
+
+function Add-MenuFile($folder) {
+    # The game's menu reads usermap.info. It is only made once, so you can edit it, and a saved version gets the game's own copy
+    if (Test-Path -LiteralPath "$folder\usermap.info") { return }
+    if (Test-Path -LiteralPath "$GameUser\usermap.info") { Copy-Item -LiteralPath "$GameUser\usermap.info" -Destination "$folder\usermap.info"; return }
+    Set-Content -LiteralPath "$folder\usermap.info" -Encoding ascii -Value @(
+        "mapName `"$MapName`"", "title `"$Title`"", 'description "A trailer park on a hot summer day."',
+        'isZombieMap 1', 'maxPlayers 4', 'isModMap 0')
 }
 
 if ($Action -eq 'where') {
@@ -161,7 +171,8 @@ if ($Action -eq 'load-build') {
     if (-not $pick -or $Which -eq '0') { throw "There is no saved version called '$Which'. Run sync.ps1 builds to see them." }
     Assert-GameClosed
     $was = Save-Build $GameUser  # so the version it replaces is never lost
-    Copy-Folder $pick.FullName $GameUser '^about\.txt$'
+    # Your own menu file stays as it is, in case you have edited it
+    Copy-Folder $pick.FullName $GameUser $(if (Test-Path -LiteralPath "$GameUser\usermap.info") { '^(about\.txt|usermap\.info)$' } else { '^about\.txt$' })
     Write-Host "Loaded $($pick.Name) into the game."
     if ($was -and $was -ne $pick.Name) { Write-Host "The version it replaced is saved as $was" }
     return
@@ -264,12 +275,7 @@ switch ($Action) {
         $keep = Test-Path -LiteralPath $Builds
         if ($keep) { $was = Save-Build $GameUser }
         Copy-Folder $ToolsUser $GameUser
-        # The game's menu reads this file. It is only made once, so you can edit it
-        if (-not (Test-Path -LiteralPath "$GameUser\usermap.info")) {
-            Set-Content -LiteralPath "$GameUser\usermap.info" -Encoding ascii -Value @(
-                "mapName `"$MapName`"", "title `"$Title`"", 'description "A trailer park on a hot summer day."',
-                'isZombieMap 1', 'maxPlayers 4', 'isModMap 0')
-        }
+        Add-MenuFile $GameUser
         Write-Host "Copied to $GameUser"
         if ($keep) {
             if ($was) { Write-Host "The version it replaced is saved as $was" }
