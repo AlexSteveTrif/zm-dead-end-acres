@@ -1592,7 +1592,42 @@ def mattress_hit(model, look):
     return m
 
 
-HITS = {sedan: car_hit, coupe: car_hit, wagon: car_hit, hatch: car_hit, pickup: car_hit, van: car_hit, camper: home_hit, rv: home_hit, boat: boat_hit, mattress: mattress_hit}
+def cat_hit(model, look):
+    m = Mesh()
+    for box in {"sit": ((-8, -6, 0, 6, 6, 14), (.8, -4.4, 14, 9, 4.4, 22)), "loaf": ((-9.4, -5.8, 0, 8.6, 5.8, 10.4), (5, -4.4, 8, 13, 4.4, 16)),
+                "stand": ((-9, -4, 6, 9, 4, 15), (-8, -3.4, 0, 8, 3.4, 6), (7.6, -4.4, 13.5, 15.6, 4.4, 21)), "flop": ((-10, -4.4, 0, 9, 4.4, 8), (7.6, 2.5, 0, 15.6, 10.5, 8.8))}[look.pose]:
+        m.plank(SOFT, *box)
+    return m
+
+
+def yarn_hit(model, look):
+    m = Mesh()
+    extrude(m, SOFT, [(10 * cos(pi * (k + .5) / 4), 10 + 10 * sin(pi * (k + .5) / 4)) for k in range(8)], -7.6, 7.6)
+    return m
+
+
+def mouse_hit(model, look):
+    m = Mesh()
+    m.plank(SOFT, -7.4, -3.6, 0, 7.6, 3.6, 7.2)
+    return m
+
+
+def bag_hit(model, look):
+    m, half, tall = Mesh(), look.wide / 2, 27 - 4.4 * look.sag
+    m.plank(SOFT, -half * .86, -half * .8, 0, half * .86, half * .8, tall * .74)
+    return m
+
+
+def kart_hit(model, look):
+    m = Mesh()
+    extrude(m, METAL, [(-32, 31), (-20, 10), (20, 10), (32, 31)], -16, 16)
+    m.plank(METAL, -53, -8.4, 7, -37, 8.4, 31)
+    tires(m, (35,), 7.6, 21, 27)
+    tires(m, (-33,), 9.2, 21, 27)
+    return m
+
+
+HITS = {cat: cat_hit, yarn: yarn_hit, mouse: mouse_hit, bag: bag_hit, kart: kart_hit, sedan: car_hit, coupe: car_hit, wagon: car_hit, hatch: car_hit, pickup: car_hit, van: car_hit, camper: home_hit, rv: home_hit, boat: boat_hit, mattress: mattress_hit}
 
 
 # --- What each one looks like -------------------------------------------------------------

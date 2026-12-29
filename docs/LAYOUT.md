@@ -17,7 +17,7 @@ The 3D version, `docs/sunnyvale-3d.html`, shows the plan as it was on 27 Decembe
 
 ## Based on the real park
 
-This follows the season 3 Sunnyvale in our aerial photo: one road in, a T-junction, a lane with trailers end-on to it on both sides, a lake down one side and a turnaround at the far end. The real lane is about twice as long. Ours is shortened so nothing is a long, empty run. Bubbles' Field is where the woods are in the photo.
+This follows the season 3 Sunnyvale in our aerial photo: one road in, a T-junction, a lane with trailers end-on to it on both sides, a lake down one side and a turnaround at the far end. The real lane is about twice as long. Ours is shortened so nothing is a long, empty run. Catnap Acres is where the woods are in the photo.
 
 ## Built for training zombies
 
@@ -32,10 +32,10 @@ A test bot runs every loop for 90 seconds with 24 zombies after it. It never ste
 
 | | Loops |
 |---|---|
-| Best for training, 0 to 14 hits | Round the campground, around the mattress ring, through Tyrone's, through Phil's, round the resort, round the still, around Barb's flower bed |
-| Good, 15 to 25 | Through Suds and Snacks, through J-Roc's, around the garbage mountain, around the pile-up, around the burger RV, through the Ice Box |
-| Tight, 29 to 41 | The guest shed, Mrs. Peterson's, the sleeper, High Rent, the pump house, the boats, the motorhome, the parked cars |
-| Early rounds only, 51 to 53 | The bean can, the bar deck, the Honeymoon shed |
+| Best for training, 0 to 14 hits | Round the campground, around the mattress ring, through Tyrone's, through Phil's, round the obstacle course, round the still, around Barb's flower bed |
+| Good, 15 to 25 | Through Suds and Snacks, through J-Roc's, around the garbage mountain, through the Ice Box, around the pile-up, around the guest shed, around the burger RV |
+| Tight, 29 to 43 | Mrs. Peterson's, the sleeper, High Rent, the pump house, the boats, the motorhome, the parked cars, the giant can |
+| Early rounds only, 52 to 57 | The bar deck, and around Zoomies through the ring of fire |
 
 For comparison, the same bot took 57 hits running round Ricky's car on the first version of the map.
 
@@ -84,25 +84,25 @@ The game's own guideline is at least 160 wide for a lane you fight in, with shor
 
 ## The areas
 
-**Julian's (`start_zone`).** Players start in the driveway, facing a long raised deck with a bar and a small gym on it. A black coupe is parked beside Ricky's car, and there's a bathtub kart on the lawn. On the lane, a bread van and a yellow hatchback have run into each other. Steps at each end of the deck make it part of a loop. You can look and shoot out of the trailer through four windows, and no zombies come in through them. A Pack-a-Punch waits inside, but it needs the power and a fuse. Three doors lead out, all the same price, so the first choice is yours.
+**Julian's (`start_zone`).** Players start in the driveway, facing a long raised deck with a bar and a small gym on it. A black coupe is parked beside Ricky's car, and there's a bathtub kart on the lawn. On the lane, a bread van and a yellow hatchback have run into each other. Steps at each end of the deck make it part of a loop. You can look and shoot out of the trailer through five windows, one of them beside the mystery box, and no zombies come in through them. A Pack-a-Punch waits inside, and starts when the power does. Three doors lead out, all the same price, so the first choice is yours.
 
 **Trailer Row (`row_zone`).** The long lane by the lake. Half a house is stuck across it, so you have to go around or through a trailer. J-Roc's, Tyrone's and Phil's all have a door at each end. The gaps between the lake-side trailers join the lane to the shore path.
 
 **Front Gate (`gate_zone`).** The entrance, with the park sign and Mr. Lahey's car stuck in the gate. A burger RV and its tables sit in the middle of the lot, with a grease fire you can set off behind it.
 
-**Bubbles' Field (`field_zone`).** A run-down resort made of six sheds, all with open doors. They stand round a front desk, a hot tub and a giant can of beans. The guest shed has a doorway at each end and Stamin-Up inside.
+**Catnap Acres (`field_zone`).** A cat daycare with its own obstacle course, in what used to be Bubbles' Field. You run it the way the cats do: down a tunnel that is a cat's mouth, through four hoops and over poles at shin height. The hoops and poles stop nobody. Only the stands that hold them up are solid. Five sheds are cat rooms, and the sixth, the guest shed, has a doorway at each end and Stamin-Up inside. A giant can of cat food, a sandbox and a pair of ramps stand in the middle to run round.
 
 **Supervisor's Office (`office_zone`).** Mr. Lahey's trailer has a door at each end, a mystery box spot and Mule Kick. Lucy and Sarah's salon is across the yard. A fallen spruce blocks the lane, so the way through is past the office or through it. At the end are Barb's flower bed and the mattress ring, where you can pay for a time-out.
 
 **The Docks (`docks_zone`).** The quiet end of the shore, with nets, boats and a bait stand. You can run through Marguerite's, where Speed Cola is. The dock has only one way off.
 
-**Low Rent Lane (`lane_zone`).** The west half of the old Dump. Two trailers here are open: the Ice Box, which has a hockey rink in it and Juggernog at one end, and Suds and Snacks, a laundromat with snack machines and a lint trap that catches fire. The trailer marked for rent isn't empty. Wattie, who has the last fuse, lives behind the locked door.
+**Low Rent Lane (`lane_zone`).** The west half of the old Dump. Two trailers here are open: the Ice Box, which has a hockey rink in it and Juggernog at one end, and Suds and Snacks, a laundromat with snack machines and a lint trap that catches fire. The whole rink is slippery, apart from the black mats at the doors. The trailer marked for rent isn't empty. Randy, who turns the power on, is behind the locked door.
 
 **The Dump (`dump_zone`).** A garbage mountain taller than the trailers, with one path round it. High Rent, a trailer up on crushed cars, has stairs at both ends and a mystery box spot inside. At the east end are a truck's sleeper cab that somebody lives in, and the Back Forty, a hangout with a bar made of doors.
 
 **The Campground (`camp_zone`).** A clearing in the woods between the gate and the end of the lane, with an old motorhome to run around. The Loo-nar Lander takes off from here.
 
-**Lahey's Still (`still_zone`).** A walled yard behind the Dump with the power switch on the back of the pump house, a second Pack-a-Punch and the lander's other pad. It takes at least three doors to get here on foot. Door 14 opens only from inside, and makes a short way back to the lake path.
+**Lahey's Still (`still_zone`).** A walled yard behind the Dump with a second Pack-a-Punch and the lander's other pad. The breaker box that used to be on the pump house is gone, and a sign says where. Door 14 joins it to the lake path, and opens from both sides.
 
 ## Doors
 
@@ -187,7 +187,7 @@ Each square is 128 x 128 units. The numbers are the south edge (Y) and west edge
 |---|---|---|---|
 | `..` | Open ground | `D1` to `15` | Doors |
 | `JJ` | Julian's trailer | `CC` | Ricky's car and Lahey's car |
-| `RR` | J-Roc's | `BB` | The burger RV and the giant bean can |
+| `RR` | J-Roc's | `BB` | The burger RV and the giant can of cat food |
 | `LL` | Lahey and Randy's | `oo` | Junk to run around |
 | `SS` | Lucy and Sarah's salon | `##` | The other trailers |
 | `XX` | A blocked road | `%%` | Something small to run around |
@@ -304,7 +304,7 @@ Blank squares are off the map: trees, fences and back yards.
 
 Five of the seven perks are inside a trailer or a shed. Quick Revive is on the bar deck and Deadshot is at the campground.
 
-**Pack-a-Punch needs two things.** The power, and a fuse. Once the power is on, four cheeseburgers turn up around the park, never two in the same area. Take them to Wattie's door on Low Rent Lane and he puts the fuse in, which starts both machines. The hiding places are different every game. These are all of them:
+**Randy turns the power on.** It's off when the game starts, and there is no switch. Four different cheeseburgers are out from the first round, each in another area. Take them to Randy's door on Low Rent Lane, together or one at a time, and he turns the power on: perks, both Pack-a-Punch machines, the traps and the lander. You never need more than five doors to find all four and reach him. `tools/layout.py` works out which sets of areas allow that, and every game uses one of them. These are all the hiding places:
 
 <!-- burgers:start -->
 | Area | Where |
