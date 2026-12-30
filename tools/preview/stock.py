@@ -89,7 +89,7 @@ def stock():
             _index = pickle.loads((CACHE / "index.pkl").read_bytes()) if (CACHE / "index.pkl").exists() else {}
             if _index.get("kept") != str(KEEP): _index = index()
         import looks
-        for a, (b, *rgb) in looks.TINTS.items(): _index["mats"][looks.own(a)] = {**_index["mats"].get(b, {}), "colorTint": " ".join(map(str, rgb)) + " 1"}
+        for a, (b, *rgb) in looks.TINTS.items(): _index["mats"][looks.own(a)] = {**_index["mats"].get(b, {}), "colorTint": " ".join(map(str, looks.shown(a))) + " 1"}
         for a, (b, paint, ours) in ours_from_theirs().items(): _index["models"]["dea_" + a] = {**_index["models"][b], "skinOverride": f"{paint} {ours}"}
     return _index
 

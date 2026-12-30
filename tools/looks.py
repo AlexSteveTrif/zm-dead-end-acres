@@ -12,6 +12,7 @@ from collections import Counter, namedtuple
 from math import cos, dist, hypot, pi, radians, sin
 
 import layout as L
+import light
 import mapfile as M
 import models
 
@@ -67,7 +68,7 @@ TINTS = {
     "curtain_green": ("t7_cloth_cotton_01_grey", .42, .50, .26), "curtain_blue": ("t7_cloth_cotton_01_grey", .30, .42, .55),
     "plastic_white": ("t7_plastic_base_clean", .70, .68, .62), "plastic_green": ("t7_plastic_base_clean", .10, .26, .16), "plastic_pink": ("t7_plastic_base_clean", .84, .30, .38),
     "boards_yellow": ("t7_wood_worn_painted_white", .78, .56, .24), "boards_red": ("t7_wood_worn_painted_white", .50, .13, .10),
-    "bag_black": ("mtl_p7_trash_bag_green", .157, .157, .165),
+    "bag_black": ("mtl_p7_trash_bag_green", .052, .052, .056),
     **{f"fur_{n}": ("t7_cloth_cotton_01_grey", *c) for n, c in {"orange": (1, .42, .10), "black": (.045, .045, .05), "grey": (.42, .45, .50), "brown": (.42, .26, .15)}.items()},
     "fur_white": ("t7_plaster_smooth_light_01", .93, .90, .84), "fur_cream": ("t7_plaster_smooth_light_01", .90, .70, .46),
     **{f"wool_{n}": ("t7_cloth_cotton_01_grey", *c) for n, c in {"pink": (1, .30, .48), "pink_2": (1, .46, .60), "blue": (.16, .46, .86), "blue_2": (.28, .60, .96), "yellow": (1, .70, .10), "yellow_2": (1, .80, .30), "green": (.26, .66, .24), "green_2": (.42, .78, .36)}.items()},
@@ -80,10 +81,16 @@ TINTS = {
 # Other settings to change in a few of them. Treyarch's pool water shines like polished metal, so all you see in it is the sky
 CHANGES = {"pool_water": dict(specColorTint="0.05 0.05 0.05 1", glossRangeMin=4, glossRangeMax=12, reflectionProbeAmount=.2)}
 
-# A low sun late on a summer afternoon: Treyarch's default day, but 36 degrees up instead of 55, which is also where the sun
-# is in that sky, and warmer. The main map's sun volume asks for it by name. HAZE is their own, from a sunny multiplayer map
-SUN = {"afternoon": ("default_day", dict(pitch=144, colorSRGB="1 0.93 0.80 1"))}
-HAZE = "mp_sector_atmospheric"
+
+def shown(name):
+    """One of our colours, the way the game needs it. The game counts them like a paint program does, and the dark ones here were
+    chosen as amounts of light, so they came out almost black. This brings those back up. The sidings were right already."""
+    base, *rgb = TINTS[name]
+    grey = .3 * rgb[0] + .6 * rgb[1] + .1 * rgb[2]
+    if base != LAP and not base.endswith("_blend"):
+        power = .625 + .375 * min(1, max(0, (grey - .25) / .35))
+        rgb = [v ** power for v in rgb]
+    return [min(1, v * max(1, .157 / max(max(rgb), 1e-6))) for v in rgb]  # nothing is darker than Treyarch's own black
 
 
 def own(name):
@@ -178,7 +185,7 @@ MIDDLE = {
     "veh_t6_civ_18wheeler_trailer": (-104, 0), "veh_t7_civ_truck_semi_cab_dead": (68, 0), "veh_t7_civ_van_dest": (-13, 0), "veh_t7_civ_truck_med_wheel_back_attch_dead": (-80, 41),
     "stove_gas_range_01": (0, -20), "water_heater_tank": (5, 0), "sink_ceramic_old_01": (0, -12), "sink_kitchen_stainless_modern_01": (0, -12), "toilet_bathroom_open": (0, 18), "backpack_canvas_damaged": (0, -36),
     "couch_victorian_velvet_01_purple_worn": (-9, 0), "phone_vintage_wood_01": (0, -5), "cart_janitor_plastic": (-6, 0), "trophy_taxidermy_boarhead": (15, 0), "trophy_taxidermy_wildcat": (-19, -20), "rebar_bundle": (-29, 0),
-    "debris_metal_twisted_a_sml": (0, 5), "debris_wood_board_cluster_02": (19, 0), "debris_wood_board_cluster_04": (-10, 14), "pallet_wood_destroyed": (6, 6),
+    "debris_wood_board_cluster_02": (19, 0), "debris_wood_board_cluster_04": (-10, 14), "pallet_wood_destroyed": (6, 6),
 }
 
 
@@ -219,9 +226,9 @@ def pick(kinds, *spot):
     return kinds[zlib.crc32(" ".join(f"{v:.0f}" for v in spot).encode()) % len(kinds)]
 
 
-# Stock props that point at a physics setting the Mod Tools don't have. The build complains about each one
+# Stock props that point at a physics setting or a picture the Mod Tools don't have. The build complains about each one
 BROKEN = {"p7_" + n for n in ("crate_milk_plastic_blue", "can_metal_01", "can_metal_01_small", "can_metal_open_beans", "can_metal_open_dented", "basket_wicker_01", "bottle_glass_wine_open_01", "bowl_ceramic_dog_large",
-                             "box_cardboard_c_closed", "kitchen_knives_set_cleaver", *(f"debris_trash_snack_bag_0{k}" for k in range(2, 8)), "debris_trash_cup_coffee_01", "world_globe_vintage_01", "debris_metal_scrap_02", "toolbox_handheld_small_red", "toolbox_handheld_small_blue")}
+                             "box_cardboard_c_closed", "kitchen_knives_set_cleaver", *(f"debris_trash_snack_bag_0{k}" for k in range(2, 8)), "debris_trash_cup_coffee_01", "world_globe_vintage_01", "debris_metal_scrap_02", "debris_metal_twisted_a_sml", "toolbox_handheld_small_red", "toolbox_handheld_small_blue")}
 
 
 def on_ellipse(cx, cy, rx, ry, n, start=0.0):
@@ -1220,24 +1227,14 @@ def inside(s):
     for x1, y1, x2, y2 in L.ROOMS:
         size = f"{(x2 - x1) / 2:g} {(y2 - y1) / 2:g} {(L.CEILING - L.FLOOR) / 2:g}"  # tells the game how light bounces in here
         up = L.floor_at((x1 + x2) / 2, (y1 + y2) / 2) - L.FLOOR
-        s.things.append(M.entity(s.name("probe"), {**PROBE, "origin": f"{(x1 + x2) / 2:g} {(y1 + y2) / 2:g} {up + (L.FLOOR + L.CEILING) / 2:g}", "size_min": size, "size_max": size}))
+        s.things.append(M.entity(s.name("probe"), {**light.PROBE, **light.INDOORS, "origin": f"{(x1 + x2) / 2:g} {(y1 + y2) / 2:g} {up + (L.FLOOR + L.CEILING) / 2:g}", "size_min": size, "size_max": size}))
         n = max(1, round((x2 - x1) / 260))
         for k in range(n):
             x, y = x1 + (x2 - x1) * (k + .5) / n, (y1 + y2) / 2
             s.box((x - 14, y - 4, up + L.CEILING - 4, x + 14, y + 4, up + L.CEILING), "t7_plastic_base_clean")
-            s.things.append(M.entity(s.name("light"), {**LIGHT, "origin": f"{x:g} {y:g} {up + L.CEILING - 14}"}))
+            s.things.append(M.entity(s.name("light"), {**light.LIGHT, "origin": f"{x:g} {y:g} {up + L.CEILING - 14}"}))
     for r in L.GLASS:
         open_window(s, r)
-
-
-# The same settings as the lamps and light probes in Treyarch's maps
-LIGHT = {"classname": "light", "PRIMARY_NOSHADOWMAP": 0, "PRIMARY_TYPE": "PRIMARY_OMNI", "_color": "1 0.86 0.66", "animmode": "loop", "animscale": 1, "bulbRadius": 1, "def": "white_light",
-         "dirSpan": "100 100 100", "falloffdistance": 24, "far_edge": .9, "fov_outer": 115, "stops": 7, "ENABLE_FALLOFF": 1, "client_server": "ClientSide", "def_tile": "1 1", "excludeDedicated": "Off",
-         "name": "light", "penumbraRadius": 3, "radius": 320, "roundness": 1, "shadowUpdate": "Never", "shadowmapScale": 1, "superellipse": "0.75 1 0.75 1", "bake_intensity_scale": 1,
-         **{f"lightingstate{n}": 1 for n in range(1, 5)}, "spawnflags": 66}
-PROBE = {"classname": "reflection_probe", "ao_power": 2, "ao_range": 16, "exploderFade": 1, "grid_density": 0, "resolution": "3x", "adaptive_quality_boost": "Off", "ao_strength": 1,
-         "ao_strength_double_sided": .2, "blend_maxs": "3 3 3", "blend_mins": "3 3 3", "box": 1, "client_server": "ClientSide", "debugColor": "1 1 1", "high_detail": 1, "in_play_space": 1,
-         "inpaint_occluded_rays": 1, "name": "probe", "placement_offset": 72}
 
 
 def rooms(s):
@@ -1297,14 +1294,6 @@ def signs(s):
     s.picture("sign_park", Wall((x + 1, y1, x + 7, y2), "E"), 0, y2 - y1, low, high, .4)
 
 
-def haze():
-    """Summer haze over the whole park, set up the way Treyarch's own maps do it. Far things go soft and pale."""
-    x1, y1, x2, y2 = WORLD
-    keys = {"BANK_1": 1, "BANK_2": 1, "BANK_3": 1, "DISABLE_FOG": 0, "ENABLE_SUN_FOG": 1, "AUTO_PRIORITY": 1, "LIGHTSTATE_1": 1, "LIGHTSTATE_2": 0, "LIGHTSTATE_3": 0, "LIGHTSTATE_4": 0,
-            "fsi": HAZE, "fsi_1": HAZE, "fsi_2": HAZE, "fsi_3": HAZE, "fsi_4": "default", "fogtime": 1, "spawnflags": 6663}
-    return M.entity("looks haze", {"classname": "volume_worldfog", **keys}, [M.block("looks haze", (x1 + 8, y1 + 8, -120, x2 - 8, y2 - 8, 1528), "fog")])
-
-
 PIECES = {"dea_label_cat": 2}  # pictures that go round something, in this many parts
 
 
@@ -1330,7 +1319,7 @@ def cut_off(text):
     return bad
 
 
-UNSEEN = re.compile(r"clip|trigger|traverse|volume|fog|caulk|sky|portal|sun_")  # blocks the game doesn't draw
+UNSEEN = re.compile(r"clip|trigger|traverse|volume|fog|litfog_volume|lut_volume|caulk|sky|portal|sun_")  # blocks the game doesn't draw
 
 
 def covered(looks, blocks):
@@ -1405,7 +1394,7 @@ def build(scene):
     clutter.dress(s, scene, busy, ROADS)
     plants(s, scene)
     outside(s, scene)
-    s.things.append(haze())
+    light.extras(s, WORLD)
     first = M.entity("looks world", {"classname": "worldspawn", "fsi": "default", "gravity": 800, "lutmaterial": "luts_t7_default"}, s.world)
     text = M.document([first, *s.things])
     problems = s.overlaps() + cut_off(text)

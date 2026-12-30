@@ -239,6 +239,7 @@ The park is generated. `blocks.map` and `looks.map` in `map/prefabs/` are writte
 |---|---|
 | Where things are, doors, prices, spawns, perks and guns | `tools/layout.py` |
 | Textures, colours, roofs, fences and trees | `tools/looks.py` |
+| The sun, the sky, contrast, haze, lamps and light probes | `tools/light.py` |
 | The big set pieces and the junk in the yards | `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py`, `tools/catnap.py`, `tools/yards.py` and `tools/clutter.py` |
 | Our own 3D models, the paint and signs, and the lander's flames | `tools/models.py`, `tools/paint.html` and `tools/effects.py` |
 | The free models: which ones, their size and how light they are | `tools/free_models.py`. Run `py tools/free_models.py again` after a change |

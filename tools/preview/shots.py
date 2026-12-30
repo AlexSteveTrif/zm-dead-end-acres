@@ -17,7 +17,7 @@ import stock as S
 
 MINE = {}  # our own models and signs: the picture each one wears
 COPY = 1024  # one whole copy of a picture on a sheet, such as a sign, both ways. The game counts it like this for every picture, whatever its size in dots
-HIDE = re.compile(r"^(clip.*|traverse|sky|volume|trigger|sun_volume|umbra_volume|volume_fpstool|fog|t7_decal_grunge_water_puddle_blend|caulk|shadowcaster|lightmap_gray|.*portal.*|mtl_radiant.*)$")
+HIDE = re.compile(r"^(clip.*|traverse|sky|volume|trigger|sun_volume|umbra_volume|volume_fpstool|fog|litfog_volume|lut_volume|t7_decal_grunge_water_puddle_blend|caulk|shadowcaster|lightmap_gray|.*portal.*|mtl_radiant.*)$")
 FACE = re.compile(r"^\s*\(\s*(\S+) (\S+) (\S+)\s*\) \(\s*(\S+) (\S+) (\S+)\s*\) \(\s*(\S+) (\S+) (\S+)\s*\) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+)")
 V = re.compile(r"^\s*v (\S+) (\S+) (\S+)(?: c \d+ \d+ \d+ (\d+))? t (\S+) (\S+)")
 sub = lambda a, b: (a[0]-b[0], a[1]-b[1], a[2]-b[2]); dot = lambda a, b: a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; cross = lambda a, b: (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
@@ -82,7 +82,7 @@ def load(text, R, T, depth, top):
 
 def made_from():
     """What the last picture was made from, to tell when the map has changed"""
-    return [round(p.stat().st_mtime) for p in (S.REPO / "map/prefabs/blocks.map", S.REPO / "map/prefabs/looks.map", S.REPO / "tools/looks.py", S.REPO / "tools/models.py", *sorted((S.REPO / "free-models/ready").glob("*.json")), S.REPO / "tools/paint.html", S.REPO / "tools/preview/shots.py", S.REPO / "tools/preview/stock.py")]
+    return [round(p.stat().st_mtime) for p in (S.REPO / "map/prefabs/blocks.map", S.REPO / "map/prefabs/looks.map", S.REPO / "tools/looks.py", S.REPO / "tools/light.py", S.REPO / "tools/models.py", *sorted((S.REPO / "free-models/ready").glob("*.json")), S.REPO / "tools/paint.html", S.REPO / "tools/preview/shots.py", S.REPO / "tools/preview/stock.py")]
 
 def export():
     """Turns the map into something a web page can draw"""

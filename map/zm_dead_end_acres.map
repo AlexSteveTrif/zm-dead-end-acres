@@ -255,11 +255,14 @@ guid "{46fdd4de-1f2d-4922-b0e3-98932373fc66}"
 guid "{474ce6b6-aef0-4a06-8dec-27901e0c5394}"
 "classname" "volume_sun"
 "ssi" "dea_afternoon"
-"grid_density" "32"
+"grid_density" "64"
 "shadowBiasScale" "1"
-"shadowSplitDistance" "2000"
+"shadowSplitDistance" "1200"
 "ssi1" "dea_afternoon"
 "streamLighting" "1"
+"ssi1_runtime_override" "dea_afternoon_now"
+"shadowSplitCount" "3"
+"target" "dea_sun_spot"
 // brush 0
 {
  guid "{9CE24008-A0C4-5694-AB8D-853739F8712E}"
@@ -303,30 +306,6 @@ guid "{5fcdceff-764b-4bd9-a3c1-1734194187e6}"
 }
 // entity 18
 {
-guid "{e64c9e74-fa9f-4ce4-a16d-20fb01caccf2}"
-"classname" "reflection_probe"
-"origin" "4 4 132"
-"radius" "2048"
-"ao_power" "2"
-"ao_range" "16"
-"ao_strength" "1"
-"blend_maxs" "3 3 3"
-"blend_mins" "3 3 3"
-"box" "1"
-"client_server" "ClientSide"
-"debugColor" "1 1 1"
-"debug_render_index_x" "64"
-"exploderFade" "1"
-"grid_density" "16"
-"high_detail" "1"
-"in_play_space" "1"
-"name" "probe"
-"placement_offset" "72"
-"size_max" "72 72 72"
-"size_min" "72 72 72"
-}
-// entity 19
-{
 guid "{68426e55-385c-4708-89b5-9746d6b69f0e}"
 "classname" "actor_spawner_zm_factory_zombie"
 "ALERTONSPAWN" "0"
@@ -349,11 +328,18 @@ guid "{68426e55-385c-4708-89b5-9746d6b69f0e}"
 "sm_active_count_min" "3"
 "spawnflags" "19"
 }
-// entity 20
+// entity 19
 {
 guid "{98338E17-BBCC-5BC1-8D01-97886A26123D}"
 "classname" "misc_prefab"
 "angles" "0 0 0"
 "model" "_prefabs/zm/zm_dead_end_acres/blocks.map"
 "origin" "0 0 0"
+}
+// entity 20
+{
+guid "{9984F763-64A0-5D12-8CE0-8C09F686AE70}"
+"classname" "info_null"
+"targetname" "dea_sun_spot"
+"origin" "40 300 230"
 }

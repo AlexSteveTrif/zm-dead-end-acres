@@ -640,7 +640,7 @@ def catroom(s, k, h):
         s.tube(*mid, high - 3, high + 22, .3, DARK, 5)
     else:
         s.prop("light_led_bulb_on", *mid, high - 8, 0, 1)
-    lamp(s, *mid, high - 24, 170, "1 0.76 0.50", 6.2)
+    lamp(s, *mid, high - 24, 170, "1 0.76 0.50", 11.8)
     back = {"S": "N", "N": "S", "E": "W", "W": "E"}[h.door]
     inner = {"N": (x1 + 8, y2 - 8, x2 - 8, y2), "S": (x1 + 8, y1, x2 - 8, y1 + 8), "E": (x2 - 8, y1 + 8, x2, y2 - 8), "W": (x1, y1 + 8, x1 + 8, y2 - 8)}[back]
     v = Wall(inner, h.door)

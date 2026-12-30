@@ -158,7 +158,7 @@ My notes from playing 0.3.1 and 0.4. **All three are in version 0.5, waiting for
 
 ## Making it look real, 30 December
 
-**The props are in version 0.6, which isn't built yet.** I love the layout, the gameplay and how full the park is. Those stay. What's in it should look more like a real map. At most C$20 a month, and free things first.
+**The props are in version 0.6 and the light is in 0.7. Neither is built yet.** I love the layout, the gameplay and how full the park is. Those stay. What's in it should look more like a real map. At most C$20 a month, and free things first.
 
 | | My note | What's being done |
 |---|---|---|
@@ -167,7 +167,8 @@ My notes from playing 0.3.1 and 0.4. **All three are in version 0.5, waiting for
 | [x] | The junkyard looks janky | Treyarch's burnt-out pickup and car replace every flattened car. The garbage mountain is rounder, and slides out onto the road instead of ending in a straight edge |
 | [x] | More variety in the trash. How much of it there is is good | 111 more kinds of things, all from the Mod Tools' own library. Everything is where it was, and there's as much of it |
 | [x] | Models mustn't slow the game down | All of the new ones have lighter versions for further away, and so do the bags, which never had any |
-| [ ] | Better lighting, so it looks more like a real map | After the props, in a version of its own, so I can see what each one changes. It includes our colours, which the game shows darker than we planned |
+| [x] | Better lighting, so it looks more like a real map | In a version of its own, so I can see what it changes. It copies two of Treyarch's sunny maps, which come with the Mod Tools. They have 245 light probes each, and we had 11, all indoors. Now there are 92. Our lamps were about 50 times too weak, there was no contrast at all, and the sun left the fronts of the trailers in the shade. Our darkest colours came out almost black, because the game counts them differently |
+| [ ] | Look at the light again after playing it | Is it too dark or too bright anywhere? Then build it once with Light on Medium instead of Low |
 
 ## Later phases
 

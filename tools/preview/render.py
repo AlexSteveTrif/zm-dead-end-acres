@@ -7,7 +7,7 @@ the same as for shots.py. Run py tools/greybox.py first. This one shows props up
 
     py tools/preview/render.py props bags dea_bag_black p7_trash_bag_small_01_white
 
-The sun and the sky are the ones the map has, from SUN in tools/looks.py, and so are its lamps. Try another one, without changing the map, with
+The sun, the sky, the lamps and the contrast are the ones the map has, from tools/light.py. Try another one, without changing the map, with
 sun=yaw,height,strength or sky=name before the views, and see the skies there are with sky=list. It's much closer to the
 game than shots.py, but still not the game: Treyarch's fog and effects aren't in it. The brightness was set to match a
 screenshot from the game, and it gets brighter by itself in dark rooms, the way your eyes do. A picture takes about half a minute for each view, and the first one after a change to the map a minute or two more."""
@@ -22,7 +22,7 @@ SUNS = {"skybox_default_day_ll": .495}  # how far across the picture the sun is,
 
 # ---- in Blender
 
-def build(got, world, folder):
+def build(got, world, folder, noon):
     """Turns what shots.py read from the map into a Blender scene"""
     import bpy, numpy as np
     linear = lambda v: v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
@@ -91,7 +91,7 @@ def build(got, world, folder):
             o = bpy.data.objects.new(f"{me.name[:50]} {k}", me); o.matrix_world = Matrix(((i[0], i[3], i[6], i[9]), (i[1], i[4], i[7], i[10]), (i[2], i[5], i[8], i[11]), (0, 0, 0, 1))); home.objects.link(o)
 
     for k, l in enumerate(got.get("lamps", ())):  # both the sun and the lamps count in stops: one more is twice as bright
-        lamp = bpy.data.lights.new(f"lamp {k}", "POINT"); lamp.energy = 4 * np.pi * l["start"] ** 2 * 5 * 2 ** (l["stops"] - 14); lamp.color = [linear(v) for v in l["colour"]]; lamp.shadow_soft_size = 3
+        lamp = bpy.data.lights.new(f"lamp {k}", "POINT"); lamp.energy = 4 * np.pi * l["start"] ** 2 * 5 * 2 ** (l["stops"] - noon); lamp.color = [linear(v) for v in l["colour"]]; lamp.shadow_soft_size = 3
         o = bpy.data.objects.new(f"lamp {k}", lamp); o.location = l["at"]; home.objects.link(o)
 
 def light(job):
@@ -119,10 +119,13 @@ def take(job):
     from mathutils import Euler
     folder = Path(job["folder"]); kept = folder / "park.blend"
     if job["fresh"]:
-        bpy.ops.wm.read_factory_settings(use_empty=True); got = json.loads(Path(job["scene"]).read_text()); build(got, job["world"], folder)
+        bpy.ops.wm.read_factory_settings(use_empty=True); got = json.loads(Path(job["scene"]).read_text()); build(got, job["world"], folder, job["noon"])
         if job["world"]: bpy.ops.wm.save_as_mainfile(filepath=str(kept), compress=False)
     else: bpy.ops.wm.open_mainfile(filepath=str(kept), load_ui=False)
-    light(job); s = bpy.context.scene; w, h = job["size"]
+    light(job); s = bpy.context.scene; w, h = job["size"]; curve = None
+    if job["step"]:  # the game's own contrast, one of the 32 rows in this picture
+        im = bpy.data.images.load(job["steps"]); im.colorspace_settings.name = "Non-Color"; n = im.size[0]; a = np.empty(n * n * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(n, n, 4)[::-1]
+        curve = [float(a[job["step"] * 32 + k, k * 32 + k, :3].mean()) for k in range(32)]
     s.render.engine = "CYCLES"; s.cycles.device, s.cycles.samples, s.cycles.use_denoising, s.cycles.max_bounces, s.cycles.transparent_max_bounces = "CPU", job["samples"], True, 5, 14
     s.cycles.sample_clamp_indirect = 3; s.render.threads_mode, s.render.threads = "FIXED", job["threads"]; s.render.resolution_x, s.render.resolution_y = w, h; s.render.use_persistent_data = True
     s.view_settings.view_transform, s.view_settings.look, s.view_settings.exposure = "AgX", job.get("look", "None"), job.get("exposure", .4)
@@ -131,10 +134,12 @@ def take(job):
         eye.location = (x, y, z); eye.rotation_euler = Euler((np.radians(90 + pitch), 0, np.radians(yaw - 90))); eye.data.angle_y = np.radians(wide)
         bpy.ops.render.render(); done, raw, shown = bpy.data.images["Render Result"], str(folder / "raw.exr"), str(folder / f"part{k}.png"); s.render.image_settings.file_format = "OPEN_EXR"; done.save_render(raw, scene=s)
         seen = bpy.data.images.load(raw); a = np.empty(w * h * 4, np.float32); seen.pixels.foreach_get(a); grey = a.reshape(-1, 4)[:, :3] @ np.array([.2, .7, .1], np.float32); bpy.data.images.remove(seen)
-        dark = max(0, min(6.5, np.log2(.085 / max(1e-5, float(np.exp(np.mean(np.log(np.maximum(grey, 1e-5)))))))))  # how much darker than outdoors, in stops
+        dark = max(0, min(job["eyes"] / .8, np.log2(.085 / max(1e-5, float(np.exp(np.mean(np.log(np.maximum(grey, 1e-5)))))))))  # how much darker than outdoors, in stops
         usual = s.view_settings.exposure; s.view_settings.exposure = usual + dark * .8; s.render.image_settings.file_format = "PNG"; done.save_render(shown, scene=s); s.view_settings.exposure = usual; print(f"EYES {k + 1}: {dark * .8:.1f} stops brighter")
         im = bpy.data.images.load(shown); im.colorspace_settings.name = "Non-Color"
-        a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); shots.append(a.reshape(h, w, 4)); print("TOOK", k + 1, "of", len(job["views"]))
+        a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(h, w, 4)
+        if curve: a[..., :3] = np.interp(a[..., :3], np.linspace(0, 1, 32), curve)
+        shots.append(a); print("TOOK", k + 1, "of", len(job["views"]))
     across = min(job["cols"], len(shots)); rows = -(-len(shots) // across); sheet = np.ones((rows * h, across * w, 4), np.float32)
     for k, a in enumerate(shots): r, c = rows - 1 - k // across, k % across; sheet[r * h:(r + 1) * h, c * w:(c + 1) * w] = a
     out = bpy.data.images.new("sheet", across * w, rows * h); out.colorspace_settings.name = "Non-Color"; out.pixels.foreach_set(sheet.ravel()); out.filepath_raw, out.file_format = job["out"], "PNG"; out.save()
@@ -199,10 +204,10 @@ def props(names):
     return dict(world=[], models=[*made.values()]), [[x / 2 - far * .25, -far * .93, tall * .42 + far * .26, 75, -15, 30]]
 
 def main():
-    name, *rest = sys.argv[1:] or [""]; I = S.stock(); sys.path.insert(0, str(S.REPO / "tools")); import looks, free_models
-    base, own = next(iter(looks.SUN.values())); day = dict(pitch=125, yaw=150, colorSRGB="1 0.976 0.949 1"); day.update(own); high = day["pitch"] - 90 if day["pitch"] > 90 else day["pitch"]
-    high = 180 - day["pitch"] if day["pitch"] > 90 else day["pitch"]
-    job = dict(yaw=day["yaw"], high=high, power=5.0, colour=[(v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for v in map(float, day["colorSRGB"].split()[:3])], sky=os.path.join(I["root"], own.get("sky", DAY)),
+    name, *rest = sys.argv[1:] or [""]; I = S.stock(); sys.path.insert(0, str(S.REPO / "tools")); import free_models, light
+    day, sky = light.SUN["afternoon_now"][1], light.SKY["sky"][1]; high = 180 - day["pitch"] if day["pitch"] > 90 else day["pitch"]
+    job = dict(yaw=day["yaw"], high=high, power=5.0, colour=[(v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for v in map(float, day["colorSRGB"].split()[:3])], sky=os.path.join(I["root"], DAY),
+               noon=day["stops"], fill=1.15 * 2 ** (sky["skyStops"] - day["stops"] + .5), eyes=day["evmax"] - day["evmin"], step=light.STEP, steps=os.path.join(I["root"], r"texture_assets\t7_luts\lut_curve.tif"),
                cols=2, size=[960, 540], samples=40, threads=max(2, (os.cpu_count() or 8) - 4), folder=str(S.CACHE / "view"), out=str(S.CACHE / "view" / f"{name}.png"))
     while rest and "=" in rest[0]:
         k, v = rest.pop(0).split("=", 1)
@@ -211,8 +216,8 @@ def main():
             skies = {p.stem: p for p in Path(I["root"], "model_export/t7_skybox").rglob("*_ll.exr")}
             if v not in skies: sys.exit("The skies there are: " + ", ".join(sorted(skies)))
             job["sky"] = str(skies[v])
-        elif k in ("samples", "cols"): job[k] = int(v)
-        elif k in ("exposure", "fill"): job[k] = float(v)
+        elif k in ("samples", "cols", "step"): job[k] = int(v)
+        elif k in ("exposure", "fill", "eyes"): job[k] = float(v)
         elif k == "look": job[k] = v
         else: sys.exit(__doc__)
     if name == "props": name, *rest = rest; job["out"] = str(S.CACHE / "view" / f"{name}.png"); scene, job["views"] = props(rest); job.update(world=False, fresh=True, size=[1500, 620], samples=96)

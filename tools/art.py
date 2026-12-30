@@ -22,6 +22,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 import effects
+import light
 import looks
 import models
 
@@ -37,6 +38,7 @@ LIKE = {
     "model": ("model_export/t6_mp_nuketown_2020_props.gdt", "nt_2020_cardboardbox"),
 }
 THEIRS = "model_export/t7_props_amc.gdt"  # the garbage bags in models.REPAINTED, and what they wear
+SKIES = "model_export/t7_techart_props.gdt"  # Treyarch's default sky
 # Lighter copies for further away. The Mod Tools make them, and pick the distances, the way they do for most of Treyarch's own props
 FAR = dict(highLodDist=0, **{f"autogen{k}": 1 for k in ("MediumLod", "LowLod", "LowestLod", "Lod4", "Lod5", "Lod6", "Lod7")},
            **{f"autogen{k}Percent": v for k, v in (("MediumLod", 50), ("LowLod", 30), ("LowestLod", 15), ("Lod4", 8), ("Lod5", 4), ("Lod6", 2), ("Lod7", 1))})
@@ -191,17 +193,18 @@ def own(name):
 
 def listing(tools, wears):
     """The text of our .gdt file: our colours, sun, pictures, painted materials and models. wears says which materials each model uses."""
-    entry = stock(tools, sorted({*(p.relative_to(tools).as_posix() for p in Path(tools, "texture_assets").glob("*.gdt")), LIKE["model"][0], LIKE["bare"][0], THEIRS, "source_data/ssi.gdt"}))
+    entry = stock(tools, sorted({*(p.relative_to(tools).as_posix() for p in Path(tools, "texture_assets").glob("*.gdt")), LIKE["model"][0], LIKE["bare"][0], THEIRS, SKIES, "source_data/ssi.gdt"}))
     like = {k: entry(name) for k, (_, name) in LIKE.items()}
     out = []
 
     def add(name, kind, base, **changes):
         rows = {**base, **changes}
         out.append(f'\t"{name}" ( "{kind}.gdf" )\n\t{{\n' + "".join(f'\t\t"{k}" "{v}"\n' for k, v in rows.items()) + "\t}\n")
-    for name, (base, *rgb) in looks.TINTS.items():
-        add(own(name), "material", entry(base), colorTint=" ".join(f"{v:g}" for v in rgb) + " 1", **looks.CHANGES.get(name, {}))
-    for name, (base, changes) in looks.SUN.items():
-        add(own(name), "ssi", entry(base), **changes)
+    for name, (base, *_) in looks.TINTS.items():
+        add(own(name), "material", entry(base), colorTint=" ".join(f"{v:.4g}" for v in looks.shown(name)) + " 1", **looks.CHANGES.get(name, {}))
+    for kind, group in (("ssi", light.SUN), ("material", light.SKY), ("xmodel", light.SKYBOX)):
+        for name, (base, changes) in group.items():
+            add(own(name), kind, entry(base), **changes)
     free = free_pictures()
     for name in [*pictures(), *free]:
         add("i_" + own(name), "image", like[name[-1]], baseImage=rf"texture_assets\\{NAME}\\{name}.png")

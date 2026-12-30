@@ -7,7 +7,7 @@ prop. This reads the real shape of every model in map/prefabs/looks.map and list
 block, because zombies would walk straight through that part. Only what is between knee and head height counts.
 It looks at our own models from every side too, for walls you could see through, because the game only draws the front of
 each face. It also looks up every model and texture by name, because the build puts an error marker where one is missing, and the
-physics setting each prop points at, because some of Treyarch's own props point at one that was never shipped.
+physics setting and the pictures each prop points at, because some of Treyarch's own props point at one that was never shipped.
 """
 import hashlib
 import json
@@ -177,11 +177,30 @@ def loose(tools, names):
     return sorted(bad)
 
 
+def unpainted(names):
+    """Which of Treyarch's props wear a picture that was never shipped, so the game can't draw them properly. The good ones are remembered."""
+    keep = Path(tempfile.gettempdir()) / "zm_dead_end_acres_pictures.json"
+    good = set(json.loads(keep.read_text())) if keep.exists() else set()
+    todo = sorted(n for n in names if n not in good and not n.startswith("dea_"))
+    if not todo:
+        return []
+    sys.path.append(str(Path(__file__).resolve().parent / "preview"))
+    import stock
+    lists, bad = stock.stock(), set()
+    for name, made in stock.models(todo).items():
+        worn = {lists["mats"].get(paint, {}).get(k, "").lower() for paint, *_ in made.get("parts", ()) for k in ("colorMap", "normalMap", "cosinePowerMap")}
+        # Only the ones that are in Treyarch's lists without their file. Plenty of shine isn't listed at all, and the game doesn't mind
+        if any(lists["imgs"].get(p, {}).get("baseImage") and not stock.picture_file(p) for p in worn):
+            bad.add(name)
+    keep.write_text(json.dumps(sorted(good | set(todo) - bad)))
+    return sorted(bad)
+
+
 def absent(tools, names):
     """Which of these the Mod Tools don't have. What has been found once is remembered."""
     keep = Path(tempfile.gettempdir()) / "zm_dead_end_acres_names.json"
     there = set(json.loads(keep.read_text())) if keep.exists() else set()
-    ours = {"dea_" + n for group in (K.TINTS, K.PAINTED, K.SUN, models.LOOKS, models.REPAINTED) for n in group}
+    ours = {"dea_" + n for group in (K.TINTS, K.PAINTED, models.LOOKS, models.REPAINTED) for n in group}
     if todo := names - there - ours:
         for path in [*(tools / "texture_assets").glob("*.gdt"), *(tools / "source_data").glob("*.gdt"), *(tools / "model_export").rglob("*.gdt"), *(tools / "art_assets").rglob("*.gdt")]:
             if not todo:
@@ -231,13 +250,16 @@ def main():
     unknown = sorted({k["model"] for k in props} - set(shapes) - set(gone))
     if unknown:
         print("  No shape found for:", ", ".join(unknown))
-    wrong = loose(tools, {m for text in texts for m in re.findall(r'"model" "((?!_prefabs)[^"]+)"', text)} - set(gone))
+    used = {m for text in texts for m in re.findall(r'"model" "((?!_prefabs)[^"]+)"', text)} - set(gone)
+    wrong, blank = loose(tools, used), unpainted(used)
     if wrong:
         print("  These props point at a physics setting that doesn't exist. Use something else, and add them to BROKEN in looks.py:", ", ".join(wrong))
+    if blank:
+        print("  These props wear a picture that was never shipped. Use something else, and add them to BROKEN in looks.py:", ", ".join(blank))
     holes = see_through()
     if holes:
         sys.exit("  You could see through these models, because part of them faces the wrong way:\n    " + "\n    ".join(holes))
-    if (gone or wrong) and not bad:
+    if (gone or wrong or blank) and not bad:
         sys.exit("The build would complain about the ones listed above.")
     if bad:
         print("\n".join(f"  {name} at ({x}, {y}) reaches {out} units onto open ground" for out, name, x, y in sorted(bad, reverse=True)[:40]))

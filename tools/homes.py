@@ -169,7 +169,7 @@ def ice_box(s):
     for x in (x1 + 190, x1 + 420, x1 + 630):
         s.box((x - 24, (y1 + y2) / 2 - 5, z + 107, x + 24, (y1 + y2) / 2 + 5, z + 112), GREY)
         s.box((x - 22, (y1 + y2) / 2 - 3.4, z + 106, x + 22, (y1 + y2) / 2 + 3.4, z + 107), "t7_plastic_base_clean")
-        lamp(s, x, (y1 + y2) / 2, z + 92, 250, "0.74 0.9 1", 6.9)
+        lamp(s, x, (y1 + y2) / 2, z + 92, 250, "0.74 0.9 1", 12.5)
     bunting(s, (x1 + 60, y1 + 20, z + 104), (x2 - 60, y2 - 20, z + 104), [own(c) for c in ("paint_blue", "paint_cream", "paint_red")], 9)
 
 
@@ -231,7 +231,7 @@ def vending(s, b):
     x, y = (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2
     s.prop(kind, x, y, p.base, turn, .96, True)
     out = {"N": (0, -1), "S": (0, 1), "E": (-1, 0), "W": (1, 0), None: (0, -1)}[wall]
-    lamp(s, x + 34 * out[0], y + 34 * out[1], p.base + 52, 110, "0.8 0.95 1" if b.name.startswith("Pop") else "1 0.9 0.7", 5.2)
+    lamp(s, x + 34 * out[0], y + 34 * out[1], p.base + 52, 110, "0.8 0.95 1" if b.name.startswith("Pop") else "1 0.9 0.7", 10.8)
 
 
 def near_wall(b):
@@ -326,7 +326,7 @@ def readingnook(s, b):
     for k in range(4):
         s.prop("nt_2020_books_row0" + str(2 + k % 2), b.x2 - 13, y - 3, z + 8 * k, 90 * k + 10, .8, True)
     s.prop("light_lamp_desk_vintage_01", b.x2 - 13, y - 2, z + 32, 200, 1)
-    lamp(s, b.x2 - 16, y + 14, z + 54, 150, "1 0.74 0.45", 6)
+    lamp(s, b.x2 - 16, y + 14, z + 54, 150, "1 0.74 0.45", 11.6)
 
 
 def paintshelf(s, b):

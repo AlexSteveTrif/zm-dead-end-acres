@@ -48,7 +48,7 @@ BIG = ("stove_metal_used", "piano_vintage_wood_worn", "water_heater_tank", "dea_
        "fan_floor_01", "spool_wire_metal_01", "dresser_wood_vintage_short_02", "dea_old_tv", "sink_kitchen_stainless_modern_01", "drum_chemical_plastic_worn_55")
 SOFT = ("dea_sofa_brown", "chair_highback_velvet_worn", "sofa_leather_loveseat_studded", "mattress_cloth_queen", "chair_dining_french_worn", "couch_victorian_velvet_01_purple_worn", "chair_office_modern_worn", "trophy_taxidermy_wildcat", "gramophone",
         "furniture_couch_small", "bed_boxspring_queen_02", "cai_birdcage_wood_ornate_wood_large", "chair_highback_velvet_worn", "wire_spool_lrg")
-METAL = ("debris_junkyard_scrap_bit_04", "debris_metal_beam_01", "debris_junkyard_scrap_bit_10", "debris_metal_pipe_03", "debris_junkyard_scrap_bit_05", "debris_metal_strip_01", "debris_metal_twisted_a_sml", "debris_junkyard_scrap_bit_07", "debris_metal_pipe_01",
+METAL = ("debris_junkyard_scrap_bit_04", "debris_metal_beam_01", "debris_junkyard_scrap_bit_10", "debris_metal_pipe_03", "debris_junkyard_scrap_bit_05", "debris_metal_strip_01", "debris_metal_scrap_05", "debris_junkyard_scrap_bit_07", "debris_metal_pipe_01",
          "debris_junkyard_scrap_bit_11", "debris_metal_beam_03", "debris_metal_strip_02")
 CARTS = ("bucket_janitor_plastic_rolling", "trophy_taxidermy_boarhead", "fan_electric_floor", "cart_janitor_plastic", "mannequin_bust_vintage_01", "dolly_moving_metal", "cai_birdcage_wood_ornate_wood_small", "light_lamp_vintage_02", "phone_vintage_wood_01", "rolled_tarp")
 WOOD = ("pallet_wood_destroyed", "debris_wood_plank_old_96_splintered", "debris_wood_board_cluster_02", "corrugated_sheet_metal_rust_dmg_01", "debris_wood_board_cluster_04", "rebar_bundle", "corrugated_sheet_metal_rust_dmg_05")
@@ -251,7 +251,7 @@ def sleeper(s, b):
         s.prop(kind, x, y2 - 8, z, 270, .8)
     s.prop("light_lamp_vintage_02", x1 + 20, y1 + 12, 45, 30, 1)
     s.box((x1 + 11, y1 + 4, low + 5, x1 + 29, y1 + 20, 45), OLD_PLANKS, True)
-    lamp(s, x1 + 22, mid, 88, 190, "1 0.72 0.42", 6.6)
+    lamp(s, x1 + 22, mid, 88, 190, "1 0.72 0.42", 12.2)
     # The porch: plywood on milk crates, with an awning cut from a truck tarp
     px = b.x1 + 4
     s.box((px, y1 + 4, 13, x1, y2 - 4, 16), PLYWOOD, True)
@@ -400,7 +400,7 @@ def burnbarrel(s, b):
     s.prop("barrel_metal_55gal", x, y, 0, 40, 1, True)
     effect(s, "fire/fx_fire_barrel_30x30", x, y, 30)
     effect(s, "smoke/fx_smk_barrel_30x30", x, y, 44)
-    lamp(s, x, y, 58, 260, "1 0.52 0.2", 6.8)
+    lamp(s, x, y, 58, 260, "1 0.52 0.2", 12.4)
 
 
 def back_forty(s):

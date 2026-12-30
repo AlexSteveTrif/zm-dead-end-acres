@@ -2,7 +2,7 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 3:50 PM
+**Last changed:** 30 December 2026, 4:10 PM
 
 ## In my game
 
@@ -18,14 +18,20 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-**Version 0.6: better props.** It's in the Mod Tools, checked and committed. It needs a build, and Claude asks me first.
+Two versions, each in a commit of its own and checked. They need a build, and Claude asks me first. Build 0.6 from its own commit, "Swap homemade junk for real props", and then 0.7, so I can compare them.
+
+**Version 0.6: better props.**
 
 - Real garbage bags, over 100 new kinds of junk, burnt-out wrecks, a better garbage mountain, and five free models.
-- Look at the Dump first, then the gnomes in the salon's yard, the bar and the start trailer. Is anything pink or black, does anything float, and does the game still run as smoothly?
+- Look at the Dump first, then the gnomes near the mattress ring, the bar and the start trailer. Is anything pink or black, does anything float, and does the game still run as smoothly?
+
+**Version 0.7: better light.** The sun from the south-west, 92 light probes, lamps that work, contrast and brighter paint. The main map file changed too, so it needs `map-to-game` before the build, with Radiant closed.
+
+- Is anything too dark or too bright, inside or out? Are there hard edges in the light where two probes meet? Is the bright spot in the clouds where the sun is?
 
 ## Next
 
-1. **Better lighting,** as a version of its own after 0.6, with our colours fixed. See "Making it look real" in `docs/PLAN.md`.
+1. **What I think of 0.6 and 0.7.** After that, a build with Light on Medium, more inside the trailers, and maybe the cats.
 2. **My notes from playing 0.5.** Put each one in `docs/PLAN.md` as soon as it arrives, under a new heading, "Fourth playtest notes". Then fix them together in the next version, which needs an entry of its own at the top of `CHANGELOG.md`.
 3. Then the later phases in `docs/PLAN.md`: a bigger quest, sound, and an online test. Ask me before starting one.
 

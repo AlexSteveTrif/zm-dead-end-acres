@@ -12,6 +12,7 @@ import sys
 from math import atan2, cos, degrees, hypot, radians, sin
 
 import layout as L
+import light
 import looks as K
 import mapfile as M
 
@@ -644,6 +645,8 @@ def main():
     LOOKS.write_text(looks, encoding="utf-8", newline="\r\n")
     print(f"Wrote {BLOCKS.relative_to(L.ROOT)}: {blocks} blocks. Every check passed.")
     print(f"Wrote {LOOKS.relative_to(L.ROOT)}: {count}.")
+    for late in light.main_problems(MAIN.read_text(encoding="utf-8")) if MAIN.exists() else ():
+        print("NOTE:", late)
     if "setup" in sys.argv:
         MAIN.write_text(new, encoding="utf-8", newline="\r\n")
         print(f"Changed {MAIN.relative_to(L.ROOT)}:\n  " + "\n  ".join(notes))

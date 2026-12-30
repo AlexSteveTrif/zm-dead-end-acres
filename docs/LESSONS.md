@@ -10,11 +10,13 @@ Add a line when something breaks, or when the game turns out to work differently
 - **Names.** Two models with the same name: the game draws one of them in both places. That's how the burger trailer went missing.
 - **Mystery box.** Treyarch's script shuffles the spots, then starts at the first one with `start_chest` in its name. Every spot needs its own name, and a `<name>_zbarrier` to go with it.
 - **Scripts.** Everything a script asks for has to be packed with the map, or the map won't start ("Error linking script"). `tools/check_scripts.py` looks for that.
-- **Stock props.** Some point to physics settings that don't exist, which gives red errors in the build. `tools/fit.py` knows them.
+- **Stock props.** Some point to physics settings or pictures that don't exist, which gives red errors in the build. `tools/fit.py` finds them.
 - **Round blocks.** "Convex hull has too many vertices" at Compile comes from round blocks that touch exactly, like a lid lying on a can. Leave a gap of 0.2.
 - **Colour numbers** (`colorTint`) work like a paint program's: 0.5 is halfway between black and white on the screen. Treyarch keeps every colour between .157 and .933. We designed ours as if they were amounts of light, so the game shows them much darker than we planned.
 - **Bumps** (`_n` pictures) count from the top of the picture down, like DirectX. Ours were upside down until 0.6.
 - **Shine** (`glossRange`) is in powers of two, from 0 to 17. `"$spec_simple"` is right for everything but bare metal, which needs `lit_advanced` and a mask. The Mod Tools' own guides are in `docs_modtools`, and `pdftotext` reads them.
+- **Light** is in `tools/light.py`, with the reasons. Treyarch's own recipe is in the Mod Tools: `map_source/_prefabs/mp/mp_combine/mp_combine_light.map` and the guides in `docs_modtools`. Everything counts in stops, where one more is twice as bright. Lamps have to be close to the sun's number or they do nothing, and the range the picture may brighten in (`evmin` to `evmax`) has to stay about 2 stops wide.
+- **Turning the sun** means turning the sky with it: `skyRotation` goes down by as much as `yaw` goes up.
 - **Treyarch's models in our colours:** a new entry with their settings and a `skinOverride`, like `REPAINTED` in `tools/models.py`. It keeps their shape, their bumps and their lighter versions for far away.
 - **Effects** (`.efx`) are plain text. Z is up. Glowing pictures can't look brown. The ones with `lit` in their name can.
 - **Model walls.** Our own models are only visible from the outside of each face. A tub or a boat needs faces on the inside too.

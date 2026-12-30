@@ -371,7 +371,7 @@ def copperstill(s, b):
         s.prop(rng.choice(("barrel_vintage_wood_curvy", "barrel_keg_beer_metal_rusty", "barrel_vintage_wood_curvy")), b.x1 + 22 + 32 * k, b.y2 - 12, 0, rng.uniform(0, 360), .74, True)
     for k in range(9):
         s.prop("food_jar_jam_lrg_0" + str(1 + k % 3), b.x1 + 20 + 9 * k, b.y1 + 8, 0, 0, 1)
-    lamp(s, (b.x1 + b.x2) / 2, b.y1 + 2, 30, 260, "1 0.5 0.2", 6.6)
+    lamp(s, (b.x1 + b.x2) / 2, b.y1 + 2, 30, 260, "1 0.5 0.2", 12.2)
     lamp(s, (b.x1 + b.x2) / 2, y, 118, 220)
 
 
@@ -390,7 +390,7 @@ def pads(s):
             t = 2 * pi * (k + .5) / 8
             s.prop("food_jar_jam_lrg_01", x + 86 * cos(t), y + 86 * sin(t), 0, 0, 1.1)
             s.prop("light_led_bulb_on", x + 86 * cos(t), y + 86 * sin(t), 11, 0, .8)
-        lamp(s, x, y, 40, 230, "1 0.6 0.3", 5.6)
+        lamp(s, x, y, 40, 230, "1 0.6 0.3", 11.2)
         post_sign(s, "sign_lander", x, y2 + 14, "S", 58, 30)
 
 

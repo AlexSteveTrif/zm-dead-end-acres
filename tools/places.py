@@ -7,8 +7,9 @@ nothing here changes how the map plays: it sits inside invisible blocks, hangs o
 from math import atan2, cos, degrees, hypot, pi, radians, sin
 
 import layout as L
+import light
 import mapfile as M
-from looks import (CONCRETE, DARK, DARK_WOOD, GREY, LAKE, LIGHT, OLD_PLANKS, PLANKS, PLYWOOD, POOL, RUBBER, RUST, RUSTY, SHINGLES, WHITE, Local, Wall, hull, on_ellipse, own)
+from looks import (CONCRETE, DARK, DARK_WOOD, GREY, LAKE, OLD_PLANKS, PLANKS, PLYWOOD, POOL, RUBBER, RUST, RUSTY, SHINGLES, WHITE, Local, Wall, hull, on_ellipse, own)
 
 ROPE, CANVAS = ("cloth_rope_tileable", 16), "t7_cloth_canvas_dirty_01"
 STEEL, BRASS = "t7_metal_bare_chrome_brushed", "t7_metal_bare_chrome_brushed_2_yellow"
@@ -17,9 +18,9 @@ GLOW = "t7_plastic_base_clean"
 
 # --- Small parts --------------------------------------------------------------------------
 
-def lamp(s, x, y, z, reach=200, colour="1 0.82 0.58", bright=6.4):
-    """A real light, with the same settings as Treyarch's lamps."""
-    s.things.append(M.entity(s.name("light"), {**LIGHT, "origin": f"{x:g} {y:g} {z:g}", "radius": reach, "_color": colour, "stops": bright}))
+def lamp(s, x, y, z, reach=200, colour="1 0.82 0.58", bright=12):
+    """A real light, with the same settings as Treyarch's lamps. bright is in stops: one more is twice as bright."""
+    s.things.append(M.entity(s.name("light"), {**light.LIGHT, "origin": f"{x:g} {y:g} {z:g}", "radius": reach, "_color": colour, "stops": bright}))
 
 
 def string_lights(s, p, q, sag=10):

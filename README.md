@@ -392,6 +392,7 @@ Most of this map isn't drawn by hand in Radiant. Python scripts hold every size,
 | `tools/layout.py` | Every size and position. Checks the layout and redraws the map in `docs/` |
 | `tools/greybox.py`, `tools/mapfile.py` | Turn the layout into real map files, and check them |
 | `tools/looks.py`, and `places`, `setpieces`, `grounds`, `homes`, `yards` and `clutter` beside it | How everything looks, from roofs and trees to the junk in each yard |
+| `tools/light.py` | The sun, the sky, lamps and light probes, set up the way Treyarch does it |
 | `tools/models.py`, `tools/paint.html`, `tools/art.py` | Our own 3D models, the paint and signs on them, and the script that turns both into files the Mod Tools can read |
 | `tools/free_models.py` | Downloads a few free models and has Blender make them light enough for the game |
 | `tools/fit.py`, `tools/check_scripts.py` | Find props that stick out where zombies walk, missing models and textures, and script calls the game doesn't have. `to-game` runs both first |

@@ -6,6 +6,19 @@ What's new in each version of Sunnyvale, newest first.
 - **0.5.1:** a third number means fixes only.
 - **1.0:** will be the first version on the Steam Workshop.
 
+## 0.7: A warmer afternoon
+
+*Being made*
+
+**New**
+
+- The sun shines from the south-west, so the bar, the fronts of the trailers and most of the signs are in the sun.
+- Light bounces round every yard the way it does in Treyarch's own maps, with soft shade under decks, between cars and along walls.
+- Lamps really light the trailers. From inside, the yard no longer turns white.
+- The sun makes beams between the trees, and the picture has more depth to it.
+- Brighter paint, flags and doors. Black things such as tires and car windows have a shape again.
+- Sharper shadows up close.
+
 ## 0.6: A junkyard worth picking through
 
 *30 December 2026, 4:25 PM*
