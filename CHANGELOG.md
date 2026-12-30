@@ -8,7 +8,7 @@ What's new in each version of Sunnyvale, newest first.
 
 ## 0.7: A warmer afternoon
 
-*Being made*
+*30 December 2026, 4:36 PM*
 
 **New**
 

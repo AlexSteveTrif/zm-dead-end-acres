@@ -158,7 +158,7 @@ My notes from playing 0.3.1 and 0.4. **All three are in version 0.5, waiting for
 
 ## Making it look real, 30 December
 
-**The props are in version 0.6 and the light is in 0.7. Neither is built yet.** I love the layout, the gameplay and how full the park is. Those stay. What's in it should look more like a real map. At most C$20 a month, and free things first.
+**The props are in version 0.6 and the light is in 0.7. Both are waiting for their first test in the game.** I love the layout, the gameplay and how full the park is. Those stay. What's in it should look more like a real map. At most C$20 a month, and free things first.
 
 | | My note | What's being done |
 |---|---|---|

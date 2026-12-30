@@ -2,14 +2,16 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 4:10 PM
+**Last changed:** 30 December 2026, 4:45 PM
 
 ## In my game
 
-**Version 0.5,** built on 28 December at 7:36 PM.
+**Version 0.7,** built on 30 December at 4:36 PM. It has everything that's in the project, and it's in the Google Drive folder too. 0.6 has the same props with the old light, for comparing: `load-build 0.6`.
 
 Nobody has tried these in the game yet:
 
+- **New light (0.7).** The sun from the south-west, 92 light probes, lamps that work, contrast and brighter paint. Is anything too dark or too bright, inside or out? Are there hard edges where two probes meet? Is the bright spot in the clouds where the sun is?
+- **Better props (0.6).** The Dump, the gnomes near the mattress ring, the bar and the start trailer. Is anything pink or black, does anything float, and does the game still run as smoothly?
 - **All 15 gates can be bought, from both sides.** Test this first. In 0.3 and 0.3.1, none of them could.
 - **Every sign shows its whole picture,** with nothing in front of it. LAST ROUND is on its board once, with BAR + GYM under it, and TONIGHT has five lines. There are also tire tracks on the lanes and single oil stains under the cars, which didn't show up before.
 - The mystery box starts at a random spot, two or three doors from the start.
@@ -18,16 +20,7 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-Two versions, each in a commit of its own and checked. They need a build, and Claude asks me first. Build 0.6 from its own commit, "Swap homemade junk for real props", and then 0.7, so I can compare them.
-
-**Version 0.6: better props.**
-
-- Real garbage bags, over 100 new kinds of junk, burnt-out wrecks, a better garbage mountain, and five free models.
-- Look at the Dump first, then the gnomes near the mattress ring, the bar and the start trailer. Is anything pink or black, does anything float, and does the game still run as smoothly?
-
-**Version 0.7: better light.** The sun from the south-west, 92 light probes, lamps that work, contrast and brighter paint. The main map file changed too, so it needs `map-to-game` before the build, with Radiant closed.
-
-- Is anything too dark or too bright, inside or out? Are there hard edges in the light where two probes meet? Is the bright spot in the clouds where the sun is?
+Nothing.
 
 ## Next
 
