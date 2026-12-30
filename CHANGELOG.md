@@ -8,7 +8,7 @@ What's new in each version of Sunnyvale, newest first.
 
 ## 0.6: A junkyard worth picking through
 
-*Being made*
+*30 December 2026, 4:25 PM*
 
 **New**
 
