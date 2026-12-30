@@ -154,6 +154,12 @@ powershell -ExecutionPolicy Bypass -File sync.ps1 builds
 powershell -ExecutionPolicy Bypass -File sync.ps1 load-build 0.4
 ```
 
+**Sharing it with a friend (optional).** Make a file called `share-path.txt` in this project's folder, with one line in it: the full path of a folder that uploads by itself, such as one in Google Drive. From then on, `built-to-game` also puts `Sunnyvale.zip` there, with a note that says which version it is and how to install it. Each new version replaces the last one. To do only that part:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File sync.ps1 share
+```
+
 Close Black Ops III before you copy or load a version. It keeps the map's files open while it runs.
 
 ## 6. Play it

@@ -9,11 +9,12 @@
 #   save-build     keep a copy of the version in the game and of the newest build, each in a folder named by version, date and time
 #   builds         list the saved versions
 #   load-build     put a saved version back in the game, by its number in that list or its version:  sync.ps1 load-build 0.4
+#   share          put a zip of the version in the game in the folder named in share-path.txt, such as Google Drive (built-to-game does this too)
 #   release        give the newest finished version its own entry on the GitHub page (run after pushing)
 # Steam may put the Mod Tools in the game's folder or in a folder of their own. This finds either.
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('where', 'import', 'from-game', 'to-game', 'map-to-game', 'build', 'built-to-game', 'save-build', 'builds', 'load-build', 'release')]
+    [ValidateSet('where', 'import', 'from-game', 'to-game', 'map-to-game', 'build', 'built-to-game', 'save-build', 'builds', 'load-build', 'share', 'release')]
     [string]$Action,
     [string]$Which  # for load-build: a saved version's number in the list, its version or its name
 )
@@ -185,6 +186,53 @@ function Add-MenuFile($folder) {
         'isZombieMap 1', 'maxPlayers 4', 'isModMap 0')
 }
 
+# --- Sharing: one zip of the version in the game, in a folder such as Google Drive, which uploads it by itself.
+# share-path.txt has that folder's full path. Without that file, nothing is ever shared
+$ShareSet = "$Repo\share-path.txt"
+
+function Share-Build {
+    # Returns what it did, in one line. The zip gets the time of the build, so the same build is never uploaded twice
+    $to = Get-Content -LiteralPath $ShareSet -Encoding utf8 | ForEach-Object { $_.Trim().TrimEnd('\') } | Where-Object { $_ } | Select-Object -First 1
+    if (-not $to -or -not (Test-Path -LiteralPath $to)) { throw "The folder in share-path.txt can't be found: $to. Is Google Drive running?" }
+    $when = Get-BuildTime $GameUser
+    if (-not $when) { throw 'There is no built map in the game yet, so there is nothing to share.' }
+    $version = Get-Version $GameUser
+    $name = if ($version) { "version $($version.Split(':')[0])" } else { "the build from $($when.ToString('d MMMM yyyy, h:mm tt', $English))" }
+    $zip = Get-Item -LiteralPath "$to\Sunnyvale.zip" -ErrorAction SilentlyContinue
+    if ($zip -and [Math]::Abs(($zip.LastWriteTime - $when).TotalSeconds) -lt 3) { return "Already shared: $name is in $to" }
+    Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+    # Made in the temporary folder first, so a zip that was cut short never reaches anybody
+    $part = Join-Path ([IO.Path]::GetTempPath()) "Sunnyvale-$PID.zip"
+    try {
+        $out = [IO.Compression.ZipFile]::Open($part, 'Create')
+        try {
+            # Only what the game needs to play it. The scripts and sounds are already packed inside zone
+            $files = @(Get-ChildItem -LiteralPath "$GameUser\zone" -Recurse -File) + @(Get-Item -LiteralPath "$GameUser\usermap.info" -ErrorAction SilentlyContinue)
+            foreach ($f in $files) {
+                $inside = "$MapName/" + $f.FullName.Substring($GameUser.Length + 1).Replace('\', '/')
+                $entry = $out.CreateEntry($inside, [IO.Compression.CompressionLevel]::Fastest)
+                $entry.LastWriteTime = $f.LastWriteTime
+                $read = [IO.File]::Open($f.FullName, 'Open', 'Read', 'ReadWrite')
+                try { $write = $entry.Open(); try { $read.CopyTo($write) } finally { $write.Dispose() } } finally { $read.Dispose() }
+            }
+        }
+        finally { $out.Dispose() }
+        (Get-Item -LiteralPath $part).LastWriteTime = $when
+        Copy-Item -LiteralPath $part -Destination "$to\Sunnyvale.zip" -Force
+    }
+    finally { Remove-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue }
+    Set-Content -LiteralPath "$to\How to install Sunnyvale.txt" -Encoding utf8 -Value @(
+        "Sunnyvale.zip has $name.", (Get-BuiltLine $when), '',
+        'You need Black Ops III on Steam, with Zombies. Everybody who plays together needs the same version.', '',
+        '1. Close Black Ops III, and download Sunnyvale.zip.',
+        '2. In Steam, right-click Black Ops III, then choose Manage > Browse local files.',
+        '3. Open the usermaps folder there. If there is none, make one with exactly that name.',
+        "4. If it has an older $MapName folder in it, delete that folder.",
+        "5. Unzip Sunnyvale.zip into usermaps. You should end up with usermaps\$MapName\zone",
+        "6. Start the game, go to Zombies, and pick $Title.")
+    "Shared $name in $to. Google Drive uploads it from here, so leave the PC on until it's done."
+}
+
 if ($Action -eq 'where') {
     $tell = if (-not $Tools) { 'not installed, or still downloading' } elseif ($Tools -eq $Game) { 'inside the game folder' } else { $Tools }
     $made = if ($Tools -and (Test-Path -LiteralPath $ToolsMap)) { $ToolsMap } else { 'not created yet' }
@@ -193,6 +241,13 @@ if ($Action -eq 'where') {
     Write-Host "Your map:  $made"
     $kept = Get-Builds
     if ($kept) { Write-Host "Saved:     $($kept.Count) in $Builds" }
+    if (Test-Path -LiteralPath $ShareSet) { Write-Host "Shared in: $(Get-Content -LiteralPath $ShareSet -Encoding utf8 -TotalCount 1)" }
+    return
+}
+if ($Action -eq 'share') {
+    if (-not (Test-Path -LiteralPath $ShareSet)) { throw 'Make a file called share-path.txt in this folder first, with the full path of the folder to share in.' }
+    Write-Host 'Zipping the map. It can take a minute or two...'
+    Write-Host (Share-Build)
     return
 }
 if ($Action -eq 'save-build') {
@@ -367,6 +422,11 @@ switch ($Action) {
         if ($keep) {
             if ($was) { Write-Host "The version it replaced is saved as $was" }
             Write-Host "This one is saved as $(Save-Build $ToolsUser)"
+        }
+        if (Test-Path -LiteralPath $ShareSet) {
+            # The map is in the game by now, so a problem here is only a warning
+            Write-Host 'Zipping the map to share it. It can take a minute or two...'
+            try { Write-Host (Share-Build) } catch { Write-Host "NOT SHARED: $($_.Exception.Message) To try again:  sync.ps1 share" }
         }
     }
 }

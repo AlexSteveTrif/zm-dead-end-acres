@@ -76,6 +76,7 @@ Run as: `powershell -ExecutionPolicy Bypass -File sync.ps1 <action>`
 | `save-build` | Saves the version in the game and the newest build. `build` and `built-to-game` do this by themselves |
 | `builds` | Lists the saved versions, newest first |
 | `load-build 0.4` | Puts a saved version back in the game, by its version or its number in that list |
+| `share` | Puts a zip of the version in my game in the Google Drive folder I share with my friend, replacing the last one. `built-to-game` does this by itself. The folder's path is in `share-path.txt`, which stays off GitHub |
 | `release` | After pushing a version that's in my game. Gives it its own entry on the GitHub Releases page |
 
 **After every build that finishes without errors, save it and copy it to my game, without asking.** `build` saves it in `H:\Sunnyvale builds`, in a folder named by version, date and time. Then run `built-to-game`. If the game is open, tell me to close it and copy it once it's closed. Never delete a saved version unless I ask. They stay out of this folder because OneDrive would upload 2 GB for each one.

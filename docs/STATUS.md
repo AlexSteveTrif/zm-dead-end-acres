@@ -2,7 +2,7 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 28 December 2026, 7:55 PM
+**Last changed:** 30 December 2026, 3:15 PM
 
 ## In my game
 
@@ -41,5 +41,6 @@ Version 0.2 has gates that work. They had two buttons each, hanging in open air 
 
 - When I ask for a fix to be put in the game, that's a yes to building it. Otherwise ask me before a build.
 - I'm often playing while you work. The build runs fine next to the game, and only `built-to-game` needs it closed. Tell me when, and have the copy start by itself once the game is closed.
+- `built-to-game` also puts `Sunnyvale.zip` in the Google Drive folder I share with my friend. Version 0.5 went there on 30 December. If it says `NOT SHARED`, start Google Drive and run `sync.ps1 share`.
 - `share/` has a package about the map for my friend, from another session. Git doesn't track it. Leave it alone unless I ask.
 - `AGENTS.md` in this folder is an older copy of `CLAUDE.md`, made for Codex. Git doesn't track it. Leave it alone unless I ask.

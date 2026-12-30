@@ -434,6 +434,7 @@ powershell -ExecutionPolicy Bypass -File tools/test/run.ps1
 | `save-build` | Keeps a copy of the version you have, in a folder named by version, date and time. After the first one, every new build is kept too, and each needs its own entry in `CHANGELOG.md`. Each takes about 2 GB |
 | `builds` | Lists the versions you've kept |
 | `load-build 0.4` | Puts a kept version back in the game, by its version or its number in that list |
+| `share` | Zips the version in the game into a folder you choose, such as Google Drive, for a friend. Put that folder's full path in a file called `share-path.txt` first. From then on, `built-to-game` does it too |
 | `release` | Only for the project's owner. Gives the newest version its own entry on the Releases page |
 | `import` | Only for starting a project from scratch |
 
