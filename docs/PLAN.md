@@ -156,6 +156,19 @@ My notes from playing 0.3.1 and 0.4. **All three are in version 0.5, waiting for
 | [x] | No mystery box in the first area. Two or three doors away, and somewhere else every game | It starts at one of five spots, picked at random. Julian's spot is gone, with a sofa in its place |
 | [x] | Signs are still cut off at the edges. LAST ROUND is on its board twice, and half of TONIGHT is missing from the chalkboard | Every picture we painted had this, 56 in all. We laid each one out by its own size, and the game counts 1,024 as one whole copy of any picture. They're whole now, and so are the oil stains and tire tracks, which had the same mistake. Seven signs also had artwork running off their own edge, and about 20 were partly behind something: a post, a tree, a barrel, a wall. Those have moved. The build stops now if a sign is ever cut off or covered by a block |
 
+## Making it look real, 30 December
+
+**The props are in version 0.6, which isn't built yet.** I love the layout, the gameplay and how full the park is. Those stay. What's in it should look more like a real map. At most C$20 a month, and free things first.
+
+| | My note | What's being done |
+|---|---|---|
+| [x] | Too much of what's on the map looks hand drawn. Use Blender and free models | Blender 5.3 is on the PC. Five free models from Poly Haven went in first, as a test: the gnomes, the plastic chairs, the TVs, the sofa in three trailers and a covered car by the bar, where the rusty pickup was. `tools/free_models.py` gets them ready. The bumps on our own cars were upside down, which made them look worse than they are |
+| [x] | The garbage bags look janky | About 1,000 homemade ones made way for Treyarch's, most of them in black, a colour they don't come in |
+| [x] | The junkyard looks janky | Treyarch's burnt-out pickup and car replace every flattened car. The garbage mountain is rounder, and slides out onto the road instead of ending in a straight edge |
+| [x] | More variety in the trash. How much of it there is is good | 111 more kinds of things, all from the Mod Tools' own library. Everything is where it was, and there's as much of it |
+| [x] | Models mustn't slow the game down | All of the new ones have lighter versions for further away, and so do the bags, which never had any |
+| [ ] | Better lighting, so it looks more like a real map | After the props, in a version of its own, so I can see what each one changes. It includes our colours, which the game shows darker than we planned |
+
 ## Later phases
 
 Agree the details of each one with me when we get there.

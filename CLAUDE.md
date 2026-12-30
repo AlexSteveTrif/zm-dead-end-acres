@@ -45,10 +45,11 @@ Long conversations fill up, get slow and lose details, so I work in short ones. 
 | `tools/yards.json` | Where every yard and island stands, so they stay put between versions. `py tools/layout.py grow field_zone` clears one area and grows it again | Through that command |
 | `tools/yards.py`, `tools/clutter.py` | What fills the yards along every wall and fence, the things to run round in the open, and the small litter everywhere. Used by `tools/looks.py` | Yes |
 | `tools/models.py`, `tools/paint.html` | Our own 3D models, such as the cars, and the paint and signs that go on them. All original designs | Yes |
+| `tools/free_models.py` | Gets a few free models from Poly Haven and has Blender make them light enough for the game. `to-game` runs it. What it downloads and makes is in `free-models/`, which isn't on GitHub | Yes |
 | `tools/effects.py` | Our own effects: the lander's brown flames, its splatter and its fumes | Yes |
 | `tools/art.py` | Turns those three into files the Mod Tools can read. `sync.ps1 to-game` runs it. Nothing it makes goes on GitHub | Yes |
 | `tools/fit.py`, `tools/check_scripts.py` | Checks that `to-game` runs before it sends anything: props standing where zombies walk, missing models and textures, models with a wall you can see through, and script calls that don't match the stock scripts | Yes |
-| `tools/preview/` | Pictures of the map, our models and our effects without starting the game. Each tool explains itself when you run it with nothing after it. What they make stays in the temporary folder | Yes |
+| `tools/preview/` | Pictures of the map, our models and our effects without starting the game. `render.py` makes them in real light, with Blender. Each tool explains itself when you run it with nothing after it. What they make stays in the temporary folder | Yes |
 | `tools/test/` | Tests that walk every route, room and doorway, try to escape the map, send zombies everywhere and train them on every loop. They play the finished `blocks.map`, so run `py tools/greybox.py` first, then `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1`, after every layout change | Yes |
 | `.claude/skills/wrap-up/` | The `/wrap-up` command | When the routine changes |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |

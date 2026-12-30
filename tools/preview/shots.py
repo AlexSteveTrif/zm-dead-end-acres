@@ -25,7 +25,7 @@ def rot(angles):
     p, y, r = (radians(float(v)) for v in angles); cp, sp, cy, sy, cr, sr = cos(p), sin(p), cos(y), sin(y), cos(r), sin(r)
     return ((cp*cy, sr*sp*cy-cr*sy, cr*sp*cy+sr*sy), (cp*sy, sr*sp*sy+cr*cy, cr*sp*sy-sr*cy), (-sp, sr*cp, cr*cp))
 mul = lambda A, B: tuple(tuple(sum(A[i][k]*B[k][j] for k in range(3)) for j in range(3)) for i in range(3)); app = lambda A, v: tuple(A[i][0]*v[0]+A[i][1]*v[1]+A[i][2]*v[2] for i in range(3))
-ONE = ((1,0,0),(0,1,0),(0,0,1)); world, models, skipped = {}, {}, set()
+ONE = ((1,0,0),(0,1,0),(0,0,1)); world, models, skipped, lamps = {}, {}, set(), []
 
 def polys(part):
     f = []
@@ -58,6 +58,7 @@ def load(text, R, T, depth, top):
             name = {"zbarrier_zmcore_MagicBox": "p6_anim_zm_magic_box", "zbarrier_zmcore_packapunch": "p7_zm_vending_packapunch"}.get(c, k.get("model", "")).lower()
             if name in S.stock()["models"]: models.setdefault(name, []).append((mul(R, rot(k.get("angles", "0 0 0").split())), P, float(k.get("modelscale", 1) or 1)))
             elif name and name != "tag_origin": skipped.add(name)
+        elif c == "light": lamps.append(dict(at=P, colour=[float(v) for v in k.get("_color", "1 1 1").split()], stops=float(k.get("stops", 11)), start=float(k.get("falloffdistance", 12)), reach=float(k.get("radius", 100))))
         elif c == "misc_prefab" and depth < 6:
             m = k["model"]; own = m.startswith("_prefabs/zm/zm_dead_end_acres/"); p = os.path.join(S.REPO, "map", "prefabs", m.split("/")[-1]) if own else os.path.join(S.stock()["root"], "map_source", m)
             if os.path.exists(p): load(open(p, encoding="utf-8", errors="replace").read(), mul(R, rot(k.get("angles", "0 0 0").split())), P, depth+1, top and own)
@@ -81,12 +82,12 @@ def load(text, R, T, depth, top):
 
 def made_from():
     """What the last picture was made from, to tell when the map has changed"""
-    return [round(p.stat().st_mtime) for p in (S.REPO / "map/prefabs/blocks.map", S.REPO / "map/prefabs/looks.map", S.REPO / "tools/looks.py", S.REPO / "tools/models.py", S.REPO / "tools/paint.html", S.REPO / "tools/preview/shots.py", S.REPO / "tools/preview/stock.py")]
+    return [round(p.stat().st_mtime) for p in (S.REPO / "map/prefabs/blocks.map", S.REPO / "map/prefabs/looks.map", S.REPO / "tools/looks.py", S.REPO / "tools/models.py", *sorted((S.REPO / "free-models/ready").glob("*.json")), S.REPO / "tools/paint.html", S.REPO / "tools/preview/shots.py", S.REPO / "tools/preview/stock.py")]
 
 def export():
     """Turns the map into something a web page can draw"""
     t = time.time(); I = S.stock(); S.our_art(); import looks
-    ours = {f.stem for f in (S.OWN / "model_export" / "zm_dead_end_acres").glob("dea_*.xmodel_bin")}
+    ours = S.our_names()
     for n in ours:
         I["models"][n] = {}
         if S.our_picture(n[4:]): MINE[n] = S.our_picture(n[4:]); I["mats"][n] = {"materialType": "lit"}  # the others only wear plain colours
@@ -94,9 +95,9 @@ def export():
     load((S.REPO / "map/prefabs/blocks.map").read_text(encoding="utf-8"), ONE, (0, 0, 0), 0, True)
     infos = S.models(sorted(n for n in models if n not in ours)) | {n: S.our_model(n[4:]) for n in models if n in ours}
     S.textures(({*world} | {p[0] for i in infos.values() for p in i.get("parts", [])}) - {*MINE})
-    look = lambda m: dict(tex=MINE.get(m) or ("" if "chrome" in m else S.picture_url(m)), tint=S.tint(m), kind=S.kind(m))
+    look = lambda m: dict(mat=m, tex=MINE.get(m) or ("" if "chrome" in m else S.picture_url(m)), tint=S.tint(m), kind=S.kind(m))
     blob, W, M, at = array("f"), [], [], 0
-    for m, a in sorted(world.items(), key=lambda x: S.kind(x[0])): W.append(dict(mat=m, at=at, n=len(a)//9, **look(m))); blob.extend(a); at += len(a)//9
+    for m, a in sorted(world.items(), key=lambda x: S.kind(x[0])): W.append(dict(at=at, n=len(a)//9, **look(m))); blob.extend(a); at += len(a)//9
     for n, inst in models.items():
         if "error" in infos[n]: skipped.add(n); continue
         M.append(dict(bin=f"../mdl/{S.safe(n)}.bin", parts=[dict(at=p[1], n=p[2], **look(p[0])) for p in infos[n]["parts"]], inst=[[round(v, 4) for v in (R[0][0]*s, R[1][0]*s, R[2][0]*s, R[0][1]*s, R[1][1]*s, R[2][1]*s, R[0][2]*s, R[1][2]*s, R[2][2]*s, *P)] for R, P, s in inst]))
@@ -104,7 +105,7 @@ def export():
     print(f"Read the map: {at//3} triangles of blocks and {sum(map(len, models.values()))} props of {len(M)} kinds, {time.time()-t:.0f} s")
     if missing: print("Materials the Mod Tools don't have:", missing)
     if skipped: print("Props it can't draw:", sorted(skipped)[:12])
-    got = dict(world=W, models=M); part = S.CACHE / "view" / "scene.part"; part.write_text(json.dumps(dict(made=made_from(), scene=got))); os.replace(part, S.CACHE / "view" / "scene.json"); return got
+    got = dict(world=W, models=M, lamps=lamps); part = S.CACHE / "view" / "scene.part"; part.write_text(json.dumps(dict(made=made_from(), scene=got))); os.replace(part, S.CACHE / "view" / "scene.json"); return got
 
 def scene():
     f = S.CACHE / "view" / "scene.json"

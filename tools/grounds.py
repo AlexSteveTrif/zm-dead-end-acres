@@ -41,7 +41,7 @@ def skip(s, b):
     s.box((x1 - 1, y2 - 3, 50, x2 + 1, y2 + 1.4, 54), RUSTY, True)
     s.box((x1 + 4, y1 + 3, 5, x2 - 4, y2 - 3, 36), SOIL, True)
     for _ in range(26):
-        s.prop(rng.choice(BAGS + ("debris_junkyard_scrap_bit_12", "washing_machine_dirty", "tire_rubber_worn")), rng.uniform(x1 + 18, x2 - 18), rng.uniform(y1 + 14, y2 - 14), rng.uniform(34, 46), tilt(s, 26), rng.uniform(.66, 1))
+        s.prop(rng.choice(BAGS + ("debris_junkyard_scrap_bit_12", "?appliance", "tire_rubber_worn")), rng.uniform(x1 + 18, x2 - 18), rng.uniform(y1 + 14, y2 - 14), rng.uniform(34, 46), tilt(s, 26), rng.uniform(.66, 1))
     for kind, z in (("bed_mattress_barrack", 58), ("couch_victorian_velvet_01_green_worn", 40), ("bicycle_red_dirty", 52), ("debris_wood_board_cluster_01", 56)):
         s.prop(kind, (x1 + x2) / 2 + rng.uniform(-14, 14), (y1 + y2) / 2 + rng.uniform(-14, 14), z, tilt(s, 24), .82)
     s.words(Wall((x1, y1, x2, y2), "S"), "NO COUCHES", (x2 - x1) / 2, 24, 11, .8)

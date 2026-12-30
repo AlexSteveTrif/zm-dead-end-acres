@@ -1,8 +1,10 @@
 """The big things to run round and the ones in your way: the garbage mountain, stacked cars, the sleeper, half a house, a fallen
-spruce, the resort, the Back Forty and what stands by the lake. All of it is our own design, with its own names and signs.
+spruce, the resort, the Back Forty and what stands by the lake. All of it is our own design, with its own names and signs,
+and a good deal of the junk in it is Treyarch's.
 
 Everything here sits inside invisible blocks from tools/layout.py, so it can be as detailed as it likes without changing how the map plays.
 """
+import random
 from math import atan2, cos, degrees, hypot, pi, radians, sin
 
 import layout as L
@@ -14,7 +16,8 @@ from yards import BAGS, FLOWERS, GRASSES
 
 COPPER = "t7_metal_bare_chrome_brushed_2_yellow"
 SCRAP = ("debris_junkyard_scrap_bit_01", "debris_junkyard_scrap_bit_02", "debris_junkyard_scrap_bit_03", "debris_junkyard_scrap_bit_06", "debris_junkyard_scrap_bit_08", "debris_junkyard_scrap_bit_09", "debris_junkyard_scrap_bit_12")
-WRECKS = ("dea_sedan_wreck", "dea_sedan_flat", "dea_wagon_flat", "dea_hatch_flat", "dea_sedan_rust", "dea_wagon_tan", "dea_hatch_red", "dea_hatch_yellow", "dea_sedan_blue", "dea_pickup_rust")
+BURNT = "veh_t7_civ_truck_pickup_dead", "veh_t7_civ_sedan_midsize_dead_black"  # Treyarch's own burnt-out wrecks: a pickup, 71 high, and a car, 52 high
+WRECKS = ("dea_sedan_wreck", BURNT[0], BURNT[1], BURNT[0], "dea_sedan_rust", "dea_wagon_tan", "dea_hatch_red", "dea_hatch_yellow", "dea_sedan_blue", "dea_pickup_rust")
 
 
 def effect(s, name, x, y, z, turn=0):
@@ -40,16 +43,42 @@ def height_of(b, x, y):
     return min(1, edge * 3.0) ** .72 * top * (1 + .10 * sin(x / 31 + 1.3) * cos(y / 27) + .06 * sin(x / 13 - y / 17))
 
 
+# What the garbage mountain is dealt besides the usual, one of each before any comes round again
+BIG = ("stove_metal_used", "piano_vintage_wood_worn", "water_heater_tank", "dea_old_tv", "sink_ceramic_old_01", "stove_gas_range_01", "dresser_wood_vintage_tall_02", "toilet_bathroom_open", "cart_laundry", "file_cab_metal_02_rusty",
+       "fan_floor_01", "spool_wire_metal_01", "dresser_wood_vintage_short_02", "dea_old_tv", "sink_kitchen_stainless_modern_01", "drum_chemical_plastic_worn_55")
+SOFT = ("dea_sofa_brown", "chair_highback_velvet_worn", "sofa_leather_loveseat_studded", "mattress_cloth_queen", "chair_dining_french_worn", "couch_victorian_velvet_01_purple_worn", "chair_office_modern_worn", "trophy_taxidermy_wildcat", "gramophone",
+        "furniture_couch_small", "bed_boxspring_queen_02", "cai_birdcage_wood_ornate_wood_large", "chair_highback_velvet_worn", "wire_spool_lrg")
+METAL = ("debris_junkyard_scrap_bit_04", "debris_metal_beam_01", "debris_junkyard_scrap_bit_10", "debris_metal_pipe_03", "debris_junkyard_scrap_bit_05", "debris_metal_strip_01", "debris_metal_twisted_a_sml", "debris_junkyard_scrap_bit_07", "debris_metal_pipe_01",
+         "debris_junkyard_scrap_bit_11", "debris_metal_beam_03", "debris_metal_strip_02")
+CARTS = ("bucket_janitor_plastic_rolling", "trophy_taxidermy_boarhead", "fan_electric_floor", "cart_janitor_plastic", "mannequin_bust_vintage_01", "dolly_moving_metal", "cai_birdcage_wood_ornate_wood_small", "light_lamp_vintage_02", "phone_vintage_wood_01", "rolled_tarp")
+WOOD = ("pallet_wood_destroyed", "debris_wood_plank_old_96_splintered", "debris_wood_board_cluster_02", "corrugated_sheet_metal_rust_dmg_01", "debris_wood_board_cluster_04", "rebar_bundle", "corrugated_sheet_metal_rust_dmg_05")
+SMALL = ("box_cardboard_a_open02", "backpack_canvas_damaged", "newspaper_vintage_folded_stack_tied", "luggage_hardshell_handle_down_red", "bag_duffel_military", "box_cardboard_d_open01", "bag_sleeping_packed_01", "luggage_soft_large_roller_blue", "cable_electric_pile_01", "file_cab_metal_02_drawer_01_rusty")
+AMONG = ("box_cardboard_b_open02", "trash_bag_small_01_white", "debris_clothing_tshirts_01", "crate_milk_plastic_red", "trash_bag_large_empty_green", "luggage_soft_large_roller_blue", "debris_clothing_piles_01", "trash_bag_small_02_blue", "box_cardboard_d_open02", "bag_duffel_military",
+         "tire_rubber_worn", "newspaper_vintage_folded_stack_tied", "trash_bag_small_03_white", "backpack_canvas_damaged", "debris_trash_paperbag_01", "bed_pillow_barrack", "trash_bag_small_04_blue", "box_cardboard_a_open02")
+
+
 def mountain(s, b):
     """Forty years of garbage. It is built up in layers: earth, then wrecked cars, then big scrap, then hundreds of bags and all the small stuff."""
     rng, mx, my = s.rng, (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2
     up = lambda x, y: height_of(b, x, y)
     # The mound itself, as a skin of trodden dirt and rubbish
-    n, m = 32, 20
-    grid = [[(b.x1 + 6 + (b.x2 - b.x1 - 12) * i / n, b.y1 + 6 + (b.y2 - b.y1 - 12) * j / m) for j in range(m + 1)] for i in range(n + 1)]
-    rows = [[(x, y, max(.2, up(x, y) * .86 - 7), 255, x, -y) for x, y in row] for row in grid]
-    s.sheet(SOIL, rows)
-    s.sheet("t7_decal_grunge_trash_01_blend", [[(x, y, z + .7, 0 if i in (0, n) or j in (0, m) else 235, x, -y) for j, (x, y, z, *_) in enumerate(row)] for i, row in enumerate(rows)])
+    # It runs in rings, from the middle out to a foot that goes into the ground, so it has no edge
+    def spot(r, t):
+        c, d = cos(t), sin(t)
+        q = r / (abs(c) ** 3.2 + abs(d) ** 3.2) ** (1 / 3.2)
+        return mx + (b.x2 - b.x1) / 2 * q * c, my + (b.y2 - b.y1) / 2 * q * d
+    rings, half = [.004, .1, .2, .3, .4, .5, .6, .7, .78, .85, .905, .945, .97, .985, 1], 20
+    for side in (0, 1):
+        rows = [[(x, y, up(x, y) * .86 - 7 if r < 1 else -9, 255, x, -y) for x, y in (spot(r, pi * (side + k / half)) for k in range(half + 1))] for r in rings]
+        s.sheet(SOIL, rows)
+        s.sheet("t7_decal_grunge_trash_01_blend", [[(x, y, z + .7, 0 if r > .96 else 235, x, -y) for x, y, z, *_ in row] for r, row in zip(rings, rows)])
+    luck = random.Random("the foot of the mountain")  # so none of this moves anything else in the park
+    for k in range(26):  # where it slides down onto the road: earth, and whatever came with it
+        x, y = spot(luck.uniform(.95, 1.0), 2 * pi * (k + luck.uniform(-.3, .3)) / 26)
+        s.prop("debris_asphalt_and_dirt_pile_dark", x, y, luck.uniform(-7, -3), luck.uniform(0, 360), luck.uniform(.7, 1.15))
+    for k in range(34):
+        x, y = spot(luck.uniform(1.0, 1.2), 2 * pi * (k + luck.uniform(-.4, .4)) / 34)
+        s.prop(f"debris_newspaper_0{luck.randint(1, 8)}" if k % 3 == 0 else ("debris_trash_paper_06", "debris_trash_food_box_01")[k % 2], x, y, .5, luck.uniform(0, 360), luck.uniform(.7, 1) if k % 3 == 0 else 1)
     # Bare, black earth all round the foot of it, thinning out where people walk
     wide, deep = (b.x2 - b.x1) / 2, (b.y2 - b.y1) / 2
     for texture, reach, z, most in ((DIRT_OVER, 74, 1.1, 250), ("t7_decal_grunge_trash_01_blend", 46, 1.25, 210)):
@@ -80,7 +109,7 @@ def mountain(s, b):
         way, steep = slope(x, y)
         yaw, roll = way + (90 if k % 4 == 1 else rng.uniform(-24, 24)), rng.uniform(-13, 13)
         x, y = inside(x, y, 210, 82, yaw)
-        lay(WRECKS[car], x, y, 2 + sink, (steep * .8 * (1 if k % 3 else .4), yaw, roll + (steep * .7 if k % 4 == 1 else 0)), 1)
+        lay(WRECKS[car], x, y, 2 + sink + (22 if WRECKS[car] in BURNT else 0), (steep * .8 * (1 if k % 3 else .4), yaw, roll + (steep * .7 if k % 4 == 1 else 0)), 1)
     lay("dea_hatch_red", mx - 88, my - 4, 40, (-68, 24, 8), 1)
     lay("dea_boat_green", mx + 116, my - 34, 6, (14, 206, -12), .92)
     for dx, dy, kind, sink in ((-198, 20, "02", 10), (-60, 86, "02", 12), (84, -62, "02", 10), (212, 0, "02", 14), (-20, -90, "03", 8), (150, 92, "01", 4), (-250, -20, "01", 6), (-110, -128, "03", 8), (270, -40, "03", 8), (40, 60, "02", 12)):
@@ -89,27 +118,30 @@ def mountain(s, b):
         x, y = inside(x, y, 210 if kind == "02" else 118, 126, way)
         lay(f"debris_junkyard_scrap_pile_{kind}", x, y, sink, (steep * .7, way, rng.uniform(-9, 9)), rng.uniform(.86, 1))
 
-    def scatter(count, kinds, low, high, sink, wide, scale, solid=True):
-        """Drop things on the slope. low and high are how far out from the middle, from 0 to 1."""
-        for _ in range(count):
+    def scatter(count, kinds, low, high, sink, wide, scale, solid=True, more=(), every=2):
+        """Drop things on the slope. low and high are how far out from the middle, from 0 to 1. Every second one, or third or
+        so on, is the next thing from more instead."""
+        for k in range(count):
             t, r = rng.uniform(0, 2 * pi), rng.uniform(low, high)
             q = 1 / max(1e-6, (abs(cos(t)) ** 3.2 + abs(sin(t)) ** 3.2) ** (1 / 3.2))
             x, y = mx + ((b.x2 - b.x1) / 2 - 17) * r * q * cos(t), my + ((b.y2 - b.y1) / 2 - 17) * r * q * sin(t)
             way, steep = slope(x, y)
-            lay(rng.choice(kinds), x, y, rng.uniform(*sink), (steep * .55 + rng.uniform(-wide, wide), rng.uniform(0, 360) if wide > 12 else way + rng.uniform(-60, 60), rng.uniform(-wide, wide)), rng.uniform(*scale), solid)
-    scatter(32, ("furniture_refrigerator_open_dirty", "washing_machine_dirty", "bathtub_clawfoot_01", "washer_metal_combo", "water_heater", "sin_bio_ice_cream_freezer", "furniture_refrigerator_closed_dirty", "inf_toilet_vintage_bowl", "refrigerator_mini_01"), .30, .84, (4, 16), 40, (.88, 1))
-    scatter(27, ("couch_modern_leather_dirty", "sofa_leather_chair_brown_dirty", "recliner_leather", "chair_wing_back", "chair_wing_back_red", "bed_mattress_barrack", "mattress_cloth_queen_folded", "patio_sofa_loveseat_grey_dirty", "desk_metal_old_01_body_rusty", "bookcase_wood_3_shelves"), .25, .80, (3, 12), 34, (.9, 1))
+            kind = rng.choice(kinds)
+            kind = more[k // every % len(more)] if more and k % every == every - 1 else kind
+            lay(kind, x, y, rng.uniform(*sink), (steep * .55 + rng.uniform(-wide, wide), rng.uniform(0, 360) if wide > 12 else way + rng.uniform(-60, 60), rng.uniform(-wide, wide)), rng.uniform(*scale), solid)
+    scatter(32, ("furniture_refrigerator_open_dirty", "washing_machine_dirty", "bathtub_clawfoot_01", "washer_metal_combo", "water_heater", "sin_bio_ice_cream_freezer", "furniture_refrigerator_closed_dirty", "inf_toilet_vintage_bowl", "refrigerator_mini_01"), .30, .84, (4, 16), 40, (.88, 1), more=BIG)
+    scatter(27, ("couch_modern_leather_dirty", "sofa_leather_chair_brown_dirty", "recliner_leather", "chair_wing_back", "chair_wing_back_red", "bed_mattress_barrack", "mattress_cloth_queen_folded", "patio_sofa_loveseat_grey_dirty", "desk_metal_old_01_body_rusty", "bookcase_wood_3_shelves"), .25, .80, (3, 12), 34, (.9, 1), more=SOFT)
     scatter(9, ("dea_mattress_stripe", "dea_mattress_plain", "dea_mattress_flower"), .3, .92, (-1, 3), 20, (1, 1))
-    scatter(56, SCRAP, .1, .82, (0, 12), 40, (.6, 1))
-    scatter(74, ("tire_rubber_worn",), .15, .97, (-3, 3), 60, (.9, 1.15))
-    scatter(20, ("shopping_cart_aluminum", "bicycle_blue_dirty", "bicycle_red_dirty", "wheel_barrow_street_vendor", "dea_lobster_trap", "stepladder_lrg_closed", "shopping_cart_plastic", "ac_unit_metal_med"), .3, .95, (0, 8), 50, (.85, 1), False)
-    scatter(26, ("barrel_metal_55gal_blue", "barrel_plastic_crushed_blue", "barrel_plastic_crushed", "barrel_metal_55gal_green_drk", "barrel_plastic_crushed_yellow", "barrel_keg_beer_metal_rusty"), .2, .95, (0, 10), 55, (.9, 1))
-    scatter(40, ("debris_wood_board_cluster_01", "debris_wood_board_2x8x128", "corrugated_sheet_metal_rust_04", "debris_wood_board_cluster_03", "wood_plank_rustic01_2x12x96", "pallet_wood_damaged", "corrugated_sheet_metal_rust_02"), .1, .95, (-4, 4), 34, (.7, 1), False)
-    scatter(24, ("box_cardboard_a_open01", "box_cardboard_b_open02", "debris_cardboard_flat_05", "debris_cardboard_flat_03", "debris_clothing_piles_01", "chair_folding", "dea_chair_white", "microwave_oven_stainless_01"), .2, .97, (-1, 4), 40, (.8, 1), False)
+    scatter(56, SCRAP, .1, .82, (0, 12), 40, (.6, 1), more=METAL)
+    scatter(74, ("tire_rubber_worn",), .15, .97, (-3, 3), 60, (.9, 1.15), more=("tire_rubber_worn_large", "veh_t7_civ_truck_med_wheel_back_attch_dead"), every=6)
+    scatter(20, ("shopping_cart_aluminum", "bicycle_blue_dirty", "bicycle_red_dirty", "wheel_barrow_street_vendor", "dea_lobster_trap", "stepladder_lrg_closed", "shopping_cart_plastic", "ac_unit_metal_med"), .3, .95, (0, 8), 50, (.85, 1), False, CARTS)
+    scatter(26, ("barrel_metal_55gal_blue", "barrel_plastic_crushed_blue", "barrel_plastic_crushed", "barrel_metal_55gal_green_drk", "barrel_plastic_crushed_yellow", "barrel_keg_beer_metal_rusty"), .2, .95, (0, 10), 55, (.9, 1), more=("drum_chemical_plastic_worn_55", "barrel_vintage_wood_rusty"), every=3)
+    scatter(40, ("debris_wood_board_cluster_01", "debris_wood_board_2x8x128", "corrugated_sheet_metal_rust_04", "debris_wood_board_cluster_03", "wood_plank_rustic01_2x12x96", "pallet_wood_damaged", "corrugated_sheet_metal_rust_02"), .1, .95, (-4, 4), 34, (.7, 1), False, WOOD)
+    scatter(24, ("box_cardboard_a_open01", "box_cardboard_b_open02", "debris_cardboard_flat_05", "debris_cardboard_flat_03", "debris_clothing_piles_01", "chair_folding", "dea_chair_white", "microwave_oven_stainless_01"), .2, .97, (-1, 4), 40, (.8, 1), False, SMALL)
     # Bags: a deep skirt round the foot, then more wherever they rolled to
-    scatter(232, BAGS, .90, 1.0, (0, 3), 14, (.9, 1.18))
-    scatter(116, BAGS, .78, .94, (-15, -9), 18, (.9, 1.16))
-    scatter(178, BAGS, .30, .90, (-6, 0), 22, (.84, 1.12))
+    scatter(232, BAGS, .90, 1.0, (0, 3), 14, (.9, 1.18), more=AMONG, every=5)
+    scatter(116, BAGS, .78, .94, (-15, -9), 18, (.9, 1.16), more=AMONG[::-1], every=7)
+    scatter(178, BAGS, .30, .90, (-6, 0), 22, (.84, 1.12), more=AMONG[5:], every=6)
     scatter(46, ("trash_bag_small_01_white", "trash_bag_small_02_white"), .5, 1.0, (-3, 1), 24, (.8, 1.1), False)
     scatter(80, ("dea_can_red", "dea_can_flat", "dea_bean_tin", "debris_trash_paper_06", "debris_trash_food_box_02", "debris_trash_detergent", "bottle_plastic_2litre_crushed_green"), .7, 1.0, (-2, -1), 30, (1, 1.3), False)
     # On the tallest peak, somebody's favourite chair with a view of the whole park
@@ -135,13 +167,17 @@ def carstack(s, b):
     """Dead cars, stacked crosswise until somebody ran out of forklift."""
     rng, mx, my = s.rng, (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2
     along = 0 if b.x2 - b.x1 > b.y2 - b.y1 else 90
-    flat = [("dea_sedan_flat", 24), ("dea_wagon_flat", 24), ("dea_hatch_flat", 23)]
-    rng.shuffle(flat)
+    under = [(BURNT[0], 57), (BURNT[1], 40), (BURNT[0], 57)]  # each one, and how high the next car sits on it
+    rng.shuffle(under)
     z = 0
-    for k, (car, high) in enumerate(flat[:2]):
-        s.prop(car, mx + rng.uniform(-3, 3), my + rng.uniform(-3, 3), z, along + rng.choice((0, 180)) + rng.uniform(-3, 3), 1, True)
-        z += high
-    # The one on top never got flattened, and hangs over the end
+    for k, (car, high) in enumerate(under[:2]):
+        x, y, way = mx + rng.uniform(-3, 3), my + rng.uniform(-3, 3), along + rng.choice((0, 180)) + rng.uniform(-3, 3)
+        if k == 0:
+            s.prop(car, x, y, -5, way, 1, True)  # on its axles
+            z = high - 5
+        else:  # torn sheet metal, caught between the two
+            s.prop("debris_junkyard_scrap_bit_06", x, y, z + 2, (4, way + 90, 6), .9)
+    # The one on top still has its paint, and hangs over the end
     top = rng.choice(("dea_sedan_wreck", "dea_hatch_yellow", "dea_wagon_tan", "dea_sedan_rust", "dea_hatch_red", "dea_sedan_blue"))
     s.prop(top, mx, my, z - 1, (rng.uniform(-7, 7), along + rng.choice((0, 180)) + rng.uniform(-9, 9), rng.uniform(-6, 6)), 1, True)
     p = Local(s, b)
@@ -164,7 +200,7 @@ def bags(s, b):
         for _ in range(round(n * w / 330 * share)):
             edge = 9 + layer * 9
             p.prop(rng.choice(BAGS), rng.uniform(edge, max(edge + 1, n - edge)), rng.uniform(min(edge, w / 2 - 1), max(w - edge, w / 2 + 1)), z + rng.uniform(-1.5, 2.5), tilt(s, 18), rng.uniform(.86, 1.14))
-    for kind, z in (("washing_machine_dirty", 6), ("chair_folding", 34), ("tire_rubber_worn", 36), ("box_cardboard_b_open01", 30), ("bicycle_yellow_dirty", 34), ("inf_toilet_vintage_bowl", 22), ("barrel_plastic_crushed_green", 14)):
+    for kind, z in (("?appliance", 6), ("?seat", 34), ("tire_rubber_worn", 36), ("?box", 30), ("?odd", 34), ("?bathroom", 22), ("?drum", 14)):
         if rng.random() < .62:
             p.prop(kind, rng.uniform(26, n - 26), w / 2 + rng.uniform(-w * .2, w * .2), z, tilt(s, 34), .92)
     effect(s, "animals/fx_bio_fly_dark_100x100", *p.at(n / 2, w / 2), 46)
@@ -248,9 +284,10 @@ def high_rent(s):
     """What holds High Rent up: dead cars, railway ties and hope. Then the lattice under its stairs, and its sign."""
     b, up, rng = next(t for t in L.TRAILERS if t.name == "High Rent"), L.LIFT["High Rent"], s.rng
     mx, my = (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2
-    for k, (car, dx, turn) in enumerate((("dea_wagon_flat", -92, 90), ("dea_sedan_flat", 0, 90), ("dea_hatch_flat", 92, 90))):
-        for z, kind in enumerate((car, ("dea_sedan_flat", "dea_wagon_flat", "dea_sedan_flat")[k])):
-            s.prop(kind, mx + dx + rng.uniform(-3, 3), my + rng.uniform(-6, 6), 24 * z, turn + rng.choice((0, 180)) + rng.uniform(-3, 3), .94, True)
+    for dx in (-92, 0, 92):
+        for z in (0, 1):  # a burnt-out car, and bent sheet metal on its roof to fill the gap
+            x, y, way = mx + dx + rng.uniform(-3, 3), my + rng.uniform(-6, 6), 90 + rng.choice((0, 180)) + rng.uniform(-3, 3)
+            s.prop(BURNT[1] if z == 0 else "debris_junkyard_scrap_bit_06", x, y, -1 if z == 0 else 44, way, 1 if z == 0 else .8, True)
     for x in range(b.x1 + 10, b.x2 - 10, 61):
         for y in (b.y1 + 8, b.y2 - 20):
             for z in range(5):  # stacks of ties, laid like a log cabin

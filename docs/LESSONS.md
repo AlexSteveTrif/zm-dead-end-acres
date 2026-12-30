@@ -12,6 +12,10 @@ Add a line when something breaks, or when the game turns out to work differently
 - **Scripts.** Everything a script asks for has to be packed with the map, or the map won't start ("Error linking script"). `tools/check_scripts.py` looks for that.
 - **Stock props.** Some point to physics settings that don't exist, which gives red errors in the build. `tools/fit.py` knows them.
 - **Round blocks.** "Convex hull has too many vertices" at Compile comes from round blocks that touch exactly, like a lid lying on a can. Leave a gap of 0.2.
+- **Colour numbers** (`colorTint`) work like a paint program's: 0.5 is halfway between black and white on the screen. Treyarch keeps every colour between .157 and .933. We designed ours as if they were amounts of light, so the game shows them much darker than we planned.
+- **Bumps** (`_n` pictures) count from the top of the picture down, like DirectX. Ours were upside down until 0.6.
+- **Shine** (`glossRange`) is in powers of two, from 0 to 17. `"$spec_simple"` is right for everything but bare metal, which needs `lit_advanced` and a mask. The Mod Tools' own guides are in `docs_modtools`, and `pdftotext` reads them.
+- **Treyarch's models in our colours:** a new entry with their settings and a `skinOverride`, like `REPAINTED` in `tools/models.py`. It keeps their shape, their bumps and their lighter versions for far away.
 - **Effects** (`.efx`) are plain text. Z is up. Glowing pictures can't look brown. The ones with `lit` in their name can.
 - **Model walls.** Our own models are only visible from the outside of each face. A tub or a boat needs faces on the inside too.
 - **The game holds on to the map's files** the whole time it runs. Copying a build needs it closed.
@@ -41,6 +45,7 @@ Add a line when something breaks, or when the game turns out to work differently
 
 - **"Finished" isn't "passed".** Read what a check printed, and its exit code. The tests once crashed for hours without anybody noticing, and a build once "completed" that had failed at Compile.
 - **The previews can share our mistakes.** They drew every sign whole while the game cut them all off, because they used the same wrong rule. When I send a screenshot, first draw the same spot and make the preview show the same fault. Only then can it judge the fix.
+- **Give a pile its own shuffle.** The whole park shares one, so taking one thing more or less out of it moves things everywhere. Lists have to keep their length, `MIXED` in `tools/looks.py` picks by the spot, and anything extra gets a `random.Random("its own name")`.
 - **Try a new check on the old mistake.** Put the bug back in a copy and see if the check finds it. The first test for invisible walls didn't.
 - **When something players use gets moved, check how it's used, not only how it looks.** The gates broke because their buttons were moved to look tidier. `tools/preview/changes.py` shows that nothing else moved along with it.
 - **None of the checks can see the game.** Say so, and say exactly what to test and what I should see.
@@ -54,11 +59,12 @@ Look at every new thing from a player's height before it's built, from both side
 py tools/preview/shots.py gate "-1000,640,60,180,-2" "-1410,640,60,0,-2"
 ```
 
-The first time takes a few minutes, after a change to the map about 30 seconds, and otherwise 5. `tools/preview/signs.py` shows every sign from where a player reads it, `closeup.py` our models up close, `flames.py` our effects and `plan.py` the layout from above. `stock.py find barrel` lists the props the Mod Tools have. Each one explains itself when you run it without anything after it.
+The first time takes a few minutes, after a change to the map about 30 seconds, and otherwise 5. **`tools/preview/render.py` takes the same views in real light,** with Treyarch's own sky, about half a minute each. It matched a screenshot from the game closely, so use it to judge how anything looks. `render.py props` shows things up close. `tools/preview/signs.py` shows every sign from where a player reads it, `closeup.py` our models up close, `flames.py` our effects and `plan.py` the layout from above. `stock.py find barrel` lists the props the Mod Tools have. Each one explains itself when you run it without anything after it.
 
 ## Design rules I've given
 
 - The map keeps its size, and every area keeps its outer edges. Make it busier inside them.
 - No open areas. Give people something to run round, with at least two ways out.
 - Every car, place, sign, cat and person we add is our own design, with its own name, shape and colours, and never a copy from the show or a real brand.
+- Since 30 December, props should look real, so they can also be Treyarch's or free models that anybody may use (CC0). Paint out real brand names, and never take anything from other Call of Duty games. Keep how full the park is, and how it plays.
 - The hash driveway slows everybody down. It never speeds anyone up. It's an idea for later.

@@ -7,6 +7,7 @@ block that was already there. The trailers, vehicles and signs are our own desig
 import random
 import re
 import sys
+import zlib
 from collections import Counter, namedtuple
 from math import cos, dist, hypot, pi, radians, sin
 
@@ -66,7 +67,7 @@ TINTS = {
     "curtain_green": ("t7_cloth_cotton_01_grey", .42, .50, .26), "curtain_blue": ("t7_cloth_cotton_01_grey", .30, .42, .55),
     "plastic_white": ("t7_plastic_base_clean", .70, .68, .62), "plastic_green": ("t7_plastic_base_clean", .10, .26, .16), "plastic_pink": ("t7_plastic_base_clean", .84, .30, .38),
     "boards_yellow": ("t7_wood_worn_painted_white", .78, .56, .24), "boards_red": ("t7_wood_worn_painted_white", .50, .13, .10),
-    "bag_black": ("t7_plastic_base_clean_glossy_black", .030, .030, .033), "bag_green": ("t7_plastic_base_clean_glossy_black", .035, .085, .050),
+    "bag_black": ("mtl_p7_trash_bag_green", .157, .157, .165),
     **{f"fur_{n}": ("t7_cloth_cotton_01_grey", *c) for n, c in {"orange": (1, .42, .10), "black": (.045, .045, .05), "grey": (.42, .45, .50), "brown": (.42, .26, .15)}.items()},
     "fur_white": ("t7_plaster_smooth_light_01", .93, .90, .84), "fur_cream": ("t7_plaster_smooth_light_01", .90, .70, .46),
     **{f"wool_{n}": ("t7_cloth_cotton_01_grey", *c) for n, c in {"pink": (1, .30, .48), "pink_2": (1, .46, .60), "blue": (.16, .46, .86), "blue_2": (.28, .60, .96), "yellow": (1, .70, .10), "yellow_2": (1, .80, .30), "green": (.26, .66, .24), "green_2": (.42, .78, .36)}.items()},
@@ -115,7 +116,7 @@ INSIDE = {
     "Suds and Snacks": Room("t7_linoleum_floor_tile_square", own("wall_mint"), "t7_drywall_painted_white_01"), "High Rent": Room(OLD_PLANKS, own("wall_peach"), PLYWOOD),
 }
 SEE_THROUGH = [(-1216, 416, -256, 448)]  # wire fence here, so you can shoot over the road from the start trailer
-NOSE = {"Black coupe": 180, "Bathtub kart": 0, "Pickup by the bar": 0, "Ricky's car": 180, "Lahey's car": 0, "Roc Pile van": 0, "Old camper": 0, "Boat on a trailer": 180, "Motorhome": 180, "Pickup, gate": 180, "Boat on the shore": 0}  # which way each one points
+NOSE = {"Black coupe": 180, "Bathtub kart": 0, "Covered car by the bar": 0, "Ricky's car": 180, "Lahey's car": 0, "Roc Pile van": 0, "Old camper": 0, "Boat on a trailer": 180, "Motorhome": 180, "Pickup, gate": 180, "Boat on the shore": 0}  # which way each one points
 JOINED = {("Julian's", "W"), ("Julian's addition", "E")}  # the start trailer and its addition touch here
 FENCES = {"start_zone": "wood", "row_zone": "wood", "gate_zone": "chain", "field_zone": "wood", "office_zone": "wood", "docks_zone": "chain",
           "dump_zone": "metal", "lane_zone": "metal", "still_zone": "metal", "camp_zone": "hedge"}
@@ -174,7 +175,10 @@ MIDDLE = {
     "cai_dumpster_small": (0, -3), "bicycle_red_dirty": (3, 0), "bicycle_blue_dirty": (3, 0), "bicycle_yellow_dirty": (3, 0), "couch_cloth_modern_01": (0, 3), "kitchen_cabinets_modern": (84, 83),
     "washer_metal_combo": (0, -16), "washer_metal_combo_green": (0, -16), "vending_machine_soda": (0, 19), "vending_machine_soda_emis": (0, 19), "fridge_metal_2_door": (0, -15), "bookcase_wood_3_shelves_brown": (0, -7),
     "hand_truck_vertical_dirty": (9, 0), "mattress_cloth_queen_folded": (-2, -18), "dea_kart_tub": (-6, 0),
-    "veh_t6_civ_18wheeler_trailer": (-104, 0), "veh_t7_civ_truck_semi_cab_dead": (68, 0),
+    "veh_t6_civ_18wheeler_trailer": (-104, 0), "veh_t7_civ_truck_semi_cab_dead": (68, 0), "veh_t7_civ_van_dest": (-13, 0), "veh_t7_civ_truck_med_wheel_back_attch_dead": (-80, 41),
+    "stove_gas_range_01": (0, -20), "water_heater_tank": (5, 0), "sink_ceramic_old_01": (0, -12), "sink_kitchen_stainless_modern_01": (0, -12), "toilet_bathroom_open": (0, 18), "backpack_canvas_damaged": (0, -36),
+    "couch_victorian_velvet_01_purple_worn": (-9, 0), "phone_vintage_wood_01": (0, -5), "cart_janitor_plastic": (-6, 0), "trophy_taxidermy_boarhead": (15, 0), "trophy_taxidermy_wildcat": (-19, -20), "rebar_bundle": (-29, 0),
+    "debris_metal_twisted_a_sml": (0, 5), "debris_wood_board_cluster_02": (19, 0), "debris_wood_board_cluster_04": (-10, 14), "pallet_wood_destroyed": (6, 6),
 }
 
 
@@ -186,9 +190,38 @@ def turned(turn, p):
     return (cp * cy * x + (sr * sp * cy - cr * sy) * y + (cr * sp * cy + sr * sy) * z, cp * sy * x + (sr * sp * sy + cr * cy) * y + (cr * sp * sy - sr * cy) * z, -sp * x + sr * cp * y + cr * cp * z)
 
 
+# One name here stands for many things, so no two heaps look the same. Which one turns up depends only on the spot, so a new
+# kind on one of these lists never moves anything else in the park. The names with a ? are only for heaps of junk
+PAPER = tuple(f"debris_trash_paper_{k:02}" for k in range(1, 11))
+MIXED = {
+    "debris_trash_paper_06": PAPER + ("debris_trash_wrapper_02",), "debris_trash_wrapper_01": ("debris_trash_wrapper_01", "debris_trash_wrapper_02", "debris_trash_snack_bag_01"),
+    "debris_trash_food_box_01": ("debris_trash_food_box_01", "debris_trash_food_box_02", "debris_trash_food_box_03", "debris_trash_paperbag_01", "debris_trash_paperbag_01_brown", "debris_trash_paperbag_02", "debris_trash_snack_bag_01"),
+    "debris_trash_food_box_02": ("debris_trash_food_box_02", "debris_trash_paperbag_02", "debris_trash_food_box_03", "debris_trash_paperbag_01", "debris_trash_snack_bag_01"),
+    "debris_trash_cup_red_01": ("debris_trash_cup_red_01", "debris_trash_bottle_water_01", "debris_trash_bottle_water_02"),
+    "bottle_plastic_2litre_crushed_green": ("bottle_plastic_2litre_crushed_green", "bottle_plastic_2litre_crushed_blue", "bottle_plastic_2litre_crushed_clear", "debris_trash_bottle_water_02"),
+    "bottle_plastic_16oz_crushed_clear": ("bottle_plastic_16oz_crushed_clear", "bottle_plastic_16oz_crushed_green", "bottle_plastic_16oz_crushed_blue"),
+    "debris_trash_detergent": ("debris_trash_detergent", "debris_trash_fabsoft_01", "bottle_plastic_cleaner_toilet"),
+    "debris_clothing_piles_01": ("debris_clothing_piles_01", "debris_clothing_pants_02", "debris_clothing_tshirts_01", "debris_clothing_tshirts_02", "debris_clothing_dress_01", "clothes_womens_crumpled_02_pants"),
+    "?appliance": ("washing_machine_dirty", "stove_metal_used", "water_heater_tank", "stove_gas_range_01", "washer_metal_combo", "cart_laundry"),
+    "?seat": ("chair_folding", "chair_dining_french_worn", "chair_highback_velvet_worn", "chair_office_modern_worn", "dea_chair_white", "dea_chair_green", "barstool_modern_02_red"),
+    "?bathroom": ("inf_toilet_vintage_bowl", "toilet_bathroom_open", "sink_ceramic_old_01", "sink_kitchen_stainless_modern_01"),
+    "?drum": ("barrel_plastic_crushed_green", "drum_chemical_plastic_worn_55", "barrel_vintage_wood_rusty", "barrel_keg_beer_metal_rusty", "barrel_metal_55gal_green_drk"),
+    "?box": ("box_cardboard_b_open01", "box_cardboard_a_open02", "box_cardboard_b_open02", "box_cardboard_d_open01", "box_cardboard_d_open02", "newspaper_vintage_folded_stack_tied", "luggage_hardshell_handle_down_red", "luggage_soft_large_roller_blue"),
+    "?odd": ("bicycle_yellow_dirty", "bicycle_red_dirty", "shopping_cart_aluminum", "fan_floor_01", "gramophone", "cai_birdcage_wood_ornate_wood_small", "trophy_taxidermy_boarhead", "dea_old_tv", "bucket_janitor_plastic_rolling", "fan_electric_floor"),
+}
+# Things that are placed bigger or smaller than they are. Treyarch's garbage bags are smaller than the ones we used to have
+SIZE = {"dea_bag_black": 1.12, "dea_bag_lean": 1.16, "dea_bag_wide": 1.14, "dea_bag_slump": 1.2, "water_heater_tank": .64, "stove_gas_range_01": .8, "cart_laundry": .78, "newspaper_vintage_folded_stack_tied": 1.35, "dea_old_tv": 1.2,
+        "rolled_tarp": .6, "mannequin_bust_vintage_01": 1.5, "sink_kitchen_stainless_modern_01": .9}
+
+
+def pick(kinds, *spot):
+    """One of these, always the same one for the same spot."""
+    return kinds[zlib.crc32(" ".join(f"{v:.0f}" for v in spot).encode()) % len(kinds)]
+
+
 # Stock props that point at a physics setting the Mod Tools don't have. The build complains about each one
 BROKEN = {"p7_" + n for n in ("crate_milk_plastic_blue", "can_metal_01", "can_metal_01_small", "can_metal_open_beans", "can_metal_open_dented", "basket_wicker_01", "bottle_glass_wine_open_01", "bowl_ceramic_dog_large",
-                             "box_cardboard_c_closed", "kitchen_knives_set_cleaver", "debris_trash_snack_bag_07", "toolbox_handheld_small_red", "toolbox_handheld_small_blue")}
+                             "box_cardboard_c_closed", "kitchen_knives_set_cleaver", *(f"debris_trash_snack_bag_0{k}" for k in range(2, 8)), "debris_trash_cup_coffee_01", "world_globe_vintage_01", "debris_metal_scrap_02", "toolbox_handheld_small_red", "toolbox_handheld_small_blue")}
 
 
 def on_ellipse(cx, cy, rx, ry, n, start=0.0):
@@ -275,6 +308,8 @@ class Scene:
         self.world.append(M.sheet(self.name("water"), texture, rows, scale, "umbraTarget"))
 
     def prop(self, kind, x, y, z=0, turn=0, scale=1, solid=False):
+        kind = pick(MIXED[kind], x, y, z) if kind in MIXED else kind
+        scale *= SIZE.get(kind, 1)
         if kind in MIDDLE:
             x, y, z = (v - scale * m for v, m in zip((x, y, z), turned(turn, (*MIDDLE[kind], 0))))
         kind = kind if kind.startswith(("veh_", "vehicle_", "p6_", "nt_", "dea_", "aml_")) else "p7_" + kind
@@ -1008,7 +1043,11 @@ def dress_prop(s, b):
         if rng.random() < .5:
             s.tube(b.x1 + 8, b.y1 - 6, 240, 276, 8, GREY)
     elif kind == "sofa":
-        p.prop("couch_modern_leather_dirty", n * .5, w * .5 + 1, 0, {"N": 180, "S": 0}.get(homes.near_wall(b), 0) + 180, min(.96, n / 130))
+        turn = {"N": 180, "S": 0}.get(homes.near_wall(b), 0) + 180
+        if b.name in ("Sofa, start trailer", "Sofa, Phil's", "Sofa, Marguerite's"):
+            p.prop("dea_sofa_brown", n * .5, w * .5 + 1, 0, turn + 270, 1.1)
+        else:
+            p.prop("couch_modern_leather_dirty", n * .5, w * .5 + 1, 0, turn, min(.96, n / 130))
     elif kind == "kitchen":
         p.box(0, n, 4, w, 0, 34, own("paint_cream"))
         p.box(0, n, 2, w, 34, 37, DARK_WOOD)
@@ -1142,8 +1181,8 @@ def junk(p, count):
         ring = [q if p.along else q[::-1] for q in ring]
         p.s.prism(hull(ring), "z", 0 if k == 0 else h * (.10, .26)[k - 1] - 2, h * top, [SOIL] * (len(hull(ring)) + 2), True)
     kinds = ("tire_rubber_worn", "corrugated_sheet_metal_rust_04", "pallet_wood_damaged", "barrel_metal_55gal_blue", "barrel_plastic_crushed", "crate_wood_01", "debris_junkyard_scrap_bit_01",
-             "debris_clothing_piles_01", "bed_mattress_barrack", "wood_plank_rustic01_2x12x96", "corrugated_sheet_metal_rust_02", "tire_rubber_worn", "wheel_barrow_street_vendor", "debris_junkyard_scrap_bit_02",
-             "debris_junkyard_scrap_bit_03", "debris_junkyard_scrap_bit_08", "bathtub_clawfoot_01", "bicycle_blue_dirty", "barrel_keg_beer_metal_rusty", "crate_milk_plastic_red", "chair_folding", "furniture_refrigerator_closed_dirty")
+             "debris_clothing_piles_01", "bed_mattress_barrack", "wood_plank_rustic01_2x12x96", "corrugated_sheet_metal_rust_02", "?box", "wheel_barrow_street_vendor", "debris_junkyard_scrap_bit_02",
+             "?appliance", "debris_junkyard_scrap_bit_08", "bathtub_clawfoot_01", "?odd", "?drum", "crate_milk_plastic_red", "?seat", "furniture_refrigerator_closed_dirty")
     for _ in range(count):
         t, r = rng.uniform(0, 2 * pi), rng.uniform(.1, .96) ** .7
         a, c = n / 2 + (n / 2 - 24) * r * cos(t), w / 2 + (w / 2 - 24) * r * sin(t)

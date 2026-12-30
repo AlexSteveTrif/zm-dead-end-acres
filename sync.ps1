@@ -334,6 +334,9 @@ switch ($Action) {
     'to-game' {
         Need $RepoUser 'Run import first.'
         Need $ToolsUser $hintNew
+        # A few props are free models from the internet. This gets the ones that aren't here yet, with Blender's help
+        & py "$Repo\tools\free_models.py"
+        if ($LASTEXITCODE) { throw 'The free models could not be made ready, so nothing was sent. The message above says why.' }
         # Check first, so nothing broken is sent
         & py "$Repo\tools\check_scripts.py" $Tools
         if ($LASTEXITCODE) { throw 'A script asks for something the game does not have, so nothing was sent. The message above says where.' }

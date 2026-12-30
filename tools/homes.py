@@ -242,21 +242,19 @@ def near_wall(b):
 
 
 def television(s, b):
-    """A set from when they still came in furniture."""
+    """An old set on a sideboard, with an aerial somebody made. The set is one of the free models."""
     p, base = Local(s, b), L.floor_at(b.x1 + 4, b.y1 + 4)
     wall = near_wall(b)
     x1, y1, x2, y2 = b[1:5]
     face = {"S": "N", "N": "S", "E": "W", "W": "E"}[wall]
     s.box((x1 + 2, y1 + 1, base, x2 - 2, y2 - 2, base + 18), DARK_WOOD, True)
-    s.box((x1 + 14, y1 + 1, base + 18, x2 - 14, y2 - 1, base + 48), "t7_wood_panel_01", True)
-    w = Wall((x1 + 14, y1 + 1, x2 - 14, y2 - 1), face)
-    s.box(w.box(4, w.long - 15, base + 22, base + 44, 0, 1.4), BLACK)
-    s.box(w.box(5.4, w.long - 16.4, base + 23.4, base + 42.6, 1.4, 1.7), "t7_plastic_base_clean" if s.rng.random() < .5 else "dea_glass_dark")
-    for z in (40, 34):
-        s.box(w.box(w.long - 9.4, w.long - 4.6, base + z - 2.4, base + z + 2.4, 0, 1.6), BRASS)
+    s.rng.random()  # the old set chose its picture with this. It keeps the rest of the park where it was
     mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+    s.prop("dea_old_tv", mx, my, base + 18, {"E": 0, "N": 90, "W": 180, "S": 270}[face], 1, True)
     for side in (-1, 1):
-        s.pole((mx + side * 2, my, base + 48), (mx + side * 17, my, base + 68), .35, STEEL)
+        s.pole((mx + side * 2, my, base + 39), (mx + side * 17, my, base + 58), .35, STEEL)
+    for k, kind in enumerate(("newspaper_vintage_folded_stack", "nt_2020_books_row03")):
+        s.prop(kind, x1 + (17 if k == 0 else x2 - x1 - 13), my, base + (20.4 if k == 0 else 18), 80, .8)
     s.prop("dea_can_red", x1 + 6, my, base + 18, 0)
 
 

@@ -9,6 +9,8 @@ usermap/sound/zone/
 # Reference images stay on this PC. Only the README is tracked.
 reference/*
 !reference/README.md
+# Free models from the internet, and what Blender makes of them. tools/free_models.py gets them again
+free-models/
 # Python leftovers
 __pycache__/
 build.log*

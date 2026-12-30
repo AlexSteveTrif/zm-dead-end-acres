@@ -6,6 +6,22 @@ What's new in each version of Sunnyvale, newest first.
 - **0.5.1:** a third number means fixes only.
 - **1.0:** will be the first version on the Steam Workshop.
 
+## 0.6: A junkyard worth picking through
+
+*Being made*
+
+**New**
+
+- About 1,000 garbage bags look like the real thing, with creases, knots and shiny plastic.
+- More than 100 new kinds of junk, from a piano and a rusty water heater to a stuffed leopard. There's as much of it as before, in the same places.
+- Burnt-out wrecks in the stacks of cars, on the garbage mountain and under High Rent, instead of flattened cars.
+- The garbage mountain is rounder, slides down onto the road, and has old newspapers blowing round it.
+- Better garden gnomes, plastic chairs and old TVs, a sofa with cushions in three of the trailers, and a car under a cover next to the bar.
+
+**Fixed**
+
+- Dents, seams and stitching on our cars, boats, trailers and mattresses are lit from the right side. They were upside down before.
+
 ## 0.5: Signs you can read
 
 *28 December 2026, 7:36 PM*

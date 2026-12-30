@@ -10,12 +10,11 @@ import stock as S
 if __name__ == "__main__":
     if len(sys.argv) < 3: sys.exit(__doc__)
     name, *items = sys.argv[1:]; asked = [i.split(":") for i in items]; cols = min(len(asked), 3 if len(asked) < 10 else 5); w, h = (640, 420) if cols < 4 else (384, 260)
-    if any(n.startswith("dea_") for n, *_ in asked): S.our_art()
-    ours = {f.stem for f in (S.OWN / "model_export" / "zm_dead_end_acres").glob("dea_*.xmodel_bin")}
+    ours = S.our_names(); S.our_art() if ours & {n for n, *_ in asked} else None
     for n, *_ in asked:
-        if n.startswith("dea_") and n not in ours: sys.exit(f"We have no model called {n}. These are ours: {', '.join(sorted(ours))}")
-        if not n.startswith("dea_") and n not in S.stock()["models"]: sys.exit(f"The Mod Tools have no model called {n}. Look for one with: py tools/preview/stock.py find {n.replace('_', ' ')}")
-    info = S.models(sorted({n for n, *_ in asked if not n.startswith("dea_")})) | {n: S.our_model(n[4:]) for n in {n for n, *_ in asked if n.startswith("dea_")}}
+        if n.startswith("dea_") and n not in ours and n[4:] not in S.ours_from_theirs(): sys.exit(f"We have no model called {n}. These are ours: {', '.join(sorted(ours))}")
+        if n not in ours and n not in S.stock()["models"]: sys.exit(f"The Mod Tools have no model called {n}. Look for one with: py tools/preview/stock.py find {n.replace('_', ' ')}")
+    info = S.models(sorted({n for n, *_ in asked if n not in ours})) | {n: S.our_model(n[4:]) for n in {n for n, *_ in asked if n in ours}}
     painted = lambda m: m.startswith("dea_") and S.our_picture(m[4:]); S.textures({p[0] for i in info.values() for p in i.get("parts", []) if not painted(p[0])}); shown = []
     for n, *o in asked:
         i = info[n]; yaw, pitch, zoom = [float(x) for x in o] + [-52, 16, 1.25][len(o):]; good = "error" not in i

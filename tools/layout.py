@@ -361,7 +361,7 @@ PROPS = [
     # Traffic. The turned ones never finished their three-point turn
     Box("Black coupe", -736, -256, -512, -168, 50, "coupe_black"),
     Box("Bathtub kart", -1104, -344, -992, -288, 44, "kart_tub"),
-    Box("Pickup by the bar", -256, 144, -160, 368, 73, "pickup_rust"),
+    Box("Covered car by the bar", -256, 144, -160, 368, 67, "covered_car"),
     Box("Bread van", -140, 568, 68, 664, 90, "van_white", 24),
     Box("Yellow hatchback", -76, 416, 116, 512, 53, "hatch_yellow", 100),
     Box("Blue sedan, entrance road", -872, 736, -648, 832, 56, "sedan_blue"),

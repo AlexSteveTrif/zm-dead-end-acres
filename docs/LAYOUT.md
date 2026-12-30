@@ -569,7 +569,7 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Fallen spruce | -256, 256 | 1600, 1728 | 512 x 128 | 150 |
 | Black coupe | -736, -512 | -256, -168 | 224 x 88 | 50 |
 | Bathtub kart | -1104, -992 | -344, -288 | 112 x 56 | 44 |
-| Pickup by the bar | -256, -160 | 144, 368 | 96 x 224 | 73 |
+| Covered car by the bar | -256, -160 | 144, 368 | 96 x 224 | 67 |
 | Bread van | -140, 68 | 568, 664 | 208 x 96 | 90 |
 | Yellow hatchback | -76, 116 | 416, 512 | 192 x 96 | 53 |
 | Blue sedan, entrance road | -872, -648 | 736, 832 | 224 x 96 | 56 |

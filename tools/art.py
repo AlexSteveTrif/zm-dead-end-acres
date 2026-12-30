@@ -4,7 +4,7 @@
   py tools/art.py <Mod Tools folder> <folder>   puts it in another folder, to look at first
 
 The pictures come from tools/paint.html, the shapes from tools/models.py, the colours from tools/looks.py and the lander's
-flames from tools/effects.py.
+flames from tools/effects.py. A few models are free ones from the internet, which tools/free_models.py gets ready first.
 Only what changed since last time is made again. None of the results are stored in the project, because every
 entry also needs a stock entry's settings, and those are read from the Mod Tools on this PC.
 """
@@ -32,8 +32,14 @@ EDGES = [Path(p, "Microsoft/Edge/Application/msedge.exe") for p in (r"C:\Program
 LIKE = {
     "material": ("texture_assets/t7_metal.gdt", "t7_metal_corrugated_01"), "c": ("texture_assets/t7_metal.gdt", "i_t7_metal_corrugated_01_c"),
     "n": ("texture_assets/t7_metal.gdt", "i_t7_metal_corrugated_01_n"), "g": ("texture_assets/t7_metal.gdt", "i_t7_metal_aged_ceiling_01_g"),
+    "o": ("texture_assets/t7_metal.gdt", "i_mtl_p7_metal_twisted_01_o"), "s": ("texture_assets/t7_metal.gdt", "i_t7_metal_bronze_ceiling_tile_01_s"),
+    "bare": ("model_export/t7_props_adia.gdt", "mtl_p7_barrel_keg_beer_metal_rusty"),  # bare metal in places, with a mask that says where
     "model": ("model_export/t6_mp_nuketown_2020_props.gdt", "nt_2020_cardboardbox"),
 }
+THEIRS = "model_export/t7_props_amc.gdt"  # the garbage bags in models.REPAINTED, and what they wear
+# Lighter copies for further away. The Mod Tools make them, and pick the distances, the way they do for most of Treyarch's own props
+FAR = dict(highLodDist=0, **{f"autogen{k}": 1 for k in ("MediumLod", "LowLod", "LowestLod", "Lod4", "Lod5", "Lod6", "Lod7")},
+           **{f"autogen{k}Percent": v for k, v in (("MediumLod", 50), ("LowLod", 30), ("LowestLod", 15), ("Lod4", 8), ("Lod5", 4), ("Lod6", 2), ("Lod7", 1))})
 SOFT = {"mattress"}  # painted things that aren't metal
 
 
@@ -47,6 +53,16 @@ def pictures():
             out[f"{name}_{end}"] = paint_job(name, look, mode)
     for name, (wide, tall, shape) in looks.PAINTED.items():
         out[f"{name}_c"] = dict(w=wide, h=tall, what="sign", set=dict(name=name, tall=shape))
+    return out
+
+
+def free_pictures():
+    """The pictures that come with the free models, as {file name: where it is now}. One in a second colour shares all but the first."""
+    out = {}
+    for name, look in models.LOOKS.items():
+        if look.source:
+            out[f"{name}_c"] = models.READY / f"{name}_c.png"
+            out.update({p.stem: p for end in "ngos" if (p := models.READY / f"{look.source}_{end}.png").exists()})
     return out
 
 
@@ -175,7 +191,7 @@ def own(name):
 
 def listing(tools, wears):
     """The text of our .gdt file: our colours, sun, pictures, painted materials and models. wears says which materials each model uses."""
-    entry = stock(tools, sorted({*(p.relative_to(tools).as_posix() for p in Path(tools, "texture_assets").glob("*.gdt")), LIKE["model"][0], "source_data/ssi.gdt"}))
+    entry = stock(tools, sorted({*(p.relative_to(tools).as_posix() for p in Path(tools, "texture_assets").glob("*.gdt")), LIKE["model"][0], LIKE["bare"][0], THEIRS, "source_data/ssi.gdt"}))
     like = {k: entry(name) for k, (_, name) in LIKE.items()}
     out = []
 
@@ -186,17 +202,25 @@ def listing(tools, wears):
         add(own(name), "material", entry(base), colorTint=" ".join(f"{v:g}" for v in rgb) + " 1", **looks.CHANGES.get(name, {}))
     for name, (base, changes) in looks.SUN.items():
         add(own(name), "ssi", entry(base), **changes)
-    for name in pictures():
+    free = free_pictures()
+    for name in [*pictures(), *free]:
         add("i_" + own(name), "image", like[name[-1]], baseImage=rf"texture_assets\\{NAME}\\{name}.png")
     plain = dict(colorTint="1 1 1 1", occMap="$white_ao", specColorMap="$spec_simple", tilingWidth=1024, tilingHeight=1024)
     for name, look in models.LOOKS.items():
         soft = look.shape.__name__ in SOFT
         hit = dict(BulletCollisionLOD="Custom", BulletCollisionFile=rf"{NAME}\\{own(name)}_hit.xmodel_bin") if look.shape in models.HITS else {}
-        add(own(name), "xmodel", like["model"], filename=rf"{NAME}\\{own(name)}.xmodel_bin", materials="".join(rf"{m}\r\n" for m in wears[name]), physicsPreset="", **hit)  # the stock entry points at a physics setting that doesn't exist
+        add(own(name), "xmodel", like["model"], filename=rf"{NAME}\\{own(name)}.xmodel_bin", materials="".join(rf"{m}\r\n" for m in wears[name]), physicsPreset="", **hit, **(FAR if look.source else {}))  # the stock entry points at a physics setting that doesn't exist
+        if look.source:
+            made, own_or = models.Ready(look.source), lambda end, other: f"i_{own(look.source)}_{end}" if f"{look.source}_{end}" in free else other
+            bare = dict(specColorMap=own_or("s", "$spec_simple"), specColorTint=" ".join(f"{v:g}" for v in made.metal) + " 1") if made.metal else {}
+            add(own(name), "material", like["bare" if made.metal else "material"], **{**plain, "occMap": own_or("o", "$white_ao"), **bare}, colorMap=f"i_{own(name)}_c", normalMap=own_or("n", "$normal"),
+                cosinePowerMap=own_or("g", "$gloss"), glossSurfaceType="<custom>", glossRangeMin=made.shine[0], glossRangeMax=made.shine[1], surfaceType=look.feel, usage="<not in editor>")
         if not look.paint:
             continue
         add(own(name), "material", like["material"], **plain, colorMap=f"i_{own(name)}_c", normalMap=f"i_{own(name)}_n", cosinePowerMap=f"i_{own(name)}_g",
             glossRangeMin=0, glossRangeMax=6 if soft else 12, surfaceType="cloth" if soft else "metal", usage="<not in editor>")
+    for name, (theirs, paint_, instead) in models.REPAINTED.items():
+        add(own(name), "xmodel", entry(theirs), skinOverride=rf"{paint_} {instead}\r\n")
     for name in looks.PAINTED:
         add(own(name), "material", like["material"], **plain, colorMap=f"i_{own(name)}_c", normalMap="$normal", cosinePowerMap="$gloss", glossRangeMin=0, glossRangeMax=5, surfaceType="plastic" if name.startswith("pool") else "wood")
     return "{\n" + "".join(out) + "}\n"
@@ -218,7 +242,10 @@ def main():
     with ThreadPoolExecutor(6) as pool:
         list(pool.map(lambda n: paint(todo[n], paints / f"{n}.png"), todo))
     code = (HERE / "models.py").read_text(encoding="utf-8")
-    marks = {n: mark(code, n) for n in models.LOOKS}
+    marks = {n: mark(code, n, (models.READY / f"{look.source}.json").read_text() if look.source else "") for n, look in models.LOOKS.items()}
+    for name, at in free_pictures().items():
+        if not (paints / f"{name}.png").exists() or (paints / f"{name}.png").read_bytes() != at.read_bytes():
+            shutil.copyfile(at, paints / f"{name}.png")
     wears = {n: v for n, v in made.get("wears", {}).items() if n in marks}
     late = [n for n in marks if made.get("model " + n) != marks[n] or n not in wears or not (shapes / f"{own(n)}.xmodel_bin").exists()]
     if late:

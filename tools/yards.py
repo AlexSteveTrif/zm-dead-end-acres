@@ -11,7 +11,7 @@ from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANK
 
 STEEL = "t7_metal_bare_chrome_brushed"
 
-BAGS = ("dea_bag_black", "dea_bag_slump", "dea_bag_black", "dea_bag_green", "dea_bag_slump", "trash_bag_large_02_green", "trash_bag_large_03_green")
+BAGS = ("dea_bag_black", "dea_bag_slump", "dea_bag_lean", "trash_bag_large_04_green", "dea_bag_wide", "trash_bag_large_02_green", "trash_bag_large_03_green")
 GRASSES = ("foliage_grass_tall_cluster_sml", "foliage_grass_tussock_green_2", "foliage_grass_tall_cluster_sml", "3arc_park_grass", "foliage_fern_sword_medium")
 FLOWERS = ("foliage_grass_flowers", "foliage_plant_lion_ear_flower_medium", "foliage_grass_flowers")
 TILE, POT = "t7_brick_worn_dirty_red", "wall_peach"
@@ -792,7 +792,7 @@ def bag_heap(q):
         t, d = q.rng.uniform(0, 2 * pi), (q.r - 11) * (1, .62, .3)[layer] * q.rng.random() ** .5
         q.prop(q.rng.choice(BAGS), d * cos(t), d * sin(t), (-1, 15, 30)[layer] + q.rng.uniform(-1, 3), (q.rng.uniform(-18, 18), q.rng.uniform(0, 360), q.rng.uniform(-18, 18)), q.rng.uniform(.88, 1.16))
     near = max(4, q.r - 34)
-    for kind, z in (("washing_machine_dirty", 12), ("shopping_cart_aluminum", 38), ("inf_toilet_vintage_bowl", 30), ("chair_folding", 44)):
+    for kind, z in (("?appliance", 12), ("?odd", 38), ("?bathroom", 30), ("?seat", 44)):
         if q.rng.random() < .6:
             q.prop(kind, q.rng.uniform(-near, near), q.rng.uniform(-near, near), z, (q.rng.uniform(-40, 40), q.rng.uniform(0, 360), q.rng.uniform(-40, 40)), .9)
 
@@ -806,7 +806,7 @@ def tire_tower(q):
 
 
 def fridges(q):
-    kinds = ["furniture_refrigerator_open_dirty", "furniture_refrigerator_closed_dirty", "washer_metal_combo_green", "water_heater", "sin_bio_ice_cream_freezer"]
+    kinds = ["furniture_refrigerator_open_dirty", "furniture_refrigerator_closed_dirty", "stove_metal_used", "water_heater", "sin_bio_ice_cream_freezer"]
     q.rng.shuffle(kinds)
     for k, (a, c) in enumerate(q.ring(4 if q.r > 42 else 3, q.r - 25 if q.r > 42 else q.r - 21)):
         q.prop(kinds[k], a, c, 0, 360 * k / (4 if q.r > 42 else 3), .9)
@@ -817,7 +817,7 @@ def fridges(q):
 
 
 def barrels(q):
-    colours = ("barrel_metal_55gal_blue", "barrel_metal_55gal_green_drk", "barrel_plastic_yellow", "barrel_metal_55gal", "barrel_plastic_red", "barrel_metal_55gal_blue_lt")
+    colours = ("barrel_metal_55gal_blue", "barrel_metal_55gal_green_drk", "barrel_plastic_yellow", "drum_chemical_plastic_worn_55", "barrel_plastic_red", "barrel_vintage_wood_rusty")
     around = q.ring(6, q.r - 13) if q.r > 38 else q.ring(4, q.r - 13) if q.r > 28 else q.ring(3, 12.6)
     for k, (a, c) in enumerate(around + ([(0, 0)] if q.r > 38 else [])):
         q.prop(q.rng.choice(colours), a, c, 0, q.rng.uniform(0, 360), .95)

@@ -2,11 +2,11 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 3:15 PM
+**Last changed:** 30 December 2026, 3:50 PM
 
 ## In my game
 
-**Version 0.5,** built on 28 December at 7:36 PM. It has everything that's in the project.
+**Version 0.5,** built on 28 December at 7:36 PM.
 
 Nobody has tried these in the game yet:
 
@@ -18,12 +18,16 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-Nothing.
+**Version 0.6: better props.** It's in the Mod Tools, checked and committed. It needs a build, and Claude asks me first.
+
+- Real garbage bags, over 100 new kinds of junk, burnt-out wrecks, a better garbage mountain, and five free models.
+- Look at the Dump first, then the gnomes in the salon's yard, the bar and the start trailer. Is anything pink or black, does anything float, and does the game still run as smoothly?
 
 ## Next
 
-1. **My notes from playing 0.5.** Put each one in `docs/PLAN.md` as soon as it arrives, under a new heading, "Fourth playtest notes". Then fix them together in the next version, which needs an entry of its own at the top of `CHANGELOG.md`.
-2. Then the later phases in `docs/PLAN.md`: a bigger quest, sound and lighting, and an online test. Ask me before starting one.
+1. **Better lighting,** as a version of its own after 0.6, with our colours fixed. See "Making it look real" in `docs/PLAN.md`.
+2. **My notes from playing 0.5.** Put each one in `docs/PLAN.md` as soon as it arrives, under a new heading, "Fourth playtest notes". Then fix them together in the next version, which needs an entry of its own at the top of `CHANGELOG.md`.
+3. Then the later phases in `docs/PLAN.md`: a bigger quest, sound, and an online test. Ask me before starting one.
 
 Ideas in `docs/IDEAS.txt` wait until I say so. The hash driveway is the first.
 

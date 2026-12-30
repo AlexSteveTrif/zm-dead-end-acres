@@ -162,7 +162,7 @@ Most of the time goes on the two big downloads. You can leave those running and 
 
 The Mod Tools can go on any drive.
 
-### 2. Install Python and Git
+### 2. Install Python, Git and Blender
 
 Open **PowerShell** from the Start menu and run these one at a time:
 
@@ -174,7 +174,11 @@ winget install --id Python.Python.3.14 -e
 winget install --id Git.Git -e
 ```
 
-You can also get them from [python.org](https://www.python.org/downloads/) and [git-scm.com](https://git-scm.com/downloads/win).
+```powershell
+winget install --id BlenderFoundation.Blender -e
+```
+
+You can also get them from [python.org](https://www.python.org/downloads/), [git-scm.com](https://git-scm.com/downloads/win) and [blender.org](https://www.blender.org/download/). Blender is a free 3D program. You never have to open it: the scripts use it to get a few free models ready for the game.
 
 Close PowerShell, open it again, and check that Python is there:
 
@@ -243,7 +247,7 @@ The Mod Tools have to set up a blank map first. The next step fills it with this
 
 ### 6. Copy this map into the Mod Tools
 
-First the scripts, the park, and its signs, colours and 3D models. This takes about a minute the first time:
+First the scripts, the park, and its signs, colours and 3D models. The first time takes a few minutes, because it also downloads a few free models (about 25 MB) from [Poly Haven](https://polyhaven.com):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File sync.ps1 to-game
@@ -389,6 +393,7 @@ Most of this map isn't drawn by hand in Radiant. Python scripts hold every size,
 | `tools/greybox.py`, `tools/mapfile.py` | Turn the layout into real map files, and check them |
 | `tools/looks.py`, and `places`, `setpieces`, `grounds`, `homes`, `yards` and `clutter` beside it | How everything looks, from roofs and trees to the junk in each yard |
 | `tools/models.py`, `tools/paint.html`, `tools/art.py` | Our own 3D models, the paint and signs on them, and the script that turns both into files the Mod Tools can read |
+| `tools/free_models.py` | Downloads a few free models and has Blender make them light enough for the game |
 | `tools/fit.py`, `tools/check_scripts.py` | Find props that stick out where zombies walk, missing models and textures, and script calls the game doesn't have. `to-game` runs both first |
 | `tools/trailer_map.py` | Draws the map with the numbered trailers |
 | `tools/preview/` | Takes pictures of the map, the models and the effects without starting the game |
@@ -460,6 +465,7 @@ The full list is in [docs/PLAN.md](docs/PLAN.md). Feedback is welcome. [Open an 
 
 - Concept, direction and playtesting by [Alex Trif](https://github.com/AlexSteveTrif). AI assisted with the design and code, as described in [About the project](#about-the-project).
 - Built with the Black Ops III Mod Tools by Treyarch and Activision. The map script, zone file and main map file started from their **ZM Mod Level** template.
+- The garden gnomes, plastic chairs, old TVs, brown sofas and the covered car are free models from [Poly Haven](https://polyhaven.com), which anybody may use for anything (CC0). The scripts that download them are powered by Poly Haven.
 - This is an unofficial fan project. It isn't connected to or endorsed by Activision, Treyarch, or the makers of *Trailer Park Boys*. All names and trademarks belong to their owners.
 - The project doesn't include the game, its textures, models or sounds, or any video or audio from the show. The stock pieces the map uses come from your own copy of the Mod Tools when you build it.
 - There's no open-source licence yet. You're welcome to build the map and play it. Please ask before reusing parts of it in your own project.

@@ -1,13 +1,16 @@
 """Our own 3D models: tired old cars, a van, a pickup, a camper, an RV, boats and mattresses.
 
-Everything here is shaped by hand from curves, and none of it is any real make or anybody else's model.
+They are shaped by hand from curves, and none of them is any real make or anybody else's model. LOOKS also lists a few free
+models that anybody may use, which tools/free_models.py gets ready, and REPAINTED some of Treyarch's in our own colours.
 tools/art.py turns these into files the Mod Tools can read, with paint from tools/paint.html.
 
 Sizes are inches. x runs forward, y to the left and z up, and (0, 0, 0) is on the ground in the middle.
 """
+import json
 import random
 from collections import namedtuple
 from math import asin, atan2, ceil, cos, degrees, hypot, pi, radians, sin, sqrt
+from pathlib import Path
 
 GLASS, RUBBER, DARK = "dea_glass_dark", "dea_rubber", "t7_metal_bare_iron_matte"
 CHROME, STEEL, RUSTY = "t7_metal_bare_chrome_matte", "t7_metal_paint_worn_grey_dk", "t7_metal_paint_rust_brown"
@@ -15,6 +18,7 @@ LENS, RED, AMBER = "t7_plastic_base_clean", "dea_paint_red", "dea_paint_orange"
 WHITE, WOOD, VINYL = "t7_metal_paint_worn_white", "t7_wood_planks_rustic", "dea_vinyl"
 OLD_WOOD = "t7_wood_planks_worn"
 BODY = "body"  # stands for the model's own painted picture
+READY = Path(__file__).resolve().parents[1] / "free-models" / "ready"  # what tools/free_models.py makes
 
 
 # --- Shapes -------------------------------------------------------------------------------
@@ -185,6 +189,24 @@ class Mesh:
                 uv = self.picture.place(corners, u, view) if paint == BODY else tiled(corners, u)
             out.append((paint, tuple(zip(corners, normals, uv))))
         return out
+
+
+class Ready(Mesh):
+    """A free model, just as tools/free_models.py left it. It already has its own shading and its own picture."""
+    def __init__(self, name):
+        super().__init__()
+        path = READY / f"{name}.json"
+        if not path.exists():
+            raise SystemExit(f"The free model {name} isn't here yet. Get it with:  py tools/free_models.py")
+        made = json.loads(path.read_text())
+        self.rough, self.shine, self.metal = made["hit"], made["shine"], made.get("metal")
+        corners = [(tuple(c[:3]), tuple(c[3:6]), tuple(c[6:])) for c in made["corners"]]
+        self.faces = [(BODY, corners[k:k + 3]) for k in range(0, len(corners), 3)]
+        for paint, face in self.faces:
+            self.tri(paint, *(at for at, _, _ in face), uv=[uv for _, _, uv in face])
+
+    def finish(self, crease=44):
+        return self.faces
 
 
 def tiled(corners, n, size=64.0):
@@ -1125,33 +1147,6 @@ def mattress(look):
 
 # --- Small things for the yards -----------------------------------------------------------
 
-def lawn_chair(look):
-    """The white plastic chair that every yard in the world has four of. It faces forward."""
-    m, p = Mesh(), look.colour
-    for s in (-1, 1):
-        m.tube(p, [(11.5, s * 11, 0), (9.5, s * 9.6, 16)], [1.0, 1.5], 6)
-        m.tube(p, [(-11.5, s * 10, 0), (-9, s * 9, 16)], [1.0, 1.5], 6)
-        m.grid(p, [[(x, s * (10.4 + 1.6 * e), 25 + .9 * sin((x + 10) / 22 * pi) + dz) for e in (-1, 1)] for x in (-10, -4, 2, 8, 12) for dz in (0,)], (0, s * 10, -50))
-        m.grid(p, [[(x, s * (10.4 + 1.6 * e), 24 + .9 * sin((x + 10) / 22 * pi)) for e in (-1, 1)] for x in (-10, -4, 2, 8, 12)], (0, s * 10, 99))
-        m.tube(p, [(11, s * 11, 15), (12, s * 11, 25)], 1.1, 6)
-    seat = [[(x, y, 16.4 - 1.5 * (1 - (y / 11) ** 2) * (.4 + .6 * (1 - ((x - 1) / 12) ** 2))) for y in (-10.5, -7, -3.5, 0, 3.5, 7, 10.5)] for x in (-10, -6, -2, 2, 6, 10, 12.5)]
-    m.grid(p, seat, (0, 0, -90))
-    m.grid(p, [[(x, y, z - .9) for x, y, z in row] for row in seat], (0, 0, 90))
-    lean = lambda z: -9.5 - (z - 16) * .24
-    curve = lambda y: -1.6 * (1 - (y / 10.5) ** 2)
-    for k in range(6):  # slats up the back
-        y = -8.6 + 3.44 * k
-        for off, core in ((.8, -99), (0, 99)):
-            m.grid(p, [[(lean(z) + curve(y) + off, y + e, z) for e in (-1.1, 1.1)] for z in (16, 22, 28)], (core, 0, 20))
-    rim = [(y, 33.5 - 4.5 * (abs(y) / 10.5) ** 3) for y in (-10.5, -8, -4, 0, 4, 8, 10.5)]
-    for off, core in ((.9, -99), (0, 99)):
-        m.grid(p, [[(lean(28) + curve(y) + off, y, 27.5), (lean(z) + curve(y) + off, y, z)] for y, z in rim], (core, 0, 20))
-    m.tube(p, [(lean(z) + curve(y) + .4, y, z) for y, z in rim], .7, 6)
-    for s in (-1, 1):
-        m.tube(p, [(-9.5, s * 10.5, 15), (lean(29), s * 10.5, 29)], 1.0, 6)
-    return m
-
-
 def flamingo(look):
     m, p = Mesh(), "dea_plastic_pink"
     m.tube(p, [(-8, 0, 20), (-6, 0, 20.6), (-2, 0, 21), (2, 0, 20.8), (5, 0, 20.6), (7, 0, 21.2)], [.3, 1.7, 3.5, 3.7, 2.8, 1.2], 10)
@@ -1164,46 +1159,6 @@ def flamingo(look):
         m.box(RUBBER, 9.7, s * 1.0 - .2, 34.9, 10.3, s * 1.0 + .2, 35.5, .1)
         for off, core in ((.15, 0), (0, 90)):
             m.grid(p, [[(-10, s * (1.4 + off), 21), (-9, s * (1.8 + off), 22.6)], [(-3, s * (3.6 + off), 19.6), (-2, s * (3.5 + off), 23.2)], [(3, s * (3.6 + off), 20), (3.4, s * (3.2 + off), 22.6)]], (0, s * core, 21))
-    return m
-
-
-def gnome(look):
-    """Seen a lot, says nothing."""
-    m = Mesh()
-    m.lathe("dea_paint_brown", (0, 0, 0), [(0, 4.4), (1.4, 4.8), (2.4, 4.2)], 14, "z")
-    m.lathe("dea_paint_teal", (0, 0, 0), [(2.2, 4.4), (5, 4.9), (9, 4.3), (11.4, 3.0)], 14, "z")
-    m.lathe("dea_paint_brown", (0, 0, 0), [(5.6, 5.0), (6.6, 5.0), (6.7, 4.7)], 14, "z")
-    m.lathe("dea_wall_peach", (0, 0, 0), [(10.6, 1.4), (11.6, 2.7), (13, 3.1), (14.6, 2.8), (15.6, 1.6)], 12, "z")
-    m.lathe(LENS, (1.5, 0, 0), [(5.4, .2), (7.4, 1.6), (10, 2.7), (12.2, 2.6), (13.2, 1.8)], 10, "z")
-    m.lathe("dea_paint_maroon", (0, 0, 0), [(13.8, 3.6), (14.6, 3.5), (18.4, 2.0), (21.4, .7), (22.6, 0)], 14, "z")
-    m.box("dea_wall_peach", 2.6, -.6, 12.8, 3.9, .6, 13.9, .4)
-    for s in (-1, 1):
-        m.tube("dea_paint_teal", [(0, s * 3.6, 10.2), (2.4, s * 4.8, 8), (3.8, s * 3.2, 7)], [1.4, 1.3, 1.0], 8)
-        m.box(DARK, .4, s * 2 - 1.3, 0, 5.4, s * 2 + 1.3, 2, .7)
-    return m
-
-
-def bag(look):
-    """A garbage bag, tied off and lumpy. look.sag is how badly it has slumped, and look.wide how fat it is."""
-    m, rng = Mesh(), random.Random(look.seed)
-    folds = [(rng.uniform(.03, .075), n, rng.uniform(0, 6), rng.uniform(.03, .10)) for n in (3, 5, 8, 13)]
-    wide, tall = look.wide / 2, 27 - 4.4 * look.sag
-    lean = rng.uniform(0, 6)
-    shape = ((0, .62), (.03, .86), (.14, 1.0), (.32, 1.03), (.50, .97), (.66, .82), (.79, .58), (.87, .32), (.905, .13), (.93, .10), (.965, .22), (1.0, .27))
-    rows = []
-    for h, r in shape:
-        row = []
-        for k in range(19):
-            t = 2 * pi * (k % 18) / 18
-            crease = 1 + sum(a * sin(n * t + p + 9 * h * q * n) for a, n, p, q in folds) * (1 if h < .88 else 1.6)
-            slump = 1 + .16 * look.sag * (1 - h) * cos(t - lean)
-            row.append((wide * r * crease * slump * cos(t) + 3.4 * look.sag * h * cos(lean), wide * .92 * r * crease * slump * sin(t) + 3.4 * look.sag * h * sin(lean), max(0.0, tall * h + (.8 * sin(3 * t + lean) if 0 < h < .9 else 0))))
-        rows.append(row)
-    m.grid(look.colour, rows, lambda q: (0, 0, min(q[2], tall * .6)))
-    top = tuple(sum(p[i] for p in rows[-1][:-1]) / 18 for i in range(3))
-    m.grid(look.colour, [rows[-1], [(top[0], top[1], top[2] - 2)] * 19], (top[0], top[1], top[2] - 9))
-    neck = rows[9][0]
-    m.lathe(look.other, (top[0] * .93, top[1] * .93, neck[2] - .5), [(0, wide * .135), (1, wide * .135)], 10, "z")
     return m
 
 
@@ -1471,6 +1426,11 @@ def bowl(look):
     return m
 
 
+def free(look):
+    """One of the free models. look.source is which, for one that comes in two colours."""
+    return Ready(look.source)
+
+
 # --- Simple shapes for bullets to hit -----------------------------------------------------
 # The game tests a shot against every triangle, so the big models get a rough copy of themselves that is never drawn.
 # Its paints are Treyarch's, and say what each part is made of
@@ -1606,19 +1566,20 @@ def yarn_hit(model, look):
     return m
 
 
+def free_hit(model, look):
+    m = Mesh()
+    for k in range(0, len(model.rough), 3):
+        m.tri(f"bullet_collision_{look.feel}", *map(tuple, model.rough[k:k + 3]))
+    return m
+
+
 def mouse_hit(model, look):
     m = Mesh()
     m.plank(SOFT, -7.4, -3.6, 0, 7.6, 3.6, 7.2)
     return m
 
 
-def bag_hit(model, look):
-    m, half, tall = Mesh(), look.wide / 2, 27 - 4.4 * look.sag
-    m.plank(SOFT, -half * .86, -half * .8, 0, half * .86, half * .8, tall * .74)
-    return m
-
-
-HITS = {cat: cat_hit, yarn: yarn_hit, mouse: mouse_hit, bag: bag_hit, sedan: car_hit, coupe: car_hit, wagon: car_hit, hatch: car_hit, pickup: car_hit, van: car_hit, camper: home_hit, rv: home_hit, boat: boat_hit, mattress: mattress_hit}
+HITS = {cat: cat_hit, yarn: yarn_hit, mouse: mouse_hit, free: free_hit, sedan: car_hit, coupe: car_hit, wagon: car_hit, hatch: car_hit, pickup: car_hit, van: car_hit, camper: home_hit, rv: home_hit, boat: boat_hit, mattress: mattress_hit}
 
 
 # --- What each one looks like -------------------------------------------------------------
@@ -1631,6 +1592,7 @@ class Look:
         self.blind, self.droop, self.flats, self.wide, self.sag, self.seed, self.crush = (0, 0), 0.0, (), 39, 1.6, 1, 0
         self.colour, self.other = "", ""  # for small things that only use ordinary paints, and have no picture of their own
         self.pose = ""  # what a cat is doing
+        self.source, self.feel = "", "plastic"  # for free models: which one it is, and what a bullet makes of it
         self.bad = dict(bad)  # windows that aren't glass any more
         for k, v in more.items():
             assert hasattr(self, k), k
@@ -1672,12 +1634,9 @@ LOOKS = {
     "boat_green": Look(boat, dict(paint="#d5d0be", second="#2f5f4c", line=24, age=.50, fade=.6, seed=106)),
     "mattress_stripe": Look(mattress, dict(paint="#d8cdb8", second="#6f8aa3", pattern=0, seed=2)),
     "mattress_flower": Look(mattress, dict(paint="#d9c9b4", second="#b9707a", pattern=1, seed=5), wide=54, sag=2.2, seed=3),
-    "chair_white": Look(lawn_chair, colour="dea_plastic_white"), "chair_green": Look(lawn_chair, colour="dea_plastic_green"),
     "can_red": Look(can, colour="dea_paint_red"), "can_green": Look(can, colour="dea_paint_green"), "can_flat": Look(can, colour="dea_paint_blue", crush=1),
     "bean_tin": Look(tin, colour="dea_paint_orange"), "dog_bowl": Look(bowl, colour="dea_paint_blue"),
-    "flamingo": Look(flamingo), "gnome": Look(gnome), "lobster_trap": Look(lobster_trap), "cheeseburger": Look(cheeseburger), "lander": Look(lander),
-    "bag_black": Look(bag, colour="dea_bag_black", other="dea_paint_cream", wide=25, sag=0.0, seed=2), "bag_slump": Look(bag, colour="dea_bag_black", other="dea_paint_orange", wide=30, sag=1.6, seed=5),
-    "bag_green": Look(bag, colour="dea_bag_green", other="dea_paint_cream", wide=27, sag=.7, seed=8),
+    "flamingo": Look(flamingo), "lobster_trap": Look(lobster_trap), "cheeseburger": Look(cheeseburger), "lander": Look(lander),
     **{f"cat_{n}": Look(cat, colour=f"dea_fur_{a}", other=f"dea_fur_{b}", pose=pose) for n, a, b, pose in (
         ("orange", "orange", "cream", "sit"), ("tux", "black", "white", "sit"), ("grey", "grey", "white", "sit"), ("night", "black", "black", "loaf"), ("toast", "brown", "cream", "loaf"),
         ("ginger", "orange", "white", "loaf"), ("smoke", "grey", "grey", "stand"), ("milk", "white", "orange", "stand"), ("custard", "cream", "white", "flop"), ("marmalade", "orange", "cream", "flop"))},
@@ -1685,7 +1644,14 @@ LOOKS = {
     "mouse_grey": Look(mouse, colour="dea_fur_grey"), "mouse_pink": Look(mouse, colour="dea_wool_pink"),
     "buoy_orange": Look(buoy, colour="dea_paint_orange", other="dea_plastic_white"), "buoy_green": Look(buoy, colour="dea_plastic_white", other="dea_paint_green"),
     "mattress_plain": Look(mattress, dict(paint="#cbb994", second="#cbb994", pattern=2, seed=9), sag=2.6, seed=6),
+    # Free ones, from Poly Haven
+    "gnome": Look(free, source="gnome", feel="ceramic"), "old_tv": Look(free, source="old_tv"), "sofa_brown": Look(free, source="sofa_brown", feel="cushion"),
+    "chair_white": Look(free, source="chair_white"), "chair_green": Look(free, source="chair_white"), "covered_car": Look(free, source="covered_car", feel="cloth"),
 }
+# Treyarch's own garbage bags, in colours they don't come in: {our name: (their model, the paint it wears, ours instead)}
+BAG = "mtl_p7_trash_bag_white"
+REPAINTED = {"bag_black": ("p7_trash_bag_large_01_green", BAG, "dea_bag_black"), "bag_lean": ("p7_trash_bag_large_02_green", BAG, "dea_bag_black"), "bag_wide": ("p7_trash_bag_large_03_green", BAG, "dea_bag_black"),
+             "bag_slump": ("p7_trash_bag_large_04_green", BAG, "dea_bag_black")}
 
 
 def build(name):

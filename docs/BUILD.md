@@ -41,6 +41,7 @@ You need Black Ops III on Steam, about 140 GB of free space, and these:
 | **Black Ops III Mod Tools** | In your Steam Library, click the button above the search bar, tick **Software**, and install **Call of Duty: Black Ops III - Mod Tools**. About a 25 GB download |
 | **Additional Assets** | Right-click the Mod Tools in your Library, choose **Properties**, then **DLC**, and tick **BOIII Mod Tools - Additional Assets**. About a 98 GB download |
 | **Python 3** | [python.org](https://www.python.org/downloads/). The project was built with version 3.14 |
+| **Blender** | [blender.org](https://www.blender.org/download/). Free. The scripts use it to get a few free models ready, so you never have to open it. The project was built with version 5.3 |
 | **Git** (optional) | [git-scm.com](https://git-scm.com/downloads/win). It makes updating easier |
 
 Don't skip Additional Assets. The trees, fridges, bikes and a lot of the junk come from it. Steam may not open the Mod Tools until it has finished downloading, so it's a good one to leave running overnight.
@@ -240,6 +241,7 @@ The park is generated. `blocks.map` and `looks.map` in `map/prefabs/` are writte
 | Textures, colours, roofs, fences and trees | `tools/looks.py` |
 | The big set pieces and the junk in the yards | `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py`, `tools/catnap.py`, `tools/yards.py` and `tools/clutter.py` |
 | Our own 3D models, the paint and signs, and the lander's flames | `tools/models.py`, `tools/paint.html` and `tools/effects.py` |
+| The free models: which ones, their size and how light they are | `tools/free_models.py`. Run `py tools/free_models.py again` after a change |
 | How the game behaves | The scripts in `usermap/scripts/zm/` |
 
 After an edit:

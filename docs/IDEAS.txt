@@ -19,3 +19,19 @@ My ideas for later. Nothing on this list gets built until I say so.
        To decide:  - What it costs
                    - Which driveways can have it
                    - Whether it lasts forever or wears off
+
+[ ] 2. More realistic props and lighting
+       Added: 30 December 2026
+
+       The idea:   Keep the layout and how full the park is, but swap the
+                   props that look homemade for realistic ones, and make the
+                   light better. Free models first, then AI-made ones for
+                   things nobody gives away. Blender gets them ready.
+
+       Budget:     20 Canadian dollars a month at most.
+
+       Started:    30 December 2026, with free props first and then the
+                   lighting. See "Making it look real" in docs/PLAN.md.
+
+       To decide:  - Whether the cats are next. Nobody gives away good ones,
+                     so they'd come from an AI 3D service

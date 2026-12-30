@@ -37,7 +37,7 @@ def alone(job):
 
 HEAD = re.compile(r'^\s*"([^"]+)"\s*([\(\[])\s*"([^"]+)"\s*[\)\]]')
 KV = re.compile(r'^\s*"([^"]+)"\s+"([^"]*)"')
-KEEP = {"material.gdf": re.compile(r"color|^(materialType|tilingWidth|tilingHeight|alphaTexture|revealMap)$", re.I), "image.gdf": re.compile(r"^baseImage$"),
+KEEP = {"material.gdf": re.compile(r"color|^(materialType|tilingWidth|tilingHeight|alphaTexture|revealMap|normalMap|cosinePowerMap|glossRangeMin|glossRangeMax)$", re.I), "image.gdf": re.compile(r"^baseImage$"),
         "xmodel.gdf": re.compile(r"^(filename|scale|skinOverride)$")}
 
 def tools_folder():
@@ -69,17 +69,28 @@ def index():
     for n in raw:
         kind, kv = full(n)
         if kind in got: got[kind][n] = {k: v for k, v in kv.items() if KEEP[kind].search(k)}
-    I = dict(root=root, mats=got["material.gdf"], imgs=got["image.gdf"], models=got["xmodel.gdf"])
+    I = dict(kept=str(KEEP), root=root, mats=got["material.gdf"], imgs=got["image.gdf"], models=got["xmodel.gdf"])
     part = CACHE / f"index.{os.getpid()}"; part.write_bytes(pickle.dumps(I, 5)); os.replace(part, CACHE / "index.pkl")
     print(f"Read {len(files)} lists: {len(I['mats'])} materials, {len(I['imgs'])} pictures and {len(I['models'])} models, {time.time() - t:.0f} s"); return I
+
+def ours_from_theirs():
+    """Treyarch's own models in our colours, from tools/models.py"""
+    import models as made; return made.REPAINTED
+
+def our_names():
+    """The names of our own models. The ones we only gave a colour are read like Treyarch's"""
+    import models as made; return {"dea_" + n for n in made.LOOKS}
 
 _index = None
 def stock():
     global _index
     if _index is None:
-        with alone("index"): _index = pickle.loads((CACHE / "index.pkl").read_bytes()) if (CACHE / "index.pkl").exists() else index()
+        with alone("index"):
+            _index = pickle.loads((CACHE / "index.pkl").read_bytes()) if (CACHE / "index.pkl").exists() else {}
+            if _index.get("kept") != str(KEEP): _index = index()
         import looks
         for a, (b, *rgb) in looks.TINTS.items(): _index["mats"][looks.own(a)] = {**_index["mats"].get(b, {}), "colorTint": " ".join(map(str, rgb)) + " 1"}
+        for a, (b, paint, ours) in ours_from_theirs().items(): _index["models"]["dea_" + a] = {**_index["models"][b], "skinOverride": f"{paint} {ours}"}
     return _index
 
 # ---- pictures
@@ -91,7 +102,7 @@ def picture_of(mat):
     I = stock(); kv = I["mats"].get(mat.lower(), {})
     for k in ("colorMap", "colorMap00", "colorMap01", "revealMap"):
         if kv.get(k) and not kv[k].startswith("$"): return kv[k]
-    return next((v for k, v in kv.items() if "color" in k.lower() and v.lower() in I["imgs"]), None)
+    return next((v for k, v in kv.items() if "color" in k.lower() and v.lower() in I["imgs"] and not v.lower().endswith("_n")), None)  # some of them have bumps under a name with colour in it
 
 def picture_file(name):
     I = stock(); f = I["imgs"].get(name.lower(), {}).get("baseImage", "").replace("\\\\", "\\").replace("/", "\\")
@@ -103,6 +114,10 @@ def textures(mats, size=512):
     for m in mats:
         c = picture_of(m); f = c and picture_file(c)
         if f and not (CACHE / "tex" / (safe(c) + ".png")).exists(): rows.add(f"{safe(c)}|{f}|{size}")
+    small(rows)
+
+def small(rows):
+    """Does the copying. Each row is the copy's name, the picture and how wide the copy may be"""
     if rows:
         lst = CACHE / f"tex.{os.getpid()}.lst"; lst.write_text("\n".join(sorted(rows)))
         subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(Path(__file__).with_name("textures.ps1")), "-List", str(lst), "-Out", str(CACHE / "tex")], capture_output=True); lst.unlink()
@@ -111,12 +126,13 @@ def picture_url(mat):
     c = picture_of(mat); return f"../tex/{safe(c)}.png" if c and picture_file(c) else ""
 
 def tint(mat):
-    return [round(min(1, max(0, float(x))) ** (1 / 2.2), 3) for x in stock()["mats"].get(mat.lower(), {}).get("colorTint", "1 1 1").split()[:3]]
+    """A material's colour. The game reads these numbers the way a paint program does, so 0.5 is halfway between black and white"""
+    return [round(min(1, max(0, float(x))), 3) for x in stock()["mats"].get(mat.lower(), {}).get("colorTint", "1 1 1").split()[:3]]
 
 def kind(mat):
     """0 solid, 1 with holes cut out of it, 2 see-through"""
     k = stock()["mats"].get(mat, {}); t = k.get("materialType", "")
-    return 2 if re.search("decal|reveal|transparent|glass|blend", t) else 1 if re.search("alphatest|foliage|vegetation|backlit|canopy|tree", t) or k.get("alphaTexture") == "1" else 0
+    return 2 if re.search("decal|reveal|transparent|glass|(?<!micro_tile_)blend", t) else 1 if re.search("alphatest|foliage|vegetation|backlit|canopy|tree", t) or k.get("alphaTexture") == "1" else 0
 
 # ---- models
 
@@ -177,7 +193,7 @@ def read(path):
 def convert(job):
     """One stock model: its size and materials, with its shape saved in mdl/"""
     name, path, scale, swap = job; out = CACHE / "mdl" / safe(name)
-    if out.with_name(out.name + ".json").exists(): return json.loads(out.with_name(out.name + ".json").read_text())
+    if out.with_name(out.name + ".json").exists() and not name.startswith("dea_"): return json.loads(out.with_name(out.name + ".json").read_text())
     try: info = shape(name, *read(path), out, float(scale or 1) or 1, dict(p for p in (l.lower().split() for l in re.split(r"\\r\\n|\\n|\n", swap)) if len(p) == 2))
     except Exception as e: return dict(name=name, error=f"{type(e).__name__}: {e}")
     out.with_name(out.name + ".json").write_text(json.dumps(info)); return info

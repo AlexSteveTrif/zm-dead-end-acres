@@ -90,7 +90,8 @@ def measure(tools, names):
     """The corners of each model. Stock ones are remembered between runs, because they never change."""
     keep = Path(tempfile.gettempdir()) / "zm_dead_end_acres_shapes.json"
     known = {n: v for n, v in (json.loads(keep.read_text()) if keep.exists() else {}).items() if not n.startswith("dea_")}
-    todo = [n for n in names if n not in known and not n.startswith("dea_")]
+    theirs = {"dea_" + n: stock for n, (stock, *_) in models.REPAINTED.items()}
+    todo = [n for n in {theirs.get(n, n) for n in names} if n not in known and not n.startswith("dea_")]
     if todo:
         (listed, _), jobs = files(tools), []
         for name in todo:
@@ -104,7 +105,9 @@ def measure(tools, names):
             known.update(pool.map(corners, jobs, chunksize=2))
         keep.write_text(json.dumps(known))
     for name in names:
-        if name.startswith("dea_"):  # our own come straight from where they are designed
+        if name in theirs:
+            known[name] = known[theirs[name]]
+        elif name.startswith("dea_"):  # our own come straight from where they are designed
             known[name] = sorted({tuple(map(round, at)) for _, _, corners, _, _ in models.build(name[4:])[0].tris for at in corners})
     return known
 
@@ -142,7 +145,7 @@ def hollow(name):
 def see_through():
     """Our own models that have a wall you can see through. Only looks again after tools/models.py has changed."""
     keep = Path(tempfile.gettempdir()) / "zm_dead_end_acres_solid.txt"
-    now = hashlib.sha1(Path(models.__file__).read_bytes() + str(HOLLOW).encode()).hexdigest()
+    now = hashlib.sha1(b"".join(p.read_bytes() for p in (Path(models.__file__), *sorted(models.READY.glob("*.json")))) + str(HOLLOW).encode()).hexdigest()
     if keep.exists() and keep.read_text() == now:
         return []
     with ProcessPoolExecutor(8) as pool:
@@ -178,7 +181,7 @@ def absent(tools, names):
     """Which of these the Mod Tools don't have. What has been found once is remembered."""
     keep = Path(tempfile.gettempdir()) / "zm_dead_end_acres_names.json"
     there = set(json.loads(keep.read_text())) if keep.exists() else set()
-    ours = {"dea_" + n for group in (K.TINTS, K.PAINTED, K.SUN, models.LOOKS) for n in group}
+    ours = {"dea_" + n for group in (K.TINTS, K.PAINTED, K.SUN, models.LOOKS, models.REPAINTED) for n in group}
     if todo := names - there - ours:
         for path in [*(tools / "texture_assets").glob("*.gdt"), *(tools / "source_data").glob("*.gdt"), *(tools / "model_export").rglob("*.gdt"), *(tools / "art_assets").rglob("*.gdt")]:
             if not todo:
