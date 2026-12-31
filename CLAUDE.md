@@ -42,6 +42,7 @@ Long conversations fill up, get slow and lose details, so I work in short ones. 
 | `tools/looks.py` | What everything looks like: textures, colours, roofs, fences, trees and junk. Used by `tools/greybox.py` | Yes |
 | `tools/light.py` | Everything about light: the sun, the sky, contrast, haze, sun rays, lamps and light probes. `py tools/light.py` puts the sun in the main map file | Yes |
 | `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py` | The big things: the bar and gym, burger RV and mattress ring, the garbage mountain and the rest of the Dump, the docks and camp, and the inside and signs of the newer trailers. Used by `tools/looks.py` | Yes |
+| `tools/shed.py` | Bed & Beans, the cat lover's guest shed: its patched walls, its roof, and everything crammed inside. Used by `tools/places.py` | Yes |
 | `tools/catnap.py` | Catnap Acres: the obstacle course, the cat rooms, the cats and their clutter. Used by `tools/looks.py` | Yes |
 | `tools/yards.json` | Where every yard and island stands, so they stay put between versions. `py tools/layout.py grow field_zone` clears one area and grows it again | Through that command |
 | `tools/yards.py`, `tools/clutter.py` | What fills the yards along every wall and fence, the things to run round in the open, and the small litter everywhere. Used by `tools/looks.py` | Yes |

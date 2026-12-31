@@ -1398,6 +1398,139 @@ def buoy(look):
     return m
 
 
+def cutout(m, paint, outline, y0, y1):
+    """A flat shape, seen from the front as (across, up), as thick as y0 to y1. It can't have a dent in it."""
+    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(outline, outline[1:] + outline[:1]))
+    ring = outline if area > 0 else outline[::-1]
+    for k in range(1, len(ring) - 1):
+        a, b, c = ring[0], ring[k], ring[k + 1]
+        m.tri(paint, (a[0], y0, a[1]), (b[0], y0, b[1]), (c[0], y0, c[1]))
+        m.tri(paint, (a[0], y1, a[1]), (c[0], y1, c[1]), (b[0], y1, b[1]))
+    m.group += 1
+    for a, b in zip(ring, ring[1:] + ring[:1]):
+        m.quad(paint, (a[0], y0, a[1]), (a[0], y1, a[1]), (b[0], y1, b[1]), (b[0], y0, b[1]))
+        m.group += 1
+
+
+def picket(look):
+    """Four feet of white picket fence, 36 high. look.crush takes a board out and snaps another."""
+    m, white = Mesh(), look.colour
+    for z in (8, 25):
+        m.plank(white, -24, .1, z, 24, 1.3, z + 3)
+    for k, (tall, lean) in enumerate(((36, 0), (35.3, .3), (36.5, -.2), (35.8, .5), (36.7, -.4), (35.6, .1), (36.2, -.6), (35.1, .2))):
+        x = -21 + 6 * k
+        if look.crush and k == 5:
+            continue
+        if look.crush and k == 2:  # snapped off just over the top rail
+            shape = [(x - 1.9, .6), (x + 1.9, .6), (x + 1.9, 27), (x + .4, 30.5), (x - 1.9, 28.4)]
+        else:
+            shape = [(x - 1.9, .6), (x + 1.9, .6), (x + 1.9 + lean, tall - 4), (x + lean, tall), (x - 1.9 + lean, tall - 4)]
+        cutout(m, white, shape, -.8, .1)
+        for z in (9.5, 26.5):  # nails
+            if z < tall - 6:
+                m.plank(RUSTY, x - .25, -.95, z - .25, x + .25, -.8, z + .25)
+    return m
+
+
+def lattice(look):
+    """A wooden lattice in a frame, 48 wide and 40 high, for under a porch."""
+    m, wood, wide, tall, r = Mesh(), look.colour, 24, 40, .75
+    for x0, x1, z0, z1 in ((-wide, wide, 0, 2.6), (-wide, wide, tall - 2.6, tall), (-wide, -wide + 2.6, 2.6, tall - 2.6), (wide - 2.6, wide, 2.6, tall - 2.6)):
+        m.plank(wood, x0, -.9, z0, x1, .9, z1)
+    left, right, low, high = -wide + 2, wide - 2, 2, tall - 2
+    for way, y in ((1, -.45), (-1, .05)):  # one layer leans right and the one behind it leans left
+        for k in range(-12, 13):
+            at = 7 * k + (3.5 if way < 0 else 0)  # where it would cross the middle of the bottom
+            ends = sorted((x, (x - at) * way + low) for x in (left, right, at, at + way * (high - low)) if left <= x <= right and low - 1e-6 <= (x - at) * way + low <= high + 1e-6)
+            if len(ends) > 1 and ends[-1][0] - ends[0][0] > 1.5:
+                (xa, za), (xb, zb) = ends[0], ends[-1]
+                d = r * .7071
+                cutout(m, wood, [(xa - d, za + d * way), (xa + d, za - d * way), (xb + d, zb - d * way), (xb - d, zb + d * way)], y, y + .4)
+    return m
+
+
+def quilt(look):
+    """Somebody's grandmother's best work: squares in five colours, 40 x 66, hanging over the sides of a bed that is 30 wide."""
+    m, rng = Mesh(), random.Random(look.seed)
+    wools = ["dea_wool_yellow", "dea_plush_coral", "dea_plush_teal", "dea_wool_blue", "dea_wool_pink"]
+    across, down, size = 8, 13, 5.1
+
+    def at(u, v):  # where a spot on the cloth ends up: flat on top, then over the edge
+        x, y = (v - down / 2) * size, (u - across / 2) * size
+        out = max(0, abs(y) - 15)
+        side = 1 if y > 0 else -1
+        return x, side * (min(abs(y), 15) + min(out, 1.2) * .8), .9 - max(0, out - .5) + .35 * sin(v * 1.7 + u) * (out < 1) + (.5 * sin(v * 1.3) * side if out > 2 else 0)
+    last = [None] * across
+    for v in range(down):
+        for u in range(across):
+            pick = rng.choice([w for w in wools if w not in (last[u], last[u - 1] if u else None)])
+            last[u] = pick
+            ring = [at(u, v), at(u, v + 1), at(u + 1, v + 1), at(u + 1, v)]
+            middle = at(u + .5, v + .5)
+            inner = [between(p, middle, .42) for p in ring]
+            for k in range(4):  # a cream border round every square
+                q = (k + 1) % 4
+                for turn in (1, -1):
+                    m.quad("dea_plush_cream", *(ring[k], ring[q], inner[q], inner[k])[::turn])
+            for turn in (1, -1):
+                m.quad(pick, *inner[::turn])
+    return m
+
+
+def hubcap(look):
+    """A hub cap, 14 across, flat against whatever it's nailed to. It faces -y. look.crush picks one of three designs."""
+    m, tin = Mesh(), look.colour
+    n, design = 28, look.crush
+    m.lathe(tin, (0, 0, 0), [(0, 7), (-.9, 6.9), (-1.2, 6.3), (-.6, 5.7), (-.7 if design != 1 else -.4, 5.2), (-1.5 if design != 1 else -1.0, 2.6), (-2.1, 2.2), (-2.5, 1.4), (-2.6, 0)], n, "y", 1, True)
+    m.lathe(DARK, (0, 0, 0), [(0, 7), (0, 0)], n, "y")  # its back, so you never look through it
+    ribs, long, wide = ((10, 2.7, .34), (16, 2.5, .2), (5, 2.9, .75))[design]
+    for k in range(ribs):  # spokes, fins, or five fat arms
+        t = 2 * pi * k / ribs
+        c, d = cos(t), sin(t)
+        spot = lambda r, off, y: (r * c - off * d, y, r * d + off * c)
+        a, b, e, f = spot(2.4, -wide, -1.6), spot(2.4 + long, -wide * 1.4, -.8), spot(2.4 + long, wide * 1.4, -.8), spot(2.4, wide, -1.6)
+        top = [(p[0], p[1] - .55, p[2]) for p in (a, b, e, f)]
+        m.quad(tin, *top)
+        for p, q, r, s in ((a, b, top[1], top[0]), (b, e, top[2], top[1]), (e, f, top[3], top[2])):
+            m.quad(tin, p, q, r, s)
+        m.group += 1
+    for k in range(5):  # nuts round the middle
+        t = 2 * pi * k / 5 + .3
+        x, z = 1.75 * cos(t), 1.75 * sin(t)
+        m.plank(DARK, x - .22, -2.7, z - .22, x + .22, -2.2, z + .22)
+    return m
+
+
+def tireswing(look):
+    """An old tire on a rope, 96 from the ground to the branch."""
+    m = Mesh()
+    y, z, r = 0, 27, 12.4
+    m.lathe(RUBBER, (0, -3.6, z), [(0, 7.6), (0, 10.8), (.9, 12), (3.6, r), (6.3, 12), (7.2, 10.8), (7.2, 7.6), (3.6, 7.0), (0, 7.6)], 22, "y")
+    for turn in (-.35, .35):  # two turns of rope round the top
+        m.tube("cloth_rope_tileable", [(turn, -4.4, z + 9.6), (turn, -3.9, z + r + .5), (turn, 3.9, z + r + .5), (turn, 4.4, z + 9.6)], .6, 6)
+    m.tube("cloth_rope_tileable", [(0, 0, z + r + .2), (.4, 0, z + 34), (0, 0, 96)], .6, 6)
+    return m
+
+
+def planets(look):
+    """The solar system, out of painted balls and a coat hanger. It isn't to scale, and one of them is a doorknob."""
+    m = Mesh()
+    ball = lambda paint, x, y, z, r: m.lathe(paint, (x, y, z), [(-r * cos(pi * k / 8), r * sin(pi * k / 8)) for k in range(9)], 12, "z")
+    ball("dea_paint_sun", 0, 0, -16, 4.6)
+    m.tube(DARK, [(0, 0, 0), (0, 0, -11.6)], .12, 4)
+    for k, (paint, r, far, drop) in enumerate((("dea_paint_brown", 1.1, 8, 14), ("dea_paint_cream", 1.7, 11, 19), ("dea_paint_sea", 1.8, 14, 15), ("dea_paint_red", 1.4, 16, 20), ("dea_paint_orange", 3.4, 19, 17), (CHROME, 2.0, 22, 13))):
+        t = 2.4 * k + .5
+        x, y = far * cos(t), far * sin(t)
+        m.tube(DARK, [(0, 0, -2), (x * .5, y * .5, -.8), (x, y, -2.4)], .14, 4)
+        m.tube(DARK, [(x, y, -2.4), (x, y, -drop + r)], .07, 3)
+        ball(paint, x, y, -drop, r)
+        if k == 4:  # a ring, cut from a tin lid
+            rows = [[(x + q * cos(2 * pi * n / 16), y + q * sin(2 * pi * n / 16), -drop + .5 * cos(2 * pi * n / 16)) for q in (4.4, 6.4)] for n in range(17)]
+            m.grid("dea_paint_cream", rows)
+            m.grid("dea_paint_cream", [row[::-1] for row in rows])
+    return m
+
+
 def can(look):
     """A beer can. look.crush stamps on it."""
     m = Mesh()
@@ -1643,6 +1776,9 @@ LOOKS = {
     **{f"yarn_{n}": Look(yarn, colour=f"dea_wool_{n}", other=f"dea_wool_{n}_2", seed=k + 3) for k, n in enumerate(("pink", "blue", "yellow", "green"))},
     "mouse_grey": Look(mouse, colour="dea_fur_grey"), "mouse_pink": Look(mouse, colour="dea_wool_pink"),
     "buoy_orange": Look(buoy, colour="dea_paint_orange", other="dea_plastic_white"), "buoy_green": Look(buoy, colour="dea_plastic_white", other="dea_paint_green"),
+    "picket": Look(picket, colour="dea_boards_white"), "picket_broken": Look(picket, colour="dea_boards_white", crush=1), "lattice": Look(lattice, colour="dea_boards_white"),
+    "hubcap_spokes": Look(hubcap, colour=CHROME), "hubcap_fins": Look(hubcap, colour="t7_metal_bare_chrome_brushed", crush=1), "hubcap_arms": Look(hubcap, colour="t7_metal_paint_worn_grey", crush=2),
+    "quilt": Look(quilt, seed=4), "tire_swing": Look(tireswing), "planets": Look(planets),
     "mattress_plain": Look(mattress, dict(paint="#cbb994", second="#cbb994", pattern=2, seed=9), sag=2.6, seed=6),
     # Free ones, from Poly Haven
     "gnome": Look(free, source="gnome", feel="ceramic"), "old_tv": Look(free, source="old_tv"), "sofa_brown": Look(free, source="sofa_brown", feel="cushion"),

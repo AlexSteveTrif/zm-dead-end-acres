@@ -7,7 +7,7 @@ that tools/layout.py already has, so none of it changes how the map plays.
 from math import cos, hypot, pi, radians, sin
 
 import layout as L
-from looks import CONCRETE, DARK, DARK_WOOD, GREY, OLD_PLANKS, PIER, PLANKS, PLYWOOD, RUST, RUSTY, SHINGLES, SOIL, WHITE, Local, Wall, lying, on_ellipse, own
+from looks import CONCRETE, DARK, DARK_WOOD, GREY, HUBCAPS, OLD_PLANKS, PIER, PLANKS, PLYWOOD, RUST, RUSTY, SHINGLES, SOIL, WHITE, Local, Wall, lying, on_ellipse, own, pick
 from places import BRASS, CANVAS, ROPE, STEEL, bunting, gable, lamp, post_sign, string_lights, tire_stack, wire
 
 LINE = [own(c) for c in ("paint_red", "paint_cream", "paint_blue", "paint_orange")]
@@ -369,7 +369,7 @@ def fences(s, scene, g):
                 elif use < .62 and kind == "wood":  # hub caps and number plates, nailed up in a row
                     for k in range(rng.randint(2, 4)):
                         c = w.spot(a + 8 + 15 * k, rng.uniform(52, 66), 0)
-                        s.beam("y" if across else "x", (c[0], c[2]) if across else (c[1], c[2]), (c[1] if across else c[0]) - 1.4, (c[1] if across else c[0]) + 1.4, 6, STEEL, 12)
+                        s.prop(pick(HUBCAPS, *c), *w.spot(a + 8 + 15 * k, c[2], .1), (37 * k, w.yaw + 90, 0), .92)
                 a += wide + rng.uniform(18, 120)
 
 

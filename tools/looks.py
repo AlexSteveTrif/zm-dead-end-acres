@@ -67,7 +67,7 @@ TINTS = {
     "gravel_over": ("t7_rock_sand_crumbled_medium_blend", .40, .37, .33), "carpet_red": ("t7_cloth_carpet_cairo_01", .42, .16, .12),
     "curtain_green": ("t7_cloth_cotton_01_grey", .42, .50, .26), "curtain_blue": ("t7_cloth_cotton_01_grey", .30, .42, .55),
     "plastic_white": ("t7_plastic_base_clean", .70, .68, .62), "plastic_green": ("t7_plastic_base_clean", .10, .26, .16), "plastic_pink": ("t7_plastic_base_clean", .84, .30, .38),
-    "boards_yellow": ("t7_wood_worn_painted_white", .78, .56, .24), "boards_red": ("t7_wood_worn_painted_white", .50, .13, .10),
+    "boards_yellow": ("t7_wood_worn_painted_white", .78, .56, .24), "boards_red": ("t7_wood_worn_painted_white", .50, .13, .10), "boards_white": ("t7_wood_worn_painted_white", .97, .97, .94), "shakes": ("p7_vld_wood_shingle_white", .60, .46, .33),
     "bag_black": ("mtl_p7_trash_bag_green", .052, .052, .056),
     **{f"fur_{n}": ("t7_cloth_cotton_01_grey", *c) for n, c in {"orange": (1, .42, .10), "black": (.045, .045, .05), "grey": (.42, .45, .50), "brown": (.42, .26, .15)}.items()},
     "fur_white": ("t7_plaster_smooth_light_01", .93, .90, .84), "fur_cream": ("t7_plaster_smooth_light_01", .90, .70, .46),
@@ -221,6 +221,9 @@ SIZE = {"dea_bag_black": 1.12, "dea_bag_lean": 1.16, "dea_bag_wide": 1.14, "dea_
         "rolled_tarp": .6, "mannequin_bust_vintage_01": 1.5, "sink_kitchen_stainless_modern_01": .9}
 
 
+HUBCAPS = ("dea_hubcap_spokes", "dea_hubcap_fins", "dea_hubcap_arms")
+
+
 def pick(kinds, *spot):
     """One of these, always the same one for the same spot."""
     return kinds[zlib.crc32(" ".join(f"{v:.0f}" for v in spot).encode()) % len(kinds)]
@@ -228,7 +231,7 @@ def pick(kinds, *spot):
 
 # Stock props that point at a physics setting or a picture the Mod Tools don't have. The build complains about each one
 BROKEN = {"p7_" + n for n in ("crate_milk_plastic_blue", "can_metal_01", "can_metal_01_small", "can_metal_open_beans", "can_metal_open_dented", "basket_wicker_01", "bottle_glass_wine_open_01", "bowl_ceramic_dog_large",
-                             "box_cardboard_c_closed", "kitchen_knives_set_cleaver", *(f"debris_trash_snack_bag_0{k}" for k in range(2, 8)), "debris_trash_cup_coffee_01", "world_globe_vintage_01", "debris_metal_scrap_02", "debris_metal_twisted_a_sml", "toolbox_handheld_small_red", "toolbox_handheld_small_blue")}
+                             "box_cardboard_c_closed", "kitchen_knives_set_cleaver", *(f"debris_trash_snack_bag_0{k}" for k in range(2, 8)), "debris_trash_cup_coffee_01", "world_globe_vintage_01", "debris_metal_scrap_02", "debris_metal_twisted_a_sml", "photo_frame_metal_4x6_h_01b", "toolbox_handheld_small_red", "toolbox_handheld_small_blue")}
 
 
 def lying(tip, scale=1.0):
@@ -644,6 +647,10 @@ def porch(s, b):
     for p in (1, 39):
         s.box(w.box(a + p, a + p + 3, 46, 82, deep - 5, deep - 2), DARK_WOOD)
     s.box(w.box(a, a + 44, 80, 83, deep - 6, deep - 1), DARK_WOOD)
+    x, y, _ = w.spot(a + 22, 0, deep - 1)  # lattice round the bottom, along the front and the end without steps
+    s.prop("dea_lattice", x, y, .3, w.yaw + 90, 44 / 48)
+    x, y, _ = w.spot(a + .4, 0, deep / 2)
+    s.prop("dea_lattice", x, y, .3, w.yaw, min(1.02, deep / 48))
     for k in range(3):
         s.box(w.box(a + 44 + 12 * k, a + 56 + 12 * k, 0, 34 - 12 * k, 2, deep - 2), CONCRETE, solid=True)
     s.box(w.box(a + 4, a + 40, 48, 126, 0, 1.4), own(s.rng.choice(("paint_red", "paint_blue", "paint_green", "paint_brown", "paint_teal"))))
@@ -745,11 +752,11 @@ def ground_cover(s):
                 rows = [[(a, m + side, .55, solid(k, side), tread(side), a, side, a) for side in (-15, -7, 7, 15)] for k, (a, m) in enumerate(line)]
             s.sheet(RUTS, rows)
     for b in L.PROPS:
-        if b.kind in models.LOOKS and b.kind not in ("boat_red", "boat_green", "camper_mint"):
+        if (b.kind in models.LOOKS or b.kind == "flipped") and b.kind not in ("boat_red", "boat_green", "camper_mint"):
             x, y, r = (b.x1 + b.x2) / 2 + rng.uniform(-30, 30), (b.y1 + b.y2) / 2 + rng.uniform(-20, 20), rng.uniform(40, 62)
             s.whole(OIL, [[(x + a * r, y + c * r, .6, 255, (1 + a) / 2, (1 - c) / 2) for c in (-1, 1)] for a in (-1, 1)])
     # Bare dirt round the steps, porches, tables and machines, and here and there on the grass
-    worn = [((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, 110) for b in L.STEPS + [p for p in L.PROPS if p.kind in ("porch", "table", "fire", "beans", "hut", "burger", *models.LOOKS)]]
+    worn = [((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, 110) for b in L.STEPS + [p for p in L.PROPS if p.kind in ("porch", "table", "fire", "beans", "hut", "burger", "flipped", *models.LOOKS)]]
     worn += [(i.x, i.y, 80) for i in L.ITEMS if i.kind == "perk"] + [((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 90) for r in L.WINDOWS.values()]
     worn += [(rng.uniform(-2300, 1400), rng.uniform(-1700, 2450), rng.uniform(60, 130)) for _ in range(46)]
     for x, y, r in worn:
@@ -1113,9 +1120,7 @@ def dress_prop(s, b):
         p.prop("bucket_plastic_small_white_dirty", n * .5, w * .5 + 12, 0, 40, 1, False)
     elif kind == "trash":
         for a in (11, n - 12):
-            x, y = p.at(a, w * .5)
-            s.tube(x, y, 0, 29, 10, GREY, 12, True)
-            s.tube(x, y, 29, 32, 11, GREY, 12, True)
+            yards.can(s, *p.at(a, w * .5), full=a > 11)
         p.prop("debris_trash_food_box_01", n * .5, 4, 0, 30, 1, False)
         p.prop("bucket_plastic_small_blue_dirty", n * .5, w * .5, 0, 80, 1, False)
     elif kind == "dumpster":

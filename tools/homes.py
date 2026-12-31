@@ -5,7 +5,7 @@ Furniture sits in invisible blocks from tools/layout.py. Everything else here ha
 from math import cos, hypot, pi, radians, sin
 
 import layout as L
-from looks import (BLACK, CONCRETE, DARK, DARK_WOOD, GREY, OLD_PLANKS, PLANKS, PLYWOOD, RUST, RUSTY, WHITE, Local, Wall, on_ellipse, own)
+from looks import (BLACK, CONCRETE, DARK, DARK_WOOD, GREY, HUBCAPS, OLD_PLANKS, PLANKS, PLYWOOD, RUST, RUSTY, WHITE, Local, Wall, on_ellipse, own)
 from places import BRASS, STEEL, bunting, lamp, string_lights, wire
 from yards import BAGS
 
@@ -299,7 +299,7 @@ def phils(s):
         r.hang("N" if k < 3 else "S", a, 22, 52 + 5 * (k % 2), 68 + 5 * (k % 2), 1, own(("paint_teal", "paint_cream", "paint_orange", "paint_sea", "paint_maroon")[k]), DARK_WOOD)
     for k in range(6):  # hub caps he found
         x, y, z = r.spot("N", 396 + 23 * k, 66 + 9 * (k % 2), 0)  # between the inner wall and the back door
-        s.beam("y", (x, z), y - 1.2, y, 7.4, STEEL, 16)
+        s.prop(HUBCAPS[k % 3], x, y - .1, z, (29 * k, 0, 0), 1.05)
     r.words("TAXI", "S", 590, 78, 11)
     s.box((r.x1 + 210, r.y1 + 56, r.z, r.x1 + 344, r.y1 + 124, r.z + .7), "t7_cloth_carpet_cairo_01_tan")
 

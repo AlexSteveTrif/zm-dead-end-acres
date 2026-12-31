@@ -9,7 +9,7 @@ from math import atan2, cos, degrees, hypot, pi, radians, sin
 
 import layout as L
 import mapfile as M
-from clutter import soft
+from clutter import decal, soft
 from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, POOL, RUBBER, RUST, RUSTY, SHINGLES, SOIL, WHITE, Local, Wall, hull, on_ellipse, own, patch, turned)
 from places import BRASS, CANVAS, GLOW, ROPE, STEEL, bunting, gable, lamp, post_sign, string_lights, wire
 from yards import BAGS, FLOWERS, GRASSES
@@ -412,6 +412,28 @@ def truckseat(s, b):
     p.prop("bed_pillow_barrack_folded", p.long * .82, 22, 20, 80, .8)
 
 
+def flipped(s, b):
+    """A pickup on its roof in the middle of the lane, still burning. Everybody was asleep, and nobody saw a thing."""
+    from yards import Unseen
+    x, y, turn = (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, b.turn
+    c, d = cos(radians(turn)), sin(radians(turn))
+    at = lambda a, side=0: (x + a * c - side * d, y + a * d + side * c)
+    up = lambda a: 58 - .25 * a  # how high its underside is, this far towards its nose. It lies on its cab and its hood
+    still = Unseen(s, random.Random("pickup on its roof"))
+    s.rng.choice((0, 180)), s.rng.uniform(-1.2, 1.2)  # what a parked car would have used up, so the rest of the park stays where it is
+    s.prop(BURNT[0], x, y, 72, (14.4, turn, 180), 1, True)
+    soft(still, "t7_decal_grunge_charred_stain_02", *at(20), 150, .5)
+    decal(still, "t7_decal_grunge_oil_stain_01", *at(66, -10), 92, 92, 1.1, .56)
+    for name, a, side, z in (("fire/fx_fire_vehicle_sector", 62, 0, up(62) + 2), ("fire/fx_fire_vehicle_sector", 6, -8, up(6) + 2), ("fire/fx_fire_line_xsm_evb", -62, 6, up(-62) + 2), ("fire/fx_fire_ground_rubble_sm_50x50", 78, 40, 2),
+                             ("smoke/fx_smk_vehicle_sector", 40, 0, up(40) + 14), ("fire/fx_fire_embers_debris_sm", 30, 0, up(30) + 6)):
+        effect(still, name, *at(a, side), z, turn)
+    lamp(s, *at(74, -62), 46, 240, "1 0.46 0.14", 11.4)
+    lamp(s, *at(-10, 66), 54, 200, "1 0.50 0.16", 10.8)
+    s.prop("tire_rubber_worn", *at(-92, 34), 3.2, (90, 20, 0), 1)  # the one that rolled away, but not far
+    for k, (kind, a, side) in enumerate((("debris_junkyard_scrap_bit_02", -84, -34), ("debris_trash_paper_06", -40, 44), ("dea_can_flat", 20, 46), ("debris_junkyard_scrap_bit_06", 96, -30), ("debris_newspaper_02", -100, 4))):
+        s.prop(kind, *at(a, side), .4 if "bit" not in kind else 1.5, 77 * k, .7 if "bit" in kind else 1)
+
+
 def burnbarrel(s, b):
     x, y = (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2
     s.prop("barrel_metal_55gal_burned_interior", x, y, 0, 0, 1, True)
@@ -553,7 +575,7 @@ def spruce(s, b):
     effect(s, "foliage/fx_fol_needles_fall_redwood", 0, y, 150)
 
 
-KINDS = {"mountain": mountain, "carstack": carstack, "bags": bags, "sleeper": sleeper, "yardfence": yardfence, "barshack": barshack, "truckseat": truckseat, "burnbarrel": burnbarrel, "halfhouse": halfhouse, "spruce": spruce}
+KINDS = {"mountain": mountain, "carstack": carstack, "bags": bags, "sleeper": sleeper, "yardfence": yardfence, "barshack": barshack, "truckseat": truckseat, "flipped": flipped, "burnbarrel": burnbarrel, "halfhouse": halfhouse, "spruce": spruce}
 
 
 def air(s):

@@ -183,7 +183,9 @@ These are ours, not the show's. They have their own names, signs, shapes and col
 | Place | Where | What its signs say |
 |---|---|---|
 | The Last Round, a bar and gym | On the start trailer's deck | LAST ROUND, BAR + GYM. Gym rules: no biting, wipe up your own blood, put the tires back, loser buys. A chalkboard with cold beer at $2 and warm beer at $1 |
-| Bed & Beans, a guest shed | The field | Sheds by the night. $9, beans included |
+| Bed & Beans, a guest shed | The field | Sheds by the night. $9, beans included. Whoever runs it keeps everything: clocks, radios, books, a gramophone and most of the solar system. The cats have their own way in, up the wall |
+| The pickup on its roof | Trailer Row, behind the first gate | None. It has been burning since last night, and nobody saw a thing |
+| The front lawn with two toilets | Across from the start trailer | None. Both of them are in bloom |
 | The Grease Trap, a burger RV | The front gate | Its logo is a burger caught in a steel trap. The menu has six things on it, and one is a napkin |
 | Mattress Mayhem, a wrestling ring | The end of the lane | Sat 8 PM. Bring a helmet |
 | Catnap Acres, a cat daycare and obstacle course | The field | CAT DAYCARE, LOVE AND SHOW JUMPING. On the way out: COME BACK SOON, BRING FISH. The check-in board: cats free, kittens free, dogs NO, checked in 43, picked up 0 |

@@ -206,9 +206,9 @@ def deck_dressing(s):
         s.prop("planters_box_small_ceramic", x, d.y1 - 5, 0, 0, .5)
         s.prop("foliage_grass_flowers", x, d.y1 - 5, 22, s.rng.uniform(0, 360), .5)
     # Lattice round the bottom of the deck, so you can't see through underneath
-    for a in range(d.x1, d.x2, 24):
-        s.box((a, d.y1 - 1.2, 0, a + 2.6, d.y1, z - 4), OLD_PLANKS)
-        s.box((a + 12, d.y1 - .8, 0, a + 14, d.y1, z - 4), DARK_WOOD)
+    n = round((d.x2 - d.x1) / 52)
+    for k in range(n):
+        s.prop("dea_lattice", d.x1 + (k + .5) * (d.x2 - d.x1) / n, d.y1 - 1.1, 1, 0, (d.x2 - d.x1) / n / 48)
     s.box((d.x1, d.y1 - 1.6, z - 6, d.x2, d.y1, z), DARK_WOOD)
     s.box((d.x1, d.y1 - 1.6, 0, d.x2, d.y1, 5), DARK_WOOD)
 
@@ -229,59 +229,6 @@ def gable(s, x1, y1, x2, y2, low, rise, along, paint, roof, over=12, thick=5):
             s.prism([(side, low - fall - 2), (mid, low + rise - 2), (mid, low + rise + thick), (side, low - fall + thick)], along, a, b, WHITE)
 
 
-def guest_shed(s):
-    """A shed with two doorways, so you can run straight through it. There is a bunk, a stove, a lot of beans and one lamp."""
-    walls = {b.name.split(", ")[1]: b for b in L.PROPS if b.kind == "boards"}
-    f = next(b for b in L.RAISED if b.name == "Guest shed floor")
-    x1, y1, x2, y2 = f.x1 - 8, f.y1 - 8, f.x2 + 8, f.y2 + 8
-    high, out, inn = 112, "t7_wood_worn_painted_blue", ("t7_wood_plywood_dirty", 128)
-    for name, b in walls.items():
-        face = {"west": (out, out, inn, out, out, out), "east": (out, out, out, out, inn, out), "front": (out, out, out, inn, out, out), "back": (out, inn, out, out, out, out)}[name.split()[0]]
-        s.box((*b[1:3], 0, *b[3:5], high), face, True)
-    front, back = Wall((x1, y1, x2, y2), "S"), Wall((x1, y1, x2, y2), "N")
-    doors = [(front, walls["front left"].x2 - x1, walls["front right"].x1 - x1), (back, walls["back left"].x2 - x1, walls["back right"].x1 - x1)]
-    for w, a0, a1 in doors:
-        s.box(w.box(a0, a1, 97, high, -8, 0), out, True)
-        for q in ((a0 - 5, a0, 0, 102), (a1, a1 + 5, 0, 102), (a0 - 5, a1 + 5, 97, 103)):
-            s.box(w.box(*q, 0, 1.6), WHITE)
-        s.box(w.box(a0, a1, 0, 5, 0, 7), CONCRETE)
-    for side in "SENW":
-        w = Wall((x1, y1, x2, y2), side)
-        for a in (-1.2, w.long - 4):
-            s.box(w.box(a, a + 5.2, 0, high, 0, 1.4), WHITE)
-        for a in range(20, int(w.long) - 12, 22):  # strips over the joins between the boards
-            if not any(w.side == d.side and a0 - 8 < a < a1 + 6 for d, a0, a1 in doors):
-                s.box(w.box(a, a + 2.4, 2, high - 1, 0, .9), out)
-    for w, a, b in ((Wall((x1, y1, x2, y2), "W"), 76, 124),):
-        s.box(w.box(a, b, 52, 84, 0, .9), "dea_glass_dark")
-        for q in ((a - 4, a, 48, 88), (b, b + 4, 48, 88), (a, b, 48, 52), (a, b, 84, 88), ((a + b) / 2 - 1, (a + b) / 2 + 1, 52, 84)):
-            s.box(w.box(*q, 0, 1.8), WHITE)
-        s.box(w.box(a - 5, b + 5, 39, 47, 1, 9), OLD_PLANKS)
-        for k in range(4):
-            x, y, _ = w.spot(a + 6 + (b - a - 12) * k / 3, 0, 5)
-            s.prop("foliage_grass_flowers", x, y, 45, s.rng.uniform(0, 360), .38)
-    gable(s, x1, y1, x2, y2, high, 54, "y", out, RUST)
-    s.picture("sign_beans", front, front.long / 2 - 40, front.long / 2 + 40, high + 3, high + 36.6, 1, None)
-    # Inside
-    z = f.height
-    for y in range(int(f.y1) + 34, int(f.y2), 48):
-        s.box((f.x1, y, high - 5, f.x2, y + 4, high), DARK_WOOD)
-    s.prop("sin_wool_blanket_flat_01_red", (f.x1 + f.x2) / 2 + 20, (f.y1 + f.y2) / 2, z - 1.4, 12, 1.1)
-    beam = min(range(int(f.y1) + 34, int(f.y2), 48), key=lambda y: abs(y + 2 - (f.y1 + f.y2) / 2))
-    s.prop("sin_hanging_lamp_01", (f.x1 + f.x2) / 2 - 10, beam + 2 - 29.8 * .8, high - 4.4, 0, .8)  # its hook is nearly 30 inches from its handle
-    lamp(s, (f.x1 + f.x2) / 2 - 10, (f.y1 + f.y2) / 2, high - 26, 220, "1 0.74 0.45")
-    for k, (x, y, name) in enumerate(((f.x1 + .4, -746, "sign_band"), (f.x1 + .4, -772, "sign_dog"))):
-        s.picture(name, Wall((x - 1, y - 9, x, y + 9), "E"), 0, 18, z + 44, z + 66, .3)
-    string_lights(s, (x1 - 10, y1 - 12, high - 6), (x2 + 10, y1 - 12, high - 6), 8)
-    # Out the front: a doormat, wellies' worth of mud, a tub to wash in and a board on the path
-    ax = (walls["front left"].x2 + walls["front right"].x1) / 2
-    s.box((ax - 20, y1 - 30, 0, ax + 20, y1 - 8, .7), "t7_cloth_carpet_backing")
-    for side in (-1, 1):
-        s.prop("barrel_vintage_wood_curvy", ax + side * 62, y1 - 14, 0, 30, .62)
-        s.prop("foliage_grass_flowers", ax + side * 62, y1 - 14, 18, 60, .55)
-    wire(s, (x1 - 2, y2 + 2, 96), (-2434, y2 + 60, 88), 8)  # as far as the fence
-
-
 def bunk(s, b):
     """Two narrow beds, one over the other, on our own mattresses."""
     z = 16
@@ -294,7 +241,8 @@ def bunk(s, b):
         p.box(1, n - 1, 1, w - 1, base, base + 3, OLD_PLANKS)
         p.prop("dea_" + look, n / 2, w / 2, base + 2.6, 0, .92)
         p.prop("bed_pillow_barrack", 12, w / 2, base + 12.5, 90, .8)
-        p.prop("sin_wool_blanket_folded_01_blue" if base < 20 else "sin_wool_blanket_folded_01_tan", n - 20, w / 2, base + 9.4, 90, .8)
+        p.prop("dea_quilt", n / 2 + 6, w / 2, base + 2.6 + 8.2 * .92 + .3, 0, .94)
+        p.prop("sin_wool_blanket_folded_01_blue" if base < 20 else "sin_wool_blanket_folded_01_tan", n - 20, w / 2, base + 11.2, 90, .6)
         for c in (0, w - 1.4):
             p.box(0, n, c, c + 1.4, base + 1, base + 5, own("paint_green"))
     for k in range(5):  # the ladder
@@ -512,5 +460,6 @@ PLACES = {"bar": bar, "gym": gym, "bag": bag, "bunk": bunk, "shelves": shelves, 
 def extras(s):
     """The parts of each place that don't belong to one box."""
     deck_dressing(s)
+    from shed import guest_shed  # it needs the small parts above, so it can't come first
     guest_shed(s)
     ring(s)

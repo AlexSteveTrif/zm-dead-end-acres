@@ -3,6 +3,9 @@
 Each theme is drawn from the wall outwards, with the tall things at the back. Nobody can walk into a yard, so these can be
 as crowded as they like. tools/looks.py calls dress() once for the whole park.
 """
+import copy
+import random
+from collections import Counter
 from math import asin, cos, degrees, pi, sin
 
 import layout as L
@@ -275,15 +278,25 @@ def planters(p):
         p.prop("dea_gnome", rng.uniform(10, p.long - 10), p.deep - 7, 0, rng.uniform(-40, 40), rng.uniform(.9, 1.2))
 
 
+def can(s, x, y, full=False, size=.86):
+    """A rusty garbage can, with its lid on or with more in it than fits. Which way it's turned depends on where it stands."""
+    turn = (x * 7 + y * 13) % 360
+    s.prop("trashcan_street_metal_open", x, y, 0, turn, size, True)
+    if full:
+        s.prop("trashcan_street_metal_trash1", x, y, 31.4 * size, turn + 40, size * .96)
+        s.prop(BAGS[int(x + y) % 3], x + 1, y - 1, 30 * size, turn + 90, .62)
+        s.prop("trashcan_street_metal_lid_01", x + 13, y - 9, 11.6, (0, turn, 74), size * .9)  # it slid off and leans on the can
+    else:
+        s.prop("trashcan_street_metal_lid_01", x, y, 33.4 * size, (3, turn, 2), size)
+
+
 def trash(p):
     rng = p.rng
     for k, u in p.spots(46, 22):
         if k % 3 == 0:  # dented metal cans, one with its lid off
             for du in (-11, 11):
                 if 10 < u + du < p.long - 10:
-                    p.tube(u + du, 12, 0, 29, 9.6, GREY, 14)
-                    p.tube(u + du, 12, 29, 31.6, 10.6, GREY, 14)
-                    p.tube(u + du, 12, 31.6, 33.4, 2.4, DARK, 8)
+                    can(p.s, *p.at(u + du, 12), full=du > 0)
             bags(p, u, p.deep - 13, 3, 13, False)
         else:
             bags(p, u, p.deep * .46, rng.randint(6, 9) if p.deep > 30 else 4, 21)
@@ -569,6 +582,142 @@ def driftpile(p):
     p.prop("dea_buoy_orange", rng.uniform(14, p.long - 14), p.deep - 8, lying(80), (80, 40, 0), 1, False)
 
 
+# --- One of a kind ------------------------------------------------------------------------
+
+def pickets(p, u0, u1, v, size=.8, paint=None):
+    """White picket fence from u0 to u1, v out from the wall, in pieces about 4 feet long."""
+    n = max(1, round((u1 - u0) / (48 * size)))
+    wide = (u1 - u0) / n / 48
+    for k in range(n):
+        broken = n > 1 and k == (int(u0 + u1 + p.long) % n)  # one of them has had an accident
+        p.prop("dea_picket_broken" if broken else "dea_picket", u0 + (u1 - u0) * (k + .5) / n, v, 0, 90, wide, False)
+    for k in range(n + 1):  # posts, just behind it
+        u = min(max(u0 + (u1 - u0) * k / n, u0 + 1.4), u1 - 1.4)
+        p.box(u - 1.4, u + 1.4, v - 3.6 * wide, v - 1.0 * wide, 0, 33 * wide, own("boards_white"), False)
+
+
+def throne(p, u, v, turn, kind=0, flowers=True):
+    """A toilet on the lawn, with flowers in it. The good one still has its tank."""
+    if kind:
+        p.prop("inf_toilet_vintage_bowl", u, v, 0, turn + 90, 1)
+        top = 18
+    else:
+        p.prop("toilet_bathroom_open", u, v, 0, turn - 90, .96)
+        top = 13
+    if flowers:
+        for k in range(3):
+            p.prop(FLOWERS[k], u + (7 if not kind else 0) * sin(pi * turn / 180) + 2.4 * (k - 1), v + (7 if not kind else 0) * cos(pi * turn / 180) + 1.5 * (k % 2), top, 70 * k, .42 - .05 * k, False)
+
+
+def front_lawn(p):
+    """The nicest front yard on the lane, if you ask the people who live there. Two toilets, both in bloom."""
+    pickets(p, 3, p.long - 3, p.deep - 4)
+    p.box(5, p.long - 5, 3, p.deep - 9, 0, 1.6, SOIL, False)
+    throne(p, p.long * .27, 16, 8)
+    throne(p, p.long * .69, 17, -14, 1)
+    for k in range(int(p.long / 7)):  # a flower bed that has seen better years
+        u = 8 + (p.long - 16) * k / int(p.long / 7)
+        p.prop((GRASSES[0], FLOWERS[0], GRASSES[1], FLOWERS[1])[k % 4], u, p.deep - 13 + 2.5 * sin(k * 2.3), .6, 61 * k, .42 + .06 * (k % 3), False)
+    p.prop("dea_gnome", p.long * .47, 22, 1.4, 12, .9, False)
+    p.prop("dea_flamingo", p.long * .9, 14, 1, -20, .9, False)
+    p.prop("cleaning_paper_toilet", p.long * .27 + 19, 20, 1.6, 0, 1, False)
+    p.prop("newspaper_vintage_folded_stack", p.long * .69 - 19, 21, 3, 30, .7, False)
+
+
+def picket_garden(p):
+    """The one yard where somebody still waters the plants."""
+    pickets(p, 3, p.long - 3, p.deep - 4)
+    p.box(5, p.long - 5, 4, p.deep - 9, 0, 3, SOIL, False)
+    rows = max(1, int((p.deep - 14) / 9))
+    for row in range(rows):
+        for k in range(int(p.long / 10)):
+            u = 10 + (p.long - 20) * (k + .5 * (row % 2)) / int(p.long / 10)
+            kind = ("foliage_plant_lion_ear_flower_medium", FLOWERS[0], FLOWERS[2], GRASSES[4])[(k + 2 * row) % 4]
+            p.prop(kind, min(u, p.long - 9), 9 + 9 * row, 2, 47 * k + 90 * row, .5 + .07 * ((k * 3 + row) % 4), False)
+    p.prop("farm_tools_wateringcan", p.long * .3, p.deep - 14, 3, 200, .8, False)
+    p.prop("dea_gnome", p.long * .74, p.deep - 14, 2.6, -10, .9, False)
+    n = max(1, round(p.long / 62))
+    for k in range(n):  # lattice along the wall, for something to climb on one day
+        p.prop("dea_lattice", p.long * (k + .5) / n, 2.4, 3, 90, .95, False)
+
+
+def living_room(p):
+    """Everything you need for an evening in, except the walls."""
+    mid = 55
+    p.box(4, p.long - 4, 2, p.deep - 2, 0, .5, "t7_cloth_carpet_cairo_01_tan", False)
+    p.prop("couch_modern_leather_dirty", mid, 20, .5, 90, .8)
+    p.prop("lamp_floor_01", 109, 8, .5, 30, .9)
+    p.prop("recliner_leather", 125, 21, .5, -14, .8)
+    p.prop("zm_der_radio_receiver", 110, 27, .5, 20, .8, False)
+    for k, (kind, u, v) in enumerate((("dea_can_red", mid - 20, p.deep - 4), ("dea_can_green", mid + 6, p.deep - 5), ("debris_trash_food_box_01", mid + 28, p.deep - 5), ("dea_can_flat", mid - 34, p.deep - 3))):
+        p.prop(kind, u, v, .5, 70 * k, 1, False)
+
+
+def pallet_fence(p):
+    """Pallets on end, with a good rug thrown over them to dry. It has been drying since April."""
+    n = max(1, round((p.long - 6) / 46))
+    wide = (p.long - 6) / n
+    size = min(1.0, (wide - 4) / 40.2)
+    for k in range(n):
+        u = 3 + wide * (k + .5)
+        p.prop("pallet_wood_damaged", u, 8.5, 24 * size, (90, 180, 0) if k % 2 else (90, 0, 0), size)
+        p.box(u - wide / 2 - 1.6, u - wide / 2 + 1.6, 6, 13 - 2 * (k % 2), 0, 52 - 7 * (k % 2), DARK_WOOD, False)
+    p.box(p.long - 6, p.long - 3, 6, 14, 0, 52, DARK_WOOD, False)
+    top, u0, u1 = 48 * size + 1, p.long * .16, p.long * .16 + min(54, p.long * .55)
+    line = [(4.4, top - 24), (4.2, top - 8), (5.4, top + .6), (11.4, top + .8), (13.6, top - 6), (14.6, top - 22), (15.2, top - 36)]  # over the top and down both sides
+    rows = [[(*p.at(u0 + (u1 - u0) * i / 6, v + (.7 * sin(i * 1.8 + j) if j > 3 else 0)), z + (.9 * sin(i * 1.3) if j in (0, 6) else 0), 255, 54 * i / 6, 10 * j) for j, (v, z) in enumerate(line)] for i in range(7)]
+    for face in (1, -1):
+        p.s.sheet("dea_carpet_red", rows[::face])
+    p.prop("rug_cloth_rolled_med_01", p.long - 13, 19, 0, 20, .7, False)
+    p.prop("bucket_plastic_small_blue_dirty", 12, 19, 0, 0, .9, False)
+
+
+def wreckage(p):
+    """What's left of somebody's living room after a very long weekend. Part of it is still on fire."""
+    from setpieces import effect
+    from clutter import soft
+    mid = p.long / 2
+    x, y = p.at(mid, p.deep * .5)
+    soft(Unseen(p.s, random.Random("scorched")), "t7_decal_grunge_charred_stain_02", x, y, 60)
+    p.prop("bookcase_wood_3_shelves_brown", 52, 12, 16.6, (90, 93, 0), 1)  # on its side, open to the front
+    p.prop("dea_mattress_flower", p.long - 34, 6, 21.4, (0, 90, 78), .8)  # leaning on the wall
+    p.prop("chair_dining_french_worn", 95, 20, 11.6, (90, 84, 0), .8)  # on its back
+    p.prop("dea_old_tv", p.long - 15, 20, 12, (0, 100, 90), .9)
+    for k, (kind, u, v, size) in enumerate((("dea_bag_slump", 47, 12, 1), ("dea_bag_wide", 90, 11, 1.05), ("trash_bag_large_empty_green", 84, 23, 1), ("dea_bag_lean", 10, 24, .9), ("debris_clothing_piles_01", 38, 25, .7), ("box_cardboard_a_open02", 104, 22, .62), ("dea_bag_black", p.long - 9, 22, .9))):
+        p.prop(kind, u * p.long / 128, v, 0, 83 * k, size, "bag" in kind)
+    for k in range(16):
+        p.prop(("debris_trash_paper_06", "debris_newspaper_02", "debris_trash_paper_06", "debris_trash_food_box_01", "book_vintage_open_02", "debris_trash_wrapper_01")[k % 6], 6 + (p.long - 12) * ((k * 37) % 100) / 100, 6 + (p.deep - 10) * ((k * 61) % 100) / 100, .3, 97 * k, .9, False)
+    still = Unseen(p.s, random.Random("still burning"))
+    for u, v, name in ((.46, .5, "fire/fx_fire_ground_rubble_sm_50x50"), (.8, .55, "fire/fx_fire_line_xxsm_evb"), (.5, .45, "smoke/fx_smk_ground_rubble_50x50")):
+        x, y = p.at(p.long * u, p.deep * v)
+        effect(still, name, x, y, 6)
+    from places import lamp
+    x, y = p.at(p.long * .5, p.deep + 6)
+    lamp(p.s, x, y, 30, 130, "1 0.5 0.18", 10.6)
+
+
+class Unseen:
+    """Draws on the same map with a shuffle of its own, so what it makes never moves anything else in the park."""
+    def __init__(self, s, rng):
+        self.s, self.rng = s, rng
+
+    def __getattr__(self, name):
+        return getattr(self.s, name)
+
+
+def pretend(s):
+    """A copy of the map that nobody will see, with the same shuffle. What a yard used to be is still drawn here, so the rest
+    of the park stays exactly where it was."""
+    out = copy.copy(s)
+    out.world, out.things, out.count, out.walls, out.ties = [], [], Counter(), {}, []
+    return out
+
+
+# Yards that became something special, by their south-west corner. The layout still knows them by their old names, because all it
+# needs to know is that they're solid
+SPECIAL = {(216, -360): front_lawn, (216, 1096): picket_garden, (-608, -960): living_room, (-840, 448): pallet_fence, (-600, -672): wreckage}
+
+
 # --- Islands: things out in the open to run round -----------------------------------------
 
 class Isle:
@@ -628,10 +777,16 @@ def spool(q):
         q.prop(kind, a, c, 28, q.rng.uniform(0, 360), .9)
 
 
+SWINGS = {(-288, -216): 205, (1208, -1144): 150}  # the trees with a tire swing, by their middle, and which way it hangs
+
+
 def shade_tree(q):
     """A tree in a ring of painted stones, with a tire swing or a bench if there is room."""
     kind, deep, low, high = q.rng.choice((("foliage_tree_birch_med_green", 46, .72, .95), ("foliage_tree_spruce_norway_tall", 46, .8, 1.15), ("foliage_tree_birch_med_green", 46, .66, .9), ("foliage_tree_ponderosa_pine_tall", 46, .6, .82)))
     if hides_the_board(q.x, q.y):  # nothing with branches down to the ground, so you can read it past the trunk
+        kind, deep, low, high = "foliage_tree_birch_med_green", 46, .85, .95
+    swing = (q.x, q.y) in SWINGS
+    if swing:  # it needs a bare trunk too
         kind, deep, low, high = "foliage_tree_birch_med_green", 46, .85, .95
     scale = q.rng.uniform(low, high)
     q.s.prop(kind, q.x, q.y, -deep * scale, q.rng.uniform(0, 360), scale, True)
@@ -642,6 +797,12 @@ def shade_tree(q):
     for _ in range(9):
         t, d = q.rng.uniform(0, 2 * pi), q.rng.uniform(14, max(15, r - 7))
         q.prop(q.rng.choice(FLOWERS + GRASSES[:2]), d * cos(t), d * sin(t), 2, q.rng.uniform(0, 360), q.rng.uniform(.4, .66), False)
+    if swing:  # a tire on a rope, close enough to the trunk that nobody walks into it
+        way = SWINGS[q.x, q.y] * pi / 180
+        c, d = cos(way), sin(way)
+        q.s.pole((q.x + 3 * c, q.y + 3 * d, 112), (q.x + 34 * c, q.y + 34 * d, 124), 2.2, "t7_wood_white_birch_worn")
+        q.s.prop("dea_tire_swing", q.x + 17.4 * c, q.y + 17.4 * d, 0, SWINGS[q.x, q.y] + 90, 1)
+        q.s.tube(q.x + 17.4 * c, q.y + 17.4 * d, 95, 118, .6, "t7_cloth_carpet_backing", 6)
     if q.r > 44:
         for k in range(6):  # a bench built right round the trunk
             a, b = q.ring(6, 30)[k], q.ring(6, 30)[(k + 1) % 6]
@@ -880,6 +1041,9 @@ def dress(s):
             for k in range(max(1, round(p.long / 70))):
                 a, b = p.at((k + .5) * p.long / max(1, round(p.long / 70)), p.deep * .55)
                 patch(s, DIRT_OVER, a, b, rng.uniform(40, 54), .24)
-        THEMES[y.theme](p)
+        special = SPECIAL.get((y.x1, y.y1))
+        THEMES[y.theme](Plot(pretend(s), y) if special else p)
+        if special:
+            special(p)
         for _, u in p.spots(24 if y.wall not in dusty else 58, 5, .4):  # grass that nobody trims, along the front and ends
             p.prop(rng.choice(GRASSES[:3]), u, p.deep + rng.uniform(-4, 3), -.6, rng.uniform(0, 360), rng.uniform(.34, .62), False)

@@ -573,7 +573,7 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Bread van | -140, 68 | 568, 664 | 208 x 96 | 90 |
 | Yellow hatchback | -76, 116 | 416, 512 | 192 x 96 | 53 |
 | Blue sedan, entrance road | -872, -648 | 736, 832 | 224 x 96 | 56 |
-| Rusty sedan, row | -42, 182 | -698, -602 | 224 x 96 | 56 |
+| Burning pickup, row | -42, 182 | -698, -602 | 224 x 96 | 72 |
 | Crates, row | 160, 240 | -1736, -1608 | 80 x 128 | 56 |
 | Green wagon, office lane | -172, 52 | 1032, 1128 | 224 x 96 | 66 |
 | Skip, office lane | 32, 160 | 1344, 1472 | 128 x 128 | 60 |

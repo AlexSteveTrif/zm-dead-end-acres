@@ -6,9 +6,18 @@ What's new in each version of Sunnyvale, newest first.
 - **0.5.1:** a third number means fixes only.
 - **1.0:** will be the first version on the Steam Workshop.
 
-## 0.8: Feet on the ground
+## 0.8: Trash on fire
 
 *Being made*
+
+**New**
+
+- A pickup lies on its roof in the middle of Trailer Row, right behind the first gate, and it's still burning.
+- Next to it, somebody's living room ended up on the lawn: a tipped-over bookcase, a mattress, split garbage bags and a small fire.
+- Bed & Beans, the guest shed, is now home to somebody who loves cats and throws nothing away. It has patched walls, a skylight, steps up the wall for the cats, and a shelf right round the inside with about 70 things on it.
+- Two toilets with flowers in them, behind a white picket fence across from the start trailer.
+- A couch and an armchair out on the grass, a rug drying on a fence made of pallets, a tidy garden with a picket fence, and tire swings on two trees.
+- Rusty garbage cans, white lattice under the porches and the deck, and hub caps that look like hub caps.
 
 **Fixed**
 
