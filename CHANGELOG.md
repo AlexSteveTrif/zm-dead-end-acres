@@ -6,9 +6,17 @@ What's new in each version of Sunnyvale, newest first.
 - **0.5.1:** a third number means fixes only.
 - **1.0:** will be the first version on the Steam Workshop.
 
-## 0.8: Trash on fire
+## 0.8.1: The Duchess
 
 *Being made*
+
+**Fixed**
+
+- The air conditioner on the Ice Box hums, outside and over the ice. In 0.8 it's silent.
+
+## 0.8: Trash on fire
+
+*30 December 2026, 8:13 PM*
 
 **New**
 
@@ -21,7 +29,7 @@ What's new in each version of Sunnyvale, newest first.
 - A couch and an armchair out on the grass, a rug drying on a fence made of pallets, a tidy garden with a picket fence, and tire swings on two trees.
 - A barbecue yard next to Randy's: grills for sale (mostly fixed), a pile of parts, and a repair bench with sparks flying.
 - A ride-on lawnmower, parked in two places. It's the first model made for this map with Higgsfield.
-- The Ice Box has a big old air conditioner on its roof. You hear it humming outside, and inside over the ice.
+- The Ice Box has a big old air conditioner on its roof.
 - Next to the cat lover's shed, somebody fixes shopping carts and old appliances. The cats are helping.
 - Better picnic tables, a toolbox that's now a mailbox, hanging flower baskets, and pink insulation in Julian's unfinished addition.
 - Rusty garbage cans, white lattice under the porches and the deck, and hub caps that look like hub caps.

@@ -180,7 +180,9 @@ My notes from playing 0.7.
 | [ ] | More assets in the game, to make it look unique | I pick from a list of things seen in the backgrounds of the show. Everything becomes our own design |
 | [x] | A good lawnmower | Our own design, made with Higgsfield. It stands on the entrance road and behind the supervisor's office |
 | [x] | An air conditioner on the ice rink, humming | A real one on the roof of the Ice Box, and a hum we made ourselves in `tools/sound.py` |
-| [ ] | Two really good cars outside Julian's | A big worn-out sedan somebody lives in, and a black eighties-style coupe. Our own designs, never copies of the ones in the show |
+| [ ] | Two really good cars outside Julian's | **The Duchess,** a worn-out four-door that somebody lives in: rounded nose, one round headlight on each side, small tail fins, curtains, and a mattress on the roof. The front passenger door is missing. A bad black spray-paint job with sun-bleached orange showing through, and one light blue fender. I picked this one from two sketches, for version 0.8.1. Green under black together with the missing door is the car from the show, so that one won't be made. And a black eighties-style coupe. Our own designs. A picture first, for me to approve, and only then the 3D model |
+| [ ] | A convenience store like Cory and Trevor's: basically a shed that sells cigarettes and bootleg DVDs | Our own shed, name and signs, with made-up cigarettes and movies |
+| [x] | The machines in the laundromat face the wrong way | The ten washers did, in 0.7. In 0.8 they have their backs to the wall. The eight dryers were already right |
 | [x] | A very detailed shed for somebody who loves cats | Our own guest shed, Bed & Beans, rebuilt in `tools/shed.py`. It keeps its own name, shape and colours, and isn't a copy of anybody's |
 | [x] | An area with a lot of barbecues, as a nod to the season 3 episode | A repair yard next to Randy's: grills for sale, parts, and a bench with sparks. Our own signs and layout |
 | [x] | A wrecked corner, as a nod to the start of season 2 | On Trailer Row, right behind the first gate: the pickup, and a living room on the lawn with a small fire |

@@ -2,7 +2,7 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 7:58 PM
+**Last changed:** 30 December 2026, 8:25 PM
 
 ## In my game
 
@@ -20,18 +20,18 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-**Version 0.8.** Every check passes, and it needs a full build: Compile, Light and Link.
+**Version 0.8,** built on 30 December at 8:13 PM and saved. It goes into my game and the Google Drive folder by itself once the game is closed. If it didn't: `sync.ps1 built-to-game`. The version after it is 0.8.1.
 
 - Nothing floats anymore.
 - **No more camping behind a shut gate.** Zombies dig in under every one, on both sides, and come up behind anybody who stays put for 12 seconds. Do they get out of the holes without getting stuck, do the holes stop when the gate is bought, and is 12 seconds right? Both numbers are at the top of `dea_campers.gsc`.
 - Everything on my list that needs no Higgsfield models: the burning pickup, the wrecked living room, the two toilets, the cat lover's shed, picket fences, tire swings, the couch on the lawn, the pallet fence, garbage cans, lattice, hub caps, the barbecue yard, the cart corner, picnic tables, the toolbox mailbox and the insulation.
 - The lawnmower from Higgsfield, twice: on the entrance road and behind the supervisor's office.
-- The air conditioner on the Ice Box, with our own hum. Is it the right loudness, and does it loop without a click?
+- The air conditioner on the Ice Box. It's silent in 0.8, because the game turned our sound list away. In 0.8.1 it hums: is it the right loudness, and does it loop without a click?
 - What to look at in the game: the size and direction of the fire and smoke on Trailer Row, because my pictures can't show effects, and whether it still runs smoothly there and in the shed.
 
 ## Next
 
-1. **New things for the park.** They're under "Fourth playtest notes" in `docs/PLAN.md`: what's left are the Higgsfield models: two cars outside Julian's (originals, not copies), three grills, a welding mask, boom box, cooler, pet carrier, folding lawn chair and camper van. That's 282.5 of my 1,027.75 credits, and it needs my yes first.
+1. **Version 0.8.1.** The car I picked for outside Julian's, the Duchess, made with Higgsfield, and a convenience store in a shed. Both are under "Fourth playtest notes" in `docs/PLAN.md`. After that, also with Higgsfield: a black coupe, three grills, a welding mask, boom box, cooler, pet carrier, folding lawn chair and camper van.
 2. **What I think of 0.6 and 0.7.** After that, a build with Light on Medium, more inside the trailers, and maybe the cats.
 3. Then the later phases in `docs/PLAN.md`: a bigger quest, sound, and an online test. Ask me before starting one.
 
@@ -50,6 +50,7 @@ Version 0.2 has gates that work. They had two buttons each, hanging in open air 
 
 ## Good to know
 
+- Higgsfield: a whole job under 75 credits needs no asking, as long as more than 200 stay in the account. Above that, tell me the price and wait for my yes.
 - When I ask for a fix to be put in the game, that's a yes to building it. Otherwise ask me before a build.
 - I'm often playing while you work. The build runs fine next to the game, and only `built-to-game` needs it closed. Tell me when, and have the copy start by itself once the game is closed.
 - `built-to-game` also puts `Sunnyvale.zip` in the Google Drive folder I share with my friend. Version 0.5 went there on 30 December. If it says `NOT SHARED`, start Google Drive and run `sync.ps1 share`.
