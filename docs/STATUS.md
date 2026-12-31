@@ -2,17 +2,19 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 9:37 PM
+**Last changed:** 30 December 2026, 9:58 PM
 
 ## In my game
 
-**Version 0.8,** built on 30 December at 8:13 PM. It's in the Google Drive folder and on the Releases page too. 0.6 has the light from before 0.7, for comparing: `load-build 0.6`.
+**Version 0.8.1,** built on 30 December at 9:52 PM. It's in the Google Drive folder and on the Releases page too. 0.6 has the light from before 0.7, for comparing: `load-build 0.6`.
 
 Nobody has tried these in the game yet:
 
+- **No camping in Julian's.** Zombies come up through two holes in the floor of Julian's. Do they get out without getting stuck, and are they in the way at Pack-a-Punch?
+- **Three new cars, two steel pickups and a camper van,** Cory and Trevor's convenience store, J-Roc's studio, and new grills and small things. Does anybody get stuck on them, and does the game still run smoothly? Do the bumpers shine, or are they black? Is it light enough in the store and the studio? The lawn chair should have stripes on both sides, and the lawnmower no hole in its front fender.
+- The air conditioner on the Ice Box hums. Is it the right loudness, and does it loop without a click?
 - **No more camping behind a shut gate.** Zombies dig in under every one, on both sides, and come up behind anybody who stays put for 12 seconds. Do they get out of the holes without getting stuck, do the holes stop when the gate is bought, and is 12 seconds right? Both numbers are at the top of `dea_campers.gsc`.
 - Everything on my list that needs no Higgsfield models: the burning pickup, the wrecked living room, the two toilets, the cat lover's shed, picket fences, tire swings, the couch on the lawn, the pallet fence, garbage cans, lattice, hub caps, the barbecue yard, the cart corner, picnic tables, the toolbox mailbox and the insulation.
-- The lawnmower from Higgsfield, twice: on the entrance road and behind the supervisor's office.
 - **Fire and smoke on Trailer Row (0.8).** Are the size and direction right? My pictures can't show effects. And does it still run smoothly there and in the shed.
 - Nothing should float anymore (0.8).
 - **New light (0.7).** The sun from the south-west, 92 light probes, lamps that work, contrast and brighter paint. Is anything too dark or too bright, inside or out? Are there hard edges where two probes meet? Is the bright spot in the clouds where the sun is?
@@ -25,11 +27,7 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-**Version 0.8.1.** A test build without the last thirteen models was fine. The real one, with everything below in it, is next.
-
-- **No camping in Julian's.** Zombies come up through two holes in the floor of Julian's. Do they get out without getting stuck, and are they in the way at Pack-a-Punch?
-- **Three new cars, two steel pickups and a camper van,** Cory and Trevor's convenience store, J-Roc's studio, and new grills and small things. Does anybody get stuck on them, and does the game still run smoothly? Do the bumpers shine, or are they black? Is it light enough in the store and the studio?
-- The air conditioner on the Ice Box hums. It's silent in 0.8. Is it the right loudness, and does it loop without a click?
+Nothing. Everything that's made is in 0.8.1.
 
 ## Next
 

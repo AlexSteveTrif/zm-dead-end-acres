@@ -8,7 +8,7 @@ What's new in each version of Sunnyvale, newest first.
 
 ## 0.8.1: The Duchess
 
-*Being made*
+*30 December 2026, 9:52 PM*
 
 **New**
 
