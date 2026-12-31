@@ -5,6 +5,7 @@ Furniture sits in invisible blocks from tools/layout.py. Everything else here ha
 from math import cos, hypot, pi, radians, sin
 
 import layout as L
+import sound
 from looks import (BLACK, CONCRETE, DARK, DARK_WOOD, GREY, HUBCAPS, OLD_PLANKS, PLANKS, PLYWOOD, RUST, RUSTY, WHITE, Local, Wall, on_ellipse, own)
 from places import BRASS, STEEL, bunting, lamp, string_lights, wire
 from yards import BAGS
@@ -170,6 +171,19 @@ def ice_box(s):
         s.box((x - 24, (y1 + y2) / 2 - 5, z + 107, x + 24, (y1 + y2) / 2 + 5, z + 112), GREY)
         s.box((x - 22, (y1 + y2) / 2 - 3.4, z + 106, x + 22, (y1 + y2) / 2 + 3.4, z + 107), "t7_plastic_base_clean")
         lamp(s, x, (y1 + y2) / 2, z + 92, 250, "0.74 0.9 1", 12.5)
+    # A big old air conditioner on the roof, on a frame that makes up for the slope, and the hum it makes outside and in
+    ax, ay = x1 + 440, (y1 + y2) / 2 + 40  # near the lane, so you see it from down there
+    s.box((ax - 42, ay - 27, 174, ax + 42, ay + 27, 196), RUSTY)
+    s.prop("ac_unit_large", ax, ay + 4.7, 196, 0, 1.15)
+    s.box((ax + 40, ay - 6, 174, ax + 58, ay + 6, 208), GREY)  # the duct that goes in through the roof
+    s.tube(ax - 52, ay + 14, 170, 210, 1.4, GREY, 6)
+    s.beam("x", (ay + 14, 209), ax - 53, ax - 38, 1.4, GREY, 6)
+    sound.looper(s, "dea_icebox_hum", ax, ay, 220)
+    ay = (y1 + y2) / 2
+    s.box((ax - 26, ay - 14, z + 109, ax + 26, ay + 14, z + 112), GREY)  # where the cold comes in
+    for k in range(6):
+        s.box((ax - 24, ay - 12 + 4.4 * k, z + 107.6, ax + 24, ay - 10.6 + 4.4 * k, z + 109), DARK)
+    sound.looper(s, "dea_icebox_hum", ax, ay, z + 100)
     bunting(s, (x1 + 1, y1 + 20, z + 106), (x2 - 1, y2 - 20, z + 106), [own(c) for c in ("paint_blue", "paint_cream", "paint_red")], 11, 37)
 
 
@@ -281,6 +295,32 @@ def high_rent(s):
     string_lights(s, (r.x1, r.y1 + 20, r.z + 104), (r.x2, r.y2 - 20, r.z + 104), 10)
 
 
+def addition(s):
+    """Julian's addition. He'll finish the walls when he has a weekend. He has had a lot of weekends."""
+    r = Room(s, "Julian's addition")
+    w, high = r.wall("W"), L.CEILING - L.FLOOR
+    n = 15
+    step = (w.long - 2) / n
+    for k in range(n + 1):
+        a = 1 + step * k
+        behind = 152 < a < 208  # the bookcase stands here
+        if not behind:
+            s.box(w.box(a - 1, a + 1, r.z, r.z + high, -3.2, 0), PLANKS)
+        if k == n or behind or 152 < a + step < 208:
+            continue
+        if k in (2, 11):  # one sheet of plywood up, and a few more leaning on it since spring
+            s.box(w.box(a + 1, a + step - 1, r.z, r.z + (high if k == 2 else 62), -3.9, 0), PLYWOOD)
+        elif k != 13:
+            low = r.z + (26 if k == 4 else 1)
+            s.box(w.box(a + 1.2, a + step - 1.2, low, r.z + high - 1, -2.3 - .3 * (k % 3), 0), own("insulation"))
+            for up in range(22, int(high), 30):  # string that keeps it from falling out
+                s.box(w.box(a + 1, a + step - 1, r.z + up, r.z + up + .5, -3, -2.6), WHITE)
+    s.box(w.box(1, w.long - 1, r.z + high - 4, r.z + high, -3.3, 0), PLANKS)
+    s.prop("light_lamp_vintage_02", r.x1 + 13, r.y1 + 190, r.z + 48.4, (5, 40, 6), 1.1)  # on the bookcase, not quite straight
+    wire(s, (r.x1 + 5, r.y1 + 150, r.z + .7), (r.x1 + 60, r.y1 + 40, r.z + .7), 0, .4, own("paint_orange"))
+    wire(s, (r.x1 + 60, r.y1 + 40, r.z + .7), (r.x1 + 70, r.y1 + 12, r.z + .7), 0, .4, own("paint_orange"))
+
+
 def tyrones(s):
     """Tidy, for a room zombies run through."""
     r = Room(s, "Tyrone's")
@@ -347,7 +387,7 @@ KINDS = {"readingnook": readingnook, "paintshelf": paintshelf, "washers": washer
 
 
 def extras(s):
-    for room in (ice_box, suds, high_rent, tyrones, phils, marguerites):
+    for room in (ice_box, suds, high_rent, addition, tyrones, phils, marguerites):
         room(s)
 
 

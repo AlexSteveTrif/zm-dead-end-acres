@@ -1477,6 +1477,163 @@ def quilt(look):
     return m
 
 
+def lid_of(m, paint, x0, x1, at, turn=0.0):
+    """The hood of a grill: half a barrel with a flat front, from x0 to x1. at is its hinge, as (y, z), and turn is how far it's open."""
+    c, d = cos(radians(turn)), sin(radians(turn))
+    shape = [(0, 0), (0, 5), (-2.4, 10), (-8, 13), (-14, 12.6), (-19.4, 8.5), (-21.6, 2.6), (-21.6, 0)]  # seen from its end, back to front
+    place = lambda y, z: (at[0] + y * c + z * d, at[1] - y * d + z * c)
+    outer, inner = [place(*p) for p in shape], [place(y * .95 - .5, z * .94) for y, z in shape]
+    core = place(-10.8, 4)
+    m.grid(paint, [[(x, y, z) for y, z in outer] for x in (x0, x1)], lambda p: (p[0], *core))
+    m.grid(DARK, [[(x, y, z) for y, z in inner] for x in (x0 + .5, x1 - .5)], lambda p: (p[0], *core), inward=True)
+    for x, out in ((x0, -1), (x1, 1)):
+        for k in range(1, len(outer) - 1):
+            a, b, e = ((x, *outer[j]) for j in (0, k, k + 1))
+            m.tri(paint, *((a, b, e) if out * cross(add(b, a, -1), add(e, a, -1))[0] > 0 else (a, e, b)))
+            a, b, e = ((x - out * .5, *inner[j]) for j in (0, k, k + 1))
+            m.tri(DARK, *((a, b, e) if -out * cross(add(b, a, -1), add(e, a, -1))[0] > 0 else (a, e, b)))
+        m.group += 1
+    y, z = place(-22.8, 4.4)  # its handle, and a round thermometer
+    m.tube(CHROME, [(x0 + 4, y, z), (x1 - 4, y, z)], .7, 8)
+    for x in (x0 + 5, x1 - 5):
+        m.tube(DARK, [(x, *place(-20.6, 4.4)), (x, y, z)], .5, 5)
+    return place
+
+
+def grill(look):
+    """A gas grill, in one of its many stages of being repaired. look.pose says which: shut, open, bare (no lid), or dead (no legs)."""
+    m, paint, dead = Mesh(), look.colour, look.pose == "dead"
+    up = 0 if dead else 27
+    x0, x1 = -16, 16
+    for a, b, y0, y1 in ((x0, x1, -12, -11), (x0, x1, 10, 11), (x0, x0 + 1, -11, 10), (x1 - 1, x1, -11, 10)):  # the box, open at the top
+        m.plank(paint, a, y0, up, b, y1, up + 10)
+    m.plank(DARK, x0 + 1, -11, up, x1 - 1, 10, up + 1)
+    if look.pose != "dead" or look.crush:
+        for k in range(15):  # the grate
+            m.plank(RUSTY, x0 + 1.6 + 2.05 * k, -11, up + 8.6, x0 + 2.1 + 2.05 * k, 10, up + 9.2)
+        for y in (-6, 4):
+            m.plank(RUSTY, x0 + 1, y, up + 8.1, x1 - 1, y + .8, up + 8.6)
+    m.box(STEEL, x0, -14.4, up + 2, x1, -12, up + 9, .5)  # the panel with the knobs. One is always gone
+    for k, x in enumerate((-9, 0, 9)):
+        if k != look.seed % 3:
+            m.lathe(DARK, (x, -14.4, up + 5.4), [(-1.6, 0), (-1.6, 1.5), (0, 1.9)], 12, "y", 1, True)
+    if look.pose in ("shut", "open"):
+        lid_of(m, paint, x0, x1, (11, up + 10.2), 0 if look.pose == "shut" else 78)
+    if not dead:
+        for x in (x0 + 1, x1 - 2.6):
+            for y in (-11.4, 9):
+                m.plank(DARK, x, y, 2.6 if x > 0 else 0, x + 1.6, y + 1.6, up)
+        m.plank(OLD_WOOD, x0 + .6, -11.6, 6, x1 - .6, 10.8, 7.2)
+        for y in (-13.4, 11.4):  # wheels on one side only
+            m.lathe(RUBBER, (x1 - 1.8, y, 3.4), [(0, 0), (0, 3.4), (2, 3.4), (2, 0)], 14, "y", 1)
+            m.lathe(RUBBER, (x1 - 1.8, y, 3.4), [(0, 0), (0, 3.4), (2, 3.4), (2, 0)], 14, "y", 1, True)
+        for x, way in ((x0, -1), (x1, 1)):  # wooden shelves. The other side's has usually been used as firewood
+            if way < 0 or look.seed % 2:
+                for k in range(4):
+                    m.plank(OLD_WOOD, min(x, x + way * 14), -10 + 5 * k, up + 7.6, max(x, x + way * 14), -5.6 + 5 * k, up + 8.6)
+                m.tube(DARK, [(x, -4, up), (x + way * 11, -4, up + 7.4)], .5, 5)
+    return m
+
+
+def grill_lid(look):
+    """A lid that came off, lying on the ground like a turtle."""
+    m = Mesh()
+    lid_of(m, look.colour, -16, 16, (10.8, 0))
+    return m
+
+
+def kettle(look):
+    """A round charcoal grill on three legs. look.pose is shut or open, with the lid hung on its side."""
+    m, paint = Mesh(), look.colour
+    bowl = [(0, 0), (.4, 5), (2, 9), (5, 11.6), (8.4, 12.4)]
+    m.lathe(paint, (0, 0, 20), [(z, r) for z, r in bowl[::-1]], 22, "z", 1, True)
+    m.lathe(DARK, (0, 0, 20.3), [(z, max(0, r - .5)) for z, r in bowl[::-1]], 22, "z", 1)
+    for k in range(3):
+        t = 2 * pi * k / 3 + .5
+        m.tube(STEEL, [(8 * cos(t), 8 * sin(t), 23), (13 * cos(t), 13 * sin(t), 0)], .6, 6)
+    for k in range(9):
+        y = -10 + 2.5 * k
+        half = sqrt(max(0, 11.6 ** 2 - y * y))
+        m.plank(RUSTY, -half, y - .2, 27.4, half, y + .2, 27.9)
+    dome = [(0, 12.6), (3.4, 11.8), (6.6, 9), (8.6, 5), (9.2, 0)]
+    start = len(m.tris)
+    m.lathe(paint, (0, 0, 0), dome, 22, "z", 1)
+    m.lathe(DARK, (0, 0, -.3), [(z, max(0, r - .5)) for z, r in dome], 22, "z", 1, True)
+    m.box(OLD_WOOD, -3, -.8, 10.4, 3, .8, 11.8, .3)
+    for x in (-2, 2):
+        m.plank(DARK, x - .3, -.3, 8.6, x + .3, .3, 10.4)
+    if look.pose == "shut":
+        m.moved(lambda p: (p[0], p[1], p[2] + 28.6), start)
+    else:
+        m.moved(lambda p: (15.4 + p[2], p[1], 24 - p[0]), start)
+    return m
+
+
+def picnic(look):
+    """A picnic table, 120 x 60, with gaps between its boards and names nobody admits to carved in it."""
+    m, rng = Mesh(), random.Random(7)
+    wood = OLD_WOOD
+    for k, y in enumerate((-13.2, -6.6, 0, 6.6, 13.2)):
+        dx = rng.uniform(-1.2, 1.2)
+        m.box(wood, -58 + dx, y - 3, 29, 58 + dx, y + 3, 30.8, .35)
+    for y in (-26.4, -20.4, 20.4, 26.4):
+        m.box(wood, -57 + rng.uniform(-1, 1), y - 2.8, 16.4, 57 + rng.uniform(-1, 1), y + 2.8, 18.2, .35)
+    for x in (-40, 40):
+        m.box(wood, x - 1.6, -29, 13.2, x + 1.6, 29, 16.4, .3)  # what the benches sit on
+        m.box(wood, x - 1.6, -15.6, 26, x + 1.6, 15.6, 29, .3)
+        for side in (-1, 1):  # legs that lean
+            start = len(m.tris)
+            m.box(wood, x + 1.6, -1.8, 0, x + 3.4, 1.8, 30, .3)
+            m.moved(lambda p, side=side: (p[0], p[1] + side * (19.5 - p[2] * .36), p[2]), start)
+        way = 1 if x < 0 else -1
+        m.tube(wood, [(x + way * 2, 0, 14.6), (x + way * 18, 0, 28.6)], 1.3, 6)
+    return m
+
+
+def tool_mailbox(look):
+    """Somebody's old toolbox on a post. It says it's for mail, but it's mostly bills."""
+    m = Mesh()
+    m.box(OLD_WOOD, -1.8, -1.8, 0, 1.8, 1.8, 40, .3)
+    m.box(OLD_WOOD, -9, -3.4, 39, 9, 3.4, 40.4, .3)
+    start = len(m.tris)
+    m.box(look.colour, -10, -4.6, 40.4, 10, 4.6, 48, .5)
+    m.box(look.colour, -10.3, -4.9, 48, 10.3, 4.9, 52, 1.2)
+    for x in (-6, 6):  # latches
+        m.plank(CHROME, x - .9, -5.4, 45.6, x + .9, -4.6, 49.6)
+    m.tube(DARK, [(-4.4, 0, 51.8), (-3.6, 0, 54), (3.6, 0, 54), (4.4, 0, 51.8)], .5, 6)
+    m.plank(RED, 10, -1, 46, 10.6, 1, 47)  # a flag, up
+    m.plank(RED, 10, -1, 47, 10.6, 3.4, 51)
+    m.moved(lambda p: (p[0] * cos(.09) - (p[2] - 40.4) * sin(.09) * .3, p[1], p[2] + p[0] * .05), start)
+    return m
+
+
+def basket(look):
+    """A hanging basket on three chains. Its hook is at the top, at 0."""
+    m = Mesh()
+    bowl = [(-27, 0), (-26.4, 4.6), (-23.4, 7.4), (-19.6, 8.4)]
+    m.lathe(OLD_WOOD, (0, 0, 0), bowl[::-1], 14, "z", 1, True)
+    m.lathe("dea_cardboard", (0, 0, .4), [(z, max(0, r - .5)) for z, r in bowl[::-1]], 14, "z", 1)
+    m.lathe("t7_dirt_rocky_02", (0, 0, 0), [(-21, 7.7), (-20.6, 0)], 14, "z", 1)
+    for k in range(3):
+        t = 2 * pi * k / 3
+        m.tube(DARK, [(8 * cos(t), 8 * sin(t), -19.8), (.4 * cos(t), .4 * sin(t), -2)], .22, 4)
+    m.tube(DARK, [(0, 0, -2.4), (0, 0, -.6), (.9, 0, 0), (1.5, 0, -.8)], .28, 5)
+    return m
+
+
+def fishing_rod(look):
+    """A fishing rod, 84 long, standing on its handle."""
+    m = Mesh()
+    m.tube("dea_cardboard", [(0, 0, 0), (0, 0, 13)], .75, 8)
+    m.tube(look.colour, [(0, 0, 13), (0, 0, 50), (.6, 0, 70), (1.8, 0, 84)], [.42, .3, .2, .1], 6)
+    m.lathe(DARK, (0, -2.2, 10), [(-1.4, 0), (-1.4, 1.7), (1.4, 1.7), (1.4, 0)], 12, "y", 1)
+    m.lathe(DARK, (0, -2.2, 10), [(-1.4, 0), (-1.4, 1.7), (1.4, 1.7), (1.4, 0)], 12, "y", 1, True)
+    m.tube(CHROME, [(1.4, -3.6, 10), (3.4, -4.4, 10), (3.4, -4.4, 11.6)], .3, 5)
+    for z in (24, 36, 48, 60):
+        m.lathe(CHROME, (0, -.9, z), [(-.12, .7), (.12, .7), (.12, .45), (-.12, .45), (-.12, .7)], 8, "z")
+    return m
+
+
 def hubcap(look):
     """A hub cap, 14 across, flat against whatever it's nailed to. It faces -y. look.crush picks one of three designs."""
     m, tin = Mesh(), look.colour
@@ -1693,6 +1850,14 @@ def cat_hit(model, look):
     return m
 
 
+def picnic_hit(model, look):
+    m = Mesh()
+    wood = "bullet_collision_wood"
+    for box in ((-58, -16.4, 28, 58, 16.4, 31), (-57, -29, 13, 57, -17.6, 18.4), (-57, 17.6, 13, 57, 29, 18.4), (-42, -16, 0, -36, 16, 28), (36, -16, 0, 42, 16, 28)):
+        m.plank(wood, *box)
+    return m
+
+
 def yarn_hit(model, look):
     m = Mesh()
     m.plank(SOFT, -8.2, -8.2, 1, 8.2, 8.2, 19)
@@ -1712,7 +1877,7 @@ def mouse_hit(model, look):
     return m
 
 
-HITS = {cat: cat_hit, yarn: yarn_hit, mouse: mouse_hit, free: free_hit, sedan: car_hit, coupe: car_hit, wagon: car_hit, hatch: car_hit, pickup: car_hit, van: car_hit, camper: home_hit, rv: home_hit, boat: boat_hit, mattress: mattress_hit}
+HITS = {cat: cat_hit, yarn: yarn_hit, mouse: mouse_hit, free: free_hit, sedan: car_hit, coupe: car_hit, wagon: car_hit, hatch: car_hit, pickup: car_hit, van: car_hit, camper: home_hit, rv: home_hit, boat: boat_hit, mattress: mattress_hit, picnic: picnic_hit}
 
 
 # --- What each one looks like -------------------------------------------------------------
@@ -1778,6 +1943,12 @@ LOOKS = {
     "buoy_orange": Look(buoy, colour="dea_paint_orange", other="dea_plastic_white"), "buoy_green": Look(buoy, colour="dea_plastic_white", other="dea_paint_green"),
     "picket": Look(picket, colour="dea_boards_white"), "picket_broken": Look(picket, colour="dea_boards_white", crush=1), "lattice": Look(lattice, colour="dea_boards_white"),
     "hubcap_spokes": Look(hubcap, colour=CHROME), "hubcap_fins": Look(hubcap, colour="t7_metal_bare_chrome_brushed", crush=1), "hubcap_arms": Look(hubcap, colour="t7_metal_paint_worn_grey", crush=2),
+    "grill_red": Look(grill, colour="dea_paint_maroon", pose="open", seed=1), "grill_green": Look(grill, colour="dea_paint_green", pose="shut", seed=2), "grill_black": Look(grill, colour=DARK, pose="shut", seed=3),
+    "grill_bare": Look(grill, colour="dea_paint_teal", pose="bare", seed=4), "grill_dead": Look(grill, colour=RUSTY, pose="dead", seed=5), "grill_gutted": Look(grill, colour="dea_paint_orange", pose="dead", seed=1, crush=1),
+    "lid_red": Look(grill_lid, colour="dea_paint_maroon"), "lid_rust": Look(grill_lid, colour=RUSTY), "lid_blue": Look(grill_lid, colour="dea_paint_blue"),
+    "kettle_black": Look(kettle, colour="t7_metal_paint_worn_grey_dk", pose="shut"), "kettle_orange": Look(kettle, colour="dea_paint_orange", pose="open"),
+    "picnic": Look(picnic), "tool_mailbox": Look(tool_mailbox, colour="dea_paint_blue"), "basket": Look(basket), "rod_red": Look(fishing_rod, colour="dea_paint_red"), "rod_sea": Look(fishing_rod, colour="dea_paint_sea"),
+    "lawnmower": Look(free, source="lawnmower", feel="metal"),
     "quilt": Look(quilt, seed=4), "tire_swing": Look(tireswing), "planets": Look(planets),
     "mattress_plain": Look(mattress, dict(paint="#cbb994", second="#cbb994", pattern=2, seed=9), sag=2.6, seed=6),
     # Free ones, from Poly Haven

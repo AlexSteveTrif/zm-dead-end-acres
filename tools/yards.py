@@ -636,6 +636,8 @@ def picket_garden(p):
             p.prop(kind, min(u, p.long - 9), 9 + 9 * row, 2, 47 * k + 90 * row, .5 + .07 * ((k * 3 + row) % 4), False)
     p.prop("farm_tools_wateringcan", p.long * .3, p.deep - 14, 3, 200, .8, False)
     p.prop("dea_gnome", p.long * .74, p.deep - 14, 2.6, -10, .9, False)
+    crook(p, p.long * .2, 9)
+    crook(p, p.long * .8, 9, -1)
     n = max(1, round(p.long / 62))
     for k in range(n):  # lattice along the wall, for something to climb on one day
         p.prop("dea_lattice", p.long * (k + .5) / n, 2.4, 3, 90, .95, False)
@@ -696,6 +698,103 @@ def wreckage(p):
     lamp(p.s, x, y, 30, 130, "1 0.5 0.18", 10.6)
 
 
+def crook(p, u, v, lean=1):
+    """A basket of flowers on a bent pole."""
+    x, y = p.at(u, v)
+    c, d = p.at(u + 12 * lean, v)
+    p.s.tube(x, y, 0, 82, .8, DARK, 6)
+    p.s.pole((x, y, 82), (x + (c - x) * .5, y + (d - y) * .5, 88), .7, DARK)
+    p.s.pole((x + (c - x) * .5, y + (d - y) * .5, 88), (c, d, 84), .7, DARK)
+    p.prop("dea_basket", u + 12 * lean, v, 84, 30, 1, False)
+    for k in range(4):
+        p.prop(FLOWERS[k % 3], u + 12 * lean + 3.6 * cos(1.57 * k), v + 3.6 * sin(1.57 * k), 62.6, 83 * k, .34 + .03 * k, False)
+
+
+def board(p, u, v, low, wide, lines, legs=True):
+    """A plank sign with stencil letters, on two posts or on two arms from the wall. lines are (words, how tall)."""
+    from looks import Wall
+    (xa, ya), (xb, yb) = p.at(u - wide / 2, v), p.at(u + wide / 2, v)
+    facing = {"S": "N", "N": "S", "W": "E", "E": "W"}[p.y.back]
+    w = Wall((min(xa, xb), min(ya, yb), max(xa, xb), max(ya, yb)), facing)
+    tall = sum(t + 4 for _, t in lines) + 4
+    p.box(u - wide / 2, u + wide / 2, v - 1.6, v, low, low + tall, own("boards_yellow"), False)
+    for e in (-1, 1):
+        a = u + e * wide * .38
+        p.box(a - 1.4, a + 1.4, v - 4.4 if legs else 0, v - 1.6, 0 if legs else low + tall - 9, low + tall - (3 if legs else 6), DARK_WOOD, False)
+    top = low + tall - 4
+    for words, t in lines:
+        p.s.words(w, words, wide / 2, top - t, t, .4)
+        top -= t + 4
+
+
+def barbecues(p):
+    """Grills that work, or will as soon as you've paid. Everything here was somebody else's last week."""
+    p.box(3, p.long - 3, 4, p.deep - 4, 0, .9, PLYWOOD, False)
+    for kind, u, turn in (("grill_green", 24, 84), ("grill_red", 66, 96), ("kettle_black", 101, 40), ("grill_black", 131, 88)):
+        p.prop("dea_" + kind, u, 24, .9, turn, 1)
+    for u, v in ((46, 12), (88, 14), (147, 30)):
+        p.prop("tank_propane_metal", u, v, .9, 50 * v, .95)
+    board(p, 49, 19, 64, 90, (("GRILLS", 13), ("MOSTLY FIXED", 7)), False)  # out past the air conditioner in the window
+
+
+def grill_parts(p):
+    """Where barbecues go when they can't be saved, and come back from in pieces."""
+    for kind, u, v, z, turn, size in (("grill_dead", 20, 20, 0, 70, 1), ("grill_bare", 60, 19, 0, 97, 1), ("lid_red", 92, 14, 0, 110, 1), ("lid_rust", 96, 13, 13, 60, .96), ("lid_blue", 122, 24, 13, (0, 80, 180), 1), ("grill_gutted", 145, 16, 0, 84, 1), ("kettle_orange", 167, 24, 11.4, (0, 200, 84), .9)):
+        p.prop("dea_" + kind, u, v, z, turn, size)
+    for k, (u, v) in enumerate(((40, 10), (78, 8), (82, 27), (128, 8))):
+        p.prop("tank_propane_metal", u, v, 0 if k % 3 else 7.4, 40 * k if k % 3 else (90, 40, 0), .95)
+    for k in range(5):  # legs, in a pile nobody dares to touch
+        p.prop("farm_tools_wrench" if k == 4 else "debris_metal_pipe_03", 108 + 2 * k, 30 - 2 * k, .8 + .7 * k, 80 + 17 * k, .28 if k < 4 else 1, False)
+    board(p, 120, 5, 58, 84, (("PARTS", 12), ("LIDS SOLD ALONE", 6)))
+
+
+def welding(p):
+    """The repair shop. The sparks are normal. The smell isn't."""
+    from places import lamp, wire
+    from setpieces import effect
+    p.prop("tank_welding_dolly_full", 12, 15, 0, 20, 1)
+    p.prop("workbench_wood_rolling_shell", 50, 18, 0, 0, 1)
+    p.prop("dea_grill_gutted", 44, 18, 40.4, 92, .92)
+    p.prop("dea_lid_rust", 82, 17, 0, 30, 1)
+    p.prop("bucket_plastic_small_blue_dirty", 86, 31, 0, 0, .8, False)
+    p.prop("farm_tools_wrench", 68, 20, 40.6, 70, 1, False)
+    x, y = p.at(40, 24)
+    effect(Unseen(p.s, random.Random("sparks")), "electric/fx_elec_sparks_bounce_sm_orange", x, y, 52)
+    lamp(p.s, x, y, 62, 110, "0.72 0.85 1", 10.8)
+    wire(p.s, (*p.at(13, 19), 34), (*p.at(34, 22), 50), 9, .5, DARK)  # the hose
+
+
+def cart_corner(p):
+    """Carts, fixed while you wait, by somebody whose cats are helping."""
+    from catnap import cat
+    for u in (4, 62):  # shelves of things that will work again one day
+        for v in (3, 19):
+            p.box(u, u + 2, v, v + 2, 0, 66, own("paint_red"), False)
+    for z in (12, 32, 52):
+        p.box(4, 64, 3, 21, z, z + 1.4, own("paint_red"), False)
+    for kind, u, v, z, turn, size in (("microwave_oven_stainless_01", 20, 12, 13.4, 90, .6), ("dea_old_tv", 48, 12, 13.4, -8, .7), ("zm_der_radio_receiver", 17, 12, 33.4, 10, .9), ("zm_der_radio_receiver", 17, 12, 41.4, -6, .84), ("gramophone", 42, 12, 33.4, 80, .4),
+                                      ("fan_electric_floor", 57, 12, 33.4, 0, .36), ("box_cardboard_d_closed", 15, 12, 53.4, 88, .7), ("light_lamp_vintage_02", 34, 12, 53.4, 0, .9), ("zm_zod_phone_vintage", 50, 12, 53.4, 96, 1)):
+        p.prop(kind, u, v, z, turn, size, False)
+    p.prop("shopping_cart_aluminum", 80, 15, 0, 6, .9)
+    p.prop("shopping_cart_plastic", 101, 15, 0, -9, .9)
+    p.prop("water_cooler_box", 40, 26, 0, 88, 1.1, False)
+    for k, kind in enumerate(("rod_red", "rod_sea", "rod_red")):
+        p.prop("dea_" + kind, 67 + 3 * k, 5, .4, (0, 90, 4 - 3 * k), 1, False)
+    q = Unseen(p.s, random.Random("cart cats"))
+    cat(q, *p.at(80, 15), 20, p.out + 6, "sit", .66)
+    cat(q, *p.at(14, 26), 0, p.out + 20, "loaf", .84)
+
+
+def mown(p):
+    """The only lawnmower in the park, resting. The grass round it has nothing to worry about."""
+    mid = p.long / 2
+    p.prop("dea_lawnmower", mid, min(p.deep / 2, 24), 0, 92, 1)
+    p.prop("crate_milk_plastic_grey", mid + 29.6, min(p.deep / 2, 24) + 1, 29.6, 92, 1.3, False)  # behind the seat, for cans
+    p.prop("dea_can_red", mid + 27, min(p.deep / 2, 24) + 3, 30.4, 0, 1, False)
+    p.prop("farm_tools_rake_01", p.long - 5 if p.long < 90 else p.long - 7, 4, 37, (0, 90, -84), .9, False)
+    p.prop("dea_tool_mailbox", 6, p.deep - 4, 0, 88, .9, False)
+
+
 class Unseen:
     """Draws on the same map with a shuffle of its own, so what it makes never moves anything else in the park."""
     def __init__(self, s, rng):
@@ -715,7 +814,8 @@ def pretend(s):
 
 # Yards that became something special, by their south-west corner. The layout still knows them by their old names, because all it
 # needs to know is that they're solid
-SPECIAL = {(216, -360): front_lawn, (216, 1096): picket_garden, (-608, -960): living_room, (-840, 448): pallet_fence, (-600, -672): wreckage}
+SPECIAL = {(216, -360): front_lawn, (216, 1096): picket_garden, (-608, -960): living_room, (-840, 448): pallet_fence, (-600, -672): wreckage,
+           (-1008, -2080): barbecues, (-1168, -1896): grill_parts, (-976, -1896): welding, (-2432, -816): cart_corner, (-952, 784): mown, (256, 1856): mown}
 
 
 # --- Islands: things out in the open to run round -----------------------------------------

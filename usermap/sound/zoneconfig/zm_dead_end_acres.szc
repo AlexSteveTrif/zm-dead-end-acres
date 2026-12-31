@@ -19,6 +19,12 @@
  "Filename" : "user_aliases.csv",
  "Specs" : [ ] 
 },
+ {
+ "Type" : "ALIAS",
+ "Name" : "dea_aliases",
+ "Filename" : "dea_aliases.csv",
+ "Specs" : [ ] 
+},
 {
  "Type" : "AMBIENT",
  "Name" : "ambient_mod",

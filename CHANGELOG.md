@@ -17,6 +17,11 @@ What's new in each version of Sunnyvale, newest first.
 - Bed & Beans, the guest shed, is now home to somebody who loves cats and throws nothing away. It has patched walls, a skylight, steps up the wall for the cats, and a shelf right round the inside with about 70 things on it.
 - Two toilets with flowers in them, behind a white picket fence across from the start trailer.
 - A couch and an armchair out on the grass, a rug drying on a fence made of pallets, a tidy garden with a picket fence, and tire swings on two trees.
+- A barbecue yard next to Randy's: grills for sale (mostly fixed), a pile of parts, and a repair bench with sparks flying.
+- A ride-on lawnmower, parked in two places. It's the first model made for this map with Higgsfield.
+- The Ice Box has a big old air conditioner on its roof. You hear it humming outside, and inside over the ice.
+- Next to the cat lover's shed, somebody fixes shopping carts and old appliances. The cats are helping.
+- Better picnic tables, a toolbox that's now a mailbox, hanging flower baskets, and pink insulation in Julian's unfinished addition.
 - Rusty garbage cans, white lattice under the porches and the deck, and hub caps that look like hub caps.
 
 **Fixed**

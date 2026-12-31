@@ -2,7 +2,7 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 6:57 PM
+**Last changed:** 30 December 2026, 7:48 PM
 
 ## In my game
 
@@ -23,12 +23,14 @@ Nobody has tried these in the game yet:
 **Version 0.8.** Every check passes, and it needs a full build: Compile, Light and Link.
 
 - Nothing floats anymore.
-- Everything on my list that needs no Higgsfield models: the burning pickup, the wrecked living room, the two toilets, the cat lover's shed, picket fences, tire swings, the couch on the lawn, the pallet fence, garbage cans, lattice and hub caps.
+- Everything on my list that needs no Higgsfield models: the burning pickup, the wrecked living room, the two toilets, the cat lover's shed, picket fences, tire swings, the couch on the lawn, the pallet fence, garbage cans, lattice, hub caps, the barbecue yard, the cart corner, picnic tables, the toolbox mailbox and the insulation.
+- The lawnmower from Higgsfield, twice: on the entrance road and behind the supervisor's office.
+- The air conditioner on the Ice Box, with our own hum. Is it the right loudness, and does it loop without a click?
 - What to look at in the game: the size and direction of the fire and smoke on Trailer Row, because my pictures can't show effects, and whether it still runs smoothly there and in the shed.
 
 ## Next
 
-1. **New things for the park.** They're under "Fourth playtest notes" in `docs/PLAN.md`: what's left are the ones that need Higgsfield, such as the lawnmower and the barbecue yard. I'm setting that up in a session of its own, and it's waiting for my OK on a first test model.
+1. **New things for the park.** They're under "Fourth playtest notes" in `docs/PLAN.md`: what's left are the Higgsfield models: two cars outside Julian's (originals, not copies), three grills, a welding mask, boom box, cooler, pet carrier, folding lawn chair and camper van. That's 282.5 of my 1,027.75 credits, and it needs my yes first.
 2. **What I think of 0.6 and 0.7.** After that, a build with Light on Medium, more inside the trailers, and maybe the cats.
 3. Then the later phases in `docs/PLAN.md`: a bigger quest, sound, and an online test. Ask me before starting one.
 

@@ -178,14 +178,16 @@ My notes from playing 0.7.
 |---|---|---|
 | [x] | Some things are still floating | 160 did, and 15 stacks of boards went right through walls and fences. All fixed, but not built yet. `tools/preview/floating.py` finds them, and names the line of code that made each one |
 | [ ] | More assets in the game, to make it look unique | I pick from a list of things seen in the backgrounds of the show. Everything becomes our own design |
-| [ ] | A good lawnmower | The Mod Tools don't have one, so we make our own |
+| [x] | A good lawnmower | Our own design, made with Higgsfield. It stands on the entrance road and behind the supervisor's office |
+| [x] | An air conditioner on the ice rink, humming | A real one on the roof of the Ice Box, and a hum we made ourselves in `tools/sound.py` |
+| [ ] | Two really good cars outside Julian's | A big worn-out sedan somebody lives in, and a black eighties-style coupe. Our own designs, never copies of the ones in the show |
 | [x] | A very detailed shed for somebody who loves cats | Our own guest shed, Bed & Beans, rebuilt in `tools/shed.py`. It keeps its own name, shape and colours, and isn't a copy of anybody's |
-| [ ] | An area with a lot of barbecues, as a nod to the season 3 episode | A repair yard for grills in every state. Our own signs and layout. Next to Randy's on Low Rent Lane is the likely spot |
+| [x] | An area with a lot of barbecues, as a nod to the season 3 episode | A repair yard next to Randy's: grills for sale, parts, and a bench with sparks. Our own signs and layout |
 | [x] | A wrecked corner, as a nod to the start of season 2 | On Trailer Row, right behind the first gate: the pickup, and a living room on the lawn with a small fire |
 | [x] | The pickup on its roof is on fire | Treyarch's burnt pickup, `veh_t7_civ_truck_pickup_dead`, looks right upside down. The Mod Tools also have three fires made for vehicles: `fire/fx_fire_vehicle_sector`, `destruct/fx_vdest_car_fire_burn` (with smoke) and `destruct/fx_vdest_car_engine_fire_frnt` (with sparks). Any new effect needs a line in the zone file |
 | [x] | A couple of toilets on the front yard | Two real toilets are in the Mod Tools. They go on the grass by the start trailer, where everybody sees them first |
 
-**Done so far, all without Higgsfield:** 2, 6, 8, 9, 10, 11, 17, 22, 24, 25, 26 and 27, for version 0.8. The rest wait for models. I'm connecting Higgsfield to Claude, to make the models that nobody has. That has a session of its own.
+**Done so far, all without Higgsfield:** 2, 6, 8 to 12, 14, 15, 17 to 19, 21 to 28 and most of 20, for version 0.8. The rest wait for models. I'm connecting Higgsfield to Claude, to make the models that nobody has. That has a session of its own.
 
 What I can pick from, seen in set photos and stills. "Ready" means the Mod Tools have a real model:
 

@@ -18,6 +18,7 @@ Add a line when something breaks, or when the game turns out to work differently
 - **Light** is in `tools/light.py`, with the reasons. Treyarch's own recipe is in the Mod Tools: `map_source/_prefabs/mp/mp_combine/mp_combine_light.map` and the guides in `docs_modtools`. Everything counts in stops, where one more is twice as bright. Lamps have to be close to the sun's number or they do nothing, and the range the picture may brighten in (`evmin` to `evmax`) has to stay about 2 stops wide.
 - **Turning the sun** means turning the sky with it: `skyRotation` goes down by as much as `yaw` goes up.
 - **Treyarch's models in our colours:** a new entry with their settings and a `skinOverride`, like `REPAINTED` in `tools/models.py`. It keeps their shape, their bumps and their lighter versions for far away.
+- **Sounds** that never stop are loopers: a `script_struct` with `script_label` "looper". The sound itself needs a line in `dea_aliases.csv`, and that list has to be in the map's `.szc` file. `tools/sound.py` does all of it.
 - **Effects** (`.efx`) are plain text. Z is up. Glowing pictures can't look brown. The ones with `lit` in their name can.
 - **Model walls.** Our own models are only visible from the outside of each face. A tub or a boat needs faces on the inside too.
 - **The game holds on to the map's files** the whole time it runs. Copying a build needs it closed.

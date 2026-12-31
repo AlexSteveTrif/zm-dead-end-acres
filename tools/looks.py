@@ -67,7 +67,7 @@ TINTS = {
     "gravel_over": ("t7_rock_sand_crumbled_medium_blend", .40, .37, .33), "carpet_red": ("t7_cloth_carpet_cairo_01", .42, .16, .12),
     "curtain_green": ("t7_cloth_cotton_01_grey", .42, .50, .26), "curtain_blue": ("t7_cloth_cotton_01_grey", .30, .42, .55),
     "plastic_white": ("t7_plastic_base_clean", .70, .68, .62), "plastic_green": ("t7_plastic_base_clean", .10, .26, .16), "plastic_pink": ("t7_plastic_base_clean", .84, .30, .38),
-    "boards_yellow": ("t7_wood_worn_painted_white", .78, .56, .24), "boards_red": ("t7_wood_worn_painted_white", .50, .13, .10), "boards_white": ("t7_wood_worn_painted_white", .97, .97, .94), "shakes": ("p7_vld_wood_shingle_white", .60, .46, .33),
+    "boards_yellow": ("t7_wood_worn_painted_white", .78, .56, .24), "boards_red": ("t7_wood_worn_painted_white", .50, .13, .10), "boards_white": ("t7_wood_worn_painted_white", .97, .97, .94), "shakes": ("p7_vld_wood_shingle_white", .60, .46, .33), "insulation": ("t7_cloth_carpet_wool_thick", .90, .56, .52),
     "bag_black": ("mtl_p7_trash_bag_green", .052, .052, .056),
     **{f"fur_{n}": ("t7_cloth_cotton_01_grey", *c) for n, c in {"orange": (1, .42, .10), "black": (.045, .045, .05), "grey": (.42, .45, .50), "brown": (.42, .26, .15)}.items()},
     "fur_white": ("t7_plaster_smooth_light_01", .93, .90, .84), "fur_cream": ("t7_plaster_smooth_light_01", .90, .70, .46),
@@ -985,7 +985,7 @@ def dress_prop(s, b):
     elif kind == "rowboat":
         p.prop("boat_small_01", n * .5, w * .5, 0, 4, 1.1)
     elif kind == "table":
-        table(p)
+        p.prop("dea_picnic", n * .5, w * .5, 0, 0, n / 128)
     elif kind == "net":
         net(s, (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, 0, b.turn, n - 4, w - 4, h)
     elif kind == "couch":

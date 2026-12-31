@@ -8,6 +8,8 @@ They come from Poly Haven (https://polyhaven.com), which gives everything away f
 Blender works without opening a window. It makes each model light enough for the game and gives it the right size, and it
 turns the pictures into the kinds Black Ops 3 wants. Downloads and results stay in free-models/, which isn't on GitHub,
 because this makes it again. tools/models.py lists the results with our own models, under their names on the map.
+
+The ones with a file= are our own designs, made with Higgsfield. They can't be downloaded again, so keep free-models/higgsfield/.
 """
 import hashlib
 import json
@@ -24,13 +26,16 @@ READY = HOME / "ready"
 # source: its name at Poly Haven. size: how much bigger than in real life. tris: the most triangles it may have.
 # dots: how wide its pictures are. thin: parts nobody looks at closely, and the share of their triangles to keep.
 # without: paints to leave out. hide: names of real companies, painted over (left, top, right, bottom in a 2048 picture)
-Free = namedtuple("Free", "source size tris dots thin without hide", defaults=(1.0, 99999, 1024, {}, (), ()))
+# file: where it is, for one that isn't from Poly Haven. long: how long it is in the game, in inches, because its own size means
+# nothing. turn: how far to turn it so its front points to x
+Free = namedtuple("Free", "source size tris dots thin without hide file long turn", defaults=("", 1.0, 99999, 1024, {}, (), (), "", 0, 90))
 MODELS = {
     "gnome": Free("garden_gnome", tris=5000),
     "chair_white": Free("plastic_monobloc_chair_01"),
     "old_tv": Free("Television_01", hide=((763, 1423, 949, 1459), (1030, 1518, 1066, 1694), (1698, 94, 1768, 242))),
     "sofa_brown": Free("sofa_03", dots=2048, without=("sofa_03_fringe",)),  # the fringe on its cushions needs a see-through picture
     "covered_car": Free("covered_car", size=1.2, dots=2048, thin={"wheel": .25}),  # our cars are 1.2 times life size too
+    "lawnmower": Free(file="higgsfield/lawnmower_no_crate.glb", long=80, turn=180, dots=2048),
 }
 AGAIN = {"chair_green": ("chair_white", (.14, .37, .23))}  # the same model in another colour
 
@@ -44,6 +49,64 @@ def ask(url):
 
 def gltf(source):
     return HOME / source / f"{source}_2k.gltf"
+
+
+def path_of(free):
+    return HOME / free.file if free.file else gltf(free.source)
+
+
+def growth(free, parts):
+    """Runs inside Blender. How to turn and size a model so it's in inches, with its front to x."""
+    import numpy as np
+    from mathutils import Matrix
+    size = 39.3701 * free.size  # from metres
+    if free.long:
+        spots = np.array([o.matrix_world @ v.co for o in parts for v in o.data.vertices])
+        size = free.long / float((spots.max(0) - spots.min(0))[:2].max())
+    return Matrix.Rotation(np.radians(free.turn), 4, "Z") @ Matrix.Scale(size, 4)
+
+
+def inside(o):
+    """Runs inside Blender. The pictures packed into a model's own file: its colour, its bumps, and how rough and metal it is."""
+    skin = next(n for n in o.data.materials[0].node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+
+    def behind(name):
+        links = list(skin.inputs[name].links)
+        while links:
+            node = links.pop(0).from_node
+            if node.type == "TEX_IMAGE":
+                return node.image
+            links += [link for socket in node.inputs for link in socket.links]
+    return {k: im for k, im in (("diff", behind("Base Color")), ("normal", behind("Normal")), ("arm", behind("Roughness"))) if im}
+
+
+def patches(o, grow):
+    """Runs inside Blender. Triangles that close the small tears in a model, in the colours of what's next to them."""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    flat, old = bm.loops.layers.uv.active, set(bm.faces)
+    bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
+    new = [f for f in bm.faces if f not in old]
+    at, out = grow @ o.matrix_world, []
+    for f in new:
+        beside = next(((mine, theirs) for mine in f.loops for theirs in mine.edge.link_loops if theirs.face in old), None)
+        turned = beside is not None and beside[0].vert == beside[1].vert  # neighbours go round an edge in opposite ways
+        corners = []
+        for loop in f.loops:
+            near = next((q for q in loop.vert.link_loops if q.face in old), None)
+            corners.append((at @ loop.vert.co, near[flat].uv.copy() if near else None))
+        colour = next(uv for _, uv in corners if uv is not None)
+        corners = corners[::-1] if turned else corners
+        for k in range(1, len(corners) - 1):
+            a, b, c = corners[0], corners[k], corners[k + 1]
+            n = (b[0] - a[0]).cross(c[0] - a[0])
+            if n.length > 1e-6:
+                n.normalize()
+                out += [(*p, *n, colour[0], 1 - colour[1]) for p, _ in (a, b, c)]  # one colour, because the picture jumps about here
+    bm.free()
+    return out, len(new)
 
 
 def download(source):
@@ -76,9 +139,9 @@ def prepare(name, free):
     import numpy as np
     from mathutils import Matrix
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=str(gltf(free.source)))
+    bpy.ops.import_scene.gltf(filepath=str(path_of(free)))
     parts = [o for o in bpy.context.scene.objects if o.type == "MESH"]
-    grow = Matrix.Rotation(np.pi / 2, 4, "Z") @ Matrix.Scale(39.3701 * free.size, 4)  # metres to inches, and its face to x
+    grow = growth(free, parts)
     count = lambda o: sum(len(p.vertices) - 2 for p in o.data.polygons)
     share = {o: next((v for k, v in free.thin.items() if k in o.name), None) for o in parts}
     rest = sum(count(o) for o in parts if share[o] is None)
@@ -119,6 +182,10 @@ def prepare(name, free):
                     n = (turn @ mesh.corner_normals[loop].vector).normalized()
                     corners.append((*(at @ mesh.vertices[v].co), *(n if n.dot(face) > 0 else face), flat[loop].vector[0], 1 - flat[loop].vector[1]))
         o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh_clear()
+        if free.file:
+            more, holes = patches(o, grow)
+            corners += more
+            print(f"READY {name}: closed {holes} tears")
     got = np.array(corners)
     low, high = got[:, :3].min(0), got[:, :3].max(0)
     move = np.array([-(low[0] + high[0]) / 2, -(low[1] + high[1]) / 2, -low[2]])
@@ -150,7 +217,7 @@ def prepare(name, free):
 
     # The pictures. Rows run from the top
     def load(path, plain=True):
-        im = bpy.data.images.load(str(path))
+        im = path if isinstance(path, bpy.types.Image) else bpy.data.images.load(str(path))
         im.colorspace_settings.name = "Non-Color"  # as they are in the file
         w, h = im.size
         a = np.empty(w * h * 4, np.float32)
@@ -177,7 +244,7 @@ def prepare(name, free):
         im.filepath_raw, im.file_format = str(READY / f"{name}_{end}.png"), "PNG"
         im.save()
 
-    pictures = {p.stem.rsplit("_", 2)[1] if "nor_gl" not in p.stem else "normal": p for p in (HOME / free.source / "textures").glob("*.jpg")}
+    pictures = inside(parts[0]) if free.file else {p.stem.rsplit("_", 2)[1] if "nor_gl" not in p.stem else "normal": p for p in (HOME / free.source / "textures").glob("*.jpg")}
     colour, bumps, surface = load(pictures["diff"]), load(pictures["normal"]), load(pictures.get("arm") or pictures["rough"])
     # A spread of spots all over the model, by how big each triangle is, to see what its surface is really like
     tri, rng = got.reshape(-1, 3, 8), np.random.default_rng(1)
@@ -206,7 +273,7 @@ def prepare(name, free):
     least, most = (float(v) for v in np.percentile(seen(gloss), (1, 99)))
     most = max(most, least + .5)
     save((gloss - least) / (most - least), "g")
-    if "arm" in pictures and np.percentile(seen(surface[..., 0]), 5) < .97:
+    if "arm" in pictures and not free.file and np.percentile(seen(surface[..., 0]), 5) < .97:
         save(surface[..., 0], "o")
     wide = got[:, :3].max(0) - got[:, :3].min(0)
     info.update(shine=[round(least, 1), round(most, 1)], corners=[[round(float(v), 4 if k > 2 else 3) for k, v in enumerate(c)] for c in got], hit=hit)
@@ -220,7 +287,8 @@ def look(name, free):
     import bpy
     import numpy as np
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=str(gltf(free.source)))
+    bpy.ops.import_scene.gltf(filepath=str(path_of(free)))
+    grown = growth(free, [o for o in bpy.context.scene.objects if o.type == "MESH"])
     data = json.loads((READY / f"{name}.json").read_text())
     c = np.array(data["corners"])
     wide = float((c[:, :3].max(0) - c[:, :3].min(0)).max())
@@ -228,8 +296,8 @@ def look(name, free):
     bpy.context.collection.objects.link(root)
     for o in [o for o in bpy.context.scene.objects if o.parent is None and o is not root]:
         o.parent = root
-    root.scale = [39.3701 * free.size] * 3
-    root.rotation_euler = (0, 0, np.pi / 2)
+    root.scale = grown.to_scale()
+    root.rotation_euler = (0, 0, np.radians(free.turn))
     root.location = (0, 0, wide * 1.12)
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata([tuple(p) for p in c[:, :3]], [], [(k, k + 1, k + 2) for k in range(0, len(c), 3)])
@@ -319,8 +387,10 @@ def main():
     if what not in ("", "again", "look"):
         sys.exit(__doc__)
     READY.mkdir(parents=True, exist_ok=True)
-    for free in MODELS.values():
-        if not gltf(free.source).exists():
+    for name, free in MODELS.items():
+        if not path_of(free).exists():
+            if free.file:
+                sys.exit(f"The {name} is one of our own Higgsfield models, and its file isn't here: {path_of(free)}")
             download(free.source)
     late = [n for n in MODELS if what == "again" or not (READY / f"{n}.json").exists()]
     if late:
