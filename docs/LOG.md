@@ -9,6 +9,24 @@ Everything done on the map so far, newest first. Sessions add an entry at the to
 
 **An entry has:** what I asked for, what changed, which build it went into, and what's left over. Keep it under 25 lines.
 
+## 30 December 2026, evening: no more camping
+
+**I asked for:** no more sitting in the alley at Catnap Acres while every zombie comes from the front. Zombies should come through the shut gates at the back, or in the corners, like a real zombies map. Then the same for Julian's trailer, but not through the windows, and the other trailers stay as they are.
+
+**What changed**
+
+- **Why it happened:** the stock game picks a random spot for every zombie. In that alley, 22 of the 23 ways in came from the same side.
+- **Holes under all 15 gates,** on both sides. The script closes them when the gate is bought.
+- **25 more places** where zombies climb out, mostly in corners and along back fences.
+- **`dea_campers.gsc`:** stay within 256 units of one spot for 12 seconds, and 60 out of 100 zombies come up within 800 units, on your own floor and where you aren't looking. No training loop is small enough to set it off.
+- **Two holes in the floor of Julian's,** in the back room and in the addition.
+- **`tools/test/camping.py`** counts the spots where one view covers more than 80% of the zombies, and `run.ps1` runs it. Outside they went from 3,487 to 415 of 8,272, and in Julian's from all 47 to 4. More than 15% of any area fails the test.
+- `tools/digs.py` draws all of the holes.
+
+**Build:** the gates and corners are in 0.8, at 8:13 PM. It's in my game, and nobody has tried it yet. Julian's floor is in the project, for 0.8.1.
+
+**Left over:** I asked for 0.8.1 here by mistake and meant my other session, "Black Ops assets and Blender integration". It builds that one. Two boarded windows I had in mind for corners became spots in the ground, because a new window moves the clutter in the whole park.
+
 ## 28 December 2026, night: signs, fewer commits, and version numbers
 
 **I asked for:** signs that aren't cut off at the edges, far fewer commits, version numbers with a history on GitHub, and then 0.5 in my game.
