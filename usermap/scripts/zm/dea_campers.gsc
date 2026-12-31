@@ -19,6 +19,7 @@
 #define BACKUP_RANGE 800	// how far from you they come out then
 #define BACKUP_ODDS 60		// how many out of 100 of them do. The others come from anywhere, as always
 #define BACKUP_VIEW 60		// degrees to either side of where you're looking that count as in front of you
+#define SAME_FLOOR 24		// a spot this much higher or lower than you is on another floor, so outside when you're in a trailer
 
 function start()
 {
@@ -108,18 +109,33 @@ function pick_spot( a_spots )
 	angles = camper GetPlayerAngles();
 	ahead = AnglesToForward( ( 0, angles[ 1 ], 0 ) );
 	near = [];
+	level_with = [];
 	behind = [];
 
 	foreach ( spot in a_spots )
 	{
-		away = ( spot.origin[ 0 ] - camper.origin[ 0 ], spot.origin[ 1 ] - camper.origin[ 1 ], 0 );
-
-		if ( Length( away ) > BACKUP_RANGE )
+		if ( Distance2D( spot.origin, camper.origin ) > BACKUP_RANGE )
 		{
 			continue;
 		}
 
 		near[ near.size ] = spot;
+
+		if ( Abs( spot.origin[ 2 ] - camper.origin[ 2 ] ) <= SAME_FLOOR )
+		{
+			level_with[ level_with.size ] = spot;
+		}
+	}
+
+	// One that comes out on the other side of a trailer's wall still has to walk round to the door, right in front of you
+	if ( level_with.size )
+	{
+		near = level_with;
+	}
+
+	foreach ( spot in near )
+	{
+		away = ( spot.origin[ 0 ] - camper.origin[ 0 ], spot.origin[ 1 ] - camper.origin[ 1 ], 0 );
 
 		if ( VectorDot( ahead, away ) < Cos( BACKUP_VIEW ) * Length( away ) )
 		{

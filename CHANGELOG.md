@@ -10,6 +10,10 @@ What's new in each version of Sunnyvale, newest first.
 
 *Being made*
 
+**New**
+
+- Julian's trailer isn't a safe place to hide anymore. The floor gave way in two places, in the back room and in the addition, and zombies come up through it. The windows stay closed to them.
+
 **Fixed**
 
 - The air conditioner on the Ice Box hums, outside and over the ice. In 0.8 it's silent.

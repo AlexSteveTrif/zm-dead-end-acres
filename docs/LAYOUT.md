@@ -14,6 +14,7 @@ The 3D version, `docs/sunnyvale-3d.html`, shows the plan as it was on 27 Decembe
 - **Zone:** an area the game switches on when players can reach it. Zombies only spawn in zones that are on.
 - **Ground spawn:** a zombie climbs out of the ground. In the story, these are the patches where the grass is too tall and too green.
 - **Hole:** a zombie digs its way in under a gate that's still shut. There's one on both sides of every gate, and they close when it's bought.
+- **Floor spawn:** a zombie comes up through a hole in a trailer's floor. Only Julian's has them.
 - **Window spawn:** a zombie tears the boards off a window and climbs out of a trailer you can't enter. Players can rebuild the boards for points. There are none in the trailers you can go into.
 
 ## Based on the real park
@@ -210,6 +211,8 @@ Blank squares are off the map: trees, fences and back yards.
 | A6 | Julian's | Ground | In front of Cory and Trevor's | 176, 736 |
 | A7 | Julian's | Ground | Corner of the lawn, by the addition | -1184, -128 |
 | A8 | Julian's | Ground | Halfway down the entrance road | -616, 784 |
+| A9 | Julian's | Floor | Up through the floor of Julian's, by the bed | -424, 184 |
+| A10 | Julian's | Floor | Up through the floor of Julian's addition | -1152, 104 |
 | T1b | Julian's | Hole | Under gate 1, while it's shut | -128, -360 |
 | T2a | Julian's | Hole | Under gate 2, while it's shut | 128, 808 |
 | T3b | Julian's | Hole | Under gate 3, while it's shut | -1192, 640 |

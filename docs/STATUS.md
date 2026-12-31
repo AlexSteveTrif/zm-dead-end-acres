@@ -2,7 +2,7 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 8:25 PM
+**Last changed:** 30 December 2026, 8:30 PM
 
 ## In my game
 
@@ -27,6 +27,7 @@ Nobody has tried these in the game yet:
 - Everything on my list that needs no Higgsfield models: the burning pickup, the wrecked living room, the two toilets, the cat lover's shed, picket fences, tire swings, the couch on the lawn, the pallet fence, garbage cans, lattice, hub caps, the barbecue yard, the cart corner, picnic tables, the toolbox mailbox and the insulation.
 - The lawnmower from Higgsfield, twice: on the entrance road and behind the supervisor's office.
 - The air conditioner on the Ice Box. It's silent in 0.8, because the game turned our sound list away. In 0.8.1 it hums: is it the right loudness, and does it loop without a click?
+- **In the project, for 0.8.1:** zombies come up through two holes in the floor of Julian's. Do they get out without getting stuck, and are they in the way at Pack-a-Punch?
 - What to look at in the game: the size and direction of the fire and smoke on Trailer Row, because my pictures can't show effects, and whether it still runs smoothly there and in the shed.
 
 ## Next
@@ -39,7 +40,6 @@ Ideas in `docs/IDEAS.txt` wait until I say so. The hash driveway is the first.
 
 Waiting for my answer:
 
-- You can still camp inside the trailers, worst of all in Julian's, with one way in. My rule is no zombies through those windows. Keep it that way, or let them in some other way?
 - The board at the front gate says DEAD END ACRES, and so does the game's menu. The rule is that players only ever see Sunnyvale. Which one should it say?
 - Do I want the commit rule in a settings file that all my projects read, for games I make later?
 - 225 rust and dirt streaks on the trailers have never been visible, because they face into the walls. Turning them round is one small change, in `trailer()` in `tools/looks.py`. Do I want them?

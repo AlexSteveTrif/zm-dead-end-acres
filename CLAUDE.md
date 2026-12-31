@@ -42,7 +42,7 @@ Long conversations fill up, get slow and lose details, so I work in short ones. 
 | `tools/looks.py` | What everything looks like: textures, colours, roofs, fences, trees and junk. Used by `tools/greybox.py` | Yes |
 | `tools/light.py` | Everything about light: the sun, the sky, contrast, haze, sun rays, lamps and light probes. `py tools/light.py` puts the sun in the main map file | Yes |
 | `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py` | The big things: the bar and gym, burger RV and mattress ring, the garbage mountain and the rest of the Dump, the docks and camp, and the inside and signs of the newer trailers. Used by `tools/looks.py` | Yes |
-| `tools/digs.py` | What the holes under the shut gates look like. Where they are comes from `GATE_SPAWNS` in `tools/layout.py`. Used by `tools/looks.py` | Yes |
+| `tools/digs.py` | What the holes look like: under the shut gates, and in the floor of Julian's. Where they are comes from `GATE_SPAWNS` and `SPAWNS` in `tools/layout.py`. Used by `tools/looks.py` | Yes |
 | `tools/shed.py` | Bed & Beans, the cat lover's guest shed: its patched walls, its roof, and everything crammed inside. Used by `tools/places.py` | Yes |
 | `tools/catnap.py` | Catnap Acres: the obstacle course, the cat rooms, the cats and their clutter. Used by `tools/looks.py` | Yes |
 | `tools/yards.json` | Where every yard and island stands, so they stay put between versions. `py tools/layout.py grow field_zone` clears one area and grows it again | Through that command |
@@ -132,7 +132,7 @@ The .map is edited in Radiant: always run `from-game` before touching it here.
 | The Campground | `camp_zone` | Clearing in the woods with a motorhome to run around. Deadshot. Lander pad |
 
 Every area has at least two ways out and a loop for training zombies. Keep it that way.
-Zombies climb out of trailers you can't enter, never through the windows of ones you can.
+Zombies climb out of trailers you can't enter, never through the windows of ones you can. In Julian's they come up through the floor. The other trailers you can enter stay free of them.
 Everyone named on the map comes from the show. Some trailers cannot be entered, but they still get detail on the outside.
 
 ## Milestones

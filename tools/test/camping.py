@@ -34,7 +34,7 @@ STEP = 2        # squares of the layout's grid per step, so 16 units
 
 # The same numbers as in dea_campers.gsc
 SCRIPT = L.ROOT / "usermap" / "scripts" / "zm" / "dea_campers.gsc"
-CAMP_RANGE, CAMP_SECONDS, BACKUP_RANGE, BACKUP_ODDS, BACKUP_VIEW = 256, 12, 800, 60, 60
+CAMP_RANGE, CAMP_SECONDS, BACKUP_RANGE, BACKUP_ODDS, BACKUP_VIEW, SAME_FLOOR = 256, 12, 800, 60, 60, 24
 
 
 def ways_in(zone):
@@ -76,10 +76,16 @@ def best_view(sides, odds):
 assert best_view([90, 90, 90], [1, 1, 1])[0] == 3 and best_view([350, 10, 180], [1, 1, 1])[0] == 2 and best_view([0, 120, 240], [1, 1, 1])[0] == 1 and best_view([None, 45], [1, 1])[0] == 1
 
 
+def rises(x, y):
+    """How high up a zombie comes out here. Behind a window it starts on the ground, whatever that trailer's floor is."""
+    return L.level_at(x, y) if L.indoors(x, y) else 0
+
+
 def odds_for(x, y, look, spots):
     """What dea_campers.gsc does for somebody who sits here and looks that way: how likely each spot is."""
     share = [(100 - BACKUP_ODDS) / 100 / len(spots)] * len(spots)
     near = [k for k, (_, _, sx, sy) in enumerate(spots) if hypot(sx - x, sy - y) <= BACKUP_RANGE]
+    near = [k for k in near if abs(rises(*spots[k][2:]) - L.level_at(x, y)) <= SAME_FLOOR] or near
     behind = [k for k in near if cos(radians(degrees(atan2(spots[k][3] - y, spots[k][2] - x)) - look)) < cos(radians(BACKUP_VIEW))]
     chosen = behind or near or range(len(spots))
     for k in chosen:
@@ -190,7 +196,7 @@ def quietly():
 def same_as_script():
     """The numbers above have to be the ones the game uses."""
     said = {k: float(v) for k, v in re.findall(r"#define (\w+)\s+([\d.]+)", SCRIPT.read_text(encoding="utf-8"))}
-    want = {k: globals()[k] for k in ("CAMP_RANGE", "CAMP_SECONDS", "BACKUP_RANGE", "BACKUP_ODDS", "BACKUP_VIEW")}
+    want = {k: globals()[k] for k in ("CAMP_RANGE", "CAMP_SECONDS", "BACKUP_RANGE", "BACKUP_ODDS", "BACKUP_VIEW", "SAME_FLOOR")}
     return [f"{k} is {said.get(k)} in dea_campers.gsc and {v} here" for k, v in want.items() if said.get(k) != v]
 
 
@@ -210,12 +216,13 @@ if __name__ == "__main__":
     words = sys.argv[1:]
     before, only = "before" in words, [a for a in words if a in {z.key for z in L.ZONES}]
     problems, bad, total = [] if before else same_as_script() + loops(), 0, 0
-    rooms, worst = 0, {}
+    rooms, home, worst = 0, [], {}
     with ProcessPoolExecutor(max(2, (os.cpu_count() or 4) // 2), initializer=quietly) as pool:
         for (zone, opened, *_), spots in pool.map(look, cases(only, before)):
-            indoors = [s for s in spots if L.indoors(s[0], s[1])]  # zombies never come through the windows of a trailer you can enter, so these can't be helped here
+            indoors = [s for s in spots if L.indoors(s[0], s[1])]  # zombies never come through the windows of a trailer you can enter, so only Julian's, where they come up through the floor, has to be good
             spots = [s for s in spots if s not in indoors]
             rooms += sum(s[2] > MOST for s in indoors)
+            home += [s[2] > MOST for s in indoors if L.indoors(s[0], s[1]).startswith("Julian's")]
             total += len(spots)
             found = pockets([s for s in spots if s[2] > MOST])
             bad += sum(map(len, found))
@@ -228,6 +235,9 @@ if __name__ == "__main__":
                 print(f"    {len(group):3} round {x}, {y} ({name_of(x, y, opened)}): {share:.0%} of the zombies in one view. Close by: {', '.join(names) or 'nothing'}")
     print(f"\n{bad} of {total} spots outside are good for camping, and {rooms} inside the trailers.")
     print("The worst case in each area: " + ", ".join(f"{k} {v:.0%}" for k, v in worst.items()))
+    if home:
+        print(f"Inside Julian's: {sum(home)} of {len(home)} spots.")
+        worst["Julian's trailer"] = sum(home) / len(home)
     if not before:
         problems += [f"{v:.0%} of {k} is good for camping, and it should be at most {ENOUGH:.0%}. Put a way in for zombies there" for k, v in worst.items() if v > ENOUGH]
     if problems:

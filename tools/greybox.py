@@ -262,8 +262,8 @@ def build():
         home = L.home_of(z.key)
         for s in L.SPAWNS[z.key]:
             spot = {"script_noteworthy": "riser_location", "targetname": f"{z.key}_spawners", **red}
-            if s.how == "ground":
-                thing("script_struct", s.name, angles=f"0 {facing(s.x, s.y, home)} 0", origin=f"{s.x} {s.y} 0", script_string="find_flesh", **spot)
+            if s.how != "window":  # out of the ground, or up through a trailer's floor
+                thing("script_struct", s.name, angles=f"0 {facing(s.x, s.y, home)} 0", origin=f"{s.x} {s.y} {L.floor_at(s.x, s.y)}", script_string="find_flesh", **spot)
                 continue
             pen, entry = next(p for p in pens if p.name == s.name), f"entry_{s.name.lower()}"
             piece(f"window {s.name}", "barricade_reciever_wood", *pen.at(-12), 0, pen.turn, script_string=entry)

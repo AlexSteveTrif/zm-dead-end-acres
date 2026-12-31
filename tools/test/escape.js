@@ -2,7 +2,7 @@
 allOpen();
 let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const seen = { minX: 1e9, maxX: -1e9, minY: 1e9, maxY: -1e9, highest: 0, stepsInsideSomething: 0, steps: 0 }, blocked = [];
-const from = [...[...D.jumps, ...D.indoors].map(j => j.slice(1)), ...D.spawns.filter(s => !s.path).map(s => [s.x, s.y, 0]), [2100, 1408, 0]];
+const from = [...[...D.jumps, ...D.indoors].map(j => j.slice(1)), ...D.spawns.filter(s => !s.path).map(s => [s.x, s.y, s.z || 0]), [2100, 1408, 0]];
 for (const [x, y, z] of from) {
   if (inTheWay(x, y, z) >= 0) { blocked.push([x, y]); continue; }
   for (let n = 0; n < 5; n++) {

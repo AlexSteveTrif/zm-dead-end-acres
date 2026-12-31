@@ -52,7 +52,7 @@ def park():
     pens, spawns = {name: G.Pen(name) for name in L.WINDOWS}, []
     for key, spots in L.SPAWNS.items():
         for s in spots:
-            spot = {"n": s.name, "x": s.x, "y": s.y, "zone": key}
+            spot = {"n": s.name, "x": s.x, "y": s.y, "z": L.floor_at(s.x, s.y) if s.how == "floor" else 0, "zone": key}
             if s.how == "window":  # from the room behind it, over the sill, and down to the ground outside
                 pen = pens[s.name]
                 spot["path"] = [[*pen.at(40), 0], [*pen.at(-8), 35], [*pen.at(-56), 0]]

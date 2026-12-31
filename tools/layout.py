@@ -528,6 +528,8 @@ SPAWNS = {
         Spot("A6", 176, 736, "ground", "In front of Cory and Trevor's"),
         Spot("A7", -1184, -128, "ground", "Corner of the lawn, by the addition"),
         Spot("A8", -616, 784, "ground", "Halfway down the entrance road"),
+        Spot("A9", -424, 184, "floor", "Up through the floor of Julian's, by the bed"),
+        Spot("A10", -1152, 104, "floor", "Up through the floor of Julian's addition"),
     ],
     "row_zone": [
         Spot("W4", -640, -560, "window", "Out of the back of Jacob's"),
@@ -1331,6 +1333,8 @@ def check():
                 problems.append(f"{s.name} is not on open ground in {names[key]}")
             if s.how == "ground" and level_at(s.x, s.y):
                 problems.append(f"{s.name} is up on something in {names[key]}, and zombies climb out of the ground")
+            if s.how == "floor" and not (at(reach[key], s.x, s.y) and indoors(s.x, s.y)):
+                problems.append(f"{s.name} should be on open floor inside a trailer in {names[key]}")
             if s.how == "window" and at(everywhere, s.x, s.y):
                 problems.append(f"{s.name} should be outside the area players can reach")
 
