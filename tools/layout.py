@@ -365,7 +365,7 @@ PROPS = [
     Box("Covered car by the bar", -256, 144, -160, 368, 67, "covered_car"),
     Box("Bread van", -140, 568, 68, 664, 90, "van_white", 24),
     Box("Yellow hatchback", -76, 416, 116, 512, 53, "hatch_yellow", 100),
-    Box("Blue sedan, entrance road", -872, 736, -648, 832, 56, "sedan_blue"),
+    Box("Red convertible, entrance road", -872, 736, -648, 832, 44, "roadster_red"),
     Box("Burning pickup, row", -42, -698, 182, -602, 72, "flipped", -35),
     Box("Crates, row", 160, -1736, 240, -1608, 56, "stack"),
     Box("Green wagon, office lane", -172, 1032, 52, 1128, 66, "wagon_green", 60),

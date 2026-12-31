@@ -28,7 +28,7 @@ Nobody has tried these in the game yet:
 **Version 0.8.1.** It needs a full build: Compile, Light and Link.
 
 - **No camping in Julian's.** Zombies come up through two holes in the floor of Julian's. Do they get out without getting stuck, and are they in the way at Pack-a-Punch?
-- **Two new cars outside Julian's,** and Cory and Trevor's convenience store by the lake path. Do the bumpers shine, or are they black? Is it light enough in the store to read the movies from the counter?
+- **Two new cars outside Julian's, a red convertible on the entrance road,** and Cory and Trevor's convenience store by the lake path. Does anybody get stuck on them? Do the bumpers shine, or are they black? Is it light enough in the store to read the movies from the counter?
 - The air conditioner on the Ice Box hums. It's silent in 0.8. Is it the right loudness, and does it loop without a click?
 
 ## Next

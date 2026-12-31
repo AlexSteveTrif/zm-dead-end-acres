@@ -125,7 +125,7 @@ INSIDE = {
     "Suds and Snacks": Room("t7_linoleum_floor_tile_square", own("wall_mint"), "t7_drywall_painted_white_01"), "High Rent": Room(OLD_PLANKS, own("wall_peach"), PLYWOOD),
 }
 SEE_THROUGH = [(-1216, 416, -256, 448)]  # wire fence here, so you can shoot over the road from the start trailer
-NOSE = {"Black coupe": 180, "Bathtub kart": 0, "Covered car by the bar": 0, "Ricky's car": 0, "Lahey's car": 0, "Roc Pile van": 0, "Old camper": 0, "Boat on a trailer": 180, "Motorhome": 180, "Pickup, gate": 180, "Boat on the shore": 0}  # which way each one points
+NOSE = {"Black coupe": 180, "Red convertible, entrance road": 180, "Bathtub kart": 0, "Covered car by the bar": 0, "Ricky's car": 0, "Lahey's car": 0, "Roc Pile van": 0, "Old camper": 0, "Boat on a trailer": 180, "Motorhome": 180, "Pickup, gate": 180, "Boat on the shore": 0}  # which way each one points
 JOINED = {("Julian's", "W"), ("Julian's addition", "E")}  # the start trailer and its addition touch here
 FENCES = {"start_zone": "wood", "row_zone": "wood", "gate_zone": "chain", "field_zone": "wood", "office_zone": "wood", "docks_zone": "chain",
           "dump_zone": "metal", "lane_zone": "metal", "still_zone": "metal", "camp_zone": "hedge"}

@@ -2004,6 +2004,7 @@ LOOKS = {
     "picnic": Look(picnic), "tool_mailbox": Look(tool_mailbox, colour="dea_paint_blue"), "basket": Look(basket), "rod_red": Look(fishing_rod, colour="dea_paint_red"), "rod_sea": Look(fishing_rod, colour="dea_paint_sea"),
     "lawnmower": Look(free, source="lawnmower", feel="metal"),
     "coupe_mean": Look(free, source="coupe_mean", feel="metalcar"), "stick": Look(stick),
+    "roadster_red": Look(free, source="roadster_red", feel="metalcar"),
     "duchess": Look(free, source="duchess", feel="metalcar"),  # the car somebody lives in, outside Julian's
     "quilt": Look(quilt, seed=4), "tire_swing": Look(tireswing), "planets": Look(planets),
     "mattress_plain": Look(mattress, dict(paint="#cbb994", second="#cbb994", pattern=2, seed=9), sag=2.6, seed=6),

@@ -58,6 +58,7 @@ Everything on the map has to agree with these.
 | Lucy and Sarah | Roommates who run a hair salon from their trailer | At the parade. The salon is open inside |
 | Barb Lahey | Owns the park. Mr. Lahey's ex-wife | At the parade. Her lawn is perfect |
 | Cory and Trevor | Do whatever Ricky and Julian say | Sent for smokes hours ago |
+| Cyrus | Wants the park for himself | His red convertible is on the entrance road. Nobody has seen him get out of it |
 | Trinity | Ricky and Lucy's daughter | Her drawings are taped up in Ricky's car |
 | Donny | Shouts, never seen | Yells when things get loud |
 | Conky | Bubbles' puppet. Insults everyone | Where the mystery box's teddy bear would be |

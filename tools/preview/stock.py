@@ -101,7 +101,7 @@ def picture_of(mat):
     """The name of the picture a material wears, if it has one"""
     I = stock(); kv = I["mats"].get(mat.lower(), {})
     for k in ("colorMap", "colorMap00", "colorMap01", "revealMap"):
-        if kv.get(k) and not kv[k].startswith("$"): return kv[k]
+        if kv.get(k) and not kv[k].startswith("$") and not kv[k].lower().endswith("_n"): return kv[k]  # their bumps are sometimes under a colour's name
     return next((v for k, v in kv.items() if "color" in k.lower() and v.lower() in I["imgs"] and not v.lower().endswith("_n")), None)  # some of them have bumps under a name with colour in it
 
 def picture_file(name):

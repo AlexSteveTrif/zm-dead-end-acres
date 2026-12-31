@@ -38,6 +38,7 @@ MODELS = {
     "covered_car": Free("covered_car", size=1.2, dots=2048, thin={"wheel": .25}),  # our cars are 1.2 times life size too
     "lawnmower": Free(file="higgsfield/lawnmower_no_crate.glb", long=80, turn=180, dots=2048),
     "coupe_mean": Free(file="higgsfield/coupe.glb", long=200, turn=180, dots=2048, wheel=(1, -1)),
+    "roadster_red": Free(file="higgsfield/roadster.glb", long=196, turn=180, dots=2048),
     "duchess": Free(file="higgsfield/duchess.glb", long=214, turn=180, dots=2048, wheel=(1, -1)),
 }
 AGAIN = {"chair_green": ("chair_white", (.14, .37, .23))}  # the same model in another colour
