@@ -1,4 +1,4 @@
-# Tests the finished map without the game: walking, doors, escaping, zombie paths and training.
+# Tests the finished map without the game: walking, doors, escaping, zombie paths, training, and spots where you could camp.
 # The map comes from map/prefabs/blocks.map and the walking code from tools/walk.html. Each test runs in its own hidden
 # Edge window, a few at a time. Takes about half a minute.
 param([string[]]$Tests = @('walk', 'escape', 'reach', 'train 1 19 2 3', 'train 20 4 5 6', 'train 21 7 8 9', 'train 16 10 11 12', 'train 22 23 24 14', 'train 15 28 29 30', 'train N W E', 'train S C P'), [int]$Seconds = 110, [int]$AtOnce = 8)
@@ -38,6 +38,7 @@ while ($jobs | Where-Object { -not $_.Said }) {
 }
 $bad = 0
 foreach ($j in $jobs) { "== $($j.Name) =="; $j.Said; if ($j.Said -match 'STUCK|ERROR|"bad"|FAIL') { $bad++ } }
+"== camping =="; $said = & py (Join-Path $PSScriptRoot 'camping.py') 2>&1; if ($LASTEXITCODE) { $bad++; $said | Select-Object -Last 14 } else { $said | Select-Object -Last 2 }
 Start-Sleep -Milliseconds 500
 Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction SilentlyContinue
 if ($bad) { "`n$bad test(s) need a look."; exit 1 } else { "`nAll good." }

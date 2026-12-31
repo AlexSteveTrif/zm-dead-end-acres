@@ -2,7 +2,7 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 7:48 PM
+**Last changed:** 30 December 2026, 7:58 PM
 
 ## In my game
 
@@ -23,6 +23,7 @@ Nobody has tried these in the game yet:
 **Version 0.8.** Every check passes, and it needs a full build: Compile, Light and Link.
 
 - Nothing floats anymore.
+- **No more camping behind a shut gate.** Zombies dig in under every one, on both sides, and come up behind anybody who stays put for 12 seconds. Do they get out of the holes without getting stuck, do the holes stop when the gate is bought, and is 12 seconds right? Both numbers are at the top of `dea_campers.gsc`.
 - Everything on my list that needs no Higgsfield models: the burning pickup, the wrecked living room, the two toilets, the cat lover's shed, picket fences, tire swings, the couch on the lawn, the pallet fence, garbage cans, lattice, hub caps, the barbecue yard, the cart corner, picnic tables, the toolbox mailbox and the insulation.
 - The lawnmower from Higgsfield, twice: on the entrance road and behind the supervisor's office.
 - The air conditioner on the Ice Box, with our own hum. Is it the right loudness, and does it loop without a click?
@@ -38,6 +39,7 @@ Ideas in `docs/IDEAS.txt` wait until I say so. The hash driveway is the first.
 
 Waiting for my answer:
 
+- You can still camp inside the trailers, worst of all in Julian's, with one way in. My rule is no zombies through those windows. Keep it that way, or let them in some other way?
 - The board at the front gate says DEAD END ACRES, and so does the game's menu. The rule is that players only ever see Sunnyvale. Which one should it say?
 - Do I want the commit rule in a settings file that all my projects read, for games I make later?
 - 225 rust and dirt streaks on the trailers have never been visible, because they face into the walls. Turning them round is one small change, in `trailer()` in `tools/looks.py`. Do I want them?

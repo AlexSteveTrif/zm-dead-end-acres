@@ -9,6 +9,7 @@ Add a line when something breaks, or when the game turns out to work differently
 - **Signs and stains.** On a flat sheet, 1,024 is one whole copy of any picture, whatever its size in dots. Laying them out by their own size cut off all 56 of our pictures. `s.whole()` takes care of it: across and down go from 0 to 1.
 - **Names.** Two models with the same name: the game draws one of them in both places. That's how the burger trailer went missing.
 - **Mystery box.** Treyarch's script shuffles the spots, then starts at the first one with `start_chest` in its name. Every spot needs its own name, and a `<name>_zbarrier` to go with it.
+- **Where zombies come out.** The stock game picks any spot in the areas that are switched on, completely at random. `level.zm_custom_spawn_location_selection` decides it instead, and `is_enabled = false` on a spot switches it off. Both are in `dea_campers.gsc`. Zombies climb out of the ground at height 0, so never put a spot on a deck or a landing.
 - **Scripts.** Everything a script asks for has to be packed with the map, or the map won't start ("Error linking script"). `tools/check_scripts.py` looks for that.
 - **Stock props.** Some point to physics settings or pictures that don't exist, which gives red errors in the build. `tools/fit.py` finds them.
 - **Round blocks.** "Convex hull has too many vertices" at Compile comes from round blocks that touch exactly, like a lid lying on a can. Leave a gap of 0.2.
@@ -40,6 +41,7 @@ Add a line when something breaks, or when the game turns out to work differently
 - Link always ends with a complaint about spaces in the folder's name. It's harmless. What counts is that it says `done`.
 - After a build, `usermaps/zm_dead_end_acres/zone_source/all/assetlist/zm_dead_end_acres.csv` in the Mod Tools folder lists everything that was packed. Use it to check that something new is really in there.
 - Pushing needs `git -c http.postBuffer=209715200 push origin main`, because the map files are big.
+- Other sessions work in this folder at the same time. If `git status` shows changes that aren't yours, find out who made them with `ListAgents`, agree on who edits what and who builds, and commit your own files by name. A git worktree in the temporary folder keeps half-finished work apart.
 - Other sessions push from this folder too. Before you amend a commit, run `git fetch` and check that it isn't on GitHub yet. One already was, so the next one went up unfinished.
 - Changes to `sync.ps1` get tried in a pretend game folder first, with `tools/test/versions.ps1`. That found two builds in the same minute being mixed up.
 - The README and `docs/BUILD.md` also get changed from other sessions. Run `git fetch` and read them again before editing.
@@ -52,6 +54,8 @@ Add a line when something breaks, or when the game turns out to work differently
 - **Nothing may float.** `tools/preview/floating.py` finds what does, how far it has to drop, and the line of code that made it. Run it after every change to the props. How tall a prop is says nothing about how high its top is at one spot: a washing machine's knobs are 7 inches above its lid.
 - **To swap one thing for another without moving the rest,** let the old one use up its shuffle where nobody sees it: `pretend()` in `tools/yards.py`. Give the new one its own with `Unseen`. The list of gone and new things from `changes.py` should only have what you meant to change.
 - **Try a new check on the old mistake.** Put the bug back in a copy and see if the check finds it. The first test for invisible walls didn't.
+- **New zombie windows move the whole park,** because every part of the looks keeps clear of them and that uses up the shared shuffle. Spots in the ground move nothing.
+- **`floating.py` measures at random points,** so something that only just touches can fail once and pass the next time. Run it again before looking for a cause.
 - **When something players use gets moved, check how it's used, not only how it looks.** The gates broke because their buttons were moved to look tidier. `tools/preview/changes.py` shows that nothing else moved along with it.
 - **None of the checks can see the game.** Say so, and say exactly what to test and what I should see.
 - **Save after every change,** by adding it to the objective's own commit (`git commit --amend`) until that's on GitHub. Splitting a pile of changes into commits afterwards once cut a function in half.

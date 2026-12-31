@@ -12,6 +12,8 @@ What's new in each version of Sunnyvale, newest first.
 
 **New**
 
+- No more hiding in a dead end. Zombies dig their way in under every gate that's still shut, on both sides, and the holes close when you buy the gate.
+- They also climb out in 25 more places, such as behind the mattress ring and at the end of the dock. Stay in one place for longer than 12 seconds and more than half of them come up close to you, where you aren't looking. Running a loop works the same as before.
 - A pickup lies on its roof in the middle of Trailer Row, right behind the first gate, and it's still burning.
 - Next to it, somebody's living room ended up on the lawn: a tipped-over bookcase, a mattress, split garbage bags and a small fire.
 - Bed & Beans, the guest shed, is now home to somebody who loves cats and throws nothing away. It has patched walls, a skylight, steps up the wall for the cats, and a shelf right round the inside with about 70 things on it.

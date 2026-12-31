@@ -42,6 +42,7 @@ Long conversations fill up, get slow and lose details, so I work in short ones. 
 | `tools/looks.py` | What everything looks like: textures, colours, roofs, fences, trees and junk. Used by `tools/greybox.py` | Yes |
 | `tools/light.py` | Everything about light: the sun, the sky, contrast, haze, sun rays, lamps and light probes. `py tools/light.py` puts the sun in the main map file | Yes |
 | `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py` | The big things: the bar and gym, burger RV and mattress ring, the garbage mountain and the rest of the Dump, the docks and camp, and the inside and signs of the newer trailers. Used by `tools/looks.py` | Yes |
+| `tools/digs.py` | What the holes under the shut gates look like. Where they are comes from `GATE_SPAWNS` in `tools/layout.py`. Used by `tools/looks.py` | Yes |
 | `tools/shed.py` | Bed & Beans, the cat lover's guest shed: its patched walls, its roof, and everything crammed inside. Used by `tools/places.py` | Yes |
 | `tools/catnap.py` | Catnap Acres: the obstacle course, the cat rooms, the cats and their clutter. Used by `tools/looks.py` | Yes |
 | `tools/yards.json` | Where every yard and island stands, so they stay put between versions. `py tools/layout.py grow field_zone` clears one area and grows it again | Through that command |
@@ -53,7 +54,7 @@ Long conversations fill up, get slow and lose details, so I work in short ones. 
 | `tools/art.py` | Turns those three into files the Mod Tools can read. `sync.ps1 to-game` runs it. Nothing it makes goes on GitHub | Yes |
 | `tools/fit.py`, `tools/check_scripts.py` | Checks that `to-game` runs before it sends anything: props standing where zombies walk, missing models and textures, models with a wall you can see through, and script calls that don't match the stock scripts | Yes |
 | `tools/preview/` | Pictures of the map, our models and our effects without starting the game. `render.py` makes them in real light, with Blender. Each tool explains itself when you run it with nothing after it. What they make stays in the temporary folder | Yes |
-| `tools/test/` | Tests that walk every route, room and doorway, try to escape the map, send zombies everywhere and train them on every loop. They play the finished `blocks.map`, so run `py tools/greybox.py` first, then `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1`, after every layout change | Yes |
+| `tools/test/` | Tests that walk every route, room and doorway, try to escape the map, send zombies everywhere, train them on every loop, and look for spots where you could camp. They play the finished `blocks.map`, so run `py tools/greybox.py` first, then `powershell -ExecutionPolicy Bypass -File tools/test/run.ps1`, after every layout change | Yes |
 | `.claude/skills/wrap-up/` | The `/wrap-up` command | When the routine changes |
 | `reference/` | Reference images, kept off GitHub. Its README says what each one is for | README only |
 | `usermap/scripts/zm/` | Our .gsc (server) and .csc (client) scripts | Yes |

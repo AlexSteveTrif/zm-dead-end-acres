@@ -68,6 +68,7 @@ TINTS = {
     "curtain_green": ("t7_cloth_cotton_01_grey", .42, .50, .26), "curtain_blue": ("t7_cloth_cotton_01_grey", .30, .42, .55),
     "plastic_white": ("t7_plastic_base_clean", .70, .68, .62), "plastic_green": ("t7_plastic_base_clean", .10, .26, .16), "plastic_pink": ("t7_plastic_base_clean", .84, .30, .38),
     "boards_yellow": ("t7_wood_worn_painted_white", .78, .56, .24), "boards_red": ("t7_wood_worn_painted_white", .50, .13, .10), "boards_white": ("t7_wood_worn_painted_white", .97, .97, .94), "shakes": ("p7_vld_wood_shingle_white", .60, .46, .33), "insulation": ("t7_cloth_carpet_wool_thick", .90, .56, .52),
+    "pit": ("t7_dirt_fertile_dark_blend", .34, .28, .24),
     "bag_black": ("mtl_p7_trash_bag_green", .052, .052, .056),
     **{f"fur_{n}": ("t7_cloth_cotton_01_grey", *c) for n, c in {"orange": (1, .42, .10), "black": (.045, .045, .05), "grey": (.42, .45, .50), "brown": (.42, .26, .15)}.items()},
     "fur_white": ("t7_plaster_smooth_light_01", .93, .90, .84), "fur_cream": ("t7_plaster_smooth_light_01", .90, .70, .46),
@@ -1415,6 +1416,7 @@ def build(scene):
     clutter.dress(s, scene, busy, ROADS)
     plants(s, scene)
     outside(s, scene)
+    digs.extras(s)
     light.extras(s, WORLD)
     first = M.entity("looks world", {"classname": "worldspawn", "fsi": "default", "gravity": 800, "lutmaterial": "luts_t7_default"}, s.world)
     text = M.document([first, *s.things])
@@ -1431,6 +1433,7 @@ import setpieces  # noqa: E402
 import grounds  # noqa: E402
 import homes  # noqa: E402
 import catnap  # noqa: E402
+import digs  # noqa: E402
 
 SETS = {**setpieces.KINDS, **grounds.KINDS, **homes.KINDS, **catnap.KINDS}
 for _kind in {**places.PLACES, **clutter.KINDS, **SETS}:  # a model with the same name would be drawn in its place

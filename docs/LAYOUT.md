@@ -13,6 +13,7 @@ The 3D version, `docs/sunnyvale-3d.html`, shows the plan as it was on 27 Decembe
 - **Positions:** X runs west to east, Y runs south to north. X 0, Y 0 is on the lane in front of Julian's trailer.
 - **Zone:** an area the game switches on when players can reach it. Zombies only spawn in zones that are on.
 - **Ground spawn:** a zombie climbs out of the ground. In the story, these are the patches where the grass is too tall and too green.
+- **Hole:** a zombie digs its way in under a gate that's still shut. There's one on both sides of every gate, and they close when it's bought.
 - **Window spawn:** a zombie tears the boards off a window and climbs out of a trailer you can't enter. Players can rebuild the boards for points. There are none in the trailers you can go into.
 
 ## Based on the real park
@@ -205,8 +206,13 @@ Blank squares are off the map: trees, fences and back yards.
 | W3 | Julian's | Window | Out of Cory and Trevor's, into the yard across the lane | 352, 656 |
 | A3 | Julian's | Ground | West end of Julian's lawn | -1144, -312 |
 | A4 | Julian's | Ground | Yard across the lane | 384, 384 |
-| A5 | Julian's | Ground | Entrance road, by Door 3 | -1144, 672 |
+| A5 | Julian's | Ground | Entrance road, by Door 3 | -1072, 720 |
 | A6 | Julian's | Ground | In front of Cory and Trevor's | 176, 736 |
+| A7 | Julian's | Ground | Corner of the lawn, by the addition | -1184, -128 |
+| A8 | Julian's | Ground | Halfway down the entrance road | -616, 784 |
+| T1b | Julian's | Hole | Under gate 1, while it's shut | -128, -360 |
+| T2a | Julian's | Hole | Under gate 2, while it's shut | 128, 808 |
+| T3b | Julian's | Hole | Under gate 3, while it's shut | -1192, 640 |
 | W4 | Trailer Row | Window | Out of the back of Jacob's | -640, -560 |
 | W5 | Trailer Row | Window | Out of Donny's, behind J-Roc's | -800, -1552 |
 | W7 | Trailer Row | Window | Out of Mrs. Peterson's | 768, -1360 |
@@ -220,12 +226,25 @@ Blank squares are off the map: trees, fences and back yards.
 | B8 | Trailer Row | Ground | Behind the half house | 176, -1160 |
 | B9 | Trailer Row | Ground | Behind Phil Collins' | 912, -1120 |
 | B10 | Trailer Row | Ground | Water's edge, on the lake path | 1400, -800 |
+| B11 | Trailer Row | Ground | Between Tyrone's and Phil Collins' | 352, -600 |
+| B12 | Trailer Row | Ground | West end of the yard behind Tyrone's | 672, -40 |
+| B13 | Trailer Row | Ground | Behind Mrs. Peterson's | 712, -1528 |
+| T1a | Trailer Row | Hole | Under gate 1, while it's shut | -128, -472 |
+| T5b | Trailer Row | Hole | Under gate 5, while it's shut | -1256, -800 |
+| T6b | Trailer Row | Hole | Under gate 6, while it's shut | 128, -1768 |
+| T9a | Trailer Row | Hole | Under gate 9, while it's shut | 1200, 232 |
+| T14b | Trailer Row | Hole | Under gate 14, while it's shut | 1312, -1768 |
 | W9 | Front Gate | Window | Out of the rental trailer | -2016, 368 |
 | C1 | Front Gate | Ground | Beside the Sunnyvale sign | -2320, 912 |
 | C2 | Front Gate | Ground | East side of the lot | -1440, 832 |
 | C3 | Front Gate | Ground | West side of the lot | -2240, 1400 |
 | C4 | Front Gate | Ground | Behind the burger RV | -1472, 1280 |
 | C5 | Front Gate | Ground | South side of the entrance road | -1824, 512 |
+| C6 | Front Gate | Ground | South-west corner, in front of the other rental | -2368, 488 |
+| T3a | Front Gate | Hole | Under gate 3, while it's shut | -1304, 640 |
+| T4b | Front Gate | Hole | Under gate 4, while it's shut | -1408, 472 |
+| T10a | Front Gate | Hole | Under gate 10, while it's shut | -1304, 1312 |
+| T12a | Front Gate | Hole | Under gate 12, while it's shut | -1920, 1448 |
 | W10 | Catnap Acres | Window | Out of the back end of Sam Losco's | -1632, -240 |
 | W11 | Catnap Acres | Window | Out of the side of Sam Losco's, onto the path | -1616, 64 |
 | D1 | Catnap Acres | Ground | North-west corner | -2336, -416 |
@@ -236,6 +255,10 @@ Blank squares are off the map: trees, fences and back yards.
 | D6 | Catnap Acres | Ground | By the tractor | -2256, -1040 |
 | D7 | Catnap Acres | Ground | On the path | -1408, 240 |
 | D8 | Catnap Acres | Ground | Behind Spa Day | -1408, -1232 |
+| D9 | Catnap Acres | Ground | Nook in the west fence | -2376, -1240 |
+| T4a | Catnap Acres | Hole | Under gate 4, while it's shut | -1408, 360 |
+| T5a | Catnap Acres | Hole | Under gate 5, while it's shut | -1368, -800 |
+| T7b | Catnap Acres | Hole | Under gate 7, while it's shut | -1744, -1768 |
 | E1 | Supervisor's Office | Ground | Behind the office | -1120, 1760 |
 | E2 | Supervisor's Office | Ground | Behind the mattress ring | -768, 2384 |
 | E3 | Supervisor's Office | Ground | North-east corner | 672, 2368 |
@@ -244,6 +267,14 @@ Blank squares are off the map: trees, fences and back yards.
 | E6 | Supervisor's Office | Ground | South end of the lane | 176, 992 |
 | E7 | Supervisor's Office | Ground | Behind the fallen spruce | 0, 1792 |
 | E8 | Supervisor's Office | Ground | In front of the fallen spruce | -192, 1520 |
+| E9 | Supervisor's Office | Ground | Corner behind the mattress ring | -1136, 2464 |
+| E10 | Supervisor's Office | Ground | Back fence, behind Barb's flower bed | 400, 2520 |
+| E11 | Supervisor's Office | Ground | Back fence, behind the mattress ring | -680, 2528 |
+| E12 | Supervisor's Office | Ground | Far corner, behind Barb's | 728, 2520 |
+| T2b | Supervisor's Office | Hole | Under gate 2, while it's shut | 128, 920 |
+| T8a | Supervisor's Office | Hole | Under gate 8, while it's shut | 232, 1424 |
+| T10b | Supervisor's Office | Hole | Under gate 10, while it's shut | -1192, 1312 |
+| T13b | Supervisor's Office | Hole | Under gate 13, while it's shut | -1192, 2224 |
 | W13 | The Docks | Window | Out of Barb's | 640, 1680 |
 | F1 | The Docks | Ground | South end of the shore | 1440, 416 |
 | F2 | The Docks | Ground | Yard behind Marguerite's | 928, 832 |
@@ -251,6 +282,9 @@ Blank squares are off the map: trees, fences and back yards.
 | F4 | The Docks | Ground | Water's edge | 1648, 1712 |
 | F5 | The Docks | Ground | Between Barb's and Marguerite's | 960, 1440 |
 | F6 | The Docks | Ground | The point | 1648, 832 |
+| F7 | The Docks | Ground | End of the dock | 2136, 1400 |
+| T8b | The Docks | Hole | Under gate 8, while it's shut | 344, 1424 |
+| T9b | The Docks | Hole | Under gate 9, while it's shut | 1200, 344 |
 | W15 | Low Rent Lane | Window | Out of the trailer for rent, into the middle of the lane | -1968, -2576 |
 | W16 | Low Rent Lane | Window | Out of the trailer for rent, onto the back lane | -1808, -2608 |
 | L1 | Low Rent Lane | Ground | North-west corner | -1984, -1968 |
@@ -258,6 +292,12 @@ Blank squares are off the map: trees, fences and back yards.
 | L3 | Low Rent Lane | Ground | Between the trailers | -1664, -2592 |
 | L4 | Low Rent Lane | Ground | Between the Ice Box and Randy's | -1088, -2176 |
 | L5 | Low Rent Lane | Ground | South-east corner | -768, -2832 |
+| L6 | Low Rent Lane | Ground | West end of the back fence | -1960, -2848 |
+| L7 | Low Rent Lane | Ground | Back fence, behind Suds and Snacks | -1504, -2848 |
+| L8 | Low Rent Lane | Ground | Corner in front of Randy's | -744, -2056 |
+| L9 | Low Rent Lane | Ground | North fence, in front of the Ice Box | -1960, -1904 |
+| T7a | Low Rent Lane | Hole | Under gate 7, while it's shut | -1744, -1880 |
+| T15a | Low Rent Lane | Hole | Under gate 15, while it's shut | -728, -2384 |
 | G1 | The Dump | Ground | West side, by the gate to the lane | -416, -2432 |
 | G2 | The Dump | Ground | Below High Rent | -96, -2584 |
 | G3 | The Dump | Ground | North-east corner | 928, -2080 |
@@ -266,16 +306,32 @@ Blank squares are off the map: trees, fences and back yards.
 | G6 | The Dump | Ground | North-west side of the mountain | -384, -2064 |
 | G7 | The Dump | Ground | Inside the Back Forty | 704, -2688 |
 | G8 | The Dump | Ground | Below the semi-trailer | 464, -2096 |
+| G9 | The Dump | Ground | Corner west of High Rent | -512, -2784 |
+| G10 | The Dump | Ground | Corner behind the Back Forty | 952, -2776 |
+| G11 | The Dump | Ground | North-west corner | -608, -1912 |
+| G12 | The Dump | Ground | Beside High Rent, on the east side | 288, -2688 |
+| T6a | The Dump | Hole | Under gate 6, while it's shut | 128, -1880 |
+| T11a | The Dump | Hole | Under gate 11, while it's shut | 1000, -2464 |
+| T15b | The Dump | Hole | Under gate 15, while it's shut | -616, -2384 |
 | S1 | Lahey's Still | Ground | Beside the landing pad | 1376, -2656 |
 | S2 | Lahey's Still | Ground | South-east corner | 1920, -2720 |
 | S3 | Lahey's Still | Ground | North side | 1600, -2144 |
 | S4 | Lahey's Still | Ground | Behind the pump house | 1760, -2704 |
-| S5 | Lahey's Still | Ground | West side, by the gate | 1152, -2464 |
+| S5 | Lahey's Still | Ground | West side, by the crates | 1176, -2352 |
+| S6 | Lahey's Still | Ground | North-east corner | 2080, -2144 |
+| S7 | Lahey's Still | Ground | Behind the landing pad | 1160, -2808 |
+| S8 | Lahey's Still | Ground | South fence, behind the pump house | 2048, -2808 |
+| T11b | Lahey's Still | Hole | Under gate 11, while it's shut | 1112, -2464 |
+| T14a | Lahey's Still | Hole | Under gate 14, while it's shut | 1312, -1880 |
 | H1 | The Campground | Ground | West side, by the trees | -2352, 2144 |
 | H2 | The Campground | Ground | East side | -1360, 1936 |
 | H3 | The Campground | Ground | South-west corner | -2352, 1616 |
-| H4 | The Campground | Ground | South-east corner | -1344, 1616 |
+| H4 | The Campground | Ground | South-east corner | -1320, 1568 |
 | H5 | The Campground | Ground | North side | -1840, 2448 |
+| H6 | The Campground | Ground | North-west corner | -2360, 2528 |
+| H7 | The Campground | Ground | North-east corner | -1320, 2520 |
+| T12b | The Campground | Hole | Under gate 12, while it's shut | -1920, 1560 |
+| T13a | The Campground | Hole | Under gate 13, while it's shut | -1304, 2224 |
 <!-- spawns:end -->
 
 ## Perks, power and the box

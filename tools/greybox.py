@@ -271,6 +271,9 @@ def build():
             # Zombies can only plan a path where the compiler finds something standing, so give the room a marker
             x, y = pen.at(72)
             thing("node_pathnode", s.name, origin=f"{x + 48 * abs(pen.into[1])} {y + 48 * abs(pen.into[0])} 4", _color="1 0 1")
+        for h in (h for h in L.GATE_SPAWNS if h.zone == z.key):  # the second word is the gate that closes it. dea_campers.gsc reads that
+            thing("script_struct", h.name, angles=f"0 {h.yaw} 0", origin=f"{h.x} {h.y} 0", script_string="find_flesh",
+                  script_noteworthy=f"riser_location door_{h.door}_open", targetname=f"{z.key}_spawners", **red)
         # Where someone who died comes back in co-op. The name has to match the zone
         thing("script_struct", f"{z.key} respawn", angles="0 90 0", origin=f"{home[0]} {home[1]} 28", radius=2000, script_int=2000,
               script_noteworthy=z.key, target=f"{z.key}_respawn", targetname="player_respawn_point", **red)
@@ -537,7 +540,7 @@ def check(text):
             within = [b for b in solid if b[0] - 4 < x < b[3] + 4 and b[1] - 4 < y < b[4] + 4 and b[2] < z + HANGS < b[5] and (len(b) < 7 or L.cell(x, y) in L.cells_in(b[6]))]
             if within or not any(abs(h - z) < 3 for h in where):
                 problems.append(f"The button for {k['targetname']} at {k['origin']} is inside something, so nobody could use it")
-        if k.get("script_noteworthy") == "riser_location" and (z in where) != (k["script_string"] == "find_flesh"):
+        if k.get("script_noteworthy", "").startswith("riser_location") and (z in where) != (k["script_string"] == "find_flesh"):
             problems.append(f"The zombie spawn at {k['origin']} is in the wrong place")
         if "respawn" in k["targetname"] and 0 not in where:
             problems.append(f"The respawn point at {k['origin']} is blocked")
@@ -552,6 +555,10 @@ def check(text):
     entries = [sorted(k["script_string"] for k in keys if k.get("script_string", "").startswith("entry_") and k["classname"] == c) for c in ("misc_prefab", "script_struct")]
     if entries[0] != entries[1] or len(entries[0]) != len(L.WINDOWS):
         problems.append("The windows and the spawns behind them don't match")
+    # Every gate has a hole on both sides, for as long as it's shut
+    dug = sorted(k["script_noteworthy"].split()[1] for k in keys if k.get("script_noteworthy", "").startswith("riser_location "))
+    if dug != sorted(2 * [f"door_{d.n}_open" for d in L.DOORS]):
+        problems.append("Some gate doesn't have a hole for zombies on both sides")
     script = SCRIPT.read_text(encoding="utf-8") if SCRIPT.exists() else ""
     for line in door_lines():
         if script and line not in script:
@@ -592,7 +599,7 @@ def setup(text):
         elif kind in volumes:
             paint, inset, top = volumes[kind]
             e = M.with_blocks(e, [M.block(kind, (x1 + inset, y1 + inset, low, x2 - inset, y2 - inset, top), paint)])
-        elif kind in ("info_volume", "misc_prefab") or k.get("script_noteworthy") == "riser_location":
+        elif kind in ("info_volume", "misc_prefab") or k.get("script_noteworthy", "").startswith("riser_location"):
             continue  # blocks.map has its own zones, spawns, windows, guns and machines
         elif kind == "info_player_start":
             move = middle, L.STARTS[0].y, 40, FACING

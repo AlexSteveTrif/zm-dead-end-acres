@@ -34,6 +34,7 @@ Shed = namedtuple("Shed", "name x1 y1 x2 y2 door at paint")  # door: the side it
 Hoop = namedtuple("Hoop", "x y wide fire")  # you run through it going north or south. wide: how wide the lane is there
 Jump = namedtuple("Jump", "x1 y1 x2 y2 style")  # a line of poles at shin height, between two posts
 Yard = namedtuple("Yard", "x1 y1 x2 y2 back theme wall")  # a solid strip of clutter. back: the side the wall or fence is on. wall: the trailer, or the zone whose fence it is
+Hole = namedtuple("Hole", "name door zone x y yaw")  # dug under a shut gate, on one side of it. yaw: the way out
 Gun = namedtuple("Gun", "name kind piece cost zone x y yaw where")
 
 # --- The layout ---------------------------------------------------------------------------
@@ -523,8 +524,10 @@ SPAWNS = {
         Spot("W3", 352, 656, "window", "Out of Cory and Trevor's, into the yard across the lane"),
         Spot("A3", -1144, -312, "ground", "West end of Julian's lawn"),
         Spot("A4", 384, 384, "ground", "Yard across the lane"),
-        Spot("A5", -1144, 672, "ground", "Entrance road, by Door 3"),
+        Spot("A5", -1072, 720, "ground", "Entrance road, by Door 3"),
         Spot("A6", 176, 736, "ground", "In front of Cory and Trevor's"),
+        Spot("A7", -1184, -128, "ground", "Corner of the lawn, by the addition"),
+        Spot("A8", -616, 784, "ground", "Halfway down the entrance road"),
     ],
     "row_zone": [
         Spot("W4", -640, -560, "window", "Out of the back of Jacob's"),
@@ -540,6 +543,9 @@ SPAWNS = {
         Spot("B8", 176, -1160, "ground", "Behind the half house"),
         Spot("B9", 912, -1120, "ground", "Behind Phil Collins'"),
         Spot("B10", 1400, -800, "ground", "Water's edge, on the lake path"),
+        Spot("B11", 352, -600, "ground", "Between Tyrone's and Phil Collins'"),
+        Spot("B12", 672, -40, "ground", "West end of the yard behind Tyrone's"),
+        Spot("B13", 712, -1528, "ground", "Behind Mrs. Peterson's"),
     ],
     "gate_zone": [
         Spot("W9", -2016, 368, "window", "Out of the rental trailer"),
@@ -548,6 +554,7 @@ SPAWNS = {
         Spot("C3", -2240, 1400, "ground", "West side of the lot"),
         Spot("C4", -1472, 1280, "ground", "Behind the burger RV"),
         Spot("C5", -1824, 512, "ground", "South side of the entrance road"),
+        Spot("C6", -2368, 488, "ground", "South-west corner, in front of the other rental"),
     ],
     "field_zone": [
         Spot("W10", -1632, -240, "window", "Out of the back end of Sam Losco's"),
@@ -560,6 +567,7 @@ SPAWNS = {
         Spot("D6", -2256, -1040, "ground", "By the tractor"),
         Spot("D7", -1408, 240, "ground", "On the path"),
         Spot("D8", -1408, -1232, "ground", "Behind Spa Day"),
+        Spot("D9", -2376, -1240, "ground", "Nook in the west fence"),
     ],
     "office_zone": [
         Spot("E1", -1120, 1760, "ground", "Behind the office"),
@@ -570,6 +578,10 @@ SPAWNS = {
         Spot("E6", 176, 992, "ground", "South end of the lane"),
         Spot("E7", 0, 1792, "ground", "Behind the fallen spruce"),
         Spot("E8", -192, 1520, "ground", "In front of the fallen spruce"),
+        Spot("E9", -1136, 2464, "ground", "Corner behind the mattress ring"),
+        Spot("E10", 400, 2520, "ground", "Back fence, behind Barb's flower bed"),
+        Spot("E11", -680, 2528, "ground", "Back fence, behind the mattress ring"),
+        Spot("E12", 728, 2520, "ground", "Far corner, behind Barb's"),
     ],
     "docks_zone": [
         Spot("W13", 640, 1680, "window", "Out of Barb's"),
@@ -579,6 +591,7 @@ SPAWNS = {
         Spot("F4", 1648, 1712, "ground", "Water's edge"),
         Spot("F5", 960, 1440, "ground", "Between Barb's and Marguerite's"),
         Spot("F6", 1648, 832, "ground", "The point"),
+        Spot("F7", 2136, 1400, "ground", "End of the dock"),
     ],
     "lane_zone": [
         Spot("W15", -1968, -2576, "window", "Out of the trailer for rent, into the middle of the lane"),
@@ -588,6 +601,10 @@ SPAWNS = {
         Spot("L3", -1664, -2592, "ground", "Between the trailers"),
         Spot("L4", -1088, -2176, "ground", "Between the Ice Box and Randy's"),
         Spot("L5", -768, -2832, "ground", "South-east corner"),
+        Spot("L6", -1960, -2848, "ground", "West end of the back fence"),
+        Spot("L7", -1504, -2848, "ground", "Back fence, behind Suds and Snacks"),
+        Spot("L8", -744, -2056, "ground", "Corner in front of Randy's"),
+        Spot("L9", -1960, -1904, "ground", "North fence, in front of the Ice Box"),
     ],
     "dump_zone": [
         Spot("G1", -416, -2432, "ground", "West side, by the gate to the lane"),
@@ -598,22 +615,45 @@ SPAWNS = {
         Spot("G6", -384, -2064, "ground", "North-west side of the mountain"),
         Spot("G7", 704, -2688, "ground", "Inside the Back Forty"),
         Spot("G8", 464, -2096, "ground", "Below the semi-trailer"),
+        Spot("G9", -512, -2784, "ground", "Corner west of High Rent"),
+        Spot("G10", 952, -2776, "ground", "Corner behind the Back Forty"),
+        Spot("G11", -608, -1912, "ground", "North-west corner"),
+        Spot("G12", 288, -2688, "ground", "Beside High Rent, on the east side"),
     ],
     "still_zone": [
         Spot("S1", 1376, -2656, "ground", "Beside the landing pad"),
         Spot("S2", 1920, -2720, "ground", "South-east corner"),
         Spot("S3", 1600, -2144, "ground", "North side"),
         Spot("S4", 1760, -2704, "ground", "Behind the pump house"),
-        Spot("S5", 1152, -2464, "ground", "West side, by the gate"),
+        Spot("S5", 1176, -2352, "ground", "West side, by the crates"),
+        Spot("S6", 2080, -2144, "ground", "North-east corner"),
+        Spot("S7", 1160, -2808, "ground", "Behind the landing pad"),
+        Spot("S8", 2048, -2808, "ground", "South fence, behind the pump house"),
     ],
     "camp_zone": [
         Spot("H1", -2352, 2144, "ground", "West side, by the trees"),
         Spot("H2", -1360, 1936, "ground", "East side"),
         Spot("H3", -2352, 1616, "ground", "South-west corner"),
-        Spot("H4", -1344, 1616, "ground", "South-east corner"),
+        Spot("H4", -1320, 1568, "ground", "South-east corner"),
         Spot("H5", -1840, 2448, "ground", "North side"),
+        Spot("H6", -2360, 2528, "ground", "North-west corner"),
+        Spot("H7", -1320, 2520, "ground", "North-east corner"),
     ],
 }
+
+# A shut gate makes a dead end, and nobody should be able to sit in one with their back safe. So zombies dig their way in under
+# every gate, on both sides, for as long as it's shut. The script closes the holes when the gate is bought
+DIG = 24  # how far in front of the gate's invisible wall they come up
+
+
+def holes_under(d):
+    x, y, across = (d.x1 + d.x2) // 2, (d.y1 + d.y2) // 2, d.x2 - d.x1 > d.y2 - d.y1
+    ends = ((x, d.y1 - DIG, 270), (x, d.y2 + DIG, 90)) if across else ((d.x1 - DIG, y, 180), (d.x2 + DIG, y, 0))
+    here = lambda x, y: next(z.key for z in ZONES for r in z.ground if r[0] <= x < r[2] and r[1] <= y < r[3])
+    return [Hole(f"T{d.n}{side}", d.n, here(a, b), a, b, yaw) for side, (a, b, yaw) in zip("ab", ends)]
+
+
+GATE_SPAWNS = [h for d in DOORS for h in holes_under(d)]
 
 STARTS = [Spot(f"P{i + 1}", x, -112, "", "") for i, x in enumerate((-288, -352, -416, -480))]
 
@@ -1289,8 +1329,19 @@ def check():
         for s in spots:
             if s.how == "ground" and not at(reach[key], s.x, s.y):
                 problems.append(f"{s.name} is not on open ground in {names[key]}")
+            if s.how == "ground" and level_at(s.x, s.y):
+                problems.append(f"{s.name} is up on something in {names[key]}, and zombies climb out of the ground")
             if s.how == "window" and at(everywhere, s.x, s.y):
                 problems.append(f"{s.name} should be outside the area players can reach")
+
+    for h in GATE_SPAWNS:
+        if not at(reach[h.zone], h.x, h.y):
+            problems.append(f"The hole under gate {h.door} on the side of {names[h.zone]} is blocked")
+    for z in ZONES:
+        spots = [(s.x, s.y) for s in SPAWNS[z.key]] + [(h.x, h.y) for h in GATE_SPAWNS if h.zone == z.key]
+        for a, b in combinations(spots, 2):
+            if hypot(a[0] - b[0], a[1] - b[1]) < 64:
+                problems.append(f"Two zombies would come out of the same spot in {z.name}, at {a} and {b}")
 
     for r in ROUTES:
         tight, before = 1e9, None
@@ -1438,6 +1489,7 @@ def tables(narrow):
     spawn = ["| Spawn | Area | Type | Where | X, Y |", "|---|---|---|---|---|"]
     for key, spots in SPAWNS.items():
         spawn += [f"| {s.name} | {names[key]} | {s.how.capitalize()} | {s.where} | {s.x}, {s.y} |" for s in spots]
+        spawn += [f"| {h.name} | {names[key]} | Hole | Under gate {h.door}, while it's shut | {h.x}, {h.y} |" for h in GATE_SPAWNS if h.zone == key]
     item = ["| What | Area | X, Y |", "|---|---|---|"]
     item += [f"| {i.name} | {names[i.zone]} | {i.x}, {i.y} |" for i in ITEMS]
     gun = ["| Gun | Type | Cost | Area | Where |", "|---|---|---|---|---|"]

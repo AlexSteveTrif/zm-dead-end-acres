@@ -57,6 +57,7 @@ def park():
                 pen = pens[s.name]
                 spot["path"] = [[*pen.at(40), 0], [*pen.at(-8), 35], [*pen.at(-56), 0]]
             spawns.append(spot)
+        spawns += [{"n": h.name, "x": h.x, "y": h.y, "zone": key} for h in L.GATE_SPAWNS if h.zone == key]
     grid, indoors = L.walk_grid([d.n for d in L.DOORS]), []
     for b in L.TRAILERS:
         if b.kind == "open":  # the clear spot nearest its middle
