@@ -2,7 +2,7 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 8:44 PM
+**Last changed:** 30 December 2026, 8:55 PM
 
 ## In my game
 
@@ -25,15 +25,15 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-**Version 0.8.1.** It's waiting for the car's 3D model. Then it needs a full build: Compile, Light and Link.
+**Version 0.8.1.** It needs a full build: Compile, Light and Link.
 
 - **No camping in Julian's.** Zombies come up through two holes in the floor of Julian's. Do they get out without getting stuck, and are they in the way at Pack-a-Punch?
-- Cory and Trevor's convenience store, by the lake path. Is it light enough inside, and can you read the movies from the counter?
+- **Two new cars outside Julian's,** and Cory and Trevor's convenience store by the lake path. Do the bumpers shine, or are they black? Is it light enough in the store to read the movies from the counter?
 - The air conditioner on the Ice Box hums. It's silent in 0.8. Is it the right loudness, and does it loop without a click?
 
 ## Next
 
-1. **Version 0.8.1.** The car I picked for outside Julian's, the Duchess, made with Higgsfield, and a convenience store in a shed. Both are under "Fourth playtest notes" in `docs/PLAN.md`. After that, also with Higgsfield: a black coupe, three grills, a welding mask, boom box, cooler, pet carrier, folding lawn chair and camper van.
+1. **The rest of the Higgsfield models:** three grills, a welding mask, boom box, cooler, pet carrier, folding lawn chair and camper van. That's about 194 credits, so I have to say yes first.
 2. **What I think of 0.6 and 0.7.** After that, a build with Light on Medium, more inside the trailers, and maybe the cats.
 3. Then the later phases in `docs/PLAN.md`: a bigger quest, sound, and an online test. Ask me before starting one.
 
@@ -55,5 +55,5 @@ Version 0.2 has gates that work. They had two buttons each, hanging in open air 
 - When I ask for a fix to be put in the game, that's a yes to building it. Otherwise ask me before a build.
 - I'm often playing while you work. The build runs fine next to the game, and only `built-to-game` needs it closed. Tell me when, and have the copy start by itself once the game is closed.
 - `built-to-game` also puts `Sunnyvale.zip` in the Google Drive folder I share with my friend. Version 0.5 went there on 30 December. If it says `NOT SHARED`, start Google Drive and run `sync.ps1 share`.
-- `share/` has a package about the map for my friend, from another session. Git doesn't track it. Leave it alone unless I ask.
+- `share/` has a package about the map for my friend, and `Castle map prompt for Gemini.md`, which helps a friend start his own castle map with Gemini. Git doesn't track any of it. Leave it alone unless I ask.
 - `AGENTS.md` in this folder is an older copy of `CLAUDE.md`, made for Codex. Git doesn't track it. Leave it alone unless I ask.

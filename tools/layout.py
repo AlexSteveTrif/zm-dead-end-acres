@@ -233,7 +233,7 @@ def shed_walls(s):
 
 
 PROPS = [
-    Box("Ricky's car", -736, -352, -512, -264, 56, "sedan_sage"),
+    Box("Ricky's car", -736, -352, -512, -264, 56, "duchess"),
     Box("Tyrone's car", 160, -256, 256, -32, 66, "wagon_tan"),
     Box("Hockey net, west", -1016, 504, -968, 600, 48, "net", 0),
     Box("Hockey net, east", -464, 504, -416, 600, 48, "net", 180),
@@ -360,7 +360,7 @@ PROPS = [
     Box("Half a house", -256, -1056, 256, -896, 176, "halfhouse"),
     Box("Fallen spruce", -256, 1600, 256, 1728, 150, "spruce"),
     # Traffic. The turned ones never finished their three-point turn
-    Box("Black coupe", -736, -256, -512, -168, 50, "coupe_black"),
+    Box("Black coupe", -736, -256, -512, -168, 58, "coupe_mean"),
     Box("Bathtub kart", -1104, -344, -992, -288, 44, "kart_tub"),
     Box("Covered car by the bar", -256, 144, -160, 368, 67, "covered_car"),
     Box("Bread van", -140, 568, 68, 664, 90, "van_white", 24),
@@ -1456,7 +1456,7 @@ def text_map():
     code = {"Julian's": "JJ", "Julian's addition": "JJ", "J-Roc's": "RR", "Lucy and Sarah's": "SS", "Lahey and Randy's": "LL"}
     for b in TRAILERS:
         fill(b[1:5], code.get(b.name, "##"))
-    look = {"burger": "BB", "catcan": "BB", "mountain": "oo", "carstack": "oo", "sleeper": "oo", "flowers": "oo", "halfhouse": "XX", "spruce": "XX", **{k: "CC" for k in ("sedan_sage", "sedan_gold", "coupe_black", "van_white", "wagon_tan")}}
+    look = {"burger": "BB", "catcan": "BB", "mountain": "oo", "carstack": "oo", "sleeper": "oo", "flowers": "oo", "halfhouse": "XX", "spruce": "XX", **{k: "CC" for k in ("duchess", "sedan_gold", "coupe_mean", "van_white", "wagon_tan")}}
     for b in PROPS:
         if b.kind in look:
             fill(b[1:5], look[b.kind])
@@ -1598,7 +1598,7 @@ def picture():
         s.text((b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2, label, 76, "#4f2d00" if b.kind == "open" else "#ffffff", weight=700, turn=-90 if tall else 0)
     for b in RAISED + STEPS:
         s.rect(*b[1:5], "#cda67c", "#7a5230", 8)
-    paint = {"sedan_sage": "#6f8a5c", "sedan_gold": "#b39a5a", "sedan_cab": "#e0b93c", "burger": "#2f6f73", "boards": "#7a5a3a", "hut": "#7a5a3a", "flowers": "#d66a8f", "junk": "#8a6d55",
+    paint = {"duchess": "#4a3a30", "sedan_gold": "#b39a5a", "sedan_cab": "#e0b93c", "burger": "#2f6f73", "boards": "#7a5a3a", "hut": "#7a5a3a", "flowers": "#d66a8f", "junk": "#8a6d55",
              "carstack": "#9a6b52", "sleeper": "#4f8a83", "drums": "#5f6b76", "mountain": "#6f5b48", "halfhouse": "#b9a98a", "spruce": "#2f5d3a", "beancan": "#c2542c", "bags": "#3f4a41", "shedwall": "#7a5a3a"}
     for y in YARDS:
         s.rect(*y[:4], "#7c9a5e", "#4c6339", 5, rx=10)

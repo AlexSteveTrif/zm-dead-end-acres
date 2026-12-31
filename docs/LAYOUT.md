@@ -626,7 +626,7 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Spare gas bottles | 1984, 2080 | -2872, -2832 | 96 x 40 | 44 |
 | Half a house | -256, 256 | -1056, -896 | 512 x 160 | 176 |
 | Fallen spruce | -256, 256 | 1600, 1728 | 512 x 128 | 150 |
-| Black coupe | -736, -512 | -256, -168 | 224 x 88 | 50 |
+| Black coupe | -736, -512 | -256, -168 | 224 x 88 | 58 |
 | Bathtub kart | -1104, -992 | -344, -288 | 112 x 56 | 44 |
 | Covered car by the bar | -256, -160 | 144, 368 | 96 x 224 | 67 |
 | Bread van | -140, 68 | 568, 664 | 208 x 96 | 90 |

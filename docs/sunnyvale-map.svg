@@ -380,7 +380,7 @@
 <rect x="1688" y="2776" width="40" height="72" rx="10" fill="#7c9a5e" stroke="#4c6339" stroke-width="5" />
 <rect x="1688" y="2688" width="40" height="80" rx="10" fill="#7c9a5e" stroke="#4c6339" stroke-width="5" />
 <rect x="592" y="4840" width="32" height="8" rx="10" fill="#7c9a5e" stroke="#4c6339" stroke-width="5" />
-<path d="M2272 3424 L2496 3424 L2496 3336 L2272 3336 Z" fill="#6f8a5c" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
+<path d="M2272 3424 L2496 3424 L2496 3336 L2272 3336 Z" fill="#4a3a30" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
 <path d="M3168 3328 L3264 3328 L3264 3104 L3168 3104 Z" fill="#75808a" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
 <path d="M1992 2568 L2040 2568 L2040 2472 L1992 2472 Z" fill="#75808a" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>
 <path d="M2544 2568 L2592 2568 L2592 2472 L2544 2472 Z" fill="#75808a" stroke="#2f3b45" stroke-width="7" stroke-linejoin="round"/>

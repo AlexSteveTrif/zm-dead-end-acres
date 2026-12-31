@@ -92,7 +92,7 @@ Monday, August 4:
 
 | Area | What it is | Today |
 |---|---|---|
-| Julian's | Julian's trailer, his driveway and the T-junction | Where it starts. Ricky's car is in the driveway |
+| Julian's | Julian's trailer, his driveway and the T-junction | Where it starts. Ricky's car, the Duchess, is in the driveway, next to a black coupe with a hockey stick for a spoiler |
 | Front Gate | The entrance, with the Sunnyvale sign and the Dirty Burger truck | Mr. Lahey's car is stuck in the gate |
 | Catnap Acres | A cat daycare with an obstacle course, in Bubbles' old field | 43 cats checked in this morning, and nobody has picked one up |
 | Trailer Row | The long lane by the lake. J-Roc's studio is here | Lawn chairs still out, barbecues still warm |

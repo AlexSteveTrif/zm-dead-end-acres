@@ -9,6 +9,7 @@ from math import atan2, cos, degrees, hypot, pi, radians, sin
 
 import layout as L
 import mapfile as M
+import models
 from clutter import decal, soft
 from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, POOL, RUBBER, RUST, RUSTY, SHINGLES, SOIL, WHITE, Local, Wall, hull, on_ellipse, own, patch, turned)
 from places import BRASS, CANVAS, GLOW, ROPE, STEEL, bunting, gable, lamp, post_sign, string_lights, wire
@@ -25,6 +26,50 @@ def effect(s, name, x, y, z, turn=0):
     pitch, yaw, roll = turn if isinstance(turn, tuple) else (0, turn, 0)
     s.things.append(M.entity(s.name("effect"), {"classname": "fx", "angles": f"{pitch:g} {yaw:g} {roll:g}", "delay": -s.rng.randrange(100, 30000), "fxdef": name, "fxstate1": 1, "fxstate2": 1, "fxstate3": 1, "fxstate4": 1,
                                                 "origin": f"{x:g} {y:g} {z:g}", "primaryLightFraction": 1, "timescale": 1}))
+
+
+def on_car(name, x, y, turn):
+    """Two functions for putting things on one of our cars: where a spot on it is on the map, and how high the car is there. A spot
+    is a forward along the car and c to its left, the way the model is made."""
+    faces = [corners for _, _, corners, _, _ in models.Ready(name).tris]
+    c0, s0 = cos(radians(turn)), sin(radians(turn))
+
+    def top(a, c):
+        best = 0
+        for (ax, ay, az), (bx, by, bz), (cx, cy, cz) in faces:
+            d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+            if abs(d) > 1e-6:
+                u, v = ((by - cy) * (a - cx) + (cx - bx) * (c - cy)) / d, ((cy - ay) * (a - cx) + (ax - cx) * (c - cy)) / d
+                if u >= 0 and v >= 0 and u + v <= 1:
+                    best = max(best, u * az + v * bz + (1 - u - v) * cz)
+        return best
+    return lambda a, c: (x + a * c0 - c * s0, y + a * s0 + c * c0), top
+
+
+def spoiler(s, x, y, turn):
+    """The black coupe's spoiler is a hockey stick. It's a left."""
+    at, top = on_car("coupe_mean", x, y, turn)
+    s.prop("dea_stick", *at(STICK, 0), min(top(STICK, c) for c in (-19, 19)), turn, 1, False)
+
+
+def lived_in(s, x, y, turn):
+    """What you keep on a car when you live in it: a mattress on the roof, breakfast on the hood, a radio on the trunk, and a
+    doormat where the door was."""
+    at, top = on_car("duchess", x, y, turn)
+
+    def put(kind, a, c, way=0, size=1.0, up=0.0):
+        s.prop(kind, *at(a, c), top(a, c) + up, turn + way, size, False)
+    put("mattress_cloth_queen_folded", *ON_ROOF, 90, .78)
+    put("zm_der_radio_receiver", *ON_TRUNK, 172, .9)
+    put("cup_coffee_mug_01", ON_HOOD[0], ON_HOOD[1], 40, 1.1)
+    put("dea_dog_bowl", ON_HOOD[0] + 9, ON_HOOD[1] + 11, 0, .8)
+    s.prop("3arc_park_doormat", *at(*DOORMAT), 1, turn + 90, .8, False)
+    s.prop("boots_safehouse_01", *at(DOORMAT[0] - 24, DOORMAT[1] + 13), 0, turn + 200, .8, False)
+
+
+ON_ROOF, ON_TRUNK, ON_HOOD, DOORMAT = (-14, 0), (-84, 8), (66, 14), (14, -52)  # on the car somebody lives in: how far forward, and how far to its left
+STICK = -87  # and on the black coupe
+ON_CARS = {"duchess": lived_in, "coupe_mean": spoiler}
 
 
 def tilt(s, wide=30):

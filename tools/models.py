@@ -615,7 +615,7 @@ def sedan(look):
     pipe(m, -half + 2, -22)
     for wx in c.wheels:
         for s in (-1, 1):
-            wheel(m, wx, s * 32.6, 13, cap=(wx > 0) == (s > 0) or look.caps, flat=(wx > 0, s) in look.flats)
+            wheel(m, wx, s * 32.6, 13, cap=look.caps, flat=(wx > 0, s) in look.flats)
     if look.sign:
         m.box(WHITE, -8, -11, 55.6, -3, 11, 63, .8)
         m.box("dea_paint_maroon", -8.3, -9.4, 57.4, -2.7, 9.4, 61.4, .2)
@@ -1621,6 +1621,22 @@ def basket(look):
     return m
 
 
+def stick(look):
+    """A spoiler, if you ask who drives it: a hockey stick on two piles of pucks, held down with tape. It lies across the car."""
+    m = Mesh()
+    for x in (-19, 19):
+        for k in range(4):
+            m.tube(RUBBER, [(x, 0, 1.3 * k + .04), (x, 0, 1.3 * k + 1.26)], 1.9, 14)
+        m.box(STEEL, x - 2.2, -1.1, 4.9, x + 2.2, 1.1, 6.6, .15)
+    m.box(WOOD, -33, -.75, 5.2, 29.4, .75, 6.3, .2)
+    m.box(LENS, -33.6, -.95, 5, -26.5, .95, 6.5, .3)  # white tape on the end you hold
+    for x0, x1 in ((-9, -3), (-1.6, 0)):
+        m.box(RED, x0, -.8, 5.14, x1, .8, 6.36, .2)
+    extrude(m, RUBBER, [(28.2, 5.1), (30.8, 5.2), (39.6, 15.6), (39.4, 17.3), (37.4, 18.2), (35.8, 17.6), (28.4, 8.6)], -.3, .3)
+    m.moved(lambda p: (-p[1], p[0], p[2]))
+    return m
+
+
 def fishing_rod(look):
     """A fishing rod, 84 long, standing on its handle."""
     m = Mesh()
@@ -1987,6 +2003,8 @@ LOOKS = {
     "movies": Look(goods, pose="movies", seed=5), "smokes": Look(goods, pose="smokes", seed=8),
     "picnic": Look(picnic), "tool_mailbox": Look(tool_mailbox, colour="dea_paint_blue"), "basket": Look(basket), "rod_red": Look(fishing_rod, colour="dea_paint_red"), "rod_sea": Look(fishing_rod, colour="dea_paint_sea"),
     "lawnmower": Look(free, source="lawnmower", feel="metal"),
+    "coupe_mean": Look(free, source="coupe_mean", feel="metalcar"), "stick": Look(stick),
+    "duchess": Look(free, source="duchess", feel="metalcar"),  # the car somebody lives in, outside Julian's
     "quilt": Look(quilt, seed=4), "tire_swing": Look(tireswing), "planets": Look(planets),
     "mattress_plain": Look(mattress, dict(paint="#cbb994", second="#cbb994", pattern=2, seed=9), sag=2.6, seed=6),
     # Free ones, from Poly Haven

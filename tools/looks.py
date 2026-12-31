@@ -125,7 +125,7 @@ INSIDE = {
     "Suds and Snacks": Room("t7_linoleum_floor_tile_square", own("wall_mint"), "t7_drywall_painted_white_01"), "High Rent": Room(OLD_PLANKS, own("wall_peach"), PLYWOOD),
 }
 SEE_THROUGH = [(-1216, 416, -256, 448)]  # wire fence here, so you can shoot over the road from the start trailer
-NOSE = {"Black coupe": 180, "Bathtub kart": 0, "Covered car by the bar": 0, "Ricky's car": 180, "Lahey's car": 0, "Roc Pile van": 0, "Old camper": 0, "Boat on a trailer": 180, "Motorhome": 180, "Pickup, gate": 180, "Boat on the shore": 0}  # which way each one points
+NOSE = {"Black coupe": 180, "Bathtub kart": 0, "Covered car by the bar": 0, "Ricky's car": 0, "Lahey's car": 0, "Roc Pile van": 0, "Old camper": 0, "Boat on a trailer": 180, "Motorhome": 180, "Pickup, gate": 180, "Boat on the shore": 0}  # which way each one points
 JOINED = {("Julian's", "W"), ("Julian's addition", "E")}  # the start trailer and its addition touch here
 FENCES = {"start_zone": "wood", "row_zone": "wood", "gate_zone": "chain", "field_zone": "wood", "office_zone": "wood", "docks_zone": "chain",
           "dump_zone": "metal", "lane_zone": "metal", "still_zone": "metal", "camp_zone": "hedge"}
@@ -973,7 +973,8 @@ def dress_prop(s, b):
     if kind in models.LOOKS:
         turn = NOSE.get(b.name, rng.choice((0, 180))) + b.turn + rng.uniform(-1.2, 1.2)
         p.prop("dea_" + kind, n * .5, w * .5, 0, turn)
-        s.prop("debris_clothing_piles_01", *p.at(n * .5, w * .5), 54, 30, .8) if kind == "sedan_sage" else None
+        if kind in setpieces.ON_CARS:
+            setpieces.ON_CARS[kind](s, *p.at(n * .5, w * .5), turn)
     elif kind in places.PLACES:
         places.PLACES[kind](s, b)
     elif kind in clutter.KINDS:

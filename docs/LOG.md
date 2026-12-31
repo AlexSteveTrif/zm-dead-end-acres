@@ -9,6 +9,21 @@ Everything done on the map so far, newest first. Sessions add an entry at the to
 
 **An entry has:** what I asked for, what changed, which build it went into, and what's left over. Keep it under 25 lines.
 
+## 30 December 2026, afternoon: a prompt for a friend's own map
+
+**I asked for:** a prompt for a friend who uses Gemini, so he can make his own castle map with my way of working. Then small steps, because it's his first time, and the same GitHub setup as mine.
+
+**What changed**
+
+- **`share/Castle map prompt for Gemini.md`:** a page for him on setting up, then the instructions for Gemini. It isn't on GitHub.
+- **16 small tests come first,** from making one file to placing one block in an empty room. The castle comes after that.
+- **The castle is original,** with its own name, story and layout. He wanted the one from Kingdom Come: Deliverance, but that game's license doesn't allow copying its files.
+- **It needs Google Antigravity.** Gemini CLI stopped working for personal accounts in June 2026.
+
+**Build:** none. Nothing in the map changed.
+
+**Left over:** nobody has tried the prompt in Antigravity yet.
+
 ## 30 December 2026, evening: no more camping
 
 **I asked for:** no more sitting in the alley at Catnap Acres while every zombie comes from the front. Zombies should come through the shut gates at the back, or in the corners, like a real zombies map. Then the same for Julian's trailer, but not through the windows, and the other trailers stay as they are.

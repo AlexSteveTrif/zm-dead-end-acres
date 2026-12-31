@@ -59,7 +59,9 @@ def build(got, world, folder, noon):
             s, j, b = N.new("ShaderNodeSeparateColor"), N.new("ShaderNodeCombineColor"), N.new("ShaderNodeNormalMap"); L.new(tex(p["bump"], True).outputs[0], s.inputs[0])
             L.new(s.outputs[0], j.inputs[0]); L.new(math("SUBTRACT", 1.0, s.outputs[1]), j.inputs[1]); L.new(s.outputs[2], j.inputs[2]); L.new(j.outputs[0], b.inputs["Color"]); L.new(b.outputs[0], skin.inputs["Normal"])
         if p.get("metal"):
-            if p.get("mask"): L.new(tex(p["mask"], True).outputs[0], skin.inputs["Metallic"])
+            if p.get("mask"):  # where it is bare metal, it has the colour of the metal
+                bare, over = tex(p["mask"], True), N.new("ShaderNodeMix"); over.data_type = "RGBA"; L.new(bare.outputs[0], skin.inputs["Metallic"]); L.new(bare.outputs[0], over.inputs[0]); over.inputs[7].default_value = (*[linear(v) for v in p["metal"]], 1)
+                if c: L.new(mix.outputs[2], over.inputs[6]); L.new(over.outputs[2], skin.inputs["Base Color"])
             else: skin.inputs["Metallic"].default_value = 1; skin.inputs["Base Color"].default_value = (*[linear(v) for v in p["metal"]], 1); [L.remove(l) for l in list(skin.inputs["Base Color"].links)]
         if p["kind"]:
             see = None

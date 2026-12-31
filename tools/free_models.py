@@ -27,8 +27,9 @@ READY = HOME / "ready"
 # dots: how wide its pictures are. thin: parts nobody looks at closely, and the share of their triangles to keep.
 # without: paints to leave out. hide: names of real companies, painted over (left, top, right, bottom in a 2048 picture)
 # file: where it is, for one that isn't from Poly Haven. long: how long it is in the game, in inches, because its own size means
-# nothing. turn: how far to turn it so its front points to x
-Free = namedtuple("Free", "source size tris dots thin without hide file long turn", defaults=("", 1.0, 99999, 1024, {}, (), (), "", 0, 90))
+# nothing. turn: how far to turn it so its front points to x. wheel: for a car, the one wheel to use in all four places: 1 for the
+# front or -1 for the back, and then 1 for the left or -1 for the right
+Free = namedtuple("Free", "source size tris dots thin without hide file long turn wheel", defaults=("", 1.0, 99999, 1024, {}, (), (), "", 0, 90, ()))
 MODELS = {
     "gnome": Free("garden_gnome", tris=5000),
     "chair_white": Free("plastic_monobloc_chair_01"),
@@ -36,6 +37,8 @@ MODELS = {
     "sofa_brown": Free("sofa_03", dots=2048, without=("sofa_03_fringe",)),  # the fringe on its cushions needs a see-through picture
     "covered_car": Free("covered_car", size=1.2, dots=2048, thin={"wheel": .25}),  # our cars are 1.2 times life size too
     "lawnmower": Free(file="higgsfield/lawnmower_no_crate.glb", long=80, turn=180, dots=2048),
+    "coupe_mean": Free(file="higgsfield/coupe.glb", long=200, turn=180, dots=2048, wheel=(1, -1)),
+    "duchess": Free(file="higgsfield/duchess.glb", long=214, turn=180, dots=2048, wheel=(1, -1)),
 }
 AGAIN = {"chair_green": ("chair_white", (.14, .37, .23))}  # the same model in another colour
 
@@ -107,6 +110,48 @@ def patches(o, grow):
                 out += [(*p, *n, colour[0], 1 - colour[1]) for p, _ in (a, b, c)]  # one colour, because the picture jumps about here
     bm.free()
     return out, len(new)
+
+
+def matched(got, good):
+    """Runs inside Blender. Takes one wheel of a car and puts a copy of it in the other three places, so that all four are the same."""
+    import numpy as np
+    tri = got.reshape(-1, 3, 8)
+
+    def hub(front, side):
+        """A wheel's middle, its size and how far in and out it reaches. How wide a tire is at a few heights near the ground gives away the whole circle."""
+        here = tri[(tri[:, :, 0].mean(1) * front > 0) & (tri[:, :, 1].mean(1) * side > 0)][:, :, :3]
+        foot = here[here[:, :, 2] < 1.2]
+        middle, near, far = (foot[:, 0].min() + foot[:, 0].max()) / 2, np.abs(foot[:, 1]).min(), np.abs(foot[:, 1]).max()
+        a, b = here.reshape(-1, 3), np.roll(here, -1, 1).reshape(-1, 3)  # both ends of every edge
+        close = (np.abs(a[:, 0] - middle) < 17) & (np.abs(b[:, 0] - middle) < 17) & (np.abs(a[:, 1]) > near - 2) & (np.abs(b[:, 1]) > near - 2)
+        a, b, rows = a[close], b[close], []
+        for h in np.arange(1.5, 4.8, .3):
+            cut = (a[:, 2] - h) * (b[:, 2] - h) < 0
+            x = a[cut, 0] + (b[cut, 0] - a[cut, 0]) * (h - a[cut, 2]) / (b[cut, 2] - a[cut, 2])
+            rows.append((h, x.min(), x.max()))
+        h, x0, x1 = np.array(rows).T
+        slope, rest = np.polyfit(h, ((x1 - x0) / 2) ** 2 + h ** 2, 1)
+        return float(np.median((x0 + x1) / 2)), float(slope / 2), float((rest + slope ** 2 / 4) ** .5), near - 2, far + 2
+
+    spots = {(f, s): hub(f, s) for f in (1, -1) for s in (1, -1)}
+    part = {}
+    for (f, s), (x, z, r, near, far) in spots.items():
+        out = tri[:, :, 1] * s
+        round_ = ((tri[:, :, 0] - x) ** 2 + (tri[:, :, 2] - z) ** 2 < (r + .5) ** 2) & (out > near) & (out < far)
+        fender = (tri[:, :, 2].mean(1) > z + r * .4) & (out.max(1) > far - 1.9)  # it hangs over the top of the tire, and stays
+        part[f, s] = round_.all(1) & ~fender
+    out = [tri[~np.any([v for k, v in part.items() if k != good], 0)]]
+    for (f, s), (x, _, _, _, far) in spots.items():
+        if (f, s) != good:
+            new = tri[part[good]].copy()
+            new[:, :, 0] += x - spots[good][0]
+            if s != good[1]:  # the other side is its mirror image
+                new[:, :, (1, 4)] *= -1
+                new = new[:, ::-1]
+            new[:, :, 1] += s * (far - spots[good][4])
+            out.append(new)
+    print("READY wheels: " + ", ".join(f"{'front' if f > 0 else 'back'} {'left' if s > 0 else 'right'} {spots[f, s][2]:.1f} big, {part[f, s].sum()} triangles" for f, s in spots))
+    return np.concatenate(out).reshape(-1, 8)
 
 
 def download(source):
@@ -190,6 +235,8 @@ def prepare(name, free):
     low, high = got[:, :3].min(0), got[:, :3].max(0)
     move = np.array([-(low[0] + high[0]) / 2, -(low[1] + high[1]) / 2, -low[2]])
     got[:, :3] += move
+    if free.wheel:
+        got = matched(got, free.wheel)
 
     # A rough copy, for bullets to hit
     bm = bmesh.new()
@@ -254,12 +301,16 @@ def prepare(name, free):
     uv = (tri[pick, 0] * (1 - a - b) + tri[pick, 1] * a + tri[pick, 2] * b)[:, 6:] % 1
     seen = lambda picture: picture[(uv[:, 1] * picture.shape[0]).astype(int), (uv[:, 0] * picture.shape[1]).astype(int)]
     metal = surface[..., 2] if "arm" in pictures else np.zeros(surface.shape[:2], np.float32)
+    if free.file:  # Higgsfield calls dark paint and rust metal too. Only what's light and grey is
+        light = colour.max(2)
+        metal = metal * np.clip((light - .30) / .15, 0, 1) * np.clip((.35 - (light - colour.min(2)) / np.maximum(light, .01)) / .15, 0, 1)
     bare = float((seen(metal) > .5).mean())
+    enough = .015 if free.file else .08
     info = {}
-    if bare > .08:  # bare metal has no colour of its own. A mask says where it is, and one colour what it reflects
+    if bare > enough:  # bare metal has no colour of its own. A mask says where it is, and one colour what it reflects
         info["metal"] = [round(float(v), 4) for v in np.median(seen(colour)[seen(metal) > .5], 0)]
         save(metal, "s")
-    colour = np.clip(colour, 40 / 255, 238 / 255) * (1 - metal[..., None] if bare > .08 else 1)  # Treyarch's limits for colours
+    colour = np.clip(colour, 40 / 255, 238 / 255) * (1 - metal[..., None] if bare > enough else 1)  # Treyarch's limits for colours
     save(colour, "c")
     for other, (same, tint) in AGAIN.items():
         if same == name:
