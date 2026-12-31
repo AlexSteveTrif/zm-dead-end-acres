@@ -174,7 +174,7 @@ Each square is 128 x 128 units. The numbers are the south edge (Y) and west edge
  -1920 |        ....D7..................oooo....D6D6............  1414
  -2048 |        ................................................  ....
  -2176 |        ..############..######oo..........................................
- -2304 |        ..############..######oo..oooooooooooo....CC......................
+ -2304 |        ..############..######oo..oooooooooooo............................
  -2432 |        ....................15....oooooooooooo....oo....11................
  -2560 |        ####################......oooooooooooo..........11................
  -2688 |        ####################..............................................
@@ -636,10 +636,10 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Crates, row | 160, 240 | -1736, -1608 | 80 x 128 | 56 |
 | Green wagon, office lane | -172, 52 | 1032, 1128 | 224 x 96 | 66 |
 | Skip, office lane | 32, 160 | 1344, 1472 | 128 x 128 | 60 |
-| Van, gate | -2064, -1856 | 736, 832 | 208 x 96 | 90 |
+| Camper van, gate | -2064, -1856 | 736, 832 | 208 x 96 | 112 |
 | Wagon, gate | -1744, -1520 | 736, 832 | 224 x 96 | 66 |
 | Roadblock, gate | -1888, -1760 | 576, 640 | 128 x 64 | 40 |
-| Rusty pickup, gate | -1376, -1280 | 864, 1088 | 96 x 224 | 73 |
+| Steel pickup, gate | -1376, -1280 | 864, 1088 | 96 x 224 | 82 |
 | Smoker, gate | -1760, -1568 | 1360, 1472 | 192 x 112 | 64 |
 | Yellow hatchback, lane | -1360, -1168 | -1952, -1856 | 192 x 96 | 53 |
 | Dead sedan, lane | -1136, -912 | -2880, -2792 | 224 x 88 | 56 |
@@ -736,7 +736,7 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Burn barrel | 792, 824 | -2736, -2704 | 32 x 32 | 40 |
 | Car on its nose | 560, 784 | -2456, -2368 | 224 x 88 | 96 |
 | Bags by the sleeper | 784, 848 | -2384, -2256 | 64 x 128 | 60 |
-| Dumped wagon | 592, 816 | -2256, -2160 | 224 x 96 | 66 |
+| Steel pickup, dump | 592, 816 | -2256, -2160 | 224 x 96 | 82 |
 | Bags, behind High Rent west | -480, -160 | -2880, -2816 | 320 x 64 | 64 |
 | Bags, behind High Rent east | 224, 544 | -2880, -2816 | 320 x 64 | 64 |
 | Crushed cars, north | -496, -256 | -1968, -1856 | 240 x 112 | 110 |

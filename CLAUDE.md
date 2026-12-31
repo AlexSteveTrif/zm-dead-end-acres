@@ -43,6 +43,7 @@ Long conversations fill up, get slow and lose details, so I work in short ones. 
 | `tools/light.py` | Everything about light: the sun, the sky, contrast, haze, sun rays, lamps and light probes. `py tools/light.py` puts the sun in the main map file | Yes |
 | `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py` | The big things: the bar and gym, burger RV and mattress ring, the garbage mountain and the rest of the Dump, the docks and camp, and the inside and signs of the newer trailers. Used by `tools/looks.py` | Yes |
 | `tools/digs.py` | What the holes look like: under the shut gates, and in the floor of Julian's. Where they are comes from `GATE_SPAWNS` and `SPAWNS` in `tools/layout.py`. Used by `tools/looks.py` | Yes |
+| `tools/studio.py` | J-Roc's studio: the stage, his desk, the mural and the posters. Used by `tools/looks.py` | Yes |
 | `tools/store.py` | Cory and Trevor's convenience store, against the lake end of their trailer. Used by `tools/yards.py` | Yes |
 | `tools/shed.py` | Bed & Beans, the cat lover's guest shed: its patched walls, its roof, and everything crammed inside. Used by `tools/places.py` | Yes |
 | `tools/catnap.py` | Catnap Acres: the obstacle course, the cat rooms, the cats and their clutter. Used by `tools/looks.py` | Yes |

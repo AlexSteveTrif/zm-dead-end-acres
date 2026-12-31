@@ -164,7 +164,7 @@ Ready to use, and all written for this map.
 | Supervisor's Office | PARK SUPERVISOR. RENT IS DUE |
 | Salon | LUCY & SARAH'S HAIR. WALK-INS OK. NOT YOU, RICKY |
 | Bubbles' shed | CARTS FIXED. CARTS SOLD. MIND THE KITTIES |
-| J-Roc's | ROC PILE STUDIOS. KNOCK FIRST |
+| J-Roc's | ROC PILE STUDIOS. KNOCK FIRST. Inside: a ROC PILE STUDIOS mural, RECORDING on a brake light, gold records that say GOLD-ISH, 12 SOLD, and two posters: J-ROC LIVE-ISH AT THE LAUNDROMAT, and WANTED: BASS PLAYER (OR A BASS), MUST OWN A VAN |
 | Sam's | S. LOSCO, VET. The word VET is crossed out and HOT DOGS is painted beside it |
 | Dirty Burger | DIRTY BURGER. OPEN TILL RANDY GETS HUNGRY |
 | The Dump | NO DUMPING, on top of the pile |

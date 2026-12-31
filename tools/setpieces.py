@@ -60,7 +60,7 @@ def lived_in(s, x, y, turn):
     def put(kind, a, c, way=0, size=1.0, up=0.0):
         s.prop(kind, *at(a, c), top(a, c) + up, turn + way, size, False)
     put("mattress_cloth_queen_folded", *ON_ROOF, 90, .78)
-    put("zm_der_radio_receiver", *ON_TRUNK, 172, .9)
+    put("dea_boombox", *ON_TRUNK, 188)
     put("cup_coffee_mug_01", ON_HOOD[0], ON_HOOD[1], 40, 1.1)
     put("dea_dog_bowl", ON_HOOD[0] + 9, ON_HOOD[1] + 11, 0, .8)
     s.prop("3arc_park_doormat", *at(*DOORMAT), 1, turn + 90, .8, False)

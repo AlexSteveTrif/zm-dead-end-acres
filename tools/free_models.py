@@ -36,7 +36,14 @@ MODELS = {
     "old_tv": Free("Television_01", hide=((763, 1423, 949, 1459), (1030, 1518, 1066, 1694), (1698, 94, 1768, 242))),
     "sofa_brown": Free("sofa_03", dots=2048, without=("sofa_03_fringe",)),  # the fringe on its cushions needs a see-through picture
     "covered_car": Free("covered_car", size=1.2, dots=2048, thin={"wheel": .25}),  # our cars are 1.2 times life size too
-    "lawnmower": Free(file="higgsfield/lawnmower_no_crate.glb", long=80, turn=180, dots=2048),
+    "lawnmower": Free(file="higgsfield/lawnmower_mended.glb", long=80, turn=180, dots=2048),
+    "steel_pickup": Free(file="higgsfield/steel_pickup.glb", long=200, turn=180, dots=2048),
+    "camper_van": Free(file="higgsfield/camper.glb", long=190, turn=180, dots=2048),
+    # Small things from Higgsfield. The _mended ones have the surfaces that came inside out turned round again
+    "grill_gas": Free(file="higgsfield/grill_gas_mended.glb", long=56, dots=2048), "grill_kettle": Free(file="higgsfield/grill_kettle_mended.glb", long=29), "grill_barrel": Free(file="higgsfield/grill_barrel_mended.glb", long=50),
+    "welding_mask": Free(file="higgsfield/welding_mask_mended.glb", long=13.5), "boombox": Free(file="higgsfield/boombox_mended.glb", long=24), "cooler": Free(file="higgsfield/cooler_mended.glb", long=26),
+    "pet_carrier": Free(file="higgsfield/pet_carrier_mended.glb", long=24), "lawn_chair": Free(file="higgsfield/lawn_chair_mended.glb", long=28),
+    "turntables": Free(file="higgsfield/turntables_mended.glb", long=62, turn=270, dots=2048), "microphone": Free(file="higgsfield/microphone_mended.glb", long=9), "party_speaker": Free(file="higgsfield/party_speaker_mended.glb", long=23, dots=2048),
     "coupe_mean": Free(file="higgsfield/coupe.glb", long=200, turn=180, dots=2048, wheel=(1, -1)),
     "roadster_red": Free(file="higgsfield/roadster.glb", long=196, turn=180, dots=2048),
     "duchess": Free(file="higgsfield/duchess.glb", long=214, turn=180, dots=2048, wheel=(1, -1)),

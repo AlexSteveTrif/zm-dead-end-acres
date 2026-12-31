@@ -730,9 +730,9 @@ def board(p, u, v, low, wide, lines, legs=True):
 def barbecues(p):
     """Grills that work, or will as soon as you've paid. Everything here was somebody else's last week."""
     p.box(3, p.long - 3, 4, p.deep - 4, 0, .9, PLYWOOD, False)
-    for kind, u, turn in (("grill_green", 24, 84), ("grill_red", 66, 96), ("kettle_black", 101, 40), ("grill_black", 131, 88)):
+    for kind, u, turn in (("grill_barrel", 31, 3), ("grill_gas", 88, -4), ("grill_kettle", 134, 24)):
         p.prop("dea_" + kind, u, 24, .9, turn, 1)
-    for u, v in ((46, 12), (88, 14), (147, 30)):
+    for u, v in ((60, 12), (118, 11), (147, 42)):
         p.prop("tank_propane_metal", u, v, .9, 50 * v, .95)
     board(p, 49, 19, 64, 90, (("GRILLS", 13), ("MOSTLY FIXED", 7)), False)  # out past the air conditioner in the window
 
@@ -757,7 +757,8 @@ def welding(p):
     p.prop("dea_grill_gutted", 44, 18, 40.4, 92, .92)
     p.prop("dea_lid_rust", 82, 17, 0, 30, 1)
     p.prop("bucket_plastic_small_blue_dirty", 86, 31, 0, 0, .8, False)
-    p.prop("farm_tools_wrench", 68, 20, 40.6, 70, 1, False)
+    p.prop("farm_tools_wrench", 55, 28, 40.6, 70, 1, False)
+    p.prop("dea_welding_mask", 66, 18, 40.4, 16, 1, False)
     x, y = p.at(40, 24)
     effect(Unseen(p.s, random.Random("sparks")), "electric/fx_elec_sparks_bounce_sm_orange", x, y, 52)
     lamp(p.s, x, y, 62, 110, "0.72 0.85 1", 10.8)
@@ -777,7 +778,8 @@ def cart_corner(p):
         p.prop(kind, u, v, z, turn, size, False)
     p.prop("shopping_cart_aluminum", 80, 15, 0, 6, .9)
     p.prop("shopping_cart_plastic", 101, 15, 0, -9, .9)
-    p.prop("water_cooler_box", 40, 26, 0, 88, 1.1, False)
+    p.prop("dea_cooler", 38, 28, 0, 4, 1, False)
+    p.prop("dea_pet_carrier", 57, 30, 0, -14, 1, False)
     for k, kind in enumerate(("rod_red", "rod_sea", "rod_red")):
         p.prop("dea_" + kind, 67 + 3 * k, 5, .4, (0, 90, 4 - 3 * k), 1, False)
     q = Unseen(p.s, random.Random("cart cats"))
@@ -954,6 +956,8 @@ def lounge(q):
     q.prop("lamp_floor_01", -n + 14, -n + 22, .8, 0, .96)
     if n > 50:
         q.prop("recliner_leather", n - 20, 2, .8, 170, .84)
+        q.prop("dea_lawn_chair", -n + 19, 5, .8, -6)
+        q.prop("dea_cooler", n - 21, n - 20, .8, 214)
 
 
 def rotary_line(q):

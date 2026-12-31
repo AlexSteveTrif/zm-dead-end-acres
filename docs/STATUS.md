@@ -2,7 +2,7 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 8:55 PM
+**Last changed:** 30 December 2026, 9:37 PM
 
 ## In my game
 
@@ -25,15 +25,15 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-**Version 0.8.1.** It needs a full build: Compile, Light and Link.
+**Version 0.8.1.** A test build without the last thirteen models was fine. The real one, with everything below in it, is next.
 
 - **No camping in Julian's.** Zombies come up through two holes in the floor of Julian's. Do they get out without getting stuck, and are they in the way at Pack-a-Punch?
-- **Two new cars outside Julian's, a red convertible on the entrance road,** and Cory and Trevor's convenience store by the lake path. Does anybody get stuck on them? Do the bumpers shine, or are they black? Is it light enough in the store to read the movies from the counter?
+- **Three new cars, two steel pickups and a camper van,** Cory and Trevor's convenience store, J-Roc's studio, and new grills and small things. Does anybody get stuck on them, and does the game still run smoothly? Do the bumpers shine, or are they black? Is it light enough in the store and the studio?
 - The air conditioner on the Ice Box hums. It's silent in 0.8. Is it the right loudness, and does it loop without a click?
 
 ## Next
 
-1. **The rest of the Higgsfield models:** three grills, a welding mask, boom box, cooler, pet carrier, folding lawn chair and camper van. That's about 194 credits, so I have to say yes first.
+1. **What I think of 0.8.1.** All the models from my list are in it.
 2. **What I think of 0.6 and 0.7.** After that, a build with Light on Medium, more inside the trailers, and maybe the cats.
 3. Then the later phases in `docs/PLAN.md`: a bigger quest, sound, and an online test. Ask me before starting one.
 

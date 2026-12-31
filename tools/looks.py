@@ -48,7 +48,8 @@ PAINTED = {"sign_bar": (2048, 512, 25), "sign_gym": (512, 512, 104), "sign_tab":
            "sign_gary": (1024, 256, 24), "sign_judges": (512, 128, 24), "card_ten": (128, 128, 100), "card_three": (128, 128, 100), "sign_start": (1024, 256, 22), "sign_finish": (1024, 256, 22), "paw_stone": (256, 256, 100),
            "art_fish": (256, 256, 100), "art_menu": (256, 256, 108), "art_hours": (256, 256, 100), "art_spa": (256, 256, 100), "art_lines": (256, 256, 100),
            "sign_randy": (1024, 512, 46), "sign_ask": (512, 256, 50), "ad_glove": (512, 256, 38), "ad_beans": (512, 256, 38), "ad_tow": (512, 256, 38),
-           "sign_store": (2048, 512, 25), "sign_smokes": (512, 256, 46), "sign_prices": (512, 512, 104), "sign_moose": (512, 512, 128), "sign_drift": (512, 256, 50), "shelf_goods": (1024, 1024, 94.3)}
+           "sign_store": (2048, 512, 25), "sign_smokes": (512, 256, 46), "sign_prices": (512, 512, 104), "sign_moose": (512, 512, 128), "sign_drift": (512, 256, 50), "shelf_goods": (1024, 1024, 94.3),
+           "roc_mural": (2048, 1024, 40), "gold_record": (256, 256, 118), "sign_record": (512, 128, 24), "poster_roc": (512, 512, 132), "poster_bass": (512, 512, 126)}
 
 # Our own colours of Treyarch's textures. tools/art.py turns them into something the Mod Tools can read
 LAP, UPRIGHT, PAINT = "t7_metal_wall_corrugated_panel_hor", "t7_metal_wall_corrugated", "t7_metal_painted_clean_white"
@@ -1185,18 +1186,17 @@ def dress_prop(s, b):
     elif kind == "bed":
         p.prop("bed_frame_wood_queen_02", n * .5, w * .5, 0, 90 - p.turn + 90, .96)
     elif kind == "speakers":
-        for a in (2, n - 24):
-            p.box(a, a + 22, 6, w - 2, 0, h - (0 if a == 2 else 14), BLACK)
-            for z, r in ((14, 8), (36, 6)):
-                x, y = p.at(a + 11, w - 2)
-                s.beam("x" if not p.along else "y", (b.y1 + a + 11, L.FLOOR + z) if not p.along else (b.x1 + a + 11, L.FLOOR + z), b.x2 - 2 if not p.along else b.y2 - 2, b.x2 - 1 if not p.along else b.y2 - 1, r, GREY, 12)
+        roc.stage(s, b)
     elif kind == "bookcase":
         p.prop("bookcase_wood_3_shelves", n * .5, w * .5, 0, (180 if b.y2 % 64 else 0) if p.along else 180)
     elif kind == "desk":
         p.box(0, n, 0, w, 30, 33, DARK_WOOD)
         for a in (2, n - 24):
             p.box(a, a + 22, 3, w - 3, 0, 30, DARK_WOOD)
-        p.box(n * .35, n * .65, w * .3, w * .8, 33, 52, DARK)
+        if b.name == "Mixing desk, studio":
+            roc.desk(s, b)
+        else:
+            p.box(n * .35, n * .65, w * .3, w * .8, 33, 52, DARK)
 
 
 def junk(p, count):
@@ -1292,6 +1292,7 @@ def rooms(s):
         hang(office, "N", -496 + rng.uniform(0, 48), 8, *(lambda z: (z, z + 10))(rng.uniform(46, 70)), 1.4 + rng.uniform(0, .5), rng.choice((WHITE, own("paint_cream"), own("wall_peach"))))
     for k in range(7):  # foam squares in the studio
         hang(studio, "S", -500 + 30 * k, 26, 44 + 4 * (k % 2), 70 + 4 * (k % 2), 2, own("rubber") if k % 2 else own("paint_maroon"))
+    roc.walls(s)
     # Which trailer is which, over the doors
     names = {b.name: b[1:5] for b in L.TRAILERS}
     for name, side, x, text in (("Lahey and Randy's", "S", -640, "OFFICE"), ("Lucy and Sarah's", "N", -384, "SALON"), ("J-Roc's", "N", -384, "STUDIO")):
@@ -1432,6 +1433,7 @@ import places  # noqa: E402  these need what is above, so they come last
 import clutter  # noqa: E402
 import yards  # noqa: E402
 import setpieces  # noqa: E402
+import studio as roc  # noqa: E402
 import grounds  # noqa: E402
 import homes  # noqa: E402
 import catnap  # noqa: E402

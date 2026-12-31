@@ -13,6 +13,10 @@ What's new in each version of Sunnyvale, newest first.
 **New**
 
 - A loud red convertible on the entrance road, with the top down and gold wheels.
+- The park's own truck of the future, welded together from flat steel sheets and a fridge door. One is at the front gate and one in the Dump.
+- J-Roc's studio finally looks like one: two big speakers and a microphone on stage, turntables on his desk, gold records, a mural, posters and coloured light.
+- Somebody lives in a camper van by the front gate.
+- Three new grills in the barbecue yard, a welding mask on the bench, a boom box, coolers, a pet carrier and a folding lawn chair.
 - Two new cars outside Julian's. One is a long, boxy boat that somebody lives in: sprayed black by hand, no passenger door, a mattress on the roof and a doormat where the door was. The other is a mean black coupe with a hockey stick for a spoiler.
 - Julian's trailer isn't a safe place to hide anymore. The floor gave way in two places, in the back room and in the addition, and zombies come up through it. The windows stay closed to them.
 - Cory and Trevor have a convenience store: a shed against their trailer, by the lake path. It sells cigarettes and bootleg movies, all of them made up. Nobody's in, because they went out for smokes.
