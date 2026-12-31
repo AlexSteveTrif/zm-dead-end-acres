@@ -10,7 +10,7 @@ from math import atan2, cos, degrees, hypot, pi, radians, sin
 import layout as L
 import mapfile as M
 from clutter import soft
-from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, POOL, RUBBER, RUST, RUSTY, SHINGLES, SOIL, WHITE, Local, Wall, hull, on_ellipse, own, patch)
+from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, POOL, RUBBER, RUST, RUSTY, SHINGLES, SOIL, WHITE, Local, Wall, hull, on_ellipse, own, patch, turned)
 from places import BRASS, CANVAS, GLOW, ROPE, STEEL, bunting, gable, lamp, post_sign, string_lights, wire
 from yards import BAGS, FLOWERS, GRASSES
 
@@ -312,25 +312,42 @@ def high_rent(s):
                     s.box((lo + (hi - lo) * t - 1.4, y, r.height * t - 2, lo + (hi - lo) * t + 1.4, y + 2, r.height * t + 35), PLANKS)
 
 
+# How high Treyarch's three piles of scrap really are: spots on each one, as across, deep and up
+PILES = {
+    1: ((0, -31, 17), (30, -31, 37), (30, -16, 45), (-16, 0, 12), (0, 0, 22), (15, 0, 14), (30, 0, 38), (-31, 15, 40), (0, 15, 34), (15, 15, 42), (30, 15, 9), (-31, 31, 50)),
+    2: ((-22, -53, 34), (-93, -34, 24), (-69, -34, 26), (-22, -34, 24), (26, -34, 21), (49, -34, 20), (-93, -16, 24), (-69, -16, 33), (-45, -16, 40), (-22, -16, 38), (2, -16, 35), (26, -16, 36), (49, -16, 43), (73, -16, 37), (-93, 3, 22),
+        (-45, 3, 27), (-22, 3, 54), (2, 3, 42), (26, 3, 20), (49, 3, 39), (73, 3, 14), (97, 3, 14), (-69, 22, 33), (2, 22, 25), (26, 22, 36), (49, 22, 20), (73, 22, 22), (-45, 41, 17), (2, 41, 27), (26, 41, 14), (2, 59, 26)),
+    3: ((0, -53, 13), (12, -36, 16), (0, -18, 36), (24, -18, 28), (0, -1, 29), (12, -1, 33), (24, -1, 15), (-25, 17, 57), (-12, 17, 31), (0, 17, 29), (12, 17, 22), (24, 17, 47), (36, 17, 36), (-25, 34, 23), (-12, 34, 23), (12, 34, 17), (24, 34, 55), (-12, 52, 18), (0, 52, 42)),
+}
+
+
 def backdrop(s):
     """Heaps outside the Dump's fence, so it looks as if it goes on for miles."""
     rng = s.rng
     fences = min(y1 for z in L.ZONES if z.key in ("dump_zone", "lane_zone") for _, y1, _, _ in z.ground) - 18, min(x1 for z in L.ZONES if z.key == "lane_zone" for x1, *_ in z.ground) - 18
     spots = [(-560, -3010, 1.0), (-300, -3040, 1.3), (-20, -3060, 1.5), (300, -3040, 1.2), (620, -3030, 1.4), (900, -3010, 1.0), (-900, -3010, .9), (-1300, -3040, 1.2), (-1700, -3010, 1.0), (-2190, -2700, 1.1), (-2200, -2300, 1.3), (-2190, -1990, .9)]
 
-    def heap(kind, x, y, z, size, long, wide):
-        """Lay something roughly along the fence, and far enough back that none of it comes through."""
+    piles = []
+
+    def heap(kind, x, y, z, size, long, wide, loose=False):
+        """Lay something roughly along the fence, and far enough back that none of it comes through. Loose things lie on the piles."""
         south, yaw = y < -2900, rng.uniform(-24, 24) + rng.choice((0, 180))
         half = (long / 2 * abs(sin(radians(yaw))) + wide / 2 * abs(cos(radians(yaw)))) * size + 9
         x, y = (x, min(y, fences[0] - half)) if south else (min(x, fences[1] - half), y)
-        s.prop(kind, x, y, z, (rng.uniform(-14, 14), yaw + (0 if south else 90), rng.uniform(-14, 14)), size)
+        if loose:  # no higher than the scrap under it, or on the ground when there's none
+            z = max(-1, min(z, max((up - 3 for px, py, up in piles if hypot(px - x, py - y) < 10), default=-1)))
+        turn = rng.uniform(-14, 14), yaw + (0 if south else 90), rng.uniform(-14, 14)
+        if "pile" in kind:
+            piles.extend((x + px, y + py, z + up) for px, py, up in (turned(turn, [v * size for v in p]) for p in PILES[int(kind[-1])]))
+        s.prop(kind, x, y, z, turn, size)
     for x, y, big in spots:
+        piles.clear()
         for k in range(3):
             heap(f"debris_junkyard_scrap_pile_0{k % 3 + 1}", x + rng.uniform(-90, 90), y + rng.uniform(-34, 26), rng.uniform(-8, 34) * big, 1.25 * big, 214 if k == 1 else 122, 128)
         for k in range(2):
             heap(rng.choice(WRECKS), x + rng.uniform(-100, 100), y + rng.uniform(-30, 20), 22 + 40 * big * k, 1, 218, 92)
         for _ in range(16):
-            heap(rng.choice(BAGS + ("tire_rubber_worn",)), x + rng.uniform(-110, 110), y + rng.uniform(-10, 60), rng.uniform(20, 78) * big, rng.uniform(.9, 1.3), 34, 34)
+            heap(rng.choice(BAGS + ("tire_rubber_worn",)), x + rng.uniform(-110, 110), y + rng.uniform(-10, 60), rng.uniform(20, 78) * big, rng.uniform(.9, 1.3), 34, 34, True)
 
 
 # --- The Back Forty -----------------------------------------------------------------------
@@ -341,7 +358,8 @@ def yardfence(s, b):
     n = max(1, round(p.long / 48))
     for k in range(n):
         a = p.long * (k + .5) / n
-        p.prop("pallet_wood_damaged", a, p.wide / 2, 25, (0, rng.uniform(-2, 2), 90), min(1.05, p.long / n / 49))
+        size = min(1.05, (p.long / n - 3.5) / 40.2)  # it stands on its short end, between two posts
+        p.prop("pallet_wood_damaged", a + 2, p.wide / 2 - 2.55 * size, 24 * size, (90, 90 + rng.uniform(-2, 2), 0), size)
         p.box(a - p.long / n / 2, a - p.long / n / 2 + 4, 4, p.wide - 4, 0, 62 + rng.uniform(-4, 8), DARK_WOOD)
     p.box(p.long - 4, p.long, 4, p.wide - 4, 0, 64, DARK_WOOD)
     p.box(0, p.long, 5, p.wide - 5, 52, 55, OLD_PLANKS)
@@ -411,6 +429,8 @@ def back_forty(s):
         s.tube(x, y, 0, 132, 2.4, DARK_WOOD, 8)
     for face in (1, -1):  # a patched tarp, sagging in the middle and full of old rain
         s.sheet(own("tarp_blue"), [[(660 + 340 * i / 8, -2800 + 176 * j / 6, 129 - 22 * sin(pi * i / 8) * sin(pi * j / 6) + 2 * sin(i * 2 + j), 255, 340 * i / 8, 176 * j / 6) for j in range(7)] for i in range(9)][::face])
+    for (x, y), corner in zip(posts, ((660, -2624), (1000, -2624), (1000, -2800), (660, -2800))):
+        s.pole((x, y, 130), (*corner, 129), .5, ROPE)
     for a, b in zip(posts, posts[1:] + posts[:1]):
         string_lights(s, (*a, 124), (*b, 124), 9)
     for x in (668, 844):  # the horseshoe pit
@@ -489,7 +509,7 @@ def halfhouse(s, b):
     s.box((x1 + 254, y2 - 7, z + 44, x1 + 276, y2 - 6, z + 72), STEEL)
     s.prop("bed_frame_wood_queen_02", x1 + 396, y2 - 54, z, 0, .9, True)
     s.prop("dresser_wood_vintage_short_01_red", x2 - 26, y1 + 52, z, 180, .9, True)
-    s.prop("light_lamp_vintage_02", x2 - 26, y1 + 40, z + 31, 0, 1)
+    s.prop("light_lamp_vintage_02", x2 - 40, y1 + 52, z + 31, 0, 1)
     for x, paint in ((x1 + 340, "paint_teal"), (x1 + 180, "paint_orange")):
         s.box((x, y2 - 7.4, z + 52, x + 20, y2 - 6, z + 76), own(paint))
     lamp(s, x1 + 100, (y1 + y2) / 2, 120, 210)
@@ -504,7 +524,7 @@ def halfhouse(s, b):
         s.prop("barrel_traffic_plastic_01", x, b.y2 - 2 if x != -20 else b.y1 + 4, 0, 0, .74)
     s.prop("shopping_cart_aluminum", 60, y2 - 14, 4, (24, 100, 80), .9, True)
     for x in (x1 + 20, x2 - 60):
-        wire(s, (x, y2 + 8, top - 6), (x + 18, y2 + 7, 2), 2, .5, own("paint_orange"))
+        wire(s, (x, y2, top - 6), (x + 18, y2 + 7, 0), 2, .5, own("paint_orange"))
 
 
 def spruce(s, b):

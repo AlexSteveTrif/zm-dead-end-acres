@@ -6,6 +6,17 @@ What's new in each version of Sunnyvale, newest first.
 - **0.5.1:** a third number means fixes only.
 - **1.0:** will be the first version on the Steam Workshop.
 
+## 0.8: Feet on the ground
+
+*Being made*
+
+**Fixed**
+
+- Nothing floats anymore. About 160 things did, from buoys, lamps and garbage bags to the hub caps in a doorway and a kitchen cupboard in the middle of the room.
+- Flags, lights and washing lines are tied to something at both ends.
+- The washing machines have their backs to the wall, and the Cat Bus has its wheels on.
+- Stacks of boards no longer poke through fences and trailer walls.
+
 ## 0.7: A warmer afternoon
 
 *30 December 2026, 4:36 PM*

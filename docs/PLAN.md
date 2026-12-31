@@ -170,6 +170,32 @@ My notes from playing 0.3.1 and 0.4. **All three are in version 0.5, waiting for
 | [x] | Better lighting, so it looks more like a real map | In a version of its own, so I can see what it changes. It copies two of Treyarch's sunny maps, which come with the Mod Tools. They have 245 light probes each, and we had 11, all indoors. Now there are 92. Our lamps were about 50 times too weak, there was no contrast at all, and the sun left the fronts of the trailers in the shade. Our darkest colours came out almost black, because the game counts them differently |
 | [ ] | Look at the light again after playing it | Is it too dark or too bright anywhere? Then build it once with Light on Medium instead of Low |
 
+## Fourth playtest notes, 30 December
+
+My notes from playing 0.7.
+
+| | My note | What was wrong, and how it's fixed |
+|---|---|---|
+| [x] | Some things are still floating | 160 did, and 15 stacks of boards went right through walls and fences. All fixed, but not built yet. `tools/preview/floating.py` finds them, and names the line of code that made each one |
+| [ ] | More assets in the game, to make it look unique | I pick from a list of things seen in the backgrounds of the show. Everything becomes our own design |
+| [ ] | A good lawnmower | The Mod Tools don't have one, so we make our own |
+| [ ] | A very detailed shed for somebody who loves cats | Our own shed with its own name, shape and colours, never a copy. The guest shed at Catnap Acres is the likely start |
+| [ ] | An area with a lot of barbecues, as a nod to the season 3 episode | A repair yard for grills in every state. Our own signs and layout. Next to Randy's on Low Rent Lane is the likely spot |
+| [ ] | A wrecked corner, as a nod to the start of season 2 | A pickup on its roof, tipped-over furniture, trash along the fence and small fires |
+| [ ] | The pickup on its roof is on fire | Treyarch's burnt pickup, `veh_t7_civ_truck_pickup_dead`, looks right upside down. The Mod Tools also have three fires made for vehicles: `fire/fx_fire_vehicle_sector`, `destruct/fx_vdest_car_fire_burn` (with smoke) and `destruct/fx_vdest_car_engine_fire_frnt` (with sparks). Any new effect needs a line in the zone file |
+| [ ] | A couple of toilets on the front yard | Two real toilets are in the Mod Tools. They go on the grass by the start trailer, where everybody sees them first |
+
+**I'm still making my list, so don't build any of these yet.** I'm also connecting Higgsfield to Claude, to make the models that nobody has. That has a session of its own.
+
+What I can pick from, seen in set photos and stills. "Ready" means the Mod Tools have a real model:
+
+- **Vehicles:** 1 ride-on lawnmower, 2 burning pickup on its roof (ready), 3 sedan somebody lives in, 4 camper van and a bus as a home, 5 police car (ready)
+- **Yards:** 6 couch and armchair on the grass (ready), 7 cable-spool table (on the map), 8 tire swing, 9 pallet fence with a rug (ready), 10 white picket fence, 11 porch with lattice, 12 hanging flower baskets, 13 folding lawn chairs and a lounger, 14 picnic table with a cooler, 15 toolbox on a post as a mailbox, 16 boom box, 17 overflowing garbage cans (ready)
+- **Barbecue yard:** 18 grills in every state (one is ready), 19 loose lids, legs and burners, 20 welding corner (gas bottles are ready), 21 propane tanks (on the map)
+- **Cat lover's shed:** 22 outside: patched walls, sagging roof, barn lamp, 23 around it: shopping carts, broken appliances, coolers, pet carriers, fishing rods, 24 inside: bunk bed, knitted blanket, crammed shelves
+- **Wrecked corner:** 25 split garbage bags and paper (on the map), 26 tipped-over shelves and smashed chairs (ready), 27 small fires
+- **Indoors:** 28 bare walls with insulation, crooked lamps, extension cords
+
 ## Later phases
 
 Agree the details of each one with me when we get there.

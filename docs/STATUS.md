@@ -2,7 +2,7 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 4:45 PM
+**Last changed:** 30 December 2026, 6:06 PM
 
 ## In my game
 
@@ -20,12 +20,12 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-Nothing.
+**Nothing floats anymore,** for version 0.8. Every check passes. It needs a full build, and I'd like some of the new things below in it first.
 
 ## Next
 
-1. **What I think of 0.6 and 0.7.** After that, a build with Light on Medium, more inside the trailers, and maybe the cats.
-2. **My notes from playing 0.5.** Put each one in `docs/PLAN.md` as soon as it arrives, under a new heading, "Fourth playtest notes". Then fix them together in the next version, which needs an entry of its own at the top of `CHANGELOG.md`.
+1. **New things for the park.** They're under "Fourth playtest notes" in `docs/PLAN.md`: a lawnmower, a cat lover's shed, a barbecue yard, a wrecked corner, and whatever I pick from the list of things seen in the backgrounds of the show.
+2. **What I think of 0.6 and 0.7.** After that, a build with Light on Medium, more inside the trailers, and maybe the cats.
 3. Then the later phases in `docs/PLAN.md`: a bigger quest, sound, and an online test. Ask me before starting one.
 
 Ideas in `docs/IDEAS.txt` wait until I say so. The hash driveway is the first.

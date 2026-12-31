@@ -7,7 +7,7 @@ that tools/layout.py already has, so none of it changes how the map plays.
 from math import cos, hypot, pi, radians, sin
 
 import layout as L
-from looks import CONCRETE, DARK, DARK_WOOD, GREY, OLD_PLANKS, PLANKS, PLYWOOD, RUST, RUSTY, SHINGLES, SOIL, WHITE, Local, Wall, on_ellipse, own
+from looks import CONCRETE, DARK, DARK_WOOD, GREY, OLD_PLANKS, PIER, PLANKS, PLYWOOD, RUST, RUSTY, SHINGLES, SOIL, WHITE, Local, Wall, lying, on_ellipse, own
 from places import BRASS, CANVAS, ROPE, STEEL, bunting, gable, lamp, post_sign, string_lights, tire_stack, wire
 
 LINE = [own(c) for c in ("paint_red", "paint_cream", "paint_blue", "paint_orange")]
@@ -46,8 +46,9 @@ def seats(s, b):
     for k, a in enumerate((16, p.long - 16)):
         p.prop("dea_chair_white" if rng.random() < .7 else "dea_chair_green", a, p.wide * .55, 0, (60, 130)[k] + rng.uniform(-14, 14))
     p.prop("crate_milk_plastic_red", p.long / 2, p.wide * .32, 0, rng.uniform(0, 90), 1)
-    p.prop("p6_bar_beer_glass", p.long / 2 - 3, p.wide * .32, 13, 0)
-    p.prop("p6_wine_bottle", p.long / 2 + 4, p.wide * .32, 13, 0, .8)
+    p.box(p.long / 2 - 9, p.long / 2 + 9, p.wide * .32 - 5.5, p.wide * .32 + 5.5, 13, 13.8, PLANKS, False)  # a crate is open at the top
+    p.prop("p6_bar_beer_glass", p.long / 2 - 3, p.wide * .32, 13.8, 0)
+    p.prop("p6_wine_bottle", p.long / 2 + 4, p.wide * .32, 13.8, 0, .8)
 
 
 def row(s, b):
@@ -136,9 +137,11 @@ def traps(s, b):
         for j in range(deep):
             for z in range(high - (rng.random() < .3)):
                 p.prop("dea_lobster_trap", 20 + (p.long - 40) * k / max(1, across - 1) + rng.uniform(-2, 2), p.wide / 2 + (j - (deep - 1) / 2) * 25 + rng.uniform(-1.5, 1.5), z * 15, rng.choice((0, 180)) + rng.uniform(-4, 4))
+    front = p.wide + 5 if b.y1 == PIER[1] else -5  # on the dock they lie on the planks, not over the water
     for k in range(4):
-        p.prop(rng.choice(("dea_buoy_orange", "dea_buoy_green")), 14 + (p.long - 28) * k / 3, -5, 4, (rng.uniform(60, 80), rng.uniform(0, 360), 0), 1, False)
-    p.prop("boat_life_preserver_dirty", p.long * .3, -3, 14, 0, .8, False)
+        kind, tip = rng.choice(("dea_buoy_orange", "dea_buoy_green")), rng.uniform(60, 80)
+        p.prop(kind, 14 + (p.long - 28) * k / 3, front, lying(tip), (tip, rng.uniform(0, 360), 0), 1, False)
+    p.prop("boat_life_preserver_dirty", p.long * .3, front + (2 if front < 0 else -2), 12.2, 0 if front < 0 else 180, .8, False)
 
 
 def fish(s, b):
@@ -201,7 +204,7 @@ def engine(s, b):
         s.tube(x, y, 34, 38, 2, STEEL, 8, True)
     x, y = p.at(24, 24)
     s.tube(x, y, 38, 44, 8, DARK, 12, True)
-    p.prop("bucket_plastic_small_blue_dirty", 24, 24, 4, 0, .8)
+    p.prop("bucket_plastic_small_blue_dirty", 24, 24, 0, 0, .8)
     p.prop("farm_tools_wrench", 14, 40, 41, 40, 1, False)
 
 
@@ -306,7 +309,8 @@ def ground(s, g):
             if g.open(x, y, 8) and (g.edge(x, y) or rng.random() < .16):
                 kind = rng.choice(("tire_rubber_worn", "debris_wood_board_cluster_01", "debris_wood_board_cluster_03", "debris_cardboard_flat_05", "corrugated_sheet_metal_rust_02", "debris_cardboard_flat_03", "debris_clothing_piles_01", "debris_wood_board_2x8x64"))
                 flat = "tire" in kind or "sheet" in kind  # these are made standing up, so lay them down
-                s.prop(kind, x, y, 3.5 if "tire" in kind else .8, (90, rng.uniform(0, 360), 0) if flat else rng.uniform(0, 360), rng.uniform(.5, .85))
+                turn, size = rng.uniform(0, 360), rng.uniform(.5, .85)
+                s.prop(kind, x, y, 3.2 * size if "tire" in kind else .8, (90, turn, 0) if flat else turn, size)
 
 
 # --- Fences -------------------------------------------------------------------------------
@@ -361,6 +365,7 @@ def fences(s, scene, g):
                     at = between_posts(s, w, kind, a, wide, low, low + tall)
                     if at is not None:
                         s.picture(name, w, at, at + wide, low, low + tall, 1.6 if kind == "wood" else 2.4, None)
+                        s.box(w.box(at, at + wide, low, low + tall, -3, 1.4 if kind == "wood" else 2.2), PLYWOOD)  # the board it's painted on
                 elif use < .62 and kind == "wood":  # hub caps and number plates, nailed up in a row
                     for k in range(rng.randint(2, 4)):
                         c = w.spot(a + 8 + 15 * k, rng.uniform(52, 66), 0)
@@ -482,10 +487,12 @@ def overhead(s):
         if hypot(pole.x1 - end[0], pole.y1 - end[1]) < 720:
             s.tube(*end, 168, 196, 1.6, GREY, 6)
             wire(s, (pole.x1 + 8, pole.y1 + 8, 288), (*end, 195), 16, .6)
-    for y, z in ((400, 184), (-700, 184), (1120, 184)):
-        bunting(s, (-256, y, z), (248, y + 60, z + 6), LINE, 26)
-    string_lights(s, (-256, 560, 178), (248, 660, 184), 26)
-    string_lights(s, (-256, 1560, 178), (248, 1500, 184), 26)
+    mast = {b.name: (b.x2, (b.y1 + b.y2) / 2 + 30, 190) for b in L.TRAILERS}  # flags and lights go from the masts on the west side to the poles on the east side
+    post = {b.name: (b.x1 + 8, b.y1 + 8, 194) for b in poles}
+    for a, b in (("Julian's", "Power pole 5"), ("Jacob's", "Power pole 3"), ("Lucy and Sarah's", "Power pole 6")):
+        bunting(s, mast[a], post[b], LINE, 26, 30)
+    string_lights(s, mast["Lucy and Sarah's"], post["Power pole 5"], 30)
+    string_lights(s, mast["Lahey and Randy's"], post["Power pole 7"], 26)
 
 
 def corners(s):
@@ -509,10 +516,10 @@ def corners(s):
     s.prop("boat_life_preserver_dirty", x - 30, y - 20, 0, (90, 30, 0), 1)
     s.prop("dea_sedan_wreck", 1840, 60, -44, (24, 20, 6), 1, True)
     # On the dock: life rings on the posts, nets, floats and rope
-    from looks import PIER
     for k in (1, 3):
         s.prop("boat_life_preserver_dirty", PIER[0] + 24 + k * (PIER[2] - PIER[0] - 40) / 5, PIER[3] + 1, 20, 0, .85)
     s.prop("fishing_nets_float_02", 1762, 1347, 76, 0, .8)
+    s.tube(1762, 1347, 0, 80, 2.4, DARK_WOOD, 8)  # the post it hangs on
     for x, y in ((1786, 1462), (1892, 1460)):
         for k in range(4):
             s.prism(on_ellipse(x, y, 10 - k * 1.2, 10 - k * 1.2, 12), "z", k * 1.5, k * 1.5 + 1.5, ROPE)

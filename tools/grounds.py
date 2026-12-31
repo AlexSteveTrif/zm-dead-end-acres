@@ -5,8 +5,8 @@ from math import cos, hypot, pi, sin
 
 import layout as L
 from clutter import soft
-from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, RUBBER, RUSTY, SOIL, WHITE, Local, Wall, on_ellipse, own, patch, trap_points)
-from places import BRASS, CANVAS, STEEL, lamp, post_sign, string_lights, wire
+from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, RUBBER, RUSTY, SOIL, WHITE, Local, Wall, lying, on_ellipse, own, patch, trap_points)
+from places import BRASS, CANVAS, ROPE, STEEL, lamp, post_sign, string_lights, wire
 from setpieces import COPPER, effect, tilt
 from yards import BAGS, FLOWERS, GRASSES, toolbox
 
@@ -22,8 +22,8 @@ def stack(s, b):
     top = 16
     for a, c, kind, scale in ((.24, .32, "box_wood_01_lrg", 1.2), (.26, .72, "box_cardboard_a_closed", .84), (.56, .4, "cardboard_box_pallet_wrapping_02", .74), (.80, .3, "box_wood_01_lrg", 1.1), (.80, .72, "barrel_metal_55gal_green_drk", .9), (.52, .84, "box_wood_01_long", 1)):
         p.prop(kind, p.long * a, p.wide * c, top, rng.uniform(-12, 12), scale)
-    for a, c, kind in ((.26, .34, "crate_milk_plastic_red"), (.27, .7, "box_cardboard_b_closed"), (.78, .3, "box_wood_01_sm")):
-        p.prop(kind, p.long * a, p.wide * c, top + 23, rng.uniform(-20, 20), 1)
+    for a, c, up, kind in ((.26, .34, 21, "crate_milk_plastic_red"), (.27, .7, 23, "box_cardboard_b_closed"), (.78, .3, 19.3, "box_wood_01_sm")):
+        p.prop(kind, p.long * a, p.wide * c, top + up, rng.uniform(-20, 20), 1)
     p.prop("plastic_tarp_cover_torn_blue_03", p.long * .5, p.wide * .5, 12, rng.choice((0, 90)), min(.86, p.wide / 104), False)
     p.prop("tire_rubber_worn", 13, 8, 12.4, (-14, 180, 0), 1)
 
@@ -246,7 +246,10 @@ def netrack(s, b):
     for face in (1, -1):  # another slung across the top
         s.sheet(own("netting_brown"), [[(x1 + (x2 - x1) * i / 8, y1 + (y2 - y1) * k / 6, 79 - 20 * sin(pi * k / 6) * (.7 + .3 * sin(i * 1.4)), 255, 13 * i, 16 * k) for k in range(7)] for i in range(9)][::face], .7)
     for k in range(9):
-        s.prop(rng.choice(("dea_buoy_orange", "dea_buoy_green")), x1 + 10 + (x2 - x1 - 20) * k / 8, rng.choice((y1 - 5, y2 + 5)), 58 + rng.uniform(-10, 8), (180, rng.uniform(0, 360), 0), .95)
+        kind, x, side, z = rng.choice(("dea_buoy_orange", "dea_buoy_green")), x1 + 10 + (x2 - x1 - 20) * k / 8, rng.choice((-1, 1)), 58 + rng.uniform(-10, 8)
+        y = y1 if side < 0 else y2
+        s.prop(kind, x, y + 5 * side, z, (180, rng.uniform(0, 360), 0), .95)
+        s.pole((x, y + 1.6 * side, 79), (x, y + 5 * side, z - 1), .35, ROPE)
     s.prop("fishing_nets_pile", (x1 + x2) / 2, (y1 + y2) / 2, 0, rng.uniform(0, 360), .52, True)
     for dx, dy in ((-34, -30), (30, 26), (34, -28)):
         s.prop("dea_lobster_trap", (x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, 0, rng.uniform(0, 360), 1, True)
@@ -260,7 +263,7 @@ def driftwood(s, b):
     p.prop("foliage_tree_ponderosa_pine_stump", p.long * .86, p.wide * .4, -2, (64, 20, 0), .9)
     for _ in range(14):
         p.prop(rng.choice(GRASSES[:3]), rng.uniform(8, p.long - 8), rng.choice((6, p.wide - 6)), -1, rng.uniform(0, 360), rng.uniform(.6, 1), False)
-    p.prop("dea_buoy_orange", p.long * .3, 8, 4, (80, 30, 0), 1.1, False)
+    p.prop("dea_buoy_orange", p.long * .3, 8, lying(80, 1.1), (80, 30, 0), 1.1, False)
     p.prop("boat_life_preserver_dirty", p.long * .66, p.wide - 9, 15, (0, 90, 12), .9, False)
 
 
@@ -407,7 +410,7 @@ def traps(s):
             dx, dy = round(cos(yaw * pi / 180)), round(sin(yaw * pi / 180))
             side = {0: "E", 90: "N", 180: "W", 270: "S"}[yaw]
             w = Wall((x - 14 * abs(dy) - (dx > 0), y - 14 * abs(dx) - (dy > 0), x + 14 * abs(dy) + (dx < 0), y + 14 * abs(dx) + (dy < 0)), side)
-            s.box(w.box(2, 26, up + 22, up + 76, 0, 1.6), PLYWOOD)
+            s.box(w.box(2, 26, up + 22, up + 77.6, 0, 1.6), PLYWOOD)
             s.prop("zm_der_trap_control_box", x - dx, y - dy, up + 48, yaw)
             s.prop("zm_der_trap_control_conduit", x + dx, y + dy, up + 64, yaw)
             name = "sign_zap" if t.kind == "electric" else "sign_grease"

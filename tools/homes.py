@@ -130,7 +130,7 @@ def ice_box(s):
             s.prism([(cx, cy), u, v], "z", z, z + 33.6, own("boards_teal"), True)
             s.prism([(cx, cy), u, v], "z", z + 33.6, z + 35, PLANKS, True)
         kind, _ = next(keep)
-        s.prop(kind, cx + sx * 9, cy + sy * 9, z + (38.4 if "tire" in kind else 35), (90, 20, 0) if "tire" in kind else 30, .5)
+        s.prop(kind, cx + sx * 9, cy + sy * 9, z + (36.6 if "tire" in kind else 35), (90, 20, 0) if "tire" in kind else 30, .5)
     for m in L.MATS:  # the only dry places in here
         for k in range(3):
             a0, a1 = m[0] + 32 * k, m[0] + 32 * (k + 1)
@@ -170,7 +170,7 @@ def ice_box(s):
         s.box((x - 24, (y1 + y2) / 2 - 5, z + 107, x + 24, (y1 + y2) / 2 + 5, z + 112), GREY)
         s.box((x - 22, (y1 + y2) / 2 - 3.4, z + 106, x + 22, (y1 + y2) / 2 + 3.4, z + 107), "t7_plastic_base_clean")
         lamp(s, x, (y1 + y2) / 2, z + 92, 250, "0.74 0.9 1", 12.5)
-    bunting(s, (x1 + 60, y1 + 20, z + 104), (x2 - 60, y2 - 20, z + 104), [own(c) for c in ("paint_blue", "paint_cream", "paint_red")], 9)
+    bunting(s, (x1 + 1, y1 + 20, z + 106), (x2 - 1, y2 - 20, z + 106), [own(c) for c in ("paint_blue", "paint_cream", "paint_red")], 11, 37)
 
 
 # --- Suds and Snacks ----------------------------------------------------------------------
@@ -181,24 +181,24 @@ def washers(s, b):
     n = int(p.long // 32)
     for k in range(n):
         a = 16 + 32 * k
-        p.prop(("washing_machine_dirty", "washing_machine", "washing_machine_dirty")[k % 3], a, p.wide / 2, 0, 270, .97)
+        p.prop(("washing_machine_dirty", "washing_machine", "washing_machine_dirty")[k % 3], a, p.wide / 2, 0, 0, .97)  # their backs to the wall
         if k in (2, 7):  # out of order
             p.box(a - 6, a + 6, -.7, 0, 25, 33, own("paint_cream"), False)
             p.box(a - 4, a + 4, -1, -.7, 28, 30, own("paint_red"), False)
         elif k in (0, 5):
-            p.prop(rng.choice(("debris_trash_detergent", "bucket_plastic_small_blue_dirty")), a + 4, p.wide / 2, 46, rng.uniform(0, 360), .9)
+            p.prop(rng.choice(("sin_wool_blanket_folded_01_tan", "sin_wool_blanket_folded_01_blue")), a, p.wide / 2 - 4, 38.6, rng.uniform(0, 360), .6)  # wide enough to lie over the hole in the top
         elif k == 4:  # this one has been running since Tuesday
             for _ in range(16):
                 x, y = p.at(a + rng.uniform(-13, 13), rng.uniform(-6, p.wide / 2))
-                foot = p.base + (46 if rng.random() < .5 else 0)
+                foot = p.base + (38.4 if rng.random() < .5 and y > p.b.y1 + 1 else 0)
                 s.prism(on_ellipse(x, y, rng.uniform(3, 6), rng.uniform(3, 6), 8), "z", foot, foot + rng.uniform(2, 6), "t7_plastic_base_clean")
-    p.prop("debris_clothing_piles_01", 16 + 32 * 8, p.wide / 2, 46, 20, .6)
+    p.prop("debris_clothing_piles_01", 16 + 32 * 8, p.wide / 2 - 3, 38.4, 20, .6)
 
 
 def dryers(s, b):
     p = Local(s, b, L.floor_at(b.x1 + 4, b.y1 + 4))
     for k in range(int(p.long // 32)):
-        p.prop("washer_metal_combo_green" if k % 3 == 1 else "washer_metal_combo", 16 + 32 * k, p.wide / 2, 0, 90, .97)
+        p.prop("washer_metal_combo_green" if k % 3 == 1 else "washer_metal_combo", 16 + 32 * k, p.wide / 2, 0, 180, .97)
     p.box(4, p.long - 4, 0, 2, 58, 61, OLD_PLANKS)
 
 
@@ -216,6 +216,9 @@ def suds(s):
         s.tube(x, y, r.z + 40, r.z + 112, 1.4, GREY, 6)
     x, y, _ = r.spot("N", 176, 0, 4)
     s.beam("x", (y, r.z + 100), r.x1 + 20, r.x1 + 360, 2, GREY, 8)
+    s.beam("x", (y - 9, r.z + 97.3), r.x1 + 30, r.x1 + 266, .35, WHITE, 6)  # a line on three hooks
+    for a in (32, 148, 264):
+        s.pole((r.x1 + a, y, r.z + 100), (r.x1 + a, y - 9, r.z + 97.3), .5, GREY)
     for k in range(6):  # what's left on the line
         s.prop("clothes_hanging_02_clothesline_" + ("tshirt", "tank", "sweater", "sheet", "tshirt", "tank")[k], r.x1 + 60 + 26 * k + (36 if k > 3 else 0), y - 9, r.z + 97, 0, .74)
     for k in range(9):
@@ -275,7 +278,7 @@ def high_rent(s):
             r.hang(side, a + 9 * k, 1.2, 20, 96, .3, "t7_plastic_base_clean")
     for k in range(8):
         s.prop(rng.choice(("dea_can_red", "debris_trash_paper_06", "debris_trash_food_box_02", "dea_can_flat")), rng.uniform(r.x1 + 12, r.x2 - 12), rng.choice((r.y1 + 12, r.y2 - 12)), r.z + .2, rng.uniform(0, 360))
-    string_lights(s, (r.x1 + 6, r.y1 + 20, r.z + 104), (r.x2 - 6, r.y2 - 20, r.z + 104), 10)
+    string_lights(s, (r.x1, r.y1 + 20, r.z + 104), (r.x2, r.y2 - 20, r.z + 104), 10)
 
 
 def tyrones(s):
@@ -295,7 +298,7 @@ def phils(s):
     for k, a in enumerate((150, 182, 214, 300, 330)):
         r.hang("N" if k < 3 else "S", a, 22, 52 + 5 * (k % 2), 68 + 5 * (k % 2), 1, own(("paint_teal", "paint_cream", "paint_orange", "paint_sea", "paint_maroon")[k]), DARK_WOOD)
     for k in range(6):  # hub caps he found
-        x, y, z = r.spot("N", 560 + 26 * k if k < 2 else 430 + 24 * k, 66 + 9 * (k % 2), 0)
+        x, y, z = r.spot("N", 396 + 23 * k, 66 + 9 * (k % 2), 0)  # between the inner wall and the back door
         s.beam("y", (x, z), y - 1.2, y, 7.4, STEEL, 16)
     r.words("TAXI", "S", 590, 78, 11)
     s.box((r.x1 + 210, r.y1 + 56, r.z, r.x1 + 344, r.y1 + 124, r.z + .7), "t7_cloth_carpet_cairo_01_tan")
@@ -324,8 +327,8 @@ def readingnook(s, b):
     z, x, y = L.floor_at(b.x1 + 4, b.y1 + 4), (b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2
     s.prop("chair_wing_back_red", b.x1 + 17, y + 1, z, 60, .92, True)
     for k in range(4):
-        s.prop("nt_2020_books_row0" + str(2 + k % 2), b.x2 - 13, y - 3, z + 8 * k, 90 * k + 10, .8, True)
-    s.prop("light_lamp_desk_vintage_01", b.x2 - 13, y - 2, z + 32, 200, 1)
+        s.prop("nt_2020_books_row0" + str(2 + k % 2), b.x2 - 13, y - 3, z + (0, 8.1, 14.6, 22.7)[k], 90 * k + 10, .8, True)
+    s.prop("light_lamp_desk_vintage_01", b.x2 - 13, y - 2, z + 29.2, 200, 1)
     lamp(s, b.x2 - 16, y + 14, z + 54, 150, "1 0.74 0.45", 11.6)
 
 

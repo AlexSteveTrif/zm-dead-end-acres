@@ -90,7 +90,7 @@ def fish_line(s, p, q, sag=12):
     for k in range(n):
         t = (k + .5) / n
         a, side = lo[axis] + long * t, lo[1 - axis]
-        z = lo[2] + (hi[2] - lo[2]) * t - sag * 4 * t * (1 - t) - 5.4 - s.rng.uniform(0, 1.4)
+        z = lo[2] + (hi[2] - lo[2]) * t - sag * 4 * t * (1 - t) - 2.4 - s.rng.uniform(0, 1.4) * .5  # the string runs through its back
         way = 1 if k % 2 else -1
         paint = (CORAL, SUN, MINT, TEAL)[k % 4]
         for shape in (on_ellipse(a, z, 6.6, 3.5, 10), [(a - way * 5, z), (a - way * 10.4, z + 3.8), (a - way * 10.4, z - 3.8)]):
@@ -150,7 +150,10 @@ def jump(s, k, j):
             put(a + 1.6, a + 6.4, -2.4, 2.4, z, z + 5, paint)
         s.tube(*((a + 4, line) if flat else (line, a + 4)), 46, 49, 3.4, SUN, 8)
     for z, off in ((8, 0), (15.4, 0)) if j.style != "spread" else ((6, -9), (11, 0), (15.6, 9)):
-        striped(s, axis, (line + off, z), lo + 6, hi - 6, 2, paint)
+        striped(s, axis, (line + off, z), lo + 5, hi - 5, 2, paint)
+        if off:  # this one hangs on an arm from each post
+            for a in (lo + 4, hi - 6):
+                put(a, a + 2, min(off, 0), max(off, 0), z - 1.4, z + 1.4, DARK_WOOD)
     if j.style == "brush":  # a strip of long grass under the poles
         for n in range(round((hi - lo - 20) / 9)):
             a = lo + 13 + 9 * n
@@ -244,7 +247,7 @@ def aframe(s, b):
         for c in (5, w - 8):
             p.side([at(.52), at(.58), (side(n / 2 - 14), 0), (side(n / 2 - 19), 0)], c, c + 3, DARK_WOOD)
     p.box(26, n - 26, w / 2 - 1.5, w / 2 + 1.5, 25, 28, DARK_WOOD)
-    cat(s, *p.at(n / 2, w / 2 - 1), top + 4, 90 + p.turn, "loaf")
+    cat(s, *p.at(n / 2, w / 2 - 1), top + 2.8, 90 + p.turn, "loaf")
     cat(s, *p.at(35, w / 2 + 2), 44, (-48, p.turn, 0), "stand", .85)
     cat(s, *p.at(n / 2 + 4, w / 2 + 6), 0, 40, "flop")
 
@@ -379,13 +382,14 @@ def checkin(s, b):
     p.prop("food_jar_jam_lrg_02", 84, 30, 42.6, 0, .9)
     cat_in(p, 98, 33, 42.6, 20, "flop", .9)
     board(p, "sign_catrates", 74, 110, 43.8, 3, .3, None, None)
-    for u in (3, n - 6):  # an awning on two posts, and the sign on top of it
-        p.box(u, u + 3, 42, 45, 42.6, 98, PLUM)
+    for u in (3, n - 6):  # an awning on two posts and the back wall, and the sign on top of it
+        p.box(u, u + 3, 42, 45, 42.6, 110, PLUM)
+        p.box(u, u + 3, 5.6, 7.6, 94, 108, PLUM)
     for k in range(12):
         u0, u1 = (n + 8) * k / 12 - 4, (n + 8) * (k + 1) / 12 - 4
-        for v0, v1, z0, z1 in ((0, 16, 109, 105.6), (16, 32, 105.6, 102), (32, 50, 102, 98)):
-            p.box(u0, u1, v0, v1, (z0 + z1) / 2, (z0 + z1) / 2 + 1.6, (CORAL, CREAM)[k % 2], False)
-        p.box(u0, u1, 49.4, 50.2, 92 + 1.4 * (k % 2), 100, (CORAL, CREAM)[k % 2], False)
+        (xa, ya), (xb, yb) = p.at(u0, 0), p.at(u1, 50)
+        s.prism([(xa, 109), (xb, 98), (xb, 99.6), (xa, 110.6)], "y", *sorted((ya, yb)), (CORAL, CREAM)[k % 2])
+        p.box(u0, u1, 49.4, 50.2, 92 + 1.4 * (k % 2), 99, (CORAL, CREAM)[k % 2], False)
     board(p, "sign_checkin", 6, n - 6, 46, 104)
     lamp(s, *p.at(n / 2, 30), 84, 190)
 
@@ -434,8 +438,10 @@ def catcarts(s, b):
             p.side([(a, 16), (a + 30, 16), (a + 34, 38), (a - 2, 38)], c, c + 1, ("t7_metal_chainlink_worn", 32), False)
             p.box(a - 2, a + 34, c - .4, c + 1.4, 37, 38.6, GREY)
         for q in (a + 2, a + 26):
-            p.wheel(q, 22, 4, 3)
-            p.wheel(q, w - 30, 4, 3)
+            for c in (22, w - 30):
+                p.wheel(q, c, 4, 3)
+                for d in (-1.4, 3.6):  # the fork that holds the wheel
+                    p.box(q - 1, q + 1, c + d, c + d + .8, 3, 14, GREY, False)
         p.box(a + 1, a + 29, 22, w - 27, 16, 21 + k % 2, PLUSH[k], True)
         for j in range(2):
             cat(s, *p.at(a + 15, 34 + 25 * j), 21.6, p.turn + s.rng.choice((0, 180)), s.rng.choice(("sit", "loaf", "sit", "stand")), .86)
@@ -470,7 +476,7 @@ def catnip(s, b):
         for _, u in p.spots(12, 11, .3):
             p.prop(rng.choice(("foliage_plant_lion_ear_flower_medium", GRASSES[0], "foliage_plant_lion_ear_flower_medium", FLOWERS[0])), u, v + rng.uniform(-3, 3), 8, rng.uniform(0, 360), rng.uniform(.5, .82) * (1.15 - .06 * row), False)
     for u, v, turn, pose in ((22, d - 14, 60, "flop"), (58, d - 11, 200, "flop"), (94, d - 16, 10, "flop"), (80, 40, 30, "sit"), (36, 34, -20, "stand")):
-        cat_in(p, u, v, 9 if v > 50 else 12, turn, pose)
+        cat_in(p, u, v, 9, turn, pose)
     board(p, "sign_catnip", n / 2 - 24, n / 2 + 24, 7, 44)
     for u in (n / 2 - 18, n / 2 + 16):
         p.box(u, u + 2.4, 4, 6, 9, 44, DARK_WOOD)
@@ -637,9 +643,10 @@ def catroom(s, k, h):
     s.prop(rug, *mid, .4, 90 * k + 8, 1.05)
     if light:
         s.prop(light, *mid, high - 12, 0, 1.2)
-        s.tube(*mid, high - 3, high + 22, .3, DARK, 5)
+        s.tube(*mid, high - 3, high + 39, .3, DARK, 5)  # all the way up to the ridge of the roof
     else:
         s.prop("light_led_bulb_on", *mid, high - 8, 0, 1)
+        s.tube(*mid, high - 8.6, high + 39, .3, DARK, 5)
     lamp(s, *mid, high - 24, 170, "1 0.76 0.50", 11.8)
     back = {"S": "N", "N": "S", "E": "W", "W": "E"}[h.door]
     inner = {"N": (x1 + 8, y2 - 8, x2 - 8, y2), "S": (x1 + 8, y1, x2 - 8, y1 + 8), "E": (x2 - 8, y1 + 8, x2, y2 - 8), "W": (x1, y1 + 8, x1 + 8, y2 - 8)}[back]
@@ -735,9 +742,9 @@ def washtub(s, b):
         t, d = s.rng.uniform(0, 2 * pi), s.rng.random() ** .5
         s.tube(x + (a - 5) * d * cos(t), y + (c - 5) * d * sin(t), 14, 16.5 + s.rng.uniform(0, 3.4), s.rng.uniform(1.6, 3.6), own("plastic_white"), 8)
     cat(s, x, y, 5, p.turn + 90, "sit", .98)
-    for k in range(3):  # towels, for when it's over
-        p.prop("sin_wool_blanket_folded_01_" + ("tan", "blue", "red")[k], n - 13, w / 2, 1.4 + 6 * k, 90, .62)
-    cat(s, *p.at(n - 13, w / 2), 19, p.turn + 170, "loaf", .82)
+    for k in range(6):  # towels, for when it's over
+        p.prop("sin_wool_blanket_folded_01_" + ("tan", "blue", "red")[k % 3], n - 13, w / 2, 2.6 * k, 90 + 4 * (k % 3), .62)
+    cat(s, *p.at(n - 13, w / 2), .6 + 2.6 * 6, p.turn + 170, "loaf", .82)
     p.prop("bucket_plastic_small_blue_dirty", n * .74, 8, 0, 0, .7)
 
 
@@ -802,6 +809,7 @@ def boxes(p):
             last, up = (u0 + u1) / 2, low + 1.2
             if z == 0:  # a door with a paw's worth of effort in it
                 p.box(last - 6, last + 6, 4 + deep * k, 4 + deep * k + .3, 0, 11, DARK, False)
+        p.box(u0 + 1.4, u1 - 1.4, 5.4, 2.6 + deep * k, up - .2, up + tall * k - 13, PLUSH[2], False)  # a cushion, so they can see out
         cat_in(p, last, 4 + deep * k / 2, up + tall * k - 13, p.rng.uniform(-40, 40), "sit", .8)
         if p.rng.random() < .5 and p.deep > 36:
             cat_in(p, at + wide / 2, p.deep - 9, 0, p.rng.uniform(-60, 60), p.rng.choice(("loaf", "sit", "flop")), .82)
@@ -916,9 +924,11 @@ def extras(s):
     # Start and finish, over the lane between the two sheds at the north end
     y = -552
     standing(s, "sign_start", -1816, y, "N", 108, 104, False, "sign_finish")
-    for x in (-1903, -1729):
-        s.pole((x, y, 112), (-1816 + (54 if x > -1816 else -54), y, 112), .7, ROPE)
-        s.pole((x, y, 126), (-1816 + (54 if x > -1816 else -54), y, 126), .7, ROPE)
+    guest = next(b for b in L.PROPS if b.name == "Guest shed, east wall")
+    for x, yy, way in ((guest.x2 - 1, guest.y2 - 4, -1), (quiet.x1 + 1, y, 1)):  # tied to the corner of one and the wall of the other
+        s.pole((x, yy, 94), (-1816 + 54 * way, y, 106), .7, ROPE)
+        s.pole((x, yy, 100), (-1816 + 54 * way, y, 126), .7, ROPE)
+        s.tie((x, yy, 94), (x, yy, 100))
     # A signpost, and the rules
     x, y = -1690, -1052
     s.tube(x, y, 0, 100, 2.4, DARK_WOOD, 8)
@@ -927,9 +937,15 @@ def extras(s):
         w = Wall((min(x, x + side * 40), y - 3.4, max(x, x + side * 40), y - 2.2), "S")
         s.box((w.rect[0], y - 3.4, z - 1.4, w.rect[2], y - 2.2, z + 9), paint)
         s.words(w, text, 20, z + .6, 6.4, .3)
+    tin = next(b for b in L.PROPS if b.kind == "catcan")
+    tx, ty = (tin.x1 + tin.x2) / 2 + 14, (tin.y1 + tin.y2) / 2  # the middle of the can, which is 60 wide each way
     for p, q in (((-1904, -700, 108), (-1728, -700, 100)), ((-2032, -1470, 102), (-1856, -1470, 102)), ((-1808, -1150, 128), (-1632, -1150, 104)), ((-2224, -1150, 104), (-2032, -1150, 128))):
         fish_line(s, p, q)
-    for a, b in (((-1700, -520, 96), (-1540, -330, 100)), ((-2190, -616, 104), (-2420, -430, 96))):
+        for x, y, z in (p, q):
+            if z == 128:  # the can is round, so the last bit of string goes on to its side
+                far = hypot(x - tx, y - ty)
+                wire(s, (x, y, z), (tx + (x - tx) * 60 / far, ty + (y - ty) * 60 / far, 134), 0, .3, CREAM)
+    for a, b in (((-1700, -520, 96), (-1540, -319, 100)), ((-2190, -616, 104), (-2420, -319, 96))):  # from the sheds to the trailers behind them
         string_lights(s, a, b, 14)
     for x, y in ((-2010, -872), (-2166, -1108), (-1700, -1100), (-1900, -1430), (-1560, -906)):
         s.tube(x, y, 0, 6, 3.4, DARK_WOOD, 8)

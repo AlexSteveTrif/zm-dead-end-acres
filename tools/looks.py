@@ -231,6 +231,12 @@ BROKEN = {"p7_" + n for n in ("crate_milk_plastic_blue", "can_metal_01", "can_me
                              "box_cardboard_c_closed", "kitchen_knives_set_cleaver", *(f"debris_trash_snack_bag_0{k}" for k in range(2, 8)), "debris_trash_cup_coffee_01", "world_globe_vintage_01", "debris_metal_scrap_02", "debris_metal_twisted_a_sml", "toolbox_handheld_small_red", "toolbox_handheld_small_blue")}
 
 
+def lying(tip, scale=1.0):
+    """How high to hold a buoy so that it lies on the ground, tipped over by this many degrees."""
+    a = radians(tip)
+    return -scale * min(h * cos(a) - r * sin(a) for h, r in ((0, .8), (7, 3.2), (10, 3.45), (14, 3.45), (17, 3.1), (27, .8)))  # how wide it is, going up
+
+
 def on_ellipse(cx, cy, rx, ry, n, start=0.0):
     return [(cx + rx * cos(start + 2 * pi * k / n), cy + ry * sin(start + 2 * pi * k / n)) for k in range(n)]
 
@@ -256,10 +262,15 @@ class Scene:
         self.world, self.things, self.rng, self.count = [], [], random.Random("park"), Counter()
         self.lift = 0  # added to every height, while a raised trailer is being drawn
         self.walls = {}  # what hangs on each wall, so nothing ends up on top of something else
+        self.ties = []  # both ends of every string and wire
 
     def name(self, what):
         self.count[what] += 1
         return f"looks {what} {self.count[what]}"
+
+    def tie(self, *ends):
+        """Note where a string is tied. tools/preview/floating.py checks that there's something there to tie it to."""
+        self.ties += [(x, y, z + self.lift) for x, y, z in ends]
 
     def claim(self, wall, what, a0, a1, z0, z1):
         """Note that something takes up this part of a wall. Building stops if two of these overlap."""
@@ -826,7 +837,8 @@ def outside(s, scene):
         y = rng.uniform(-1900, 1900)
         x = 1488 if y < 256 else 1552 if y < 608 else 1744
         if not (PIER[1] - 60 < y < PIER[3] + 60):
-            s.prop(rng.choice(("foliage_grass_tall_cluster_med", "foliage_grass_tall_cluster_sml", "3arc_park_grass_tall")), x + rng.uniform(4, 40), y, rng.uniform(-16, -4), rng.uniform(0, 360), rng.uniform(.6, 1))
+            kind, off, z = rng.choice(("foliage_grass_tall_cluster_med", "foliage_grass_tall_cluster_sml", "3arc_park_grass_tall")), rng.uniform(4, 40), rng.uniform(-16, -4)
+            s.prop(kind, x + off, y, min(z, -.72 * (off - 16)), rng.uniform(0, 360), rng.uniform(.6, 1))  # no higher than the slope it grows on
     for _ in range(26):
         y = rng.uniform(-1900, 1300)
         x = 1488 if y < 256 else 1552 if y < 608 else 1744
@@ -980,6 +992,8 @@ def dress_prop(s, b):
                 p.prop("wood_plank_rustic01_2x12x96", n * .5 + rng.uniform(-14, 14), 9 + c * 14.5, 3 + z * 7, rng.uniform(-2, 2), 1.6)
         for a in (30, n - 34):
             p.box(a, a + 5, 2, w - 2, 0, 2, DARK_WOOD)
+            for z in range(3):  # sticks between the layers, so the wood can dry
+                p.box(a, a + 3, 3, w - 3, 4.6 + z * 7, 8.4 + z * 7, OLD_PLANKS, False)
         p.box(12, n - 12, 4, w - 4, 26, 28, ("t7_wood_plywood_bare", 128))
     elif kind == "tires":
         for k in range(max(2, round(n / 34))):
@@ -1027,13 +1041,13 @@ def dress_prop(s, b):
         for k, y in enumerate((112, 121, 133, 142)):  # wires that used to go somewhere
             x, yy, _ = east.spot(y, 0, -1.6)
             s.pole((x, yy, 88), (x + 3 + k % 2 * 2, yy + (-1) ** k * 3, 70 - 4 * k), .5, own(("paint_red", "paint_green", "paint_blue", "paint_orange")[k]))
-        s.picture("sign_ask", east, 96, 160, 22, 22 + 64 * s.shape_of("sign_ask") / 100, -.6, None)
+        s.picture("sign_ask", east, 96, 160, 22, 22 + 64 * s.shape_of("sign_ask") / 100, -2.2, None)
     elif kind == "tank":
         lo, off = (b.x1, b.y1) if p.along else (b.y1, b.x1)
         s.beam("x" if p.along else "y", (off + w / 2, 54), lo + 4, lo + n - 4, 34, WHITE, 14, True)
         for a in (24, n - 34):
             p.box(a, a + 10, w * .2, w * .8, 0, 30, CONCRETE)
-        s.words(Wall((b.x1, b.y1 + 29, b.x2, b.y2 - 29), "S"), "FUEL", n / 2, 48, 14, 1)
+        s.words(Wall((b.x1, b.y1 + w / 2 - 33.2, b.x2, b.y2), "S"), "FUEL", n / 2, 48, 13, .4)
     elif kind == "tent":
         p.prop("cai_tent_camping_02_worn", n * .5, w * .5, 0, rng.choice((0, 90, 180)), min(1, w / 126))
         p.prop("bag_sleeping_packed_01_orange", n * .5, 8, 9, 10, .8, False)
@@ -1056,11 +1070,13 @@ def dress_prop(s, b):
         else:
             p.prop("couch_modern_leather_dirty", n * .5, w * .5 + 1, 0, turn, min(.96, n / 130))
     elif kind == "kitchen":
-        p.box(0, n, 4, w, 0, 34, own("paint_cream"))
-        p.box(0, n, 2, w, 34, 37, DARK_WOOD)
+        turned_round = homes.near_wall(b) in ("S", "W")  # it always has its back to the wall
+        put = lambda a0, a1, c0, c1, *more: p.box(a0, a1, *((w - c1, w - c0) if turned_round else (c0, c1)), *more)
+        put(0, n, 4, w, 0, 34, own("paint_cream"))
+        put(0, n, 2, w, 34, 37, DARK_WOOD)
         for a in range(4, int(n) - 20, 27):
-            p.box(a, a + 23, 3, 4, 4, 31, WHITE)
-        p.box(0, n, w - 14, w, 62, 92, own("paint_cream"))
+            put(a, a + 23, 3, 4, 4, 31, WHITE)
+        put(0, n, w - 14, w, 62, 92, own("paint_cream"))
     elif kind == "laundry":
         for a in (3, n - 3):
             x, y = p.at(a, w / 2)
@@ -1107,10 +1123,10 @@ def dress_prop(s, b):
         p.prop("debris_clothing_piles_01", n * .5, w * .5, 40, 30, 1.2, False)
         p.prop("crate_wood_01_short", n * .3, w * .5, 34, (14, 40, 8), .8, False)
     elif kind == "golfcart":
-        p.prop("cart_utility_electric_01", n * .5 - 3, w * .5, 0, 0, .98)
+        p.prop("cart_utility_electric_01", n * .5 - 3, w * .5, -6.3, 0, .98)  # its wheels start this far up
         for a in (n * .36, n * .62):
             for c in (12, w - 14):
-                p.box(a, a + 2, c, c + 2, 44, h, GREY)
+                p.box(a, a + 2, c, c + 2, 27, h, GREY)
         p.box(n * .33, n * .66, 9, w - 9, h, h + 3, own("paint_cream"))
     elif kind == "mailboxes":
         for k in range(4):

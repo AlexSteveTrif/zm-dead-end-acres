@@ -26,6 +26,7 @@ def lamp(s, x, y, z, reach=200, colour="1 0.82 0.58", bright=12):
 def string_lights(s, p, q, sag=10):
     """Bulbs on a wire from one point to another, in pieces about 10 feet long."""
     n = max(1, round(hypot(q[0] - p[0], q[1] - p[1]) / 124))
+    s.tie(p, q)
     at = lambda t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t - sag * 4 * t * (1 - t))
     for k in range(n):
         a, b = at(k / n), at((k + 1) / n)
@@ -35,6 +36,7 @@ def string_lights(s, p, q, sag=10):
 
 def wire(s, p, q, sag=4.0, r=.5, paint=None):
     """A rope or cable that hangs a little. Two flat strips crossed, so it shows from every side."""
+    s.tie(p, q)
     n = max(2, round(hypot(q[0] - p[0], q[1] - p[1]) / 40))
     dx, dy = q[0] - p[0], q[1] - p[1]
     long = hypot(dx, dy) or 1
@@ -47,11 +49,11 @@ def wire(s, p, q, sag=4.0, r=.5, paint=None):
         s.sheet(name, strip[::-1])
 
 
-def bunting(s, p, q, colours, sag=14):
-    """A string of little flags."""
+def bunting(s, p, q, colours, sag=14, flags=None):
+    """A string of little flags, about 17 inches apart unless you say how many."""
     wire(s, p, q, sag, .3, own("paint_cream"))
     long = hypot(q[0] - p[0], q[1] - p[1])
-    n = max(3, round(long / 17))
+    n = flags or max(3, round(long / 17))
     at = lambda t: [p[i] + (q[i] - p[i]) * t - (sag * 4 * t * (1 - t) if i == 2 else 0) for i in range(3)]
     for k in range(n):
         a, b = at((k + .14) / n), at((k + .86) / n)
@@ -136,7 +138,7 @@ def bar(s, b):
     s.picture("sign_bar", w, a0, a0 + wide, low, low + tall, 3.7, None)
     for a in (a0 + 14, a0 + wide / 2, a0 + wide - 18):
         x = w.rect[0] + a
-        s.box((x, wall - 1, 164, x + 4, wall + 3, low + tall - 4), DARK_WOOD)
+        s.box((x, wall - 1, 164, x + 4, wall + 3, low + tall + 12), DARK_WOOD)
         s.prism([(wall, low + tall - 10), (wall + 3, low + tall - 10), (wall + 46, 178), (wall + 43, 178)], "x", x, x + 3, DARK_WOOD)
         s.prop("lamp_old_wall_pan_01_on", x + 2, wall - 2, low + tall + 7, 90, .9)
 
@@ -159,8 +161,8 @@ def gym(s, b):
         s.prop(f"gym_equipment_plate_{kind}", b.x1 + 9, b.y1 + 11, z + .6 + 2.1 * k, a, 1, True)
     for a in (0, 26):  # dumbbells: two paint cans and a pipe
         for c in (0, 14):
-            s.prop("bucket_plastic_small_white_dirty", b.x2 - 26 + c, b.y1 + 8 + a * .35, z + 7, (90, 0, 0), .6)
-        s.beam("x", (b.y1 + 8 + a * .35, z + 7), b.x2 - 26, b.x2 - 8, .8, RUSTY, 6)
+            s.prop("bucket_plastic_small_white_dirty", b.x2 - 26 + c, b.y1 + 8 + a * .35, z + 5.2, (90, 0, 0), .6)
+        s.beam("x", (b.y1 + 8 + a * .35, z + 5.2), b.x2 - 26, b.x2 - 8, .8, RUSTY, 6)
     w = Wall(home(b)[1:5], "S")
     off = b.x1 - w.rect[0]
     s.picture("sign_gym", w, off + 3, off + 45, z + 48, z + 91.7, 1.2, DARK_WOOD)
@@ -265,7 +267,8 @@ def guest_shed(s):
     for y in range(int(f.y1) + 34, int(f.y2), 48):
         s.box((f.x1, y, high - 5, f.x2, y + 4, high), DARK_WOOD)
     s.prop("sin_wool_blanket_flat_01_red", (f.x1 + f.x2) / 2 + 20, (f.y1 + f.y2) / 2, z - 1.4, 12, 1.1)
-    s.prop("sin_hanging_lamp_01", (f.x1 + f.x2) / 2 - 10, (f.y1 + f.y2) / 2 - 30, high - 4, 0, .8)
+    beam = min(range(int(f.y1) + 34, int(f.y2), 48), key=lambda y: abs(y + 2 - (f.y1 + f.y2) / 2))
+    s.prop("sin_hanging_lamp_01", (f.x1 + f.x2) / 2 - 10, beam + 2 - 29.8 * .8, high - 4.4, 0, .8)  # its hook is nearly 30 inches from its handle
     lamp(s, (f.x1 + f.x2) / 2 - 10, (f.y1 + f.y2) / 2, high - 26, 220, "1 0.74 0.45")
     for k, (x, y, name) in enumerate(((f.x1 + .4, -746, "sign_band"), (f.x1 + .4, -772, "sign_dog"))):
         s.picture(name, Wall((x - 1, y - 9, x, y + 9), "E"), 0, 18, z + 44, z + 66, .3)
@@ -276,7 +279,7 @@ def guest_shed(s):
     for side in (-1, 1):
         s.prop("barrel_vintage_wood_curvy", ax + side * 62, y1 - 14, 0, 30, .62)
         s.prop("foliage_grass_flowers", ax + side * 62, y1 - 14, 18, 60, .55)
-    wire(s, (x1 - 2, y2 + 2, 96), (x1 - 150, y2 + 60, 88), 8)
+    wire(s, (x1 - 2, y2 + 2, 96), (-2434, y2 + 60, 88), 8)  # as far as the fence
 
 
 def bunk(s, b):
@@ -391,6 +394,7 @@ def burger(s, b):
         s.prism([(side + 20, low + 46), (side + 23, low + 46), (side + 52, 110), (side + 49, 110)], "x", w.rect[0] + a, w.rect[0] + a + 3, DARK_WOOD)
     for a in (22, wide / 2, wide - 22):
         s.prop("lamp_old_wall_pan_01_on", w.rect[0] + a, side + 14, low + 64, 90, .8)
+        s.box((w.rect[0] + a - 1.5, side + 14.6, low + 40, w.rect[0] + a + 1.5, side + 18.6, low + 69), DARK_WOOD)
     # On the counter and in the kitchen
     top = 53.8
     for kind, a, c in (("diner_table_ketchup", 10, 6), ("diner_table_mustard", 15, 5), ("diner_table_napkin", 24, 6), ("diner_table_ketchup", 78, 5), ("diner_table_mustard", 83, 6), ("p6_bar_beer_glass", 60, 6), ("p6_bar_beer_glass", 92, 5), ("food_bread_pane", 48, 6)):
@@ -412,7 +416,7 @@ def burger(s, b):
         s.prop("barstool_modern_02_red", hatch[0] + a, side - 25, 0, 180 + s.rng.uniform(-30, 30), 1, True)
     for px in (b.x1 + 5, b.x2 - 5):
         s.tube(px, b.y1 + 5, 0, 116, 2.4, own("paint_teal"), 8, True)
-        string_lights(s, (px, b.y1 + 5, 114), (x + (-150 if px < x else 150), side, 108), 6)
+        string_lights(s, (px, b.y1 + 5, 114), (x + (-150 if px < x else 140), side + 8, 108), 6)
     string_lights(s, (b.x1 + 5, b.y1 + 5, 114), (b.x2 - 5, b.y1 + 5, 114), 12)
     for k in range(3):  # drums of old fat round the back
         s.prop("barrel_metal_55gal_blue", b.x1 + 16 + 23 * k, b.y2 - 12, 0, 40 * k, .8, True)
@@ -455,6 +459,7 @@ def ring(s):
             s.box((px - 3.8, py - 3.8, z + 6 + 15 * j, px + 3.8, py + 3.8, z + 10 + 15 * j), own("paint_cream"))
         for up in (17, 34):
             s.prop("tire_rubber_worn", px, py, z + up, (90, rng.uniform(0, 360), 0), .62, True)
+            s.box((px - 5, py - 5, z + up - 4.4, px + 5, py + 5, z + up - 1.8), ROPE)  # tied on with rope
     for x1, y1, x2, y2 in L.ROPES:
         across = x2 - x1 > y2 - y1
         p, q = ((x1, (y1 + y2) / 2), (x2, (y1 + y2) / 2)) if across else (((x1 + x2) / 2, y1), ((x1 + x2) / 2, y2))

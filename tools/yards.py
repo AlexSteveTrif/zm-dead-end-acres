@@ -7,7 +7,7 @@ from math import asin, cos, degrees, pi, sin
 
 import layout as L
 import mapfile as M
-from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, RUBBER, RUST, RUSTY, SOIL, WHITE, hides_the_board, on_ellipse, own, patch)
+from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, RUBBER, RUST, RUSTY, SOIL, WHITE, hides_the_board, lying, on_ellipse, own, patch)
 
 STEEL = "t7_metal_bare_chrome_brushed"
 
@@ -181,7 +181,7 @@ def firewood(p):
             p.prop(rng.choice(("log_wood_pile_01", "log_wood_pile_02")), u + rng.uniform(-3, 3), back + rng.uniform(-1, 1), z * 19.5, rng.choice((0, 180)), 1)
     top = (2 if p.deep < 34 else 3) * 19.5 + 3
     for k in range(max(1, round(p.long / 90))):
-        p.prop("corrugated_sheet_metal_rust_06", (k + .5) * p.long / max(1, round(p.long / 90)), min(back, p.deep / 2), top + 1, (0, 90, 84), min(1, p.long / 92, p.deep / 50))
+        p.prop("corrugated_sheet_metal_rust_06", (k + .5) * p.long / max(1, round(p.long / 90)), min(back, p.deep / 2), top - .9, (0, 90, 84), min(1, p.long / 92, p.deep / 50))
     if p.deep > 34:
         u = rng.uniform(20, p.long - 20)
         p.prop("foliage_tree_ponderosa_pine_stump", u, p.deep - 14, -3, rng.uniform(0, 360), .55)
@@ -303,9 +303,12 @@ def tires(p):
 
 def lumber(p):
     rng = p.rng
-    for z in range(4 if p.deep > 28 else 3):
-        for k in range(2 if p.deep < 34 else 3):
-            p.prop("wood_plank_rustic01_2x12x96", p.long / 2 + rng.uniform(-10, 10), 9 + 12.5 * k, 3 + z * 4.4, (0, rng.uniform(-3, 3) + 90 - 90, 0), min(1.5, (p.long - 6) / 100))
+    size, across = min(1.5, (p.long - 6) / 100), 2 if p.deep < 34 else 3
+    for z in range(4 if p.deep > 28 else 3):  # sticks under every layer, so the wood can dry
+        for u in (-32, 32):
+            p.box(p.long / 2 + u * size - 1.5, p.long / 2 + u * size + 1.5, 4, 4 + 12.5 * across, 3 + 4.4 * (z - 1) + size if z else 0, 3 + 4.4 * z - size, DARK_WOOD, False)
+        for k in range(across):
+            p.prop("wood_plank_rustic01_2x12x96", p.long / 2 + rng.uniform(-10, 10), 9 + 12.5 * k, 3 + z * 4.4, 90 + rng.uniform(-3, 3), size)  # along the wall. Without the 90 they went right through it
     n = max(2, round(p.long / 44))
     for k in range(n):
         for j in range(3):
@@ -329,8 +332,10 @@ def appliances(p):
         if u + wide > p.long - 2 or (room < 34 and wide > 44):
             continue
         p.prop(kind, u + wide / 2, min(room / 2, 20), 0, rng.uniform(-7, 7), .84 if room < 34 else .92)
-        if kind == "washing_machine_dirty":
-            p.prop(rng.choice(("microwave_oven_stainless_01", "box_cardboard_d_closed", "tire_rubber_worn")), u + wide / 2, min(room / 2, 20), 40 if room < 34 else 46, (90, 0, 0) if rng.random() < .2 else rng.uniform(0, 30), .8, False)
+        if kind == "washing_machine_dirty":  # something on its lid, clear of the panel with the knobs
+            what, turn = rng.choice(("microwave_oven_stainless_01", "box_cardboard_d_closed", "tire_rubber_worn")), 0 if rng.random() < .2 else rng.uniform(0, 30)
+            lid = 39.6 * (.84 if room < 34 else .92)
+            p.prop(what, u + wide / 2 + 4, min(room / 2, 20), lid + 2.6 if "tire" in what else lid, (90, turn, 0) if "tire" in what else turn, .8, False)
         u += wide + rng.uniform(1, 5)
     if p.deep > 34:
         bags(p, rng.uniform(20, p.long - 20), p.deep - 10, 2, 10, False)
@@ -376,7 +381,8 @@ def weeds(p):
         if odd == "tire":
             p.prop("tire_rubber_worn", u, p.deep / 2, 10, (-24, rng.uniform(0, 360), 10))
         elif odd == "bike":
-            p.prop("bicycle_blue_dirty", u, 5, 3, (0, 90, min(80, degrees(asin(min(.98, (p.deep - 6) / 41))))), .9)  # fallen over, as far as there is room
+            over = min(80, degrees(asin(min(.98, (p.deep - 6) / 41))))
+            p.prop("bicycle_blue_dirty", u, 5, .3 + max(0, over - 60) * .28, (0, 90, over), .9)  # fallen over, as far as there is room
         elif odd == "pot":
             p.prop("inf_toilet_vintage_bowl", u, p.deep / 2, 0, rng.uniform(-40, 40))
             p.prop(FLOWERS[0], u, p.deep / 2 + 4, 16, 0, .5, False)
@@ -487,7 +493,7 @@ def pipes(p):
         for v in (3.4, 6 + n * 2 * r):
             p.box(u, u + 3, v, v + 3, 0, 26, DARK_WOOD)
     if p.long > 90:
-        p.prop("spool_wire_metal_cable_01_blue", p.long / 2, p.deep / 2, 34, rng.uniform(0, 360), .62)
+        p.prop("spool_wire_metal_cable_01_blue", p.long / 2, 6 + n * r, 2 * r + (min(n, 4) - 1) * r * 1.74 - .3, rng.uniform(0, 360), .62)
 
 
 def carparts(p):
@@ -536,7 +542,7 @@ def traps(p):
         if p.deep > 34 and rng.random() < .7:
             p.prop("dea_lobster_trap", u, p.deep - 13, 0, 90 + rng.uniform(-14, 14))
     for _ in range(5):
-        p.prop(rng.choice(("dea_buoy_orange", "dea_buoy_green")), rng.uniform(10, p.long - 10), p.deep - 6, 3.4, (84, rng.uniform(0, 360), 0), 1, False)
+        p.prop(rng.choice(("dea_buoy_orange", "dea_buoy_green")), rng.uniform(10, p.long - 10), p.deep - 6, lying(84), (84, rng.uniform(0, 360), 0), 1, False)
 
 
 def nets(p):
@@ -550,6 +556,7 @@ def nets(p):
         p.s.sheet(own("netting_brown"), rows[::face], .7)
     for k, u in p.spots(22, 14):
         p.prop(rng.choice(("dea_buoy_orange", "dea_buoy_green", "dea_buoy_orange")), u, 12, 40 + 6 * sin(k), (rng.uniform(150, 200), rng.uniform(0, 360), 0), .9, False)
+        p.s.pole((*p.at(u, 8.4), 73), (*p.at(u, 12), 39 + 6 * sin(k)), .35, "t7_cloth_carpet_backing")  # the string it hangs on
     p.prop("fishing_nets_pile", p.long / 2, p.deep / 2 + 2, 0, rng.uniform(-20, 20), min(.4, p.deep / 116))
 
 
@@ -559,7 +566,7 @@ def driftpile(p):
         p.prop("log_wood_01", p.long / 2 + rng.uniform(-8, 8), 10 + 7 * k if 10 + 7 * k < p.deep - 7 else p.deep / 2, 0 if k < 3 else 13, (rng.uniform(-3, 3), rng.uniform(-6, 6), rng.uniform(0, 360)), min(.92, (p.long - 6) / 200))
     for _, u in p.spots(30, 12):
         p.prop(rng.choice(GRASSES), u, rng.uniform(5, p.deep - 5), -1, rng.uniform(0, 360), rng.uniform(.6, 1), False)
-    p.prop("dea_buoy_orange", rng.uniform(14, p.long - 14), p.deep - 8, 4, (80, 40, 0), 1, False)
+    p.prop("dea_buoy_orange", rng.uniform(14, p.long - 14), p.deep - 8, lying(80), (80, 40, 0), 1, False)
 
 
 # --- Islands: things out in the open to run round -----------------------------------------
@@ -743,7 +750,7 @@ def flower_boat(q):
     for _ in range(26):
         q.prop(q.rng.choice(FLOWERS), q.rng.uniform(-long / 2, long / 2), q.rng.uniform(-wide, wide), 20 * scale + q.rng.uniform(0, 4), q.rng.uniform(0, 360), q.rng.uniform(.5, .8), False)
     q.prop("dea_gnome", long * .42, 0, 30 * scale, 0, 1.4)
-    q.prop("dea_buoy_orange", q.r * .6, -q.r * .4, 2, (70, 30, 0), 1.1)
+    q.prop("dea_buoy_orange", q.r * .6, -q.r * .4, lying(70, 1.1), (70, 30, 0), 1.1)
     q.prop("boat_life_preserver_dirty", -q.r * .54, q.r * .1, 14, (0, 90, 14), .9)
     for _ in range(9):
         t = q.rng.uniform(0, 2 * pi)
@@ -835,7 +842,7 @@ def trap_heap(q):
                 if z < 2 or q.rng.random() < .6 - .2 * (z - 2):
                     q.prop("dea_lobster_trap", 36 * i * .9, 23 * j * 1.5, 15 * z, q.rng.choice((0, 180)) + q.rng.uniform(-6, 6))
     for k, (a, c) in enumerate(q.ring(7, q.r - 9)):
-        q.prop(("dea_buoy_orange", "dea_buoy_green")[k % 2], a, c, 3.4, (82, 50 * k, 0), 1.05, False)
+        q.prop(("dea_buoy_orange", "dea_buoy_green")[k % 2], a, c, lying(82, 1.05), (82, 50 * k, 0), 1.05, False)
     q.prop("fishing_nets_pile", 0, 0, 44, 30, .36)
 
 
