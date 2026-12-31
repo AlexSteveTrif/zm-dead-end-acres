@@ -1634,6 +1634,43 @@ def fishing_rod(look):
     return m
 
 
+GOODS = "dea_shelf_goods"  # one picture, 6 across and 4 down: 18 movies, and then 6 kinds of cigarettes
+
+
+def for_sale(m, k, x, y, z, wide, tall, deep, lean, paint):
+    """A movie or a pack of cigarettes, standing up and facing +x. (x, y, z) is the middle of its bottom edge, and k is which picture it has."""
+    u, v = [(k % 6 + e) / 6 for e in (.02, .98)], [(k // 6 + e) / 4 for e in (.012, .988)]
+    back, up = tall * sin(lean), tall * cos(lean)
+    low, high = [[(a - d, b, c) for d in (0, deep) for b in (y - wide / 2, y + wide / 2)] for a, c in ((x, z), (x - back, z + up))]
+    m.quad(GOODS, low[0], low[1], high[1], high[0], uv=((u[0], v[1]), (u[1], v[1]), (u[1], v[0]), (u[0], v[0])))
+    m.group += 1
+    for a, b, c, d in ((low[1], low[3], high[3], high[1]), (low[2], low[0], high[0], high[2]), (high[2], high[0], high[1], high[3])):
+        m.quad(paint, a, b, c, d)
+        m.group += 1
+
+
+def goods(look):
+    """What they sell in the Inconvenience Store. Every movie and every brand is made up."""
+    m, rng = Mesh(), random.Random(look.seed)
+    if look.pose == "movies":
+        for k in range(18):
+            row, col = divmod(k, 6)
+            for_sale(m, (k * 7 + 3) % 18, .2 + rng.uniform(-.3, .3), -17.9 + 7.16 * col + rng.uniform(-.3, .3), 12.4 * row, 6.3, 8.9, .9, .10 + rng.uniform(0, .07), RUBBER)
+        m.plank(OLD_WOOD, -6.2, -22, -1.1, -5.6, 22, 35)
+        for row in range(3):
+            m.plank(OLD_WOOD, -5.6, -22, 12.4 * row - 1.1, 1.2, 22, 12.4 * row)
+            m.plank(OLD_WOOD, .7, -22, 12.4 * row, 1.2, 22, 12.4 * row + 1.1)
+        return m
+    m.plank(WHITE, -3.6, -7, -.6, -3, 7, 24)
+    for row in range(5):
+        m.plank(WHITE, -3, -7, 4.8 * row - .6, .4, 7, 4.8 * row)
+        for col in range(5):
+            for deep in range(1 if rng.random() < .3 else 2):  # some have gone already
+                if deep or rng.random() < .85:
+                    for_sale(m, 18 + (row + (col > 2)) % 6, -.1 - 1.3 * deep, -5.3 + 2.65 * col, 4.8 * row, 2.4, 3.5, .95, .04, LENS)
+    return m
+
+
 def hubcap(look):
     """A hub cap, 14 across, flat against whatever it's nailed to. It faces -y. look.crush picks one of three designs."""
     m, tin = Mesh(), look.colour
@@ -1947,6 +1984,7 @@ LOOKS = {
     "grill_bare": Look(grill, colour="dea_paint_teal", pose="bare", seed=4), "grill_dead": Look(grill, colour=RUSTY, pose="dead", seed=5), "grill_gutted": Look(grill, colour="dea_paint_orange", pose="dead", seed=1, crush=1),
     "lid_red": Look(grill_lid, colour="dea_paint_maroon"), "lid_rust": Look(grill_lid, colour=RUSTY), "lid_blue": Look(grill_lid, colour="dea_paint_blue"),
     "kettle_black": Look(kettle, colour="t7_metal_paint_worn_grey_dk", pose="shut"), "kettle_orange": Look(kettle, colour="dea_paint_orange", pose="open"),
+    "movies": Look(goods, pose="movies", seed=5), "smokes": Look(goods, pose="smokes", seed=8),
     "picnic": Look(picnic), "tool_mailbox": Look(tool_mailbox, colour="dea_paint_blue"), "basket": Look(basket), "rod_red": Look(fishing_rod, colour="dea_paint_red"), "rod_sea": Look(fishing_rod, colour="dea_paint_sea"),
     "lawnmower": Look(free, source="lawnmower", feel="metal"),
     "quilt": Look(quilt, seed=4), "tire_swing": Look(tireswing), "planets": Look(planets),

@@ -11,6 +11,7 @@ from looks import CONCRETE, DARK, DARK_WOOD, GREY, HUBCAPS, OLD_PLANKS, PIER, PL
 from places import BRASS, CANVAS, ROPE, STEEL, bunting, gable, lamp, post_sign, string_lights, tire_stack, wire
 
 LINE = [own(c) for c in ("paint_red", "paint_cream", "paint_blue", "paint_orange")]
+BUILT_OVER = {("Cory and Trevor's", "E")}  # walls with a shop against them. What would hang there is drawn where nobody sees it, so nothing else moves
 
 
 # --- The big pieces, one for each new kind of box -----------------------------------------
@@ -399,9 +400,11 @@ def trailers(s, busy, g):
                         s.prism([(base, z1 + 14), (base + away * 20, z1 + 1), (base + away * 20, z1 + 2), (base, z1 + 15.4)], "x" if side in "SN" else "y", start + p0, start + p1, paint if k % 2 else WHITE)
                 elif what == "window" and rng.random() < .34 and s.free(w, a0, a1, z0 - 11, z0 - 1):  # or a flower box
                     s.claim(w, "flower box", a0, a1, z0 - 11, z0 - 1)
-                    s.box(w.box(a0 + 2, a1 - 2, z0 - 10, z0 - 2, 0, 8), OLD_PLANKS)
+                    from yards import pretend
+                    t = pretend(s) if (b.name, side) in BUILT_OVER else s
+                    t.box(w.box(a0 + 2, a1 - 2, z0 - 10, z0 - 2, 0, 8), OLD_PLANKS)
                     for k in range(4):
-                        s.prop("foliage_grass_flowers", *w.spot(a0 + 8 + (a1 - a0 - 16) * k / 3, z0 - 4, 4.5), rng.uniform(0, 360), .34)
+                        t.prop("foliage_grass_flowers", *w.spot(a0 + 8 + (a1 - a0 - 16) * k / 3, z0 - 4, 4.5), rng.uniform(0, 360), .34)
                 elif what.startswith("door of") and s.free(w, a1 + 1, a1 + 9, 104, 122):  # a porch light and a number
                     s.claim(w, "porch light", a1 + 1, a1 + 9, 104, 122)
                     s.box(w.box(a1 + 3, a1 + 7, 106, 112, 0, 3), DARK)

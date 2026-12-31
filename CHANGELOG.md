@@ -13,6 +13,7 @@ What's new in each version of Sunnyvale, newest first.
 **New**
 
 - Julian's trailer isn't a safe place to hide anymore. The floor gave way in two places, in the back room and in the addition, and zombies come up through it. The windows stay closed to them.
+- Cory and Trevor have a convenience store: a shed against their trailer, by the lake path. It sells cigarettes and bootleg movies, all of them made up. Nobody's in, because they went out for smokes.
 
 **Fixed**
 

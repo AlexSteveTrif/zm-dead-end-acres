@@ -47,7 +47,8 @@ PAINTED = {"sign_bar": (2048, 512, 25), "sign_gym": (512, 512, 104), "sign_tab":
            "sign_rent": (512, 512, 92), "sign_catnap": (2048, 1024, 44), "sign_back": (1024, 256, 25), "sign_tail": (512, 512, 96), "sign_sandbox": (512, 256, 50), "sign_checkin": (1024, 256, 19), "sign_catrates": (512, 512, 100), "sign_catnip": (512, 256, 46),
            "sign_gary": (1024, 256, 24), "sign_judges": (512, 128, 24), "card_ten": (128, 128, 100), "card_three": (128, 128, 100), "sign_start": (1024, 256, 22), "sign_finish": (1024, 256, 22), "paw_stone": (256, 256, 100),
            "art_fish": (256, 256, 100), "art_menu": (256, 256, 108), "art_hours": (256, 256, 100), "art_spa": (256, 256, 100), "art_lines": (256, 256, 100),
-           "sign_randy": (1024, 512, 46), "sign_ask": (512, 256, 50), "ad_glove": (512, 256, 38), "ad_beans": (512, 256, 38), "ad_tow": (512, 256, 38)}
+           "sign_randy": (1024, 512, 46), "sign_ask": (512, 256, 50), "ad_glove": (512, 256, 38), "ad_beans": (512, 256, 38), "ad_tow": (512, 256, 38),
+           "sign_store": (2048, 512, 25), "sign_smokes": (512, 256, 46), "sign_prices": (512, 512, 104), "sign_moose": (512, 512, 128), "sign_drift": (512, 256, 50), "shelf_goods": (1024, 1024, 94.3)}
 
 # Our own colours of Treyarch's textures. tools/art.py turns them into something the Mod Tools can read
 LAP, UPRIGHT, PAINT = "t7_metal_wall_corrugated_panel_hor", "t7_metal_wall_corrugated", "t7_metal_painted_clean_white"
@@ -231,7 +232,7 @@ def pick(kinds, *spot):
 
 
 # Stock props that point at a physics setting or a picture the Mod Tools don't have. The build complains about each one
-BROKEN = {"p7_" + n for n in ("crate_milk_plastic_blue", "can_metal_01", "can_metal_01_small", "can_metal_open_beans", "can_metal_open_dented", "basket_wicker_01", "bottle_glass_wine_open_01", "bowl_ceramic_dog_large",
+BROKEN = {"p7_" + n for n in ("crate_milk_plastic_blue", "ashtray_01", "clipboard_01_wpaper", "can_metal_01", "can_metal_01_small", "can_metal_open_beans", "can_metal_open_dented", "basket_wicker_01", "bottle_glass_wine_open_01", "bowl_ceramic_dog_large",
                              "box_cardboard_c_closed", "kitchen_knives_set_cleaver", *(f"debris_trash_snack_bag_0{k}" for k in range(2, 8)), "debris_trash_cup_coffee_01", "world_globe_vintage_01", "debris_metal_scrap_02", "debris_metal_twisted_a_sml", "photo_frame_metal_4x6_h_01b", "toolbox_handheld_small_red", "toolbox_handheld_small_blue")}
 
 

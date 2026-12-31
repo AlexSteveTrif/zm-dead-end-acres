@@ -795,6 +795,12 @@ def mown(p):
     p.prop("dea_tool_mailbox", 6, p.deep - 4, 0, 88, .9, False)
 
 
+def corner_store(p):
+    """Cory and Trevor's shop. tools/store.py has all of it."""
+    from store import store
+    store(p)
+
+
 class Unseen:
     """Draws on the same map with a shuffle of its own, so what it makes never moves anything else in the park."""
     def __init__(self, s, rng):
@@ -815,7 +821,7 @@ def pretend(s):
 # Yards that became something special, by their south-west corner. The layout still knows them by their old names, because all it
 # needs to know is that they're solid
 SPECIAL = {(216, -360): front_lawn, (216, 1096): picket_garden, (-608, -960): living_room, (-840, 448): pallet_fence, (-600, -672): wreckage,
-           (-1008, -2080): barbecues, (-1168, -1896): grill_parts, (-976, -1896): welding, (-2432, -816): cart_corner, (-952, 784): mown, (256, 1856): mown}
+           (-1008, -2080): barbecues, (-1168, -1896): grill_parts, (-976, -1896): welding, (-2432, -816): cart_corner, (-952, 784): mown, (256, 1856): mown, (1024, 608): corner_store}
 
 
 # --- Islands: things out in the open to run round -----------------------------------------

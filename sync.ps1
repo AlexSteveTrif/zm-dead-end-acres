@@ -394,7 +394,7 @@ switch ($Action) {
                 $failed = -not ($made -and $made.LastWriteTime -gt (Get-Date).Subtract($clock.Elapsed))
             }
             Write-Host ('{0}  {1,4:N0} s  {2}' -f $s[0], $clock.Elapsed.TotalSeconds, $(if ($failed) { "stopped with code $($p.ExitCode)" } else { 'done' }))
-            $said | Where-Object { $_ -match '^\^1' } | Select-Object -Unique -First 8 | ForEach-Object { Write-Host "    $_" }
+            $said | Where-Object { $_ -match '^(\^1|ERROR)' } | Select-Object -Unique -First 8 | ForEach-Object { Write-Host "    $_" }
             if ($failed) {
                 $said | Where-Object { $_ -match 'error' } | Select-Object -First 5 | ForEach-Object { Write-Host "    $_" }
                 throw "The build stopped at $($s[0].Trim()). Everything it said is in build.log."

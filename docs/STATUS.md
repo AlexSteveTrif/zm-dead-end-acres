@@ -2,7 +2,7 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 8:42 PM
+**Last changed:** 30 December 2026, 8:44 PM
 
 ## In my game
 
@@ -25,9 +25,10 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-**Version 0.8.1.** My other session, "Black Ops assets and Blender integration", builds it, together with the car and the store if they're ready.
+**Version 0.8.1.** It's waiting for the car's 3D model. Then it needs a full build: Compile, Light and Link.
 
 - **No camping in Julian's.** Zombies come up through two holes in the floor of Julian's. Do they get out without getting stuck, and are they in the way at Pack-a-Punch?
+- Cory and Trevor's convenience store, by the lake path. Is it light enough inside, and can you read the movies from the counter?
 - The air conditioner on the Ice Box hums. It's silent in 0.8. Is it the right loudness, and does it loop without a click?
 
 ## Next
