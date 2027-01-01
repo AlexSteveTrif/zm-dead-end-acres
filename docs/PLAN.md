@@ -207,6 +207,16 @@ What I can pick from, seen in set photos and stills. "Ready" means the Mod Tools
 - **Wrecked corner:** 25 split garbage bags and paper (on the map), 26 tipped-over shelves and smashed chairs (ready), 27 small fires
 - **Indoors:** 28 bare walls with insulation, crooked lamps, extension cords
 
+## Movies and novels, 31 December
+
+My ideas while we talked about the store. **All of it is built and has passed its checks, and waits for its first test in the game.** It was also a test of a new way of working: Higgsfield makes a picture, and it ends up on something in the game.
+
+| | My note | What was done |
+|---|---|---|
+| [x] | Funny, raunchy AI covers for the 18 bootleg movies, made with my Higgsfield | 12 kept the titles they had, and the six that only had marker on them became new movies. Crude jokes, but nothing naked. 9 credits |
+| [x] | Scatter the movies around the trailers too, in a case of our own that costs nothing | Our own case in `tools/models.py`: one for each movie, a back cover, an open one with its disc, and three piles. `tools/library.py` says where they lie |
+| [x] | About 20 thick novels: corny romances with a windswept man on the cover, and a parody of the Hunger Games | Ten romances by Desiree Thunderbutt, two books of The Hangry Trials, and eight other parodies. Paperbacks with a curled corner, hardcovers with a round spine, piles and rows. The man is invented. 10 credits |
+
 ## Later phases
 
 Agree the details of each one with me when we get there.

@@ -2,14 +2,15 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 30 December 2026, 9:58 PM
+**Last changed:** 31 December 2026, 6:55 PM
 
 ## In my game
 
-**Version 0.8.1,** built on 30 December at 9:52 PM. It's in the Google Drive folder and on the Releases page too. 0.6 has the light from before 0.7, for comparing: `load-build 0.6`.
+**Version 0.9,** built on 31 December at 6:48 PM. It's in the Google Drive folder and on the Releases page too. 0.6 has the light from before 0.7, for comparing: `load-build 0.6`.
 
 Nobody has tried these in the game yet:
 
+- **Movies and novels (0.9).** Real covers on the 18 movies in Cory and Trevor's store, and 60 movies and thick novels around the trailers. Can I read them, or are they too small or too dark? Is the top shelf in the store too bright? Is anything pink or black, does anything float, and does the game still run smoothly?
 - **No camping in Julian's.** Zombies come up through two holes in the floor of Julian's. Do they get out without getting stuck, and are they in the way at Pack-a-Punch?
 - **Three new cars, two steel pickups and a camper van,** Cory and Trevor's convenience store, J-Roc's studio, and new grills and small things. Does anybody get stuck on them, and does the game still run smoothly? Do the bumpers shine, or are they black? Is it light enough in the store and the studio? The lawn chair should have stripes on both sides, and the lawnmower no hole in its front fender.
 - The air conditioner on the Ice Box hums. Is it the right loudness, and does it loop without a click?
@@ -27,11 +28,11 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-Nothing. Everything that's made is in 0.8.1.
+Nothing. Everything that's made is in 0.9.
 
 ## Next
 
-1. **What I think of 0.8.1.** All the models from my list are in it.
+1. **What I think of 0.9,** and of 0.8.1 before it, with all the models from my list.
 2. **What I think of 0.6 and 0.7.** After that, a build with Light on Medium, more inside the trailers, and maybe the cats.
 3. Then the later phases in `docs/PLAN.md`: a bigger quest, sound, and an online test. Ask me before starting one.
 
@@ -51,7 +52,8 @@ Version 0.2 has gates that work. They had two buttons each, hanging in open air 
 
 - Higgsfield: a whole job under 75 credits needs no asking, as long as more than 200 stay in the account. Above that, tell me the price and wait for my yes.
 - When I ask for a fix to be put in the game, that's a yes to building it. Otherwise ask me before a build.
+- The barrel grill in the barbecue yard has a thin gap low on its back, where you can see through it. `tools/mend.py` doesn't close it.
 - I'm often playing while you work. The build runs fine next to the game, and only `built-to-game` needs it closed. Tell me when, and have the copy start by itself once the game is closed.
-- `built-to-game` also puts `Sunnyvale.zip` in the Google Drive folder I share with my friend. Version 0.5 went there on 30 December. If it says `NOT SHARED`, start Google Drive and run `sync.ps1 share`.
+- `built-to-game` also puts `Sunnyvale.zip` in the Google Drive folder I share with my friend. Version 0.9 went there on 31 December. If it says `NOT SHARED`, start Google Drive and run `sync.ps1 share`.
 - `share/` has a package about the map for my friend, and `Castle map prompt for Gemini.md`, which helps a friend start his own castle map with Gemini. Git doesn't track any of it. Leave it alone unless I ask.
 - `AGENTS.md` in this folder is an older copy of `CLAUDE.md`, made for Codex. Git doesn't track it. Leave it alone unless I ask.

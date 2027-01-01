@@ -395,6 +395,7 @@ Most of this map isn't drawn by hand in Radiant. Python scripts hold every size,
 | `tools/light.py` | The sun, the sky, lamps and light probes, set up the way Treyarch does it |
 | `tools/models.py`, `tools/paint.html`, `tools/art.py` | Our own 3D models, the paint and signs on them, and the script that turns both into files the Mod Tools can read |
 | `tools/free_models.py` | Downloads a few free models and has Blender make them light enough for the game |
+| `tools/library.py` | Where the bootleg movies and thick novels lie around in the trailers |
 | `tools/mend.py` | Repairs the holes in our AI-made models, in Blender, before the game gets them |
 | `tools/fit.py`, `tools/check_scripts.py` | Find props that stick out where zombies walk, missing models and textures, and script calls the game doesn't have. `to-game` runs both first |
 | `tools/trailer_map.py` | Draws the map with the numbered trailers |

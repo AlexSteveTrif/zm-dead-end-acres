@@ -55,8 +55,13 @@ def pictures():
         for mode, end in enumerate("cng" if look.paint else ""):
             out[f"{name}_{end}"] = paint_job(name, look, mode)
     for name, (wide, tall, shape) in looks.PAINTED.items():
-        out[f"{name}_c"] = dict(w=wide, h=tall, what="sign", set=dict(name=name, tall=shape))
+        out[f"{name}_c"] = dict(w=wide, h=tall, what="sign", set=dict(name=name, tall=shape, **({"covers": covers(name)} if name in models.COVERS else {})))
     return out
+
+
+def covers(sheet):
+    """The finished covers on a sheet, in order, each with a mark that changes when the picture does."""
+    return [f"{p.as_uri()}?{hashlib.sha1(p.read_bytes()).hexdigest()[:8]}" for p in sorted(models.COVERS[sheet].glob("*.png"))]
 
 
 def free_pictures():

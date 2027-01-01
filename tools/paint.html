@@ -178,6 +178,8 @@ function sign(name) {
     const e = g.createLinearGradient(0, 0, 0, tall); e.addColorStop(0, 'rgba(20,14,8,.28)'); e.addColorStop(.12, 'rgba(20,14,8,0)'); e.addColorStop(.82, 'rgba(20,14,8,0)'); e.addColorStop(1, 'rgba(30,20,10,.45)'); g.fillStyle = e; g.fillRect(0, 0, wide, tall);
     if (screws) for (const x of [2.2, wide - 2.2]) for (const y of [2.2, tall - 2.2]) { oval('#3a3028', x, y, .8); oval('#8a7f70', x - .12, y - .12, .55); line('#2a221b', .16, [x - .4, y - .3], [x + .3, y + .3]); const f = g.createLinearGradient(0, y, 0, y + 9); f.addColorStop(0, 'rgba(120,60,20,.5)'); f.addColorStop(1, 'rgba(120,60,20,0)'); g.fillStyle = f; g.fillRect(x - .5, y, 1, 9); }
   }
+  // For sheets made of finished pictures: waits for all of them, and stays magenta, the sign of a failed picture, until they're here
+  const withPictures = draw => { box(0, 0, wide, tall, '#ff00ff'); Promise.all((JOB.set.covers || []).map(at => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no('a cover is missing: ' + at); i.src = at; }))).then(draw).catch(fail); };
   const hand = 'Segoe Print', ink = 'Ink Free';
 
   function mug(x, y, k, glove) {  // a boxing glove holding up a beer
@@ -285,14 +287,58 @@ function sign(name) {
       shape('#1d2f57', [-12, -9], [12, -9], [13.4, -17], [8, -21.4], [-8, -21.4], [-13.4, -17]); box(-13, -10, 26, 2.6, '#0f1a33'); oval('#e8c04a', 0, -15, 2.6); g.restore();
       words("he's back.  so are the antlers.", 50, 103, 6.6, '#241409', {font: hand, weight: 'bold', fit: 84}); box(8, 111, 84, 10.4, '#f4efe2'); words('FILMED FROM ROW 9', 50, 116.6, 7.4, '#a02820', {font: 'Arial Black', fit: 74}); weather(.25, '60,40,30', false); },
     sign_drift() { boards.metal('#e3d3a8'); box(0, 0, 30, tall, '#6b4526'); for (let k = 0; k < 9; k++) line('rgba(230,205,150,.35)', .5, [2, 4 + k * 5.4], [14, 3 + k * 5.4 + rnd(2)], [28, 4.6 + k * 5.4]); shape('#d9c08c', [5, 33], [10, 27], [22, 24], [26, 19], [25, 27], [18, 30], [11, 35]); words('DRIFTWOOD', 64, tall * .32, 15, '#6b4526', {fit: 60, drop: '#c2ad7c'}); words('the smooth taste of old board', 64, tall * .68, 6.4, '#3a2a1c', {font: hand, fit: 60}); weather(.8, '130,90,55'); },
-    shelf_goods() {  // 6 across and 4 down: 18 movies nobody made, and 6 kinds of cigarettes nobody should smoke
-      const w6 = wide / 6, h4 = tall / 4, cell = (n, back, draw) => { g.save(); g.translate((n % 6) * w6, Math.floor(n / 6) * h4); g.beginPath(); g.rect(0, 0, w6, h4); g.clip(); box(0, 0, w6, h4, back); draw(); g.restore(); };
-      const disc = (x, y, r) => { oval('#c9ccd1', x, y, r); oval('#e9ebee', x - r * .25, y - r * .3, r * .5, r * .3, -.6); oval('#8d9198', x, y, r * .28); oval('#26282c', x, y, r * .12); };
-      [['MOOSE', 'COP', '#27415f', '#f4e6bf'], ['MOOSE', 'COP II', '#c4552d', '#f4e6bf'], ['SPACE', 'BOAT', '#1a1c3a', '#9fd3e6'], ['NIGHT', 'PLUMBER', '#1f2a24', '#7fd08a'], ['GOAT', 'PRINCE', '#6a3f78', '#f2d36b'], ['SLOW', 'KUNG FU', '#b02a22', '#ffe9a8'],
-       ['HOCKEY', 'GHOST', '#dfe9ee', '#1f5f86'], ['WRONG', 'BUS', '#e2b33a', '#1c1a18'], ['KARATE', 'AUNT', '#2d6f6a', '#f6ead2'], ['ICE', 'DENTIST', '#a9cfe0', '#20344f'], ['THE BAD', 'WELL', '#14110f', '#d0402f'], ['BIG', 'TRUCK 7', '#8a8f94', '#1c1a18']]
-        .forEach(([a, b, back, c], n) => cell(n, back, () => { for (let k = 0; k < 4; k++) oval('rgba(255,255,255,.07)', rnd(w6), rnd(h4), rnd(3, 8), rnd(1, 4), rnd(3)); words(a, w6 / 2, 4.4, 5.2, c, {fit: 12.6}); words(b, w6 / 2, 9.8, 5.2, c, {fit: 12.6}); disc(w6 / 2, 17.6, 4.2); }));
-      [['movie', ''], ['other', 'movie'], ['no', 'sound'], ['ask', 'Trevor'], ['this', 'one'], ['NOT', 'this one']].forEach(([a, b], n) => cell(12 + n, '#ece8da', () => { words(a, w6 / 2, b ? 5 : 7, 6, '#1c1a18', {font: ink, weight: 'bold', fit: a.length < 4 ? 8 : 12, turn: -4}); if (b) words(b, w6 / 2, 10.6, 5.4, '#1c1a18', {font: ink, weight: 'bold', fit: 12.4, turn: -3}); disc(w6 / 2, 18, 4); }));
-      [['DRIFTWOOD', '#6b4526'], ['LOON', '#2f6b4a'], ['COUGH', '#b3261c'], ['OLD DOCK', '#28527a'], ['MINT-ISH', '#3f9c86'], ['REGULAR', '#b98a2c']].forEach(([a, c], n) => cell(18 + n, '#f3eee0', () => { box(0, 0, w6, 13.4, c); box(0, 13.4, w6, .7, '#d8b15a'); words(a, w6 / 2, 7.4, 5, '#f7f1e0', {font: 'Arial Black', fit: 13}); box(1.4, 16.4, w6 - 2.8, 5.4, '#141414'); words('BAD IDEA', w6 / 2, 19.3, 3.2, '#f7f1e0', {font: 'Arial Black', fit: 11.4}); }));
+    shelf_goods() {  // 6 kinds of cigarettes nobody should smoke, side by side
+      const w6 = wide / 6, cell = (n, back, draw) => { g.save(); g.translate(n * w6, 0); g.beginPath(); g.rect(0, 0, w6, tall); g.clip(); box(0, 0, w6, tall, back); draw(); g.restore(); };
+      [['DRIFTWOOD', '#6b4526'], ['LOON', '#2f6b4a'], ['COUGH', '#b3261c'], ['OLD DOCK', '#28527a'], ['MINT-ISH', '#3f9c86'], ['REGULAR', '#b98a2c']].forEach(([a, c], n) => cell(n, '#f3eee0', () => { box(0, 0, w6, 13.4, c); box(0, 13.4, w6, .7, '#d8b15a'); words(a, w6 / 2, 7.4, 5, '#f7f1e0', {font: 'Arial Black', fit: 13}); box(1.4, 16.4, w6 - 2.8, 5.4, '#141414'); words('BAD IDEA', w6 / 2, 19.3, 3.2, '#f7f1e0', {font: 'Arial Black', fit: 11.4}); }));
+    },
+    shelf_movies() {  // 5 across and 4 down: 18 movies nobody made, the back they all share, and their 18 spines in one pile
+      // The covers are pictures from Higgsfield. tools/art.py says where they are. Without them, each movie gets its name on plain paper
+      const w = 17.7, h = 25;
+      const cell = (n, draw) => { g.save(); g.translate((n % 5) * 20, Math.floor(n / 5) * h); g.scale(20 / w, 1); g.beginPath(); g.rect(0, 0, w, h); g.clip(); draw(); g.restore(); };
+      const movies = [['MOOSE COP', '#3b3566', '#f2c27a'], ['MOOSE COP II', '#1f4a55', '#f4e6bf'], ['SPACE BOAT', '#14141f', '#f0b23c'], ['NIGHT PLUMBER', '#123036', '#8ee04e'], ['GOAT PRINCE', '#4b2f63', '#e9c46a'], ['SLOW KUNG FU', '#b93a26', '#f6d98a'],
+        ['HOCKEY GHOST', '#1d3a52', '#cfe8f4'], ['WRONG BUS', '#1c1a18', '#f2d21f'], ['KARATE AUNT', '#1f7f7c', '#ff8fc0'], ['ICE DENTIST', '#20405c', '#d6eefb'], ['THE BAD WELL', '#161a12', '#d0402f'], ['BIG TRUCK 7', '#a8481c', '#f0f2f4'],
+        ['THE SAUSAGE KING', '#5a1512', '#ecc77c'], ['GOOSE LAWYER', '#1c2740', '#e2b85a'], ["GRANDMA'S GOT GAS", '#3a3f3a', '#e6e9ea'], ['HOT TUB ZOMBIES', '#3c1f5c', '#9be22c'], ['THE PANTS THIEF', '#121212', '#d8322c'], ['SEPTIC SHARK', '#6b2d14', '#a8cf4a']];
+      const notes = {1: 'from row 9', 5: 'too long', 7: 'ask Trevor', 10: 'NOT this one', 14: 'no sound'};  // on tape, in somebody's best handwriting
+      withPictures(pictures => {
+        movies.forEach(([name, back, front], n) => cell(n, () => {
+          box(0, 0, w, h, back);
+          if (pictures[n]) { g.filter = 'saturate(.92) contrast(.97)'; g.drawImage(pictures[n], 0, 0, w, h); g.filter = 'none'; }
+          else words(name, w / 2, h * .4, 5, front, {fit: 14.6});
+          if (n === 0 && pictures[n]) oval('#77787c', w * .3235, h * .5735, .42, .2);  // no real brand on the car
+          for (const side of [0, 1, 2, 3]) { const d = rnd() < .5 ? rnd(.3, .62) : .1; box(side === 1 ? w - d : 0, side === 2 ? h - d : 0, side < 2 ? d : w, side < 2 ? h : d, '#eeeae0'); }  // cut out with scissors
+          for (let k = 0; k < 5; k++) { const x = rnd(w), y = rnd(h), t = rnd(3); line(`rgba(255,255,255,${rnd(.05, .16)})`, rnd(.04, .1), [x, y], [x + Math.cos(t) * rnd(2, 7), y + Math.sin(t) * rnd(2, 7)]); }  // scuffs
+          const shine = g.createLinearGradient(0, 0, w, h * .7); shine.addColorStop(.42, 'rgba(255,255,255,0)'); shine.addColorStop(.5, 'rgba(255,255,255,.09)'); shine.addColorStop(.56, 'rgba(255,255,255,0)'); g.fillStyle = shine; g.fillRect(0, 0, w, h);
+          if (notes[n]) { g.save(); g.translate(w * .74, h * .79); g.rotate(rnd(-.12, .05)); box(-3.9, -.95, 7.8, 1.9, 'rgba(236,226,196,.95)'); words(notes[n], 0, .1, 1.7, '#1c1a18', {font: ink, weight: 'bold', fit: 6.8}); g.restore(); }
+        }));
+        cell(18, () => {  // the back. They only made one
+          box(0, 0, w, h, '#1d2230'); words('IT IS A MOVIE', w / 2, 2.7, 2.6, '#f2c14a', {fit: 14.4});
+          [0, 17].forEach((n, k) => { box(1.5 + 7.6 * k, 4.9, 7.1, 5.6, '#eeeae0'); if (pictures[n]) g.drawImage(pictures[n], 90, 330, 680, 510, 1.7 + 7.6 * k, 5.1, 6.7, 5.2); });
+          ['"Best thing I saw', 'all week."  Trevor', 'Sound: some', 'Ending: $2 extra', 'Filmed from row 9'].forEach((l, k) => words(l, 1.6, 12.4 + 1.75 * k, 1.45, '#f1ece0', {font: k < 2 ? hand : 'Arial', left: 1, wobble: 0}));
+          box(1.5, 21.2, 7, 2.6, '#f4f2ec'); for (let x = 1.9; x < 8; x += rnd(.2, .42)) box(x, 21.5, rnd(.06, .2), 2, '#141414');
+          words('do not show', w * .71, 21.8, 1.3, '#d8d3c4', {font: hand, wobble: 0}); words('to a cop or a moose', w * .71, 23.3, 1.3, '#d8d3c4', {font: hand, fit: 7, wobble: 0});
+        });
+        cell(19, () => movies.forEach(([name, back, front], n) => { const r = h / 18; box(0, n * r, w, r + .02, back); box(0, n * r, .9, r, front); words(name, w / 2 + .3, (n + .54) * r, r * .8, front, {font: 'Arial Black', fit: Math.min(14.6, name.length * 1.02), wobble: 0}); box(0, (n + 1) * r - .05, w, .05, '#0a0a0a'); }));
+      });
+    },
+    book_covers() {  // 6 across and 4 down: 20 novels nobody wrote, the back of a romance, the edge of the pages, and the spines, 10 to a pile
+      const w = wide / 6, h = 25, serif = 'Georgia';
+      const cell = (n, draw) => { g.save(); g.translate((n % 6) * w, Math.floor(n / 6) * h); g.beginPath(); g.rect(0, 0, w, h); g.clip(); draw(); g.restore(); };
+      const novels = [['THE DUKE OF DOUBLEWIDE', '#8c3f4c', '#f3cf7a'], ['PASSION AT THE PROPANE DEPOT', '#3d3357', '#f29ab0'], ["THE PIRATE'S POUTINE", '#2c2a30', '#e8c468'], ['LOVE IN THE TIME OF POTHOLES', '#a8452a', '#f7dc8f'], ["THE LUMBERJACK'S OTHER AXE", '#1f3a26', '#a9d18e'],
+        ["THE MOOSE RANCHER'S SECRET", '#173a5c', '#cfe4f5'], ["HIS MAJESTY'S MULLET", '#4a2260', '#ecc566'], ['WINDSWEPT AT THE LAUNDROMAT', '#6b5638', '#ff9cb8'], ["THE VISCOUNT WHO COULDN'T PARK", '#5f1f26', '#eec98a'], ['DEEPER THAN THE SEPTIC TANK', '#12332b', '#6fd0a0'],
+        ['THE HANGRY TRIALS', '#15110f', '#e3ac4a'], ['THE HANGRY TRIALS II', '#4f0f0f', '#d5d8da'], ['FORTY SHADES OF GRAVY', '#3a3b3e', '#f2f2f2'], ['THE RACCOON CODE', '#7d120e', '#f3e3d0'], ['A GAME OF LAWN CHAIRS', '#26211f', '#c9c2b8'],
+        ['THE UNCLE WITH THE FLAMINGO TATTOO', '#27343a', '#f0ead8'], ['HOW TO BORROW THEIR TRUCK', '#c8641e', '#fbf0d4'], ['THE OLD MAN AND THE POOL', '#35587a', '#f2e6c0'], ['WAR AND PEAS', '#2c4050', '#e2c07a'], ['IT CAME WITH THE PATIO', '#0d120d', '#86e03c']];
+      withPictures(pictures => {
+        novels.forEach(([name, back, front], n) => cell(n, () => {
+          box(0, 0, w, h, back);
+          if (pictures[n]) g.drawImage(pictures[n], 0, 0, w, h); else words(name, w / 2, h * .3, 3, front, {font: serif, weight: 'bold', fit: 14});
+          for (let k = 0; k < 4; k++) { const x = rnd(w), y = rnd(h), t = rnd(3); line(`rgba(255,250,235,${rnd(.06, .2)})`, rnd(.04, .1), [x, y], [x + Math.cos(t) * rnd(1, 5), y + Math.sin(t) * rnd(1, 5)]); }  // creases
+          for (const [x, y] of [[w, h], [w, 0], [0, h]]) { const r = rnd(.5, 1.3); shape('rgba(236,226,200,.85)', [x, y], [x + (x ? -r : r), y], [x, y + (y ? -r : r)]); }  // worn corners
+          const fold = g.createLinearGradient(0, 0, 1.5, 0); fold.addColorStop(0, 'rgba(0,0,0,.3)'); fold.addColorStop(.6, 'rgba(0,0,0,.06)'); fold.addColorStop(.75, 'rgba(255,255,255,.16)'); fold.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = fold; g.fillRect(0, 0, 1.5, h);  // where it bends open
+        }));
+        cell(20, () => { box(0, 0, w, h, '#8c3f4c'); words('He was all man.', w / 2, 4, 1.7, '#f3cf7a', {font: serif, fit: 12, wobble: 0}); words('She was allergic.', w / 2, 6.4, 1.7, '#f3cf7a', {font: serif, fit: 12, wobble: 0}); box(4, 20, 8.6, 3, '#f4f2ec'); for (let x = 4.5; x < 12; x += rnd(.2, .42)) box(x, 20.3, rnd(.06, .2), 2.3, '#141414'); });
+        cell(21, () => { box(0, 0, w, h, '#d9c9a2'); for (let y = 0; y < h; y += .16) box(0, y, w, rnd(.03, .1), `rgba(${rnd() < .6 ? '96,70,38' : '255,246,220'},${rnd(.12, .5)})`); for (let k = 0; k < 9; k++) oval(`rgba(120,84,40,${rnd(.1)})`, rnd(w), rnd(h), rnd(1, 4), rnd(.5, 2)); });
+        for (const half of [0, 1]) cell(22 + half, () => novels.slice(half * 10, half * 10 + 10).forEach(([name, back, front], n) => { const r = h / 10; box(0, n * r, w, r + .02, back); box(.9, n * r, .16, r, front); box(w - 1.9, n * r, .16, r, front); words(name, w / 2 - .4, (n + .52) * r, r * .58, front, {font: serif, weight: 'bold', fit: Math.min(13, name.length * .92), wobble: 0}); for (const q of [.3, .62]) box(0, (n + q) * r, w, .03, 'rgba(255,255,255,.14)'); }));
+      });
     },
     sign_randy() { boards.planks('#6b2a24', 3); words("RANDY'S", 42, tall * .32, 19, '#f1e4c3', {fit: 70, drop: '#2a0f0c'}); words('knock.  bring lunch.', 44, tall * .74, 9.4, '#f2c14a', {font: hand, fit: 66}); g.save(); g.translate(87, tall * .5); oval('#b97828', 0, -4.4, 8.4, 4.6); box(-8.4, -4.6, 16.8, 2.4, '#b97828'); shape('#4f8a34', [-9, -2.2], [9, -2.2], [7, .6], [4, -.6], [1, .9], [-3, -.5], [-6, .8]); box(-8.6, -.4, 17.2, 2.6, '#f0b429'); shape('#f0b429', [-6, 2], [0, 2], [-3, 4.6]); box(-8.6, 1.9, 17.2, 3.2, '#4a2412'); box(-8.2, 5, 16.4, 3.4, '#b97828'); for (const [x, y] of [[-4, -6], [0, -7.2], [4, -6]]) oval('#f1e2bd', x, y, .8, .45); g.restore(); weather(.8, '70,40,28'); },
     sign_ask() { boards.ply('#d9c9a0'); words('BREAKER BOX MOVED', 50, tall * .26, 11.5, '#7a2412', {font: 'Arial Black', fit: 88}); words('ask Randy.  bring lunch.', 50, tall * .60, 9.4, '#24584f', {font: hand, fit: 80}); line('#7a2412', 1.8, [71, tall * .86], [37, tall * .86]); shape('#7a2412', [37, tall * .78], [29, tall * .86], [37, tall * .94]); weather(.7); },

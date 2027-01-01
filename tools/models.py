@@ -19,6 +19,7 @@ WHITE, WOOD, VINYL = "t7_metal_paint_worn_white", "t7_wood_planks_rustic", "dea_
 OLD_WOOD = "t7_wood_planks_worn"
 BODY = "body"  # stands for the model's own painted picture
 READY = Path(__file__).resolve().parents[1] / "free-models" / "ready"  # what tools/free_models.py makes
+COVERS = {"shelf_movies": READY.parent / "higgsfield" / "covers", "book_covers": READY.parent / "higgsfield" / "novels"}  # 18 movies and 20 novels, numbered
 
 
 # --- Shapes -------------------------------------------------------------------------------
@@ -1650,15 +1651,22 @@ def fishing_rod(look):
     return m
 
 
-GOODS = "dea_shelf_goods"  # one picture, 6 across and 4 down: 18 movies, and then 6 kinds of cigarettes
+GOODS = "dea_shelf_goods", 6, 1  # one picture with 6 kinds of cigarettes, side by side
+MOVIES = "dea_shelf_movies", 5, 4  # one picture, 5 across and 4 down: 18 covers, the back they share, and all of their spines
 
 
-def for_sale(m, k, x, y, z, wide, tall, deep, lean, paint):
+def cell(sheet, k, edge=(.02, .012)):
+    """Where one picture is on such a sheet: its left, right, top and bottom."""
+    _, across, down = sheet
+    return [(k % across + e) / across for e in (edge[0], 1 - edge[0])] + [(k // across + e) / down for e in (edge[1], 1 - edge[1])]
+
+
+def for_sale(m, sheet, k, x, y, z, wide, tall, deep, lean, paint):
     """A movie or a pack of cigarettes, standing up and facing +x. (x, y, z) is the middle of its bottom edge, and k is which picture it has."""
-    u, v = [(k % 6 + e) / 6 for e in (.02, .98)], [(k // 6 + e) / 4 for e in (.012, .988)]
+    *u, v0, v1 = cell(sheet, k)
     back, up = tall * sin(lean), tall * cos(lean)
     low, high = [[(a - d, b, c) for d in (0, deep) for b in (y - wide / 2, y + wide / 2)] for a, c in ((x, z), (x - back, z + up))]
-    m.quad(GOODS, low[0], low[1], high[1], high[0], uv=((u[0], v[1]), (u[1], v[1]), (u[1], v[0]), (u[0], v[0])))
+    m.quad(sheet[0], low[0], low[1], high[1], high[0], uv=((u[0], v1), (u[1], v1), (u[1], v0), (u[0], v0)))
     m.group += 1
     for a, b, c, d in ((low[1], low[3], high[3], high[1]), (low[2], low[0], high[0], high[2]), (high[2], high[0], high[1], high[3])):
         m.quad(paint, a, b, c, d)
@@ -1671,7 +1679,7 @@ def goods(look):
     if look.pose == "movies":
         for k in range(18):
             row, col = divmod(k, 6)
-            for_sale(m, (k * 7 + 3) % 18, .2 + rng.uniform(-.3, .3), -17.9 + 7.16 * col + rng.uniform(-.3, .3), 12.4 * row, 6.3, 8.9, .9, .10 + rng.uniform(0, .07), RUBBER)
+            for_sale(m, MOVIES, (k * 7 + 3) % 18, .2 + rng.uniform(-.3, .3), -17.9 + 7.16 * col + rng.uniform(-.3, .3), 12.4 * row, 6.3, 8.9, .9, .10 + rng.uniform(0, .07), RUBBER)
         m.plank(OLD_WOOD, -6.2, -22, -1.1, -5.6, 22, 35)
         for row in range(3):
             m.plank(OLD_WOOD, -5.6, -22, 12.4 * row - 1.1, 1.2, 22, 12.4 * row)
@@ -1683,7 +1691,132 @@ def goods(look):
         for col in range(5):
             for deep in range(1 if rng.random() < .3 else 2):  # some have gone already
                 if deep or rng.random() < .85:
-                    for_sale(m, 18 + (row + (col > 2)) % 6, -.1 - 1.3 * deep, -5.3 + 2.65 * col, 4.8 * row, 2.4, 3.5, .95, .04, LENS)
+                    for_sale(m, GOODS, (row + (col > 2)) % 6, -.1 - 1.3 * deep, -5.3 + 2.65 * col, 4.8 * row, 2.4, 3.5, .95, .04, LENS)
+    return m
+
+
+CASE = 8.3, 5.9, .64  # a movie case: how long, wide and thick. A bit bigger than real, so you can read it
+
+
+def dvd_case(m, k, back=False, spine=True):
+    """One movie in its black plastic case, flat on its back with its cover up. The title is at -x and the spine at -y."""
+    (long, wide, thick), e = CASE, .13
+    a, b = long / 2, wide / 2
+    m.box(RUBBER, -a, -b, 0, a, b, thick, .1)
+    u0, u1, v0, v1 = cell(MOVIES, 18 if back else k)
+    top = thick + .03  # the paper, just outside the plastic
+    m.quad(MOVIES[0], (a - e, -b + e, top), (a - e, b - e, top), (-a + e, b - e, top), (-a + e, -b + e, top), uv=((u0, v1), (u1, v1), (u1, v0), (u0, v0)))
+    m.group += 1
+    if spine:
+        u0, u1, v0, v1 = cell(MOVIES, 19, (.01, 0))
+        v0, v1 = [v0 + (v1 - v0) * (k + q) / 18 for q in (.06, .94)]
+        y = -b - .03
+        m.quad(MOVIES[0], (-a + e, y, .1), (a - e, y, .1), (a - e, y, thick - .1), (-a + e, y, thick - .1), uv=((u0, v1), (u1, v1), (u1, v0), (u0, v0)))
+        m.group += 1
+
+
+def dvd(look):
+    """Bootleg movies to leave lying around. look.seed is which movie, or which pile."""
+    m, rng = Mesh(), random.Random(look.seed * 31 + len(look.pose))
+    long, wide, thick = CASE
+    if look.pose == "pile":  # a few on top of each other. Nobody ever puts them back straight
+        for n, k in enumerate(rng.sample(range(18), 4 + look.seed % 3)):
+            start, t, dx, dy = len(m.tris), radians(rng.uniform(-13, 13) + (180 if rng.random() < .25 else 0)), rng.uniform(-.5, .5), rng.uniform(-.4, .4)
+            dvd_case(m, k)
+            m.moved(lambda p, up=n * (thick + .04): (p[0] * cos(t) - p[1] * sin(t) + dx, p[0] * sin(t) + p[1] * cos(t) + dy, p[2] + up), start)
+    elif look.pose == "open":  # somebody is watching this one. The disc is still in it
+        y = wide / 2 + .25
+        m.box(RUBBER, -long / 2, -y - wide / 2, 0, long / 2, y + wide / 2, .22, .08)
+        for side in (-1, 1):  # the raised edge round both halves
+            for x0, x1, y0, y1 in ((-long / 2, long / 2, -wide / 2, -wide / 2 + .22), (-long / 2, long / 2, wide / 2 - .22, wide / 2), (-long / 2, -long / 2 + .22, -wide / 2 + .22, wide / 2 - .22), (long / 2 - .22, long / 2, -wide / 2 + .22, wide / 2 - .22)):
+                m.plank(RUBBER, x0, side * y + y0, .2, x1, side * y + y1, .44)
+        m.lathe(LENS, (0, y, .3), [(0, 2.45), (.06, 2.45), (.06, .9), (0, .9), (0, 2.45)], 28, "z")
+        m.lathe(CHROME, (0, y, .3), [(0, .9), (.05, .9), (.05, .34), (0, .34), (0, .9)], 16, "z")
+        m.lathe(DARK, (0, y, .2), [(0, .34), (.24, .3), (.24, 0)], 10, "z")
+    else:
+        dvd_case(m, look.seed, look.pose == "back")
+    return m
+
+
+BOOKS = "dea_book_covers", 6, 4  # one picture, 6 across and 4 down: 20 covers, a back, the edge of the pages, and the spines, 10 to a pile
+HARD = {10: 2.3, 11: 2.4, 13: 2.5, 14: 3.1, 18: 3.5}  # the hardcovers, and how thick they are. War and Peas is the thickest
+
+
+def novel(m, k, curl=True):
+    """One thick novel, flat on its back with its cover up. The title is at -x and the spine at -y. Returns how thick it is."""
+    long, wide, hard = 7.8, 5.2, k in HARD
+    thick, board, over = HARD.get(k, 1.5 + .13 * (k * 7 % 5)), .13 if hard else .04, .16 if hard else .02
+    a, b, edge = long / 2, wide / 2, RUBBER if hard else LENS
+    quad = lambda paint, *p, uv=None: (m.quad(paint, *p, uv=uv), setattr(m, "group", m.group + 1))
+    # The pages, on the three sides where you see them
+    u0, u1, v0, v1 = cell(BOOKS, 21)
+    x, y, z0, z1 = a - over, b - over, board, thick - board
+    for p, q in (((x, -y), (x, y)), ((x, y), (-x, y)), ((-x, y), (-x, -y))):
+        quad(BOOKS[0], (*p, z0), (*q, z0), (*q, z1), (*p, z1), uv=((u0, v1), (u1, v1), (u1, v0), (u0, v0)))
+    # The back, and the front with its picture. A paperback that has been read curls up at one corner
+    m.plank(edge, -a, -b, 0, a, b, board)
+    if not hard:
+        u0, u1, v0, v1 = cell(BOOKS, 20)
+        quad(BOOKS[0], (a, b, -.01), (a, -b, -.01), (-a, -b, -.01), (-a, b, -.01), uv=((u0, v1), (u1, v1), (u1, v0), (u0, v0)))
+    curl = curl and not hard
+    n = 5 if curl else 1
+    lift = lambda s, t: 0 if not curl else .5 * max(0, s + t - 1.15) ** 2 * (1 + k % 3)
+    at = lambda s, t, up: (-a + long * s, -b + wide * t, thick + lift(s, t) + up)
+    u0, u1, v0, v1 = cell(BOOKS, k)
+    if hard:
+        m.plank(edge, -a, -b, thick - board, a, b, thick)
+    for i in range(n):
+        for j in range(n):
+            s, t, s2, t2 = i / n, j / n, (i + 1) / n, (j + 1) / n
+            uv = lambda s, t: (u0 + (u1 - u0) * t, v0 + (v1 - v0) * s)
+            m.quad(BOOKS[0], at(s2, t, .03), at(s2, t2, .03), at(s, t2, .03), at(s, t, .03), uv=(uv(s2, t), uv(s2, t2), uv(s, t2), uv(s, t)))
+    m.group += 1
+    if not hard:
+        for i in range(n):
+            for j in range(n):
+                s, t, s2, t2 = i / n, j / n, (i + 1) / n, (j + 1) / n
+                m.quad(edge, at(s, t, -board), at(s, t2, -board), at(s2, t2, -board), at(s2, t, -board))
+        m.group += 1
+        quad(BOOKS[0], (-x, -y, z1), (x, -y, z1), (x, y, z1), (-x, y, z1), uv=((u0, v1),) * 4)  # the first page, under the curl
+    # The spine. On a hardcover it's round
+    u0, u1, v0, v1 = cell(BOOKS, 22 + k // 10, (.01, 0))
+    v0, v1 = [v0 + (v1 - v0) * (k % 10 + q) / 10 for q in (.03, .97)]
+    turns = 6 if hard else 1
+    row = [(-b - .02 - (.34 * sin(pi * q / turns) if hard else 0), thick * q / turns, v1 + (v0 - v1) * q / turns) for q in range(turns + 1)]
+    for (y0, low, va), (y1, high, vb) in zip(row, row[1:]):
+        m.quad(BOOKS[0], (-a, y0, low), (a, y0, low), (a, y1, high), (-a, y1, high), uv=((u0, va), (u1, va), (u1, vb), (u0, vb)))
+    m.group += 1
+    if hard:  # the two ends of the round part
+        for e in (-1, 1):
+            for (y0, low, _), (y1, high, _) in zip(row, row[1:]):
+                tri = (e * a, -b, thick / 2), (e * a, y0, low), (e * a, y1, high)
+                m.tri(edge, *(tri if e < 0 else tri[::-1]))
+            m.group += 1
+    return thick
+
+
+def novels(look):
+    """Novels to leave lying around. look.seed is which one, or which pile or row."""
+    m, rng = Mesh(), random.Random(look.seed * 17 + len(look.pose))
+    if look.pose == "pile":
+        up, picks = 0, sorted(rng.sample(range(20), 3 + look.seed % 3), key=lambda k: -HARD.get(k, 0))  # the thick ones are at the bottom
+        for k in picks:
+            start, t, dx, dy, z = len(m.tris), radians(rng.uniform(-16, 16)), rng.uniform(-.5, .5), rng.uniform(-.4, .4), up
+            up += novel(m, k, k == picks[-1]) + .05
+            m.moved(lambda p: (p[0] * cos(t) - p[1] * sin(t) + dx, p[0] * sin(t) + p[1] * cos(t) + dy, p[2] + z), start)
+    elif look.pose == "row":  # standing up, with their spines to -y. The last one leans on the rest
+        picks, x = rng.sample(range(20), 7), 0
+        for n, k in enumerate(picks):
+            start, lean, here = len(m.tris), radians(-13 if n == len(picks) - 1 else 0), x
+            thick = novel(m, k, False)
+            x += thick + .1
+            slip = 7.8 * sin(-lean)
+            m.moved(lambda p: (here + slip + p[2] * cos(lean) + (3.9 - p[0]) * sin(lean), p[1], (3.9 - p[0]) * cos(lean) + p[2] * -sin(lean)), start)
+        m.moved(lambda p: (p[0] - x / 2, p[1], p[2]))
+        low = min(c[2] for t in m.tris for c in t[2])
+        m.moved(lambda p: (p[0], p[1], p[2] - low))
+    else:
+        novel(m, look.seed)
     return m
 
 
@@ -2001,6 +2134,8 @@ LOOKS = {
     "lid_red": Look(grill_lid, colour="dea_paint_maroon"), "lid_rust": Look(grill_lid, colour=RUSTY), "lid_blue": Look(grill_lid, colour="dea_paint_blue"),
     "kettle_black": Look(kettle, colour="t7_metal_paint_worn_grey_dk", pose="shut"), "kettle_orange": Look(kettle, colour="dea_paint_orange", pose="open"),
     "movies": Look(goods, pose="movies", seed=5), "smokes": Look(goods, pose="smokes", seed=8),
+    **{f"dvd_{k + 1:02}": Look(dvd, pose="flat", seed=k) for k in range(18)}, "dvd_back": Look(dvd, pose="back", seed=6), "dvd_open": Look(dvd, pose="open"), **{f"dvd_pile_{k}": Look(dvd, pose="pile", seed=k) for k in (1, 2, 3)},
+    **{f"novel_{k + 1:02}": Look(novels, pose="flat", seed=k) for k in range(20)}, **{f"novel_pile_{k}": Look(novels, pose="pile", seed=k) for k in (1, 2, 3)}, **{f"novel_row_{k}": Look(novels, pose="row", seed=k) for k in (1, 2)},
     "picnic": Look(picnic), "tool_mailbox": Look(tool_mailbox, colour="dea_paint_blue"), "basket": Look(basket), "rod_red": Look(fishing_rod, colour="dea_paint_red"), "rod_sea": Look(fishing_rod, colour="dea_paint_sea"),
     "lawnmower": Look(free, source="lawnmower", feel="metal"),
     "coupe_mean": Look(free, source="coupe_mean", feel="metalcar"), "stick": Look(stick),

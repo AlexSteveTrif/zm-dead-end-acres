@@ -12,6 +12,7 @@ from collections import Counter, namedtuple
 from math import cos, dist, hypot, pi, radians, sin
 
 import layout as L
+import library
 import light
 import mapfile as M
 import models
@@ -48,7 +49,7 @@ PAINTED = {"sign_bar": (2048, 512, 25), "sign_gym": (512, 512, 104), "sign_tab":
            "sign_gary": (1024, 256, 24), "sign_judges": (512, 128, 24), "card_ten": (128, 128, 100), "card_three": (128, 128, 100), "sign_start": (1024, 256, 22), "sign_finish": (1024, 256, 22), "paw_stone": (256, 256, 100),
            "art_fish": (256, 256, 100), "art_menu": (256, 256, 108), "art_hours": (256, 256, 100), "art_spa": (256, 256, 100), "art_lines": (256, 256, 100),
            "sign_randy": (1024, 512, 46), "sign_ask": (512, 256, 50), "ad_glove": (512, 256, 38), "ad_beans": (512, 256, 38), "ad_tow": (512, 256, 38),
-           "sign_store": (2048, 512, 25), "sign_smokes": (512, 256, 46), "sign_prices": (512, 512, 104), "sign_moose": (512, 512, 128), "sign_drift": (512, 256, 50), "shelf_goods": (1024, 1024, 94.3),
+           "sign_store": (2048, 512, 25), "sign_smokes": (512, 256, 46), "sign_prices": (512, 512, 104), "sign_moose": (512, 512, 128), "sign_drift": (512, 256, 50), "shelf_goods": (1024, 256, 23.575), "shelf_movies": (2048, 2048, 100), "book_covers": (2048, 2048, 100),
            "roc_mural": (2048, 1024, 40), "gold_record": (256, 256, 118), "sign_record": (512, 128, 24), "poster_roc": (512, 512, 132), "poster_bass": (512, 512, 126)}
 
 # Our own colours of Treyarch's textures. tools/art.py turns them into something the Mod Tools can read
@@ -1420,6 +1421,7 @@ def build(scene):
     plants(s, scene)
     outside(s, scene)
     digs.extras(s)
+    library.extras(s)
     light.extras(s, WORLD)
     first = M.entity("looks world", {"classname": "worldspawn", "fsi": "default", "gravity": 800, "lutmaterial": "luts_t7_default"}, s.world)
     text = M.document([first, *s.things])

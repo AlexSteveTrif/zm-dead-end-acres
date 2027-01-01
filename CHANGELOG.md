@@ -6,6 +6,17 @@ What's new in each version of Sunnyvale, newest first.
 - **0.5.1:** a third number means fixes only.
 - **1.0:** will be the first version on the Steam Workshop.
 
+## 0.9: Now showing
+
+*31 December 2026, 6:48 PM*
+
+**New**
+
+- All 18 bootleg movies in Cory and Trevor's store have real covers now. Moose Cop has the right to remain horny, and Grandma's got gas.
+- Movies in black plastic cases lie around the trailers, on couches, beds, counters and floors. Some are in piles, and a few are open with the disc still in them.
+- 20 thick novels do too. Ten are romances by Desiree Thunderbutt, starting with The Duke of Doublewide. The rest include both books of The Hangry Trials, and War and Peas, the thickest one in the park.
+- There's a row of them on the bookcases in the salon and the office, with titles you can read.
+
 ## 0.8.1: The Duchess
 
 *30 December 2026, 9:52 PM*
