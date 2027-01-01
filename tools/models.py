@@ -1210,64 +1210,8 @@ def skin(m, paint, spots, sides=14):
 
 
 def cat(look):
-    """A cat. look.pose says what it is doing: sit, loaf, stand or flop. It isn't going to do anything else."""
-    m, fur, tip = Mesh(), look.colour, look.other
-    pose = look.pose
-
-    def head(x, z, asleep=False):
-        blob(m, fur, (x, 0, z), (4.0, 4.4, 3.7), 16)
-        blob(m, tip, (x + 3.0, 0, z - 1.1), (1.8, 2.1, 1.35), 12)
-        blob(m, "dea_plastic_pink", (x + 4.6, 0, z - .55), (.45, .6, .4), 8)
-        for s in (-1, 1):
-            if asleep:
-                m.tube(DARK, [(x + 3.35, s * 1.0, z + .7), (x + 3.3, s * 1.8, z + .45), (x + 2.7, s * 2.6, z + .7)], .16, 5)
-            else:
-                blob(m, "dea_cat_eye", (x + 2.95, s * 1.75, z + .75), (.75, .8, .85), 10)
-                m.box(DARK, x + 3.5, s * 1.8 - .16, z + .15, x + 3.82, s * 1.8 + .16, z + 1.35, .08)
-            a, b, c, tip_ = (x + .9, s * 1.2, z + 3.1), (x - 1.5, s * 1.5, z + 3.0), (x - .4, s * 3.9, z + 1.7), (x - .5, s * 3.3, z + 6.6)
-            for p, q in ((a, b), (b, c), (c, a)):  # an ear, and the pink inside it
-                m.grid(fur, [[p, q], [tip_, tip_]], (x - .4, s * 2.2, z + 2.6))
-            m.grid("dea_plastic_pink", [[(x + .85, s * 1.75, z + 3.2), (x + .1, s * 3.3, z + 2.4)], [(x - .1, s * 3.1, z + 5.4)] * 2], (x - 3, s * 2, z + 2))
-            for k in (-1, 0, 1):
-                m.tube("dea_plastic_white", [(x + 3.9, s * 1.2, z - 1.0 + .3 * k), (x + 4.3, s * 5.0, z - .9 + .9 * k)], .045, 3, False)
-
-    if pose == "sit":
-        skin(m, fur, [(-3.2, .3, 90, 5.0, 5.4), (-3.0, 2.2, 90, 6.0, 7.0), (-2.0, 5.2, 84, 5.8, 6.6), (-.4, 8.6, 76, 4.8, 5.2), (1.4, 11.8, 72, 3.9, 4.1), (2.7, 14.4, 68, 3.3, 3.4), (3.6, 16.2, 62, 2.6, 2.8)])
-        blob(m, tip, (3.5, 0, 10.2), (2.3, 2.7, 4.2))
-        head(4.8, 18.2)
-        for s in (-1, 1):
-            m.tube(fur, [(3.4, s * 1.9, 9), (5.0, s * 2.0, 4.6), (5.5, s * 2.0, 1.0)], [1.8, 1.4, 1.35], 9)
-            blob(m, tip, (6.3, s * 2.0, .95), (1.9, 1.4, .95), 10)
-            blob(m, fur, (-1.6, s * 4.1, 3.7), (4.6, 2.7, 3.9), 12)
-            blob(m, tip, (3.0, s * 4.6, .9), (2.4, 1.3, .9), 10)
-        m.tube(fur, [(-7.6, 0, 1.4), (-9.6, 3.6, 1.3), (-7.4, 7.6, 1.3), (-2.4, 8.8, 1.2)], [1.4, 1.3, 1.25, 1.15], 9)
-        m.tube(tip, [(-2.4, 8.8, 1.2), (.4, 8.4, 1.15), (2.4, 7.4, 1.1)], [1.17, 1.0, .5], 9)
-    elif pose == "loaf":
-        skin(m, fur, [(-9.6, 4.2, 0, 1.4, 1.6), (-8.6, 4.5, 0, 4.2, 4.0), (-5.0, 5.2, 0, 5.7, 5.0), (0, 5.4, 0, 5.8, 5.2), (4.4, 5.3, 0, 5.1, 5.0), (7.4, 5.2, 0, 3.6, 3.9), (8.8, 5.2, 0, 1.3, 1.7)])
-        blob(m, tip, (7.2, 0, 4.6), (2.2, 3.2, 3.2))
-        m.tube(fur, [(5.4, 0, 7), (8.2, 0, 10.4)], [3.6, 2.9], 12)
-        head(8.8, 12.0)
-        for s in (-1, 1):  # just the ends of its paws
-            blob(m, tip, (6.6, s * 2.1, 1.2), (2.5, 1.6, 1.2), 10)
-        m.tube(fur, [(-9.2, 1, 1.6), (-8.0, 5.4, 1.4), (-2.8, 7.2, 1.35), (2.0, 6.8, 1.2)], [1.3, 1.3, 1.2, 1.1], 9)
-        m.tube(tip, [(2.0, 6.8, 1.2), (4.6, 6.0, 1.1)], [1.12, .5], 9)
-    else:
-        skin(m, fur, [(-8.8, 10.4, 0, 1.4, 1.6), (-7.9, 10.4, 0, 3.6, 3.7), (-4.0, 10.8, 0, 4.0, 4.0), (1.0, 10.6, 0, 3.9, 3.9), (5.0, 11.0, 8, 3.7, 3.9), (8.0, 12.2, 24, 2.8, 3.1), (9.4, 13.2, 34, 1.6, 2.0)])
-        m.tube(fur, [(6.4, 0, 12), (10.2, 0, 15.6)], [3.1, 2.6], 12)
-        blob(m, tip, (7.6, 0, 10.4), (2.2, 2.5, 2.8))
-        head(11.6, 17.2, pose == "flop")
-        for s in (-1, 1):
-            step_ = 1.6 * s if pose == "stand" else 0
-            m.tube(fur, [(6.0, s * 2.2, 9.4), (6.4 + step_ * .5, s * 2.2, 5), (6.2 + step_, s * 2.2, 1.0)], [1.9, 1.4, 1.25], 9)
-            blob(m, tip, (7.0 + step_, s * 2.2, .9), (1.8, 1.3, .9), 10)
-            m.tube(fur, [(-5.2, s * 2.3, 9.4), (-7.6 - step_ * .4, s * 2.4, 5.2), (-6.4 - step_, s * 2.4, 1.0)], [2.6, 1.5, 1.2], 9)
-            blob(m, tip, (-5.6 - step_, s * 2.4, .9), (1.8, 1.3, .9), 10)
-        tail = [(-8.6, 0, 11.2), (-12, 0, 13), (-13.8, 0, 17.6), (-13.0, 0, 22.4), (-10.8, 0, 25.2)] if pose == "stand" else [(-8.6, 0, 10.6), (-12.4, 0, 9), (-15, .3, 5.6), (-15.6, .4, 1.6), (-14, .4, -1.6)]
-        m.tube(fur, tail[:4], [1.4, 1.25, 1.15, 1.05], 9)
-        m.tube(tip, tail[3:], [1.07, .5], 9)
-        if pose == "flop":  # flat out on its side
-            m.moved(lambda p: (p[0], p[2] - 10.6, max(0.05, 4.1 - p[1])) if p[2] < 14.5 or p[0] < 6 else (p[0], p[2] - 10.6, max(0.05, 4.4 - p[1])))
-    return m
+    """One of our twelve cats, from tools/fur.py and tools/free_models.py. None of them is going to do anything."""
+    return Ready(look.source)
 
 
 def yarn(look):
@@ -2029,10 +1973,14 @@ def mattress_hit(model, look):
 
 
 def cat_hit(model, look):
-    m = Mesh()
-    for box in {"sit": ((-8, -6, 0, 6, 6, 14), (.8, -4.4, 14, 9, 4.4, 22)), "loaf": ((-9.4, -5.8, 0, 8.6, 5.8, 10.4), (5, -4.4, 8, 13, 4.4, 16)),
-                "stand": ((-9, -4, 0, 9, 4, 15), (7.6, -4.4, 13.5, 15.6, 4.4, 21)), "flop": ((-10, -4.4, 0, 9, 4.4, 8), (7.6, 2.5, 0, 15.6, 10.5, 8.8))}[look.pose]:
-        m.plank(SOFT, *box)
+    """Four boxes from its tail to its nose, each as wide and as high as the cat is there."""
+    m, spots = Mesh(), [at for _, face in model.faces for at, _, _ in face]
+    x0, x1 = min(p[0] for p in spots), max(p[0] for p in spots)
+    for k in range(4):
+        a, b = mix(x0, x1, k / 4), mix(x0, x1, (k + 1) / 4)
+        here = [p for p in spots if a <= p[0] <= b]
+        edge = lambda i, t: sorted(p[i] for p in here)[int(t * (len(here) - 1))]
+        m.plank(SOFT, a, edge(1, .03), edge(2, .01), b, edge(1, .97), edge(2, .97))
     return m
 
 
@@ -2121,9 +2069,7 @@ LOOKS = {
     "can_red": Look(can, colour="dea_paint_red"), "can_green": Look(can, colour="dea_paint_green"), "can_flat": Look(can, colour="dea_paint_blue", crush=1),
     "bean_tin": Look(tin, colour="dea_paint_orange"), "dog_bowl": Look(bowl, colour="dea_paint_blue"),
     "flamingo": Look(flamingo), "lobster_trap": Look(lobster_trap), "cheeseburger": Look(cheeseburger), "lander": Look(lander),
-    **{f"cat_{n}": Look(cat, colour=f"dea_fur_{a}", other=f"dea_fur_{b}", pose=pose) for n, a, b, pose in (
-        ("orange", "orange", "cream", "sit"), ("tux", "black", "white", "sit"), ("grey", "grey", "white", "sit"), ("night", "black", "black", "loaf"), ("toast", "brown", "cream", "loaf"),
-        ("ginger", "orange", "white", "loaf"), ("smoke", "grey", "grey", "stand"), ("milk", "white", "orange", "stand"), ("custard", "cream", "white", "flop"), ("marmalade", "orange", "cream", "flop"))},
+    **{f"cat_{n}": Look(cat, source=f"cat_{n}", feel="cushion") for n in ("orange", "tux", "grey", "calico", "night", "toast", "point", "smoke", "milk", "tortie", "custard", "curl")},
     **{f"yarn_{n}": Look(yarn, colour=f"dea_wool_{n}", other=f"dea_wool_{n}_2", seed=k + 3) for k, n in enumerate(("pink", "blue", "yellow", "green"))},
     "mouse_grey": Look(mouse, colour="dea_fur_grey"), "mouse_pink": Look(mouse, colour="dea_wool_pink"),
     "buoy_orange": Look(buoy, colour="dea_paint_orange", other="dea_plastic_white"), "buoy_green": Look(buoy, colour="dea_plastic_white", other="dea_paint_green"),

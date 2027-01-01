@@ -45,3 +45,16 @@ My ideas for later. Nothing on this list gets built until I say so.
 
        Done:       31 December 2026, for version 0.9.1. See "Movies and
                    novels" in docs/PLAN.md, and dea_novels.gsc.
+
+
+[ ] 4. Moving cats
+
+       The idea:   A few of the cats breathe, swish their tail or turn
+                   their head, instead of sitting still.
+
+       Good to     Black Ops 3 can do this with props. Each cat would need
+       know:       a skeleton and its own animation, and we haven't tried
+                   that on this map yet.
+
+       To decide:  - How many, and which. Claude suggests trying one first:
+                     the spotted one that walks with its tail up

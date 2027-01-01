@@ -52,6 +52,7 @@ Long conversations fill up, get slow and lose details, so I work in short ones. 
 | `tools/models.py`, `tools/paint.html` | Our own 3D models, such as the cars, and the paint and signs that go on them. All original designs | Yes |
 | `tools/free_models.py` | Gets a few free models from Poly Haven and has Blender make them light enough for the game. `to-game` runs it. What it downloads and makes is in `free-models/`, which isn't on GitHub. It also reads our own Higgsfield models in `free-models/higgsfield/`, which can't be downloaded again | Yes |
 | `tools/library.py` | Where the bootleg movies and thick novels lie in the trailers, and the 87 places where the novels of the secret quest can be. Their covers are in `free-models/higgsfield/`, in `covers` and `novels`, and their models in `tools/models.py`. Used by `tools/looks.py` | Yes |
+| `tools/fur.py` | Draws real fur on the cats from Higgsfield, hair by hair, in the direction it grows. `py tools/fur.py again` after a change. Their files are in `free-models/higgsfield/cats/` | Yes |
 | `tools/mend.py` | Repairs a Higgsfield model before `tools/free_models.py` uses it: surfaces that came inside out, torn edges, and cloth with only one side. Runs in Blender, by hand, once for each new model | Yes |
 | `tools/sound.py` | Our own sounds, made from scratch with sums, such as the hum of the air conditioner on the Ice Box. `to-game` puts them in the Mod Tools | Yes |
 | `tools/effects.py` | Our own effects: the lander's brown flames, its splatter and its fumes | Yes |

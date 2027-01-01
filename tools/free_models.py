@@ -28,8 +28,9 @@ READY = HOME / "ready"
 # without: paints to leave out. hide: names of real companies, painted over (left, top, right, bottom in a 2048 picture)
 # file: where it is, for one that isn't from Poly Haven. long: how long it is in the game, in inches, because its own size means
 # nothing. turn: how far to turn it so its front points to x. wheel: for a car, the one wheel to use in all four places: 1 for the
-# front or -1 for the back, and then 1 for the left or -1 for the right
-Free = namedtuple("Free", "source size tris dots thin without hide file long turn wheel", defaults=("", 1.0, 99999, 1024, {}, (), (), "", 0, 90, ()))
+# front or -1 for the back, and then 1 for the left or -1 for the right. body: put it down by the middle of its body, so a long tail
+# sticks out behind it
+Free = namedtuple("Free", "source size tris dots thin without hide file long turn wheel body", defaults=("", 1.0, 99999, 1024, {}, (), (), "", 0, 90, (), False))
 MODELS = {
     "gnome": Free("garden_gnome", tris=5000),
     "chair_white": Free("plastic_monobloc_chair_01"),
@@ -47,6 +48,10 @@ MODELS = {
     "coupe_mean": Free(file="higgsfield/coupe.glb", long=200, turn=180, dots=2048, wheel=(1, -1)),
     "roadster_red": Free(file="higgsfield/roadster.glb", long=196, turn=180, dots=2048),
     "duchess": Free(file="higgsfield/duchess.glb", long=214, turn=180, dots=2048, wheel=(1, -1)),
+    # Our cats. tools/fur.py gives them their fur first
+    **{f"cat_{n}": Free(file=f"higgsfield/cats/{n}_fur.glb", long=long, turn=turn, body=True) for n, long, turn in (
+        ("orange", 20, 90), ("tux", 18, 90), ("grey", 25.5, 90), ("calico", 23, 140), ("night", 24, 90), ("toast", 23, 90), ("point", 29, 90),
+        ("smoke", 27, 90), ("milk", 27, 90), ("tortie", 31, 90), ("custard", 29, 125), ("curl", 20, 90))},
 }
 AGAIN = {"chair_green": ("chair_white", (.14, .37, .23))}  # the same model in another colour
 
@@ -242,6 +247,10 @@ def prepare(name, free):
     got = np.array(corners)
     low, high = got[:, :3].min(0), got[:, :3].max(0)
     move = np.array([-(low[0] + high[0]) / 2, -(low[1] + high[1]) / 2, -low[2]])
+    if free.body:
+        tri = got.reshape(-1, 3, 8)[:, :, :3]
+        area = np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1)
+        move[:2] = -np.average(tri.mean(1), 0, area)[:2]
     got[:, :3] += move
     if free.wheel:
         got = matched(got, free.wheel)

@@ -7,6 +7,7 @@ invisible block from tools/layout.py, and the cats only sit where nobody can wal
 from math import cos, hypot, pi, radians, sin
 
 import layout as L
+import looks
 import yards
 from looks import (CONCRETE, DARK, DARK_WOOD, DIRT_OVER, GREY, OLD_PLANKS, PLANKS, PLYWOOD, POOL, RUBBER, SHINGLES, SOIL, WHITE, Local, Wall, letters_long, on_ellipse, own, patch)
 from places import BRASS, ROPE, STEEL, gable, lamp, string_lights, tractor, wire
@@ -16,6 +17,9 @@ PLUM, SUN, CORAL, MINT, CREAM, TEAL = (own("paint_" + n) for n in ("plum", "sun"
 PLUSH = [own("plush_" + n) for n in ("coral", "teal", "cream")]
 SAND = ("t7_rock_sand_crumbled_medium", 64)
 COATS = {"sit": ("orange", "tux", "grey"), "loaf": ("night", "toast", "ginger"), "stand": ("smoke", "milk"), "flop": ("custard", "marmalade")}
+# The twelve cats there are now. Which one it is comes from the spot, so the shuffle still uses the names above and nothing else moves
+for _pose, _now in {"sit": ("orange", "tux", "grey", "calico"), "loaf": ("night", "toast", "point"), "stand": ("smoke", "milk", "tortie"), "flop": ("custard", "curl")}.items():
+    looks.MIXED.update({f"dea_cat_{old}": tuple(f"dea_cat_{n}" for n in _now) for old in COATS[_pose]})
 RING, MIDDLE = 62, 56  # how far a hoop's rim is from its middle, and how high that middle is
 
 

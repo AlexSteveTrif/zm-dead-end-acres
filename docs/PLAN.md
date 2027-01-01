@@ -188,6 +188,7 @@ My notes from playing 0.7.
 | [x] | The wheels on Julian's car don't match. Make sure they do, on every car | Higgsfield mixed two kinds. `wheel=` in `tools/free_models.py` takes the best wheel of a car and puts a copy in all four places. Four of our older sedans had odd hubcaps on purpose, and don't anymore |
 | [x] | A convenience store like Cory and Trevor's: basically a shed that sells cigarettes and bootleg DVDs | Against the lake end of their trailer, in `tools/store.py`. Our own shed, name and signs, with made-up cigarettes and movies |
 | [x] | The machines in the laundromat face the wrong way | The ten washers did, in 0.7. In 0.8 they have their backs to the wall. The eight dryers were already right |
+| [x] | The cats look fake. Make them look more real, with different kinds and realistic fur patterns | Twelve cats made with Higgsfield, each with its own body and coat, for 65 credits. `tools/fur.py` draws the hairs, because Higgsfield doesn't. Same spots as before. Waits for its first test in the game |
 | [x] | A very detailed shed for somebody who loves cats | Our own guest shed, Bed & Beans, rebuilt in `tools/shed.py`. It keeps its own name, shape and colours, and isn't a copy of anybody's |
 | [x] | An area with a lot of barbecues, as a nod to the season 3 episode | A repair yard next to Randy's: grills for sale, parts, and a bench with sparks. Our own signs and layout |
 | [x] | A wrecked corner, as a nod to the start of season 2 | On Trailer Row, right behind the first gate: the pickup, and a living room on the lawn with a small fire |
