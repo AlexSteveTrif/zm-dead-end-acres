@@ -58,6 +58,7 @@
 #using scripts\zm\dea_campers;
 #using scripts\zm\dea_lander;
 #using scripts\zm\dea_novels;
+#using scripts\zm\dea_pack;
 #using scripts\zm\dea_rink;
 #using scripts\zm\dea_ring;
 #using scripts\zm\dea_snacks;
@@ -87,6 +88,7 @@ function main()
 	level thread dea_burgers::start();	// four cheeseburgers for Randy, who turns the power on
 	level thread dea_ring::start();		// a time-out in the mattress ring
 	level thread dea_lander::start();	// the ride between the campground and the power yard
+	level thread dea_pack::start();		// one Pack-a-Punch, somewhere else every round
 	level thread dea_rink::start();		// slippery ice
 	level thread dea_snacks::start();	// snack machines
 	level thread dea_novels::start();	// twenty novels, and what's behind a bookcase. It's a secret

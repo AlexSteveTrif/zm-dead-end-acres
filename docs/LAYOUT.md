@@ -86,7 +86,7 @@ The game's own guideline is at least 160 wide for a lane you fight in, with shor
 
 ## The areas
 
-**Julian's (`start_zone`).** Players start in the driveway, facing a long raised deck with a bar and a small gym on it. A black coupe is parked beside Ricky's car, and there's a bathtub kart on the lawn. On the lane, a bread van and a yellow hatchback have run into each other. Steps at each end of the deck make it part of a loop. You can look and shoot out of the trailer through five windows, and no zombies come in through them. A Pack-a-Punch waits inside, and starts when the power does. Three doors lead out, all the same price, so the first choice is yours.
+**Julian's (`start_zone`).** Players start in the driveway, facing a long raised deck with a bar and a small gym on it. A black coupe is parked beside Ricky's car, and there's a bathtub kart on the lawn. On the lane, a bread van and a yellow hatchback have run into each other. Steps at each end of the deck make it part of a loop. You can look and shoot out of the trailer through five windows, and no zombies come in through them. The Pack-a-Punch is inside when the game starts, and works once the power is on. Three doors lead out, all the same price, so the first choice is yours.
 
 **Trailer Row (`row_zone`).** The long lane by the lake. Half a house is stuck across it, so you have to go around or through a trailer. J-Roc's, Tyrone's and Phil's all have a door at each end. The gaps between the lake-side trailers join the lane to the shore path.
 
@@ -102,9 +102,9 @@ The game's own guideline is at least 160 wide for a lane you fight in, with shor
 
 **The Dump (`dump_zone`).** A garbage mountain taller than the trailers, with one path round it. High Rent, a trailer up on crushed cars, has stairs at both ends and a mystery box spot inside. At the east end are a truck's sleeper cab that somebody lives in, and the Back Forty, a hangout with a bar made of doors.
 
-**The Campground (`camp_zone`).** A clearing in the woods between the gate and the end of the lane, with an old motorhome to run around. The Loo-nar Lander takes off from here.
+**The Campground (`camp_zone`).** A clearing in the woods between the gate and the end of the lane, with an old motorhome to run around. The Loo-nar Lander takes off from here. One of the three places for the Pack-a-Punch is by the north fence, beside the camp kitchen.
 
-**Lahey's Still (`still_zone`).** A walled yard behind the Dump with a second Pack-a-Punch and the lander's other pad. The breaker box that used to be on the pump house is gone, and a sign says where. Door 14 joins it to the lake path, and opens from both sides.
+**Lahey's Still (`still_zone`).** A walled yard behind the Dump with another place for the Pack-a-Punch, and the lander's other pad. The breaker box that used to be on the pump house is gone, and a sign says where. Door 14 joins it to the lake path, and opens from both sides.
 
 ## Doors
 
@@ -356,6 +356,7 @@ Blank squares are off the map: trees, fences and back yards.
 | Mystery box, can start here | The Dump | 32, -2840 |
 | Pack-a-Punch | Julian's | -388, 286 |
 | Second Pack-a-Punch | Lahey's Still | 2064, -2464 |
+| Third Pack-a-Punch | The Campground | -2136, 2536 |
 | Deadshot | The Campground | -2408, 2048 |
 | Mystery box, can start here | The Campground | -1600, 2536 |
 <!-- items:end -->
@@ -364,7 +365,9 @@ Five of the seven perks are inside a trailer or a shed. Quick Revive is on the b
 
 **The mystery box starts somewhere else every game.** It's always two or three doors from the start: Catnap Acres, the Docks, the Dump, the Campground or Low Rent Lane, picked at random. Trailer Row and the office are only one door away, so it can't start there, but it can move to them later. It's never in Julian's.
 
-**Randy turns the power on.** It's off when the game starts, and there is no switch. Four different cheeseburgers are out from the first round, each in another area. Take them to Randy's door on Low Rent Lane, together or one at a time, and he turns the power on: perks, both Pack-a-Punch machines, the traps and the lander. You never need more than five doors to find all four and reach him. `tools/layout.py` works out which sets of areas allow that, and every game uses one of them. These are all the hiding places:
+**The Pack-a-Punch moves every round.** It can be in three places: in Julian's, in the campground and at Lahey's still, which are in opposite corners of the park. It's in Julian's for the first round. When a new round begins, it goes up in smoke and turns up in one of the other two, picked at random. It also moves while the power is still out, and it waits if somebody's gun is in it. `dea_pack.gsc` does this. The table of machines lists all three places.
+
+**Randy turns the power on.** It's off when the game starts, and there is no switch. Four different cheeseburgers are out from the first round, each in another area. Take them to Randy's door on Low Rent Lane, together or one at a time, and he turns the power on: perks, the Pack-a-Punch, the traps and the lander. You never need more than five doors to find all four and reach him. `tools/layout.py` works out which sets of areas allow that, and every game uses one of them. These are all the hiding places:
 
 <!-- burgers:start -->
 | Area | Where |

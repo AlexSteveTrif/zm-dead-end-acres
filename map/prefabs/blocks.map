@@ -21371,6 +21371,14 @@ guid "{0894E130-8369-5D66-9561-287F8CCA4BE1}"
 }
 // entity 343
 {
+guid "{3CED3A2A-042F-53A0-858D-F1664358920B}"
+"classname" "script_struct"
+"targetname" "pack_start"
+"origin" "-388 286 48"
+"angles" "0 0 0"
+}
+// entity 344
+{
 guid "{887399DE-CF52-5D2A-9D66-AEFD70E13D9C}"
 "classname" "misc_prefab"
 "angles" "0 0 0"
@@ -21378,7 +21386,16 @@ guid "{887399DE-CF52-5D2A-9D66-AEFD70E13D9C}"
 "origin" "2064 -2464 0"
 "script_string" "zclassic_perks_start_room"
 }
-// entity 344
+// entity 345
+{
+guid "{987420E1-6AC0-5E26-A666-9004A2F37EFA}"
+"classname" "misc_prefab"
+"angles" "0 90 0"
+"model" "_prefabs/zm/zm_core/vending_weapon_upgrade_spawnable.map"
+"origin" "-2136 2536 0"
+"script_string" "zclassic_perks_start_room"
+}
+// entity 346
 {
 guid "{D50DA25D-D824-5F49-B869-0023C8793F7D}"
 "classname" "misc_prefab"
@@ -21387,7 +21404,7 @@ guid "{D50DA25D-D824-5F49-B869-0023C8793F7D}"
 "origin" "-2408 2048 0"
 "script_string" "zclassic_perks_start_room"
 }
-// entity 345
+// entity 347
 {
 guid "{C2783CF3-9578-526A-AD13-12957209A07C}"
 "classname" "script_struct"
@@ -21397,7 +21414,7 @@ guid "{C2783CF3-9578-526A-AD13-12957209A07C}"
 "angles" "0 180 0"
 "origin" "-1600 2536 14"
 }
-// entity 346
+// entity 348
 {
 guid "{B1352AAD-B608-5A36-95A0-A38C4EABF8E9}"
 "classname" "zbarrier_zmcore_MagicBox"
@@ -21425,7 +21442,7 @@ guid "{B1352AAD-B608-5A36-95A0-A38C4EABF8E9}"
 "zbarriertearanim4" "o_zombie_magic_box_weapon_rise"
 "zbarriertearanim5" "o_zombie_magic_box_weapon_dual_rise"
 }
-// entity 347
+// entity 349
 {
 guid "{AF746CE5-8376-54CF-8AA8-9D96661235EE}"
 "classname" "misc_prefab"
@@ -21433,7 +21450,7 @@ guid "{AF746CE5-8376-54CF-8AA8-9D96661235EE}"
 "model" "_prefabs/zm/zm_core/spawnable_weapon_ar_marksman.map"
 "origin" "254.5 672 0"
 }
-// entity 348
+// entity 350
 {
 guid "{F24D49CB-A6D9-56FE-9792-6035EC09C6FD}"
 "classname" "misc_prefab"
@@ -21441,7 +21458,7 @@ guid "{F24D49CB-A6D9-56FE-9792-6035EC09C6FD}"
 "model" "_prefabs/zm/zm_core/spawnable_weapon_shotgun_pump.map"
 "origin" "-400 126.5 0"
 }
-// entity 349
+// entity 351
 {
 guid "{E2CFEBEF-E294-59BB-AB2E-17FFA115D16C}"
 "classname" "misc_prefab"
@@ -21449,7 +21466,7 @@ guid "{E2CFEBEF-E294-59BB-AB2E-17FFA115D16C}"
 "model" "_prefabs/zm/zm_core/spawnable_weapon_smg_standard.map"
 "origin" "-254.5 -544 0"
 }
-// entity 350
+// entity 352
 {
 guid "{CF8C906B-7686-561A-ACB5-BE3C919D73C7}"
 "classname" "misc_prefab"
@@ -21457,7 +21474,7 @@ guid "{CF8C906B-7686-561A-ACB5-BE3C919D73C7}"
 "model" "_prefabs/zm/zm_core/spawnable_weapon_ar_standard.map"
 "origin" "254.5 -1376 0"
 }
-// entity 351
+// entity 353
 {
 guid "{DA43C4CE-4E38-5E8F-B8A5-A102F16F13F5}"
 "classname" "misc_prefab"
@@ -21465,7 +21482,7 @@ guid "{DA43C4CE-4E38-5E8F-B8A5-A102F16F13F5}"
 "model" "_prefabs/zm/zm_core/spawnable_weapon_smg_fastfire.map"
 "origin" "-1632 449.5 0"
 }
-// entity 352
+// entity 354
 {
 guid "{2CF8D9FA-0A26-59A0-B55D-B0D86662A18D}"
 "classname" "misc_prefab"
@@ -21473,7 +21490,7 @@ guid "{2CF8D9FA-0A26-59A0-B55D-B0D86662A18D}"
 "model" "_prefabs/zm/zm_core/spawnable_weapon_ar_longburst.map"
 "origin" "-2016 -321.5 0"
 }
-// entity 353
+// entity 355
 {
 guid "{4D651DC7-5A59-5823-9F1E-9EB29AED1459}"
 "classname" "misc_prefab"
@@ -21481,7 +21498,7 @@ guid "{4D651DC7-5A59-5823-9F1E-9EB29AED1459}"
 "model" "_prefabs/zm/zm_core/spawnable_weapon_smg_versatile.map"
 "origin" "-400 1470.5 0"
 }
-// entity 354
+// entity 356
 {
 guid "{BC65E134-9AAB-57A3-8E86-895D4CB3E8DA}"
 "classname" "script_struct"
@@ -21490,7 +21507,7 @@ guid "{BC65E134-9AAB-57A3-8E86-895D4CB3E8DA}"
 "origin" "675 1281.5 53"
 "angles" "0 0 0"
 }
-// entity 355
+// entity 357
 {
 guid "{4AF65B5C-27CD-5B6E-8071-1882241F40E7}"
 "classname" "script_struct"
@@ -21500,7 +21517,7 @@ guid "{4AF65B5C-27CD-5B6E-8071-1882241F40E7}"
 "origin" "672 1281.5 56"
 "angles" "0 0 0"
 }
-// entity 356
+// entity 358
 {
 guid "{055A6501-2FA0-5E16-86C3-1DFDD70E4C41}"
 "classname" "trigger_multiple"
@@ -21521,7 +21538,7 @@ guid "{055A6501-2FA0-5E16-86C3-1DFDD70E4C41}"
  ( -224 -384 96 ) ( -224 -448 96 ) ( -224 -448 0 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 357
+// entity 359
 {
 guid "{57F44B0E-1713-5E5E-8569-093EF9E2C36B}"
 "classname" "script_struct"
@@ -21529,7 +21546,7 @@ guid "{57F44B0E-1713-5E5E-8569-093EF9E2C36B}"
 "targetname" "trap_electric"
 "origin" "-128 -416 32"
 }
-// entity 358
+// entity 360
 {
 guid "{05F9B273-B8E4-5396-A961-50145934B005}"
 "classname" "trigger_use"
@@ -21546,7 +21563,7 @@ guid "{05F9B273-B8E4-5396-A961-50145934B005}"
  ( -32 -344 80 ) ( -32 -384 80 ) ( -32 -384 0 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 359
+// entity 361
 {
 guid "{9775174C-4F75-50C7-A670-18460577666B}"
 "classname" "script_model"
@@ -21557,7 +21574,7 @@ guid "{9775174C-4F75-50C7-A670-18460577666B}"
 "targetname" "trap_a"
 "modelscale" "1"
 }
-// entity 360
+// entity 362
 {
 guid "{F53FFEE8-733F-5381-B250-8FAFE5542549}"
 "classname" "trigger_use"
@@ -21574,7 +21591,7 @@ guid "{F53FFEE8-733F-5381-B250-8FAFE5542549}"
  ( -32 -448 80 ) ( -32 -488 80 ) ( -32 -488 0 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 361
+// entity 363
 {
 guid "{77DD5724-8180-5509-9474-89AFCD92C191}"
 "classname" "script_model"
@@ -21585,7 +21602,7 @@ guid "{77DD5724-8180-5509-9474-89AFCD92C191}"
 "targetname" "trap_a"
 "modelscale" "1"
 }
-// entity 362
+// entity 364
 {
 guid "{A613A013-69AD-520F-8627-8979050BA83A}"
 "classname" "script_struct"
@@ -21594,7 +21611,7 @@ guid "{A613A013-69AD-520F-8627-8979050BA83A}"
 "script_sound" "fire_med"
 "targetname" "trap_a"
 }
-// entity 363
+// entity 365
 {
 guid "{6D66CB6E-903B-577B-80D5-A5360108BAE4}"
 "classname" "script_struct"
@@ -21603,7 +21620,7 @@ guid "{6D66CB6E-903B-577B-80D5-A5360108BAE4}"
 "script_sound" "fire_med"
 "targetname" "trap_a"
 }
-// entity 364
+// entity 366
 {
 guid "{62272F5E-C586-5A28-95AA-1229FF726F14}"
 "classname" "script_struct"
@@ -21612,7 +21629,7 @@ guid "{62272F5E-C586-5A28-95AA-1229FF726F14}"
 "script_sound" "fire_med"
 "targetname" "trap_a"
 }
-// entity 365
+// entity 367
 {
 guid "{D43AE839-4194-594D-AB00-6300840D73B4}"
 "classname" "script_struct"
@@ -21621,7 +21638,7 @@ guid "{D43AE839-4194-594D-AB00-6300840D73B4}"
 "script_sound" "fire_med"
 "targetname" "trap_a"
 }
-// entity 366
+// entity 368
 {
 guid "{C53913A5-B2FE-50AF-8F73-D1247EA337DF}"
 "classname" "script_struct"
@@ -21630,7 +21647,7 @@ guid "{C53913A5-B2FE-50AF-8F73-D1247EA337DF}"
 "script_sound" "fire_med"
 "targetname" "trap_a"
 }
-// entity 367
+// entity 369
 {
 guid "{19CC8066-C8DB-59EF-B01B-25DBE8FB6B83}"
 "classname" "trigger_multiple"
@@ -21651,7 +21668,7 @@ guid "{19CC8066-C8DB-59EF-B01B-25DBE8FB6B83}"
  ( 256 1504 96 ) ( 256 1344 96 ) ( 256 1344 0 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 368
+// entity 370
 {
 guid "{72AC7421-8C27-5F18-BBD6-3290AB25DA8C}"
 "classname" "script_struct"
@@ -21659,7 +21676,7 @@ guid "{72AC7421-8C27-5F18-BBD6-3290AB25DA8C}"
 "targetname" "trap_electric"
 "origin" "288 1424 32"
 }
-// entity 369
+// entity 371
 {
 guid "{C283530B-3583-5FDC-9D36-898752DD9185}"
 "classname" "trigger_use"
@@ -21676,7 +21693,7 @@ guid "{C283530B-3583-5FDC-9D36-898752DD9185}"
  ( 216 1552 80 ) ( 216 1504 80 ) ( 216 1504 0 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 370
+// entity 372
 {
 guid "{2515A39C-CF98-5690-BFA6-CEAEC81EFA34}"
 "classname" "script_model"
@@ -21687,7 +21704,7 @@ guid "{2515A39C-CF98-5690-BFA6-CEAEC81EFA34}"
 "targetname" "trap_b"
 "modelscale" "1"
 }
-// entity 371
+// entity 373
 {
 guid "{8D324D06-68BE-504B-807A-365E603AC768}"
 "classname" "trigger_use"
@@ -21704,7 +21721,7 @@ guid "{8D324D06-68BE-504B-807A-365E603AC768}"
  ( 320 1552 80 ) ( 320 1504 80 ) ( 320 1504 0 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 372
+// entity 374
 {
 guid "{73F3FC15-1523-5894-BF75-C8D725BF196F}"
 "classname" "script_model"
@@ -21715,7 +21732,7 @@ guid "{73F3FC15-1523-5894-BF75-C8D725BF196F}"
 "targetname" "trap_b"
 "modelscale" "1"
 }
-// entity 373
+// entity 375
 {
 guid "{D42A4988-462E-5747-9654-4254A728E169}"
 "classname" "script_struct"
@@ -21724,7 +21741,7 @@ guid "{D42A4988-462E-5747-9654-4254A728E169}"
 "script_sound" "fire_med"
 "targetname" "trap_b"
 }
-// entity 374
+// entity 376
 {
 guid "{E8D3F53E-1908-5BB5-BF10-473844ADEB26}"
 "classname" "script_struct"
@@ -21733,7 +21750,7 @@ guid "{E8D3F53E-1908-5BB5-BF10-473844ADEB26}"
 "script_sound" "fire_med"
 "targetname" "trap_b"
 }
-// entity 375
+// entity 377
 {
 guid "{234B72FA-D2E3-5F58-91AA-2D5A2937CC33}"
 "classname" "script_struct"
@@ -21742,7 +21759,7 @@ guid "{234B72FA-D2E3-5F58-91AA-2D5A2937CC33}"
 "script_sound" "fire_med"
 "targetname" "trap_b"
 }
-// entity 376
+// entity 378
 {
 guid "{6BDFFA3B-EE62-528D-BCCD-645830F3F16B}"
 "classname" "script_struct"
@@ -21751,7 +21768,7 @@ guid "{6BDFFA3B-EE62-528D-BCCD-645830F3F16B}"
 "script_sound" "fire_med"
 "targetname" "trap_b"
 }
-// entity 377
+// entity 379
 {
 guid "{B392D59E-FE43-5A69-8876-61E9FFFD77A1}"
 "classname" "trigger_multiple"
@@ -21772,7 +21789,7 @@ guid "{B392D59E-FE43-5A69-8876-61E9FFFD77A1}"
  ( -824 -968 144 ) ( -824 -1144 144 ) ( -824 -1144 48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 378
+// entity 380
 {
 guid "{0C983FA0-B19A-5C06-B415-A72D2857011E}"
 "classname" "script_struct"
@@ -21780,7 +21797,7 @@ guid "{0C983FA0-B19A-5C06-B415-A72D2857011E}"
 "targetname" "trap_electric"
 "origin" "-776 -1056 80"
 }
-// entity 379
+// entity 381
 {
 guid "{575E6C41-63EC-577F-9C21-F3C6CF05E687}"
 "classname" "trigger_use"
@@ -21797,7 +21814,7 @@ guid "{575E6C41-63EC-577F-9C21-F3C6CF05E687}"
  ( -720 -1104 128 ) ( -720 -1144 128 ) ( -720 -1144 48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 380
+// entity 382
 {
 guid "{4C1DD672-740D-558A-A94F-9F996540FA2A}"
 "classname" "script_model"
@@ -21808,7 +21825,7 @@ guid "{4C1DD672-740D-558A-A94F-9F996540FA2A}"
 "targetname" "trap_c"
 "modelscale" "1"
 }
-// entity 381
+// entity 383
 {
 guid "{B8183226-2AE6-5520-AAF0-8F20218BDC70}"
 "classname" "trigger_use"
@@ -21825,7 +21842,7 @@ guid "{B8183226-2AE6-5520-AAF0-8F20218BDC70}"
  ( -1008 -1104 128 ) ( -1008 -1144 128 ) ( -1008 -1144 48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 382
+// entity 384
 {
 guid "{6C8F5F27-B92C-54AF-8F30-01FBE9877676}"
 "classname" "script_model"
@@ -21836,7 +21853,7 @@ guid "{6C8F5F27-B92C-54AF-8F30-01FBE9877676}"
 "targetname" "trap_c"
 "modelscale" "1"
 }
-// entity 383
+// entity 385
 {
 guid "{D9CFDF04-706F-5A5E-87B4-CDD2F1AD3510}"
 "classname" "script_struct"
@@ -21845,7 +21862,7 @@ guid "{D9CFDF04-706F-5A5E-87B4-CDD2F1AD3510}"
 "script_sound" "fire_med"
 "targetname" "trap_c"
 }
-// entity 384
+// entity 386
 {
 guid "{A1371174-C717-556F-8003-4F8D72A70014}"
 "classname" "script_struct"
@@ -21854,7 +21871,7 @@ guid "{A1371174-C717-556F-8003-4F8D72A70014}"
 "script_sound" "fire_med"
 "targetname" "trap_c"
 }
-// entity 385
+// entity 387
 {
 guid "{A09C1225-D377-5F8D-A495-D7B15E177A04}"
 "classname" "script_struct"
@@ -21863,7 +21880,7 @@ guid "{A09C1225-D377-5F8D-A495-D7B15E177A04}"
 "script_sound" "fire_med"
 "targetname" "trap_c"
 }
-// entity 386
+// entity 388
 {
 guid "{AEC1EA9E-AE36-5497-B63C-85FA8E82D0E2}"
 "classname" "script_struct"
@@ -21872,7 +21889,7 @@ guid "{AEC1EA9E-AE36-5497-B63C-85FA8E82D0E2}"
 "script_sound" "fire_med"
 "targetname" "trap_c"
 }
-// entity 387
+// entity 389
 {
 guid "{8E6F5E44-00BE-55DA-BFC3-25A9D1CB6112}"
 "classname" "script_struct"
@@ -21881,7 +21898,7 @@ guid "{8E6F5E44-00BE-55DA-BFC3-25A9D1CB6112}"
 "script_sound" "fire_med"
 "targetname" "trap_c"
 }
-// entity 388
+// entity 390
 {
 guid "{31EDA697-1C99-5A8D-86F1-CA44CAF155B7}"
 "classname" "trigger_multiple"
@@ -21902,7 +21919,7 @@ guid "{31EDA697-1C99-5A8D-86F1-CA44CAF155B7}"
  ( -704 -2304 96 ) ( -704 -2464 96 ) ( -704 -2464 0 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 389
+// entity 391
 {
 guid "{A6DAAD79-9A9B-5154-BB6A-613F46139785}"
 "classname" "script_struct"
@@ -21910,7 +21927,7 @@ guid "{A6DAAD79-9A9B-5154-BB6A-613F46139785}"
 "targetname" "trap_electric"
 "origin" "-672 -2384 32"
 }
-// entity 390
+// entity 392
 {
 guid "{AD68529C-8D61-5640-ABBE-661A1746E437}"
 "classname" "trigger_use"
@@ -21927,7 +21944,7 @@ guid "{AD68529C-8D61-5640-ABBE-661A1746E437}"
  ( -744 -2464 80 ) ( -744 -2512 80 ) ( -744 -2512 0 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 391
+// entity 393
 {
 guid "{E23BA177-C805-58A0-B926-836FAD6C301B}"
 "classname" "script_model"
@@ -21938,7 +21955,7 @@ guid "{E23BA177-C805-58A0-B926-836FAD6C301B}"
 "targetname" "trap_d"
 "modelscale" "1"
 }
-// entity 392
+// entity 394
 {
 guid "{EBB9FB94-F2A0-5D71-A866-3D4E1E6D5263}"
 "classname" "trigger_use"
@@ -21955,7 +21972,7 @@ guid "{EBB9FB94-F2A0-5D71-A866-3D4E1E6D5263}"
  ( -640 -2256 80 ) ( -640 -2304 80 ) ( -640 -2304 0 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 393
+// entity 395
 {
 guid "{6EADD1D1-00E0-53CA-B345-3ED3D7AD02A6}"
 "classname" "script_model"
@@ -21966,7 +21983,7 @@ guid "{6EADD1D1-00E0-53CA-B345-3ED3D7AD02A6}"
 "targetname" "trap_d"
 "modelscale" "1"
 }
-// entity 394
+// entity 396
 {
 guid "{4DBFA190-0953-5BDE-B79B-61755B8AD121}"
 "classname" "script_struct"
@@ -21975,7 +21992,7 @@ guid "{4DBFA190-0953-5BDE-B79B-61755B8AD121}"
 "script_sound" "fire_med"
 "targetname" "trap_d"
 }
-// entity 395
+// entity 397
 {
 guid "{AC15D646-8600-522A-97A3-3FC3A6BAE38B}"
 "classname" "script_struct"
@@ -21984,7 +22001,7 @@ guid "{AC15D646-8600-522A-97A3-3FC3A6BAE38B}"
 "script_sound" "fire_med"
 "targetname" "trap_d"
 }
-// entity 396
+// entity 398
 {
 guid "{FC81344F-7938-5ADD-8F13-016DCAEBD6E3}"
 "classname" "script_struct"
@@ -21993,7 +22010,7 @@ guid "{FC81344F-7938-5ADD-8F13-016DCAEBD6E3}"
 "script_sound" "fire_med"
 "targetname" "trap_d"
 }
-// entity 397
+// entity 399
 {
 guid "{29863160-B95E-5910-8F99-DE51E2820871}"
 "classname" "script_struct"
@@ -22002,7 +22019,7 @@ guid "{29863160-B95E-5910-8F99-DE51E2820871}"
 "script_sound" "fire_med"
 "targetname" "trap_d"
 }
-// entity 398
+// entity 400
 {
 guid "{8FB714E3-25F5-5BA7-9703-48851F6C73DE}"
 "classname" "trigger_multiple"
@@ -22023,7 +22040,7 @@ guid "{8FB714E3-25F5-5BA7-9703-48851F6C73DE}"
  ( -1720 1360 96 ) ( -1720 1232 96 ) ( -1720 1232 0 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 399
+// entity 401
 {
 guid "{BBBE9986-5B77-50FF-83DD-25E38A815022}"
 "classname" "script_struct"
@@ -22031,7 +22048,7 @@ guid "{BBBE9986-5B77-50FF-83DD-25E38A815022}"
 "targetname" "trap_fire"
 "origin" "-1664 1296 32"
 }
-// entity 400
+// entity 402
 {
 guid "{45116349-5002-54F0-B57A-4180EE8844E7}"
 "classname" "trigger_use"
@@ -22048,7 +22065,7 @@ guid "{45116349-5002-54F0-B57A-4180EE8844E7}"
  ( -1764 1360 80 ) ( -1764 1320 80 ) ( -1764 1320 0 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 401
+// entity 403
 {
 guid "{19BCF0DD-0FE6-5FE2-87FB-ADA2BE0512AA}"
 "classname" "script_model"
@@ -22059,7 +22076,7 @@ guid "{19BCF0DD-0FE6-5FE2-87FB-ADA2BE0512AA}"
 "targetname" "trap_e"
 "modelscale" "1"
 }
-// entity 402
+// entity 404
 {
 guid "{B1E90709-3107-5BC2-B1FA-4956A4B50F58}"
 "classname" "trigger_use"
@@ -22076,7 +22093,7 @@ guid "{B1E90709-3107-5BC2-B1FA-4956A4B50F58}"
  ( -1984 1272 80 ) ( -1984 1232 80 ) ( -1984 1232 0 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 403
+// entity 405
 {
 guid "{5918C413-7EBD-57E4-B1FC-EDA39F44C3F8}"
 "classname" "script_model"
@@ -22087,7 +22104,7 @@ guid "{5918C413-7EBD-57E4-B1FC-EDA39F44C3F8}"
 "targetname" "trap_e"
 "modelscale" "1"
 }
-// entity 404
+// entity 406
 {
 guid "{C31021E2-72F0-57FF-8068-831FA02F96F7}"
 "classname" "script_struct"
@@ -22096,7 +22113,7 @@ guid "{C31021E2-72F0-57FF-8068-831FA02F96F7}"
 "script_sound" "fire_med"
 "targetname" "trap_e"
 }
-// entity 405
+// entity 407
 {
 guid "{6A10CA93-FBA7-5189-89CD-87AA31756B83}"
 "classname" "script_struct"
@@ -22105,7 +22122,7 @@ guid "{6A10CA93-FBA7-5189-89CD-87AA31756B83}"
 "script_sound" "fire_med"
 "targetname" "trap_e"
 }
-// entity 406
+// entity 408
 {
 guid "{A03B1413-913C-58EB-95FB-B9387B8438E3}"
 "classname" "script_struct"
@@ -22114,7 +22131,7 @@ guid "{A03B1413-913C-58EB-95FB-B9387B8438E3}"
 "script_sound" "fire_med"
 "targetname" "trap_e"
 }
-// entity 407
+// entity 409
 {
 guid "{DCFF0464-FDA3-5318-AB19-5B3460E3C829}"
 "classname" "trigger_multiple"
@@ -22135,7 +22152,7 @@ guid "{DCFF0464-FDA3-5318-AB19-5B3460E3C829}"
  ( -1320 -2536 144 ) ( -1320 -2648 144 ) ( -1320 -2648 48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 408
+// entity 410
 {
 guid "{9D573992-D48C-5ACD-ABFF-24548331F7DD}"
 "classname" "script_struct"
@@ -22143,7 +22160,7 @@ guid "{9D573992-D48C-5ACD-ABFF-24548331F7DD}"
 "targetname" "trap_fire"
 "origin" "-1276 -2592 80"
 }
-// entity 409
+// entity 411
 {
 guid "{4BC7575D-D78F-547C-81EA-0B7CAFA28207}"
 "classname" "trigger_use"
@@ -22160,7 +22177,7 @@ guid "{4BC7575D-D78F-547C-81EA-0B7CAFA28207}"
  ( -1236 -2504 128 ) ( -1236 -2544 128 ) ( -1236 -2544 48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 410
+// entity 412
 {
 guid "{C2A8F1B3-FDC2-557F-9B63-30BD9EABF357}"
 "classname" "script_model"
@@ -22171,7 +22188,7 @@ guid "{C2A8F1B3-FDC2-557F-9B63-30BD9EABF357}"
 "targetname" "trap_f"
 "modelscale" "1"
 }
-// entity 411
+// entity 413
 {
 guid "{DFE43663-5796-56EC-9109-99D5208B3BE5}"
 "classname" "trigger_use"
@@ -22188,7 +22205,7 @@ guid "{DFE43663-5796-56EC-9109-99D5208B3BE5}"
  ( -1376 -2640 128 ) ( -1376 -2680 128 ) ( -1376 -2680 48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 412
+// entity 414
 {
 guid "{134CF003-2703-5199-BCC5-E898C7D5B6BE}"
 "classname" "script_model"
@@ -22199,7 +22216,7 @@ guid "{134CF003-2703-5199-BCC5-E898C7D5B6BE}"
 "targetname" "trap_f"
 "modelscale" "1"
 }
-// entity 413
+// entity 415
 {
 guid "{62540680-D6F4-5F4D-8D45-D22D063D7D33}"
 "classname" "script_struct"
@@ -22208,7 +22225,7 @@ guid "{62540680-D6F4-5F4D-8D45-D22D063D7D33}"
 "script_sound" "fire_med"
 "targetname" "trap_f"
 }
-// entity 414
+// entity 416
 {
 guid "{97EB933C-8EC7-5E3E-837D-75C57BA5956B}"
 "classname" "script_struct"
@@ -22217,7 +22234,7 @@ guid "{97EB933C-8EC7-5E3E-837D-75C57BA5956B}"
 "script_sound" "fire_med"
 "targetname" "trap_f"
 }
-// entity 415
+// entity 417
 {
 guid "{62CE7867-C4D7-58A4-93B8-CAC0AEC26E78}"
 "classname" "script_struct"
@@ -22226,7 +22243,7 @@ guid "{62CE7867-C4D7-58A4-93B8-CAC0AEC26E78}"
 "script_sound" "fire_med"
 "targetname" "trap_f"
 }
-// entity 416
+// entity 418
 {
 guid "{150DA0FB-AE27-5583-B07E-F650785A6625}"
 "classname" "script_struct"
@@ -22237,7 +22254,7 @@ guid "{150DA0FB-AE27-5583-B07E-F650785A6625}"
 "origin" "-512 84 66"
 "angles" "0 0 0"
 }
-// entity 417
+// entity 419
 {
 guid "{47A25C28-DA77-5DA5-9B36-A6F9D10EE2EE}"
 "classname" "script_struct"
@@ -22245,7 +22262,7 @@ guid "{47A25C28-DA77-5DA5-9B36-A6F9D10EE2EE}"
 "origin" "-512 48 48"
 "angles" "0 0 0"
 }
-// entity 418
+// entity 420
 {
 guid "{597BB499-E567-5DCA-B162-E72DDBBF937D}"
 "classname" "script_struct"
@@ -22256,7 +22273,7 @@ guid "{597BB499-E567-5DCA-B162-E72DDBBF937D}"
 "origin" "472 416 30"
 "angles" "0 37 0"
 }
-// entity 419
+// entity 421
 {
 guid "{B39DC28C-908C-5EBE-BCA7-5B37F885620B}"
 "classname" "script_struct"
@@ -22264,7 +22281,7 @@ guid "{B39DC28C-908C-5EBE-BCA7-5B37F885620B}"
 "origin" "448 416 0"
 "angles" "0 0 0"
 }
-// entity 420
+// entity 422
 {
 guid "{73B7F2B3-6B98-5763-A07B-9DE17BF13776}"
 "classname" "script_struct"
@@ -22275,7 +22292,7 @@ guid "{73B7F2B3-6B98-5763-A07B-9DE17BF13776}"
 "origin" "880 -418 85"
 "angles" "0 74 0"
 }
-// entity 421
+// entity 423
 {
 guid "{E1915F9B-E902-561B-ACE9-23426A5CF465}"
 "classname" "script_struct"
@@ -22283,7 +22300,7 @@ guid "{E1915F9B-E902-561B-ACE9-23426A5CF465}"
 "origin" "880 -384 48"
 "angles" "0 0 0"
 }
-// entity 422
+// entity 424
 {
 guid "{6489E931-C8C6-50AE-AA80-7637221AC570}"
 "classname" "script_struct"
@@ -22294,7 +22311,7 @@ guid "{6489E931-C8C6-50AE-AA80-7637221AC570}"
 "origin" "-120 -1040 35"
 "angles" "0 111 0"
 }
-// entity 423
+// entity 425
 {
 guid "{714CC9AC-E1F7-5E21-A9E3-9B809B812F6B}"
 "classname" "script_struct"
@@ -22302,7 +22319,7 @@ guid "{714CC9AC-E1F7-5E21-A9E3-9B809B812F6B}"
 "origin" "-120 -1072 0"
 "angles" "0 0 0"
 }
-// entity 424
+// entity 426
 {
 guid "{301E123D-C987-5945-A664-27F48BA9D0E4}"
 "classname" "script_struct"
@@ -22313,7 +22330,7 @@ guid "{301E123D-C987-5945-A664-27F48BA9D0E4}"
 "origin" "-2000 976 32"
 "angles" "0 148 0"
 }
-// entity 425
+// entity 427
 {
 guid "{846FB95E-3C07-5A70-BB6A-A8635526E052}"
 "classname" "script_struct"
@@ -22321,7 +22338,7 @@ guid "{846FB95E-3C07-5A70-BB6A-A8635526E052}"
 "origin" "-2000 944 0"
 "angles" "0 0 0"
 }
-// entity 426
+// entity 428
 {
 guid "{66003AD6-0CA2-5DFA-842C-8D181B38E373}"
 "classname" "script_struct"
@@ -22332,7 +22349,7 @@ guid "{66003AD6-0CA2-5DFA-842C-8D181B38E373}"
 "origin" "-1748 1384 31"
 "angles" "0 185 0"
 }
-// entity 427
+// entity 429
 {
 guid "{5960BC01-BF1B-5C3F-A3F5-BB3C2F1DAEA2}"
 "classname" "script_struct"
@@ -22340,7 +22357,7 @@ guid "{5960BC01-BF1B-5C3F-A3F5-BB3C2F1DAEA2}"
 "origin" "-1776 1384 0"
 "angles" "0 0 0"
 }
-// entity 428
+// entity 430
 {
 guid "{05405B2D-02FC-585C-B662-960A7C599DCB}"
 "classname" "script_struct"
@@ -22351,7 +22368,7 @@ guid "{05405B2D-02FC-585C-B662-960A7C599DCB}"
 "origin" "-2136 -1590 24"
 "angles" "0 222 0"
 }
-// entity 429
+// entity 431
 {
 guid "{0B0D1281-79C2-517C-B56C-268F8BEB4072}"
 "classname" "script_struct"
@@ -22359,7 +22376,7 @@ guid "{0B0D1281-79C2-517C-B56C-268F8BEB4072}"
 "origin" "-2136 -1552 0"
 "angles" "0 0 0"
 }
-// entity 430
+// entity 432
 {
 guid "{2FF62963-B410-54F4-A99B-285864E0D580}"
 "classname" "script_struct"
@@ -22370,7 +22387,7 @@ guid "{2FF62963-B410-54F4-A99B-285864E0D580}"
 "origin" "-1376 -620 43"
 "angles" "0 259 0"
 }
-// entity 431
+// entity 433
 {
 guid "{249E2AE5-2CD8-547B-B71E-3B6E4A9CCEB3}"
 "classname" "script_struct"
@@ -22378,7 +22395,7 @@ guid "{249E2AE5-2CD8-547B-B71E-3B6E4A9CCEB3}"
 "origin" "-1408 -624 0"
 "angles" "0 0 0"
 }
-// entity 432
+// entity 434
 {
 guid "{8A811686-1D4F-507B-A3DE-385AECE126EB}"
 "classname" "script_struct"
@@ -22389,7 +22406,7 @@ guid "{8A811686-1D4F-507B-A3DE-385AECE126EB}"
 "origin" "-548 1626 81"
 "angles" "0 296 0"
 }
-// entity 433
+// entity 435
 {
 guid "{67A13051-FD04-563E-BEC9-57276684F256}"
 "classname" "script_struct"
@@ -22397,7 +22414,7 @@ guid "{67A13051-FD04-563E-BEC9-57276684F256}"
 "origin" "-552 1600 48"
 "angles" "0 0 0"
 }
-// entity 434
+// entity 436
 {
 guid "{55E57016-12FE-567D-B3BC-881116E10FB8}"
 "classname" "script_struct"
@@ -22408,7 +22425,7 @@ guid "{55E57016-12FE-567D-B3BC-881116E10FB8}"
 "origin" "-704 2456 19"
 "angles" "0 333 0"
 }
-// entity 435
+// entity 437
 {
 guid "{0547240E-B96E-5FCA-983A-C3EF78670C79}"
 "classname" "script_struct"
@@ -22416,7 +22433,7 @@ guid "{0547240E-B96E-5FCA-983A-C3EF78670C79}"
 "origin" "-704 2432 0"
 "angles" "0 0 0"
 }
-// entity 436
+// entity 438
 {
 guid "{1FAF0B81-F80A-56AB-BFF9-40F025B71520}"
 "classname" "script_struct"
@@ -22427,7 +22444,7 @@ guid "{1FAF0B81-F80A-56AB-BFF9-40F025B71520}"
 "origin" "1612 1810 36"
 "angles" "0 10 0"
 }
-// entity 437
+// entity 439
 {
 guid "{66C79601-0822-5806-8289-3701D7B63D70}"
 "classname" "script_struct"
@@ -22435,7 +22452,7 @@ guid "{66C79601-0822-5806-8289-3701D7B63D70}"
 "origin" "1608 1784 0"
 "angles" "0 0 0"
 }
-// entity 438
+// entity 440
 {
 guid "{252EEE23-EC4C-57F9-B5C6-1A40F3CF66D6}"
 "classname" "script_struct"
@@ -22446,7 +22463,7 @@ guid "{252EEE23-EC4C-57F9-B5C6-1A40F3CF66D6}"
 "origin" "696 1402 41"
 "angles" "0 47 0"
 }
-// entity 439
+// entity 441
 {
 guid "{EFDBE687-3DE3-5667-83A2-22848CEEAFE9}"
 "classname" "script_struct"
@@ -22454,7 +22471,7 @@ guid "{EFDBE687-3DE3-5667-83A2-22848CEEAFE9}"
 "origin" "696 1376 0"
 "angles" "0 0 0"
 }
-// entity 440
+// entity 442
 {
 guid "{70365944-A657-562D-BD79-D5ACA36F3DB6}"
 "classname" "script_struct"
@@ -22465,7 +22482,7 @@ guid "{70365944-A657-562D-BD79-D5ACA36F3DB6}"
 "origin" "916 -2816 43"
 "angles" "0 84 0"
 }
-// entity 441
+// entity 443
 {
 guid "{23FB5B7B-E19E-58D4-9162-C91B2496DC66}"
 "classname" "script_struct"
@@ -22473,7 +22490,7 @@ guid "{23FB5B7B-E19E-58D4-9162-C91B2496DC66}"
 "origin" "912 -2792 0"
 "angles" "0 0 0"
 }
-// entity 442
+// entity 444
 {
 guid "{0B5FBBD7-6EE4-57FB-BE66-E9E4DCB9CF13}"
 "classname" "script_struct"
@@ -22484,7 +22501,7 @@ guid "{0B5FBBD7-6EE4-57FB-BE66-E9E4DCB9CF13}"
 "origin" "600 -2296 17"
 "angles" "0 121 0"
 }
-// entity 443
+// entity 445
 {
 guid "{8E35B54E-9874-5A7A-A03F-8A5CBCFA6526}"
 "classname" "script_struct"
@@ -22492,7 +22509,7 @@ guid "{8E35B54E-9874-5A7A-A03F-8A5CBCFA6526}"
 "origin" "576 -2296 0"
 "angles" "0 0 0"
 }
-// entity 444
+// entity 446
 {
 guid "{F221C850-DDD9-5BDC-A4FD-4E884B0A842B}"
 "classname" "script_struct"
@@ -22503,7 +22520,7 @@ guid "{F221C850-DDD9-5BDC-A4FD-4E884B0A842B}"
 "origin" "-1120 -2658 106"
 "angles" "0 158 0"
 }
-// entity 445
+// entity 447
 {
 guid "{6D2D9511-34FE-50E8-87C2-99446259AF61}"
 "classname" "script_struct"
@@ -22511,7 +22528,7 @@ guid "{6D2D9511-34FE-50E8-87C2-99446259AF61}"
 "origin" "-1120 -2632 48"
 "angles" "0 0 0"
 }
-// entity 446
+// entity 448
 {
 guid "{12B4FF76-5F5D-5E8E-8B90-C7BBF68A4F31}"
 "classname" "script_struct"
@@ -22522,7 +22539,7 @@ guid "{12B4FF76-5F5D-5E8E-8B90-C7BBF68A4F31}"
 "origin" "-1000 -2518 49"
 "angles" "0 195 0"
 }
-// entity 447
+// entity 449
 {
 guid "{CED458C6-CBA9-5A50-948C-758BEF6AA8C7}"
 "classname" "script_struct"
@@ -22530,7 +22547,7 @@ guid "{CED458C6-CBA9-5A50-948C-758BEF6AA8C7}"
 "origin" "-1000 -2520 48"
 "angles" "0 0 0"
 }
-// entity 448
+// entity 450
 {
 guid "{C1CC92F0-3123-50ED-908F-C68E91BF793A}"
 "classname" "script_struct"
@@ -22541,7 +22558,7 @@ guid "{C1CC92F0-3123-50ED-908F-C68E91BF793A}"
 "origin" "-1664 1722 50"
 "angles" "0 232 0"
 }
-// entity 449
+// entity 451
 {
 guid "{55295EB1-77F1-53CD-8958-89551F420599}"
 "classname" "script_struct"
@@ -22549,7 +22566,7 @@ guid "{55295EB1-77F1-53CD-8958-89551F420599}"
 "origin" "-1664 1696 0"
 "angles" "0 0 0"
 }
-// entity 450
+// entity 452
 {
 guid "{8A3D0168-97FE-5EE1-8184-DAFAC447CE4A}"
 "classname" "script_struct"
@@ -22560,7 +22577,7 @@ guid "{8A3D0168-97FE-5EE1-8184-DAFAC447CE4A}"
 "origin" "-2008 2504 29"
 "angles" "0 269 0"
 }
-// entity 451
+// entity 453
 {
 guid "{436A2F81-5EB2-5AFB-BB87-B21C191C2E92}"
 "classname" "script_struct"
@@ -22568,7 +22585,7 @@ guid "{436A2F81-5EB2-5AFB-BB87-B21C191C2E92}"
 "origin" "-2008 2480 0"
 "angles" "0 0 0"
 }
-// entity 452
+// entity 454
 {
 guid "{D19353B8-93F2-5FDD-8A70-83BBF4A52864}"
 "classname" "script_struct"
@@ -22579,7 +22596,7 @@ guid "{D19353B8-93F2-5FDD-8A70-83BBF4A52864}"
 "origin" "1500 -2776 17"
 "angles" "0 306 0"
 }
-// entity 453
+// entity 455
 {
 guid "{27F41FA1-977A-5D12-8732-63A5D88E1730}"
 "classname" "script_struct"
@@ -22587,7 +22604,7 @@ guid "{27F41FA1-977A-5D12-8732-63A5D88E1730}"
 "origin" "1496 -2752 0"
 "angles" "0 0 0"
 }
-// entity 454
+// entity 456
 {
 guid "{F039EAD7-C873-5FE6-872C-319A8336196E}"
 "classname" "script_struct"
@@ -22598,7 +22615,7 @@ guid "{F039EAD7-C873-5FE6-872C-319A8336196E}"
 "origin" "1296 -2256 40"
 "angles" "0 343 0"
 }
-// entity 455
+// entity 457
 {
 guid "{BDC41D8C-73DF-5E4A-805E-E3E9575E64AE}"
 "classname" "script_struct"
@@ -22606,7 +22623,7 @@ guid "{BDC41D8C-73DF-5E4A-805E-E3E9575E64AE}"
 "origin" "1296 -2224 0"
 "angles" "0 0 0"
 }
-// entity 456
+// entity 458
 {
 guid "{CE533ACF-BE25-5EEE-9004-C554369D8FA3}"
 "classname" "script_struct"
@@ -22615,7 +22632,7 @@ guid "{CE533ACF-BE25-5EEE-9004-C554369D8FA3}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 457
+// entity 459
 {
 guid "{334D48ED-816A-53FE-8C96-F4F15599468A}"
 "classname" "script_struct"
@@ -22624,7 +22641,7 @@ guid "{334D48ED-816A-53FE-8C96-F4F15599468A}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 458
+// entity 460
 {
 guid "{3F1F7BEC-AFB7-5E9C-A0A1-E01B48B5909F}"
 "classname" "script_struct"
@@ -22633,7 +22650,7 @@ guid "{3F1F7BEC-AFB7-5E9C-A0A1-E01B48B5909F}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 459
+// entity 461
 {
 guid "{FFCFCDD5-EA1B-54F4-B15C-44BCCC3E1514}"
 "classname" "script_struct"
@@ -22642,7 +22659,7 @@ guid "{FFCFCDD5-EA1B-54F4-B15C-44BCCC3E1514}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 460
+// entity 462
 {
 guid "{20CE8594-3C66-5A96-BBA4-83A6406977BA}"
 "classname" "script_struct"
@@ -22651,7 +22668,7 @@ guid "{20CE8594-3C66-5A96-BBA4-83A6406977BA}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 461
+// entity 463
 {
 guid "{35845EAA-8FB0-550C-AC0A-7993E330A4DF}"
 "classname" "script_struct"
@@ -22660,7 +22677,7 @@ guid "{35845EAA-8FB0-550C-AC0A-7993E330A4DF}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 462
+// entity 464
 {
 guid "{E9FD5A24-9BBA-55BE-A96D-A5975F65F0F7}"
 "classname" "script_struct"
@@ -22669,7 +22686,7 @@ guid "{E9FD5A24-9BBA-55BE-A96D-A5975F65F0F7}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 463
+// entity 465
 {
 guid "{E365DF3D-F5EB-5E29-AF31-A7665DD1BDDE}"
 "classname" "script_struct"
@@ -22678,7 +22695,7 @@ guid "{E365DF3D-F5EB-5E29-AF31-A7665DD1BDDE}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 464
+// entity 466
 {
 guid "{0603328E-BB26-5F15-986C-1AAEC6CC6735}"
 "classname" "script_struct"
@@ -22687,7 +22704,7 @@ guid "{0603328E-BB26-5F15-986C-1AAEC6CC6735}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 465
+// entity 467
 {
 guid "{493A2F96-B121-559D-9B05-986EE22D3D14}"
 "classname" "script_struct"
@@ -22696,7 +22713,7 @@ guid "{493A2F96-B121-559D-9B05-986EE22D3D14}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 466
+// entity 468
 {
 guid "{BA9ABB0A-1867-57CA-895F-97F9808C82EE}"
 "classname" "script_struct"
@@ -22705,7 +22722,7 @@ guid "{BA9ABB0A-1867-57CA-895F-97F9808C82EE}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 467
+// entity 469
 {
 guid "{157BCA2E-84D2-5C32-8C6D-130BEAEA9DFE}"
 "classname" "script_struct"
@@ -22714,7 +22731,7 @@ guid "{157BCA2E-84D2-5C32-8C6D-130BEAEA9DFE}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 468
+// entity 470
 {
 guid "{89634311-9BFE-50F7-A0C5-BDF2E0452C02}"
 "classname" "script_struct"
@@ -22723,7 +22740,7 @@ guid "{89634311-9BFE-50F7-A0C5-BDF2E0452C02}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 469
+// entity 471
 {
 guid "{E4C49CA0-E086-5065-8BC2-978FB7840EA8}"
 "classname" "script_struct"
@@ -22732,7 +22749,7 @@ guid "{E4C49CA0-E086-5065-8BC2-978FB7840EA8}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 470
+// entity 472
 {
 guid "{9A6F5203-601C-5DE0-BCB1-364D72A4E853}"
 "classname" "script_struct"
@@ -22741,7 +22758,7 @@ guid "{9A6F5203-601C-5DE0-BCB1-364D72A4E853}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 471
+// entity 473
 {
 guid "{2F058A48-9E7D-54F7-960D-BC7426DDF082}"
 "classname" "script_struct"
@@ -22750,7 +22767,7 @@ guid "{2F058A48-9E7D-54F7-960D-BC7426DDF082}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 472
+// entity 474
 {
 guid "{B95DBF12-AB9D-5D56-A620-1FCB9B137FE4}"
 "classname" "script_struct"
@@ -22759,7 +22776,7 @@ guid "{B95DBF12-AB9D-5D56-A620-1FCB9B137FE4}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 473
+// entity 475
 {
 guid "{1C598BED-EC86-5323-B6B8-7CDC74D9C338}"
 "classname" "script_struct"
@@ -22768,7 +22785,7 @@ guid "{1C598BED-EC86-5323-B6B8-7CDC74D9C338}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 474
+// entity 476
 {
 guid "{6CA2C0CF-AC33-5E8B-996D-FECF59003CC5}"
 "classname" "script_struct"
@@ -22777,7 +22794,7 @@ guid "{6CA2C0CF-AC33-5E8B-996D-FECF59003CC5}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 475
+// entity 477
 {
 guid "{6A194388-7CDE-5E6A-96F4-6E1B216C5B76}"
 "classname" "script_struct"
@@ -22786,7 +22803,7 @@ guid "{6A194388-7CDE-5E6A-96F4-6E1B216C5B76}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 476
+// entity 478
 {
 guid "{C3BBF07B-47CE-590E-AA6A-2421F6034E3D}"
 "classname" "script_struct"
@@ -22795,7 +22812,7 @@ guid "{C3BBF07B-47CE-590E-AA6A-2421F6034E3D}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 477
+// entity 479
 {
 guid "{FA660823-F295-5E7B-83CB-1D2FCF3547CC}"
 "classname" "script_struct"
@@ -22804,7 +22821,7 @@ guid "{FA660823-F295-5E7B-83CB-1D2FCF3547CC}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 478
+// entity 480
 {
 guid "{A9C67A5B-7570-5BE7-ACB2-45584FAFE06F}"
 "classname" "script_struct"
@@ -22813,7 +22830,7 @@ guid "{A9C67A5B-7570-5BE7-ACB2-45584FAFE06F}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 479
+// entity 481
 {
 guid "{41849AAD-17E9-582D-9EC4-1C65B574A5F5}"
 "classname" "script_struct"
@@ -22822,7 +22839,7 @@ guid "{41849AAD-17E9-582D-9EC4-1C65B574A5F5}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 480
+// entity 482
 {
 guid "{8666DA49-2C0F-5EEF-B045-FDABCC6C9745}"
 "classname" "script_struct"
@@ -22831,7 +22848,7 @@ guid "{8666DA49-2C0F-5EEF-B045-FDABCC6C9745}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 481
+// entity 483
 {
 guid "{0B1195B5-685E-5DD0-89CB-3ECDA11D3603}"
 "classname" "script_struct"
@@ -22840,7 +22857,7 @@ guid "{0B1195B5-685E-5DD0-89CB-3ECDA11D3603}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 482
+// entity 484
 {
 guid "{439786F6-7ED0-5829-BC44-8982B4F55891}"
 "classname" "script_struct"
@@ -22849,7 +22866,7 @@ guid "{439786F6-7ED0-5829-BC44-8982B4F55891}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 483
+// entity 485
 {
 guid "{CB8AB857-2A90-5A07-9514-09AA5CC048EF}"
 "classname" "script_struct"
@@ -22858,7 +22875,7 @@ guid "{CB8AB857-2A90-5A07-9514-09AA5CC048EF}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 484
+// entity 486
 {
 guid "{826D72FD-3DA2-5F4F-92FC-AB173F81A090}"
 "classname" "script_struct"
@@ -22867,7 +22884,7 @@ guid "{826D72FD-3DA2-5F4F-92FC-AB173F81A090}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 485
+// entity 487
 {
 guid "{46617434-97D0-57B2-B929-D744C56D16CA}"
 "classname" "script_struct"
@@ -22876,7 +22893,7 @@ guid "{46617434-97D0-57B2-B929-D744C56D16CA}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 486
+// entity 488
 {
 guid "{E70000D6-C39C-5CF1-B15A-BC1F68BE8859}"
 "classname" "script_struct"
@@ -22885,7 +22902,7 @@ guid "{E70000D6-C39C-5CF1-B15A-BC1F68BE8859}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 487
+// entity 489
 {
 guid "{3A379CE9-6646-5AA9-8D8D-0C3EFFBF8531}"
 "classname" "script_struct"
@@ -22894,7 +22911,7 @@ guid "{3A379CE9-6646-5AA9-8D8D-0C3EFFBF8531}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 488
+// entity 490
 {
 guid "{105C4D21-A95E-5BD7-AC20-9901E05D489A}"
 "classname" "script_struct"
@@ -22903,7 +22920,7 @@ guid "{105C4D21-A95E-5BD7-AC20-9901E05D489A}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 489
+// entity 491
 {
 guid "{E65B6A34-7DF8-5FEF-AC43-F89E178105E7}"
 "classname" "script_struct"
@@ -22912,7 +22929,7 @@ guid "{E65B6A34-7DF8-5FEF-AC43-F89E178105E7}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 490
+// entity 492
 {
 guid "{705B368E-A11C-53A0-8699-20C4EA3D42E9}"
 "classname" "script_struct"
@@ -22921,7 +22938,7 @@ guid "{705B368E-A11C-53A0-8699-20C4EA3D42E9}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 491
+// entity 493
 {
 guid "{A8D64C43-2503-53BC-ABED-22BF047B1740}"
 "classname" "script_struct"
@@ -22930,7 +22947,7 @@ guid "{A8D64C43-2503-53BC-ABED-22BF047B1740}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 492
+// entity 494
 {
 guid "{C592ED52-725C-553A-B416-21B52AB53B7B}"
 "classname" "script_struct"
@@ -22939,7 +22956,7 @@ guid "{C592ED52-725C-553A-B416-21B52AB53B7B}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 493
+// entity 495
 {
 guid "{F0B305EF-874A-5FC7-86B6-5D1C16A6C43E}"
 "classname" "script_struct"
@@ -22948,7 +22965,7 @@ guid "{F0B305EF-874A-5FC7-86B6-5D1C16A6C43E}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 494
+// entity 496
 {
 guid "{61CA5756-B5B8-56D0-A36D-CF1369F201F2}"
 "classname" "script_struct"
@@ -22957,7 +22974,7 @@ guid "{61CA5756-B5B8-56D0-A36D-CF1369F201F2}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 495
+// entity 497
 {
 guid "{2990F3D6-3115-5898-B6B7-B819F9BEEE88}"
 "classname" "script_struct"
@@ -22966,7 +22983,7 @@ guid "{2990F3D6-3115-5898-B6B7-B819F9BEEE88}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 496
+// entity 498
 {
 guid "{66E3E567-5399-57D8-95BD-642DAEE9E916}"
 "classname" "script_struct"
@@ -22975,7 +22992,7 @@ guid "{66E3E567-5399-57D8-95BD-642DAEE9E916}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 497
+// entity 499
 {
 guid "{0390DBAC-5BFE-5456-9482-9F849A231DC5}"
 "classname" "script_struct"
@@ -22984,7 +23001,7 @@ guid "{0390DBAC-5BFE-5456-9482-9F849A231DC5}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 498
+// entity 500
 {
 guid "{AD59B56B-0DB3-582A-A3C3-A96AD4EDC076}"
 "classname" "script_struct"
@@ -22993,7 +23010,7 @@ guid "{AD59B56B-0DB3-582A-A3C3-A96AD4EDC076}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 499
+// entity 501
 {
 guid "{F4098B56-B29D-5F84-9DC3-15A3AA4918D0}"
 "classname" "script_struct"
@@ -23002,7 +23019,7 @@ guid "{F4098B56-B29D-5F84-9DC3-15A3AA4918D0}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 500
+// entity 502
 {
 guid "{03C8A177-E89B-51B1-B123-C8FCF5C52CA6}"
 "classname" "script_struct"
@@ -23011,7 +23028,7 @@ guid "{03C8A177-E89B-51B1-B123-C8FCF5C52CA6}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 501
+// entity 503
 {
 guid "{F3A13090-3799-5DBE-8F4C-01706A237639}"
 "classname" "script_struct"
@@ -23020,7 +23037,7 @@ guid "{F3A13090-3799-5DBE-8F4C-01706A237639}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 502
+// entity 504
 {
 guid "{6ED08BA3-59CE-5AE5-9F91-7DC2A33974C6}"
 "classname" "script_struct"
@@ -23029,7 +23046,7 @@ guid "{6ED08BA3-59CE-5AE5-9F91-7DC2A33974C6}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 503
+// entity 505
 {
 guid "{AFB0EE73-B75B-52AA-B12A-B382897475A5}"
 "classname" "script_struct"
@@ -23038,7 +23055,7 @@ guid "{AFB0EE73-B75B-52AA-B12A-B382897475A5}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 504
+// entity 506
 {
 guid "{A6AD1C0D-4314-543D-B7D0-5C00A3EFF22A}"
 "classname" "script_struct"
@@ -23047,7 +23064,7 @@ guid "{A6AD1C0D-4314-543D-B7D0-5C00A3EFF22A}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 505
+// entity 507
 {
 guid "{850A8BD6-C50B-5E87-AFCC-B692192A7F3C}"
 "classname" "script_struct"
@@ -23056,7 +23073,7 @@ guid "{850A8BD6-C50B-5E87-AFCC-B692192A7F3C}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 506
+// entity 508
 {
 guid "{122C4377-5F89-5284-8AEA-4CEF3F98E787}"
 "classname" "script_struct"
@@ -23065,7 +23082,7 @@ guid "{122C4377-5F89-5284-8AEA-4CEF3F98E787}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 507
+// entity 509
 {
 guid "{A3B84BE5-DE53-5E3C-AD79-88303A887F61}"
 "classname" "script_struct"
@@ -23074,7 +23091,7 @@ guid "{A3B84BE5-DE53-5E3C-AD79-88303A887F61}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 508
+// entity 510
 {
 guid "{CD3B4577-DCEC-5904-AB0D-D0E3C2BEFCDB}"
 "classname" "script_struct"
@@ -23083,7 +23100,7 @@ guid "{CD3B4577-DCEC-5904-AB0D-D0E3C2BEFCDB}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 509
+// entity 511
 {
 guid "{297E2A2F-1C2D-5FF7-87D4-7EC66FB20302}"
 "classname" "script_struct"
@@ -23092,7 +23109,7 @@ guid "{297E2A2F-1C2D-5FF7-87D4-7EC66FB20302}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 510
+// entity 512
 {
 guid "{A6CF4454-538D-5184-AD08-24AF20A1C2E5}"
 "classname" "script_struct"
@@ -23101,7 +23118,7 @@ guid "{A6CF4454-538D-5184-AD08-24AF20A1C2E5}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 511
+// entity 513
 {
 guid "{EAD49F52-1A78-5B0A-9B50-DF425141E0FC}"
 "classname" "script_struct"
@@ -23110,7 +23127,7 @@ guid "{EAD49F52-1A78-5B0A-9B50-DF425141E0FC}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 512
+// entity 514
 {
 guid "{E3B81F6F-9376-5033-8172-8315C7622E6D}"
 "classname" "script_struct"
@@ -23119,7 +23136,7 @@ guid "{E3B81F6F-9376-5033-8172-8315C7622E6D}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 513
+// entity 515
 {
 guid "{890F440A-1859-5D1A-B6B3-605415C8DCB2}"
 "classname" "script_struct"
@@ -23128,7 +23145,7 @@ guid "{890F440A-1859-5D1A-B6B3-605415C8DCB2}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 514
+// entity 516
 {
 guid "{B811C32D-FEDF-5C98-8655-5E82767D78A3}"
 "classname" "script_struct"
@@ -23137,7 +23154,7 @@ guid "{B811C32D-FEDF-5C98-8655-5E82767D78A3}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 515
+// entity 517
 {
 guid "{AE498026-C567-5EAE-9182-F98FDFD6F270}"
 "classname" "script_struct"
@@ -23146,7 +23163,7 @@ guid "{AE498026-C567-5EAE-9182-F98FDFD6F270}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 516
+// entity 518
 {
 guid "{AA5B746B-C37D-5557-90CE-E47CB744CE65}"
 "classname" "script_struct"
@@ -23155,7 +23172,7 @@ guid "{AA5B746B-C37D-5557-90CE-E47CB744CE65}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 517
+// entity 519
 {
 guid "{63CADF90-4417-55A2-8338-737B8885F845}"
 "classname" "script_struct"
@@ -23164,7 +23181,7 @@ guid "{63CADF90-4417-55A2-8338-737B8885F845}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 518
+// entity 520
 {
 guid "{2DBFD53D-5448-5CA8-B37E-EA408F54A242}"
 "classname" "script_struct"
@@ -23173,7 +23190,7 @@ guid "{2DBFD53D-5448-5CA8-B37E-EA408F54A242}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 519
+// entity 521
 {
 guid "{6C214BD2-5179-5EB9-8D7A-FAD9FDD09C77}"
 "classname" "script_struct"
@@ -23182,7 +23199,7 @@ guid "{6C214BD2-5179-5EB9-8D7A-FAD9FDD09C77}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 520
+// entity 522
 {
 guid "{59B2F43B-FF6B-5220-B99A-37488A5DA4D4}"
 "classname" "script_struct"
@@ -23191,7 +23208,7 @@ guid "{59B2F43B-FF6B-5220-B99A-37488A5DA4D4}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 521
+// entity 523
 {
 guid "{AA1CF3B6-0F68-592B-9BD3-8944A7039470}"
 "classname" "script_struct"
@@ -23200,7 +23217,7 @@ guid "{AA1CF3B6-0F68-592B-9BD3-8944A7039470}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 522
+// entity 524
 {
 guid "{8B65CAD9-FE99-59EC-98B9-A681E52FBAFF}"
 "classname" "script_struct"
@@ -23209,7 +23226,7 @@ guid "{8B65CAD9-FE99-59EC-98B9-A681E52FBAFF}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 523
+// entity 525
 {
 guid "{FE0710DD-5AB4-58AA-8FB7-562BEA18045A}"
 "classname" "script_struct"
@@ -23218,7 +23235,7 @@ guid "{FE0710DD-5AB4-58AA-8FB7-562BEA18045A}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 524
+// entity 526
 {
 guid "{768A2CED-69CA-5945-966F-6341390F2F1A}"
 "classname" "script_struct"
@@ -23227,7 +23244,7 @@ guid "{768A2CED-69CA-5945-966F-6341390F2F1A}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 525
+// entity 527
 {
 guid "{F2FFE892-4560-5B7B-8F14-5412D78FF8BD}"
 "classname" "script_struct"
@@ -23236,7 +23253,7 @@ guid "{F2FFE892-4560-5B7B-8F14-5412D78FF8BD}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 526
+// entity 528
 {
 guid "{73213F28-D4B9-5276-B713-A23784DCA3D5}"
 "classname" "script_struct"
@@ -23245,7 +23262,7 @@ guid "{73213F28-D4B9-5276-B713-A23784DCA3D5}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 527
+// entity 529
 {
 guid "{1234124D-7723-5CE1-A11F-6C723D27586D}"
 "classname" "script_struct"
@@ -23254,7 +23271,7 @@ guid "{1234124D-7723-5CE1-A11F-6C723D27586D}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 528
+// entity 530
 {
 guid "{916699B3-9A7B-5EFB-A2AA-34D94018F7C5}"
 "classname" "script_struct"
@@ -23263,7 +23280,7 @@ guid "{916699B3-9A7B-5EFB-A2AA-34D94018F7C5}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 529
+// entity 531
 {
 guid "{C72310B5-9447-51C6-B2D5-C8694B64F833}"
 "classname" "script_struct"
@@ -23272,7 +23289,7 @@ guid "{C72310B5-9447-51C6-B2D5-C8694B64F833}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 530
+// entity 532
 {
 guid "{CB6FC2B2-6A77-52E0-A9A9-991EB9762418}"
 "classname" "script_struct"
@@ -23281,7 +23298,7 @@ guid "{CB6FC2B2-6A77-52E0-A9A9-991EB9762418}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 531
+// entity 533
 {
 guid "{081DA234-E518-5C3C-9BF3-DEF04211854E}"
 "classname" "script_struct"
@@ -23290,7 +23307,7 @@ guid "{081DA234-E518-5C3C-9BF3-DEF04211854E}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 532
+// entity 534
 {
 guid "{E563CD7B-3B85-5BE2-B051-995077320E67}"
 "classname" "script_struct"
@@ -23299,7 +23316,7 @@ guid "{E563CD7B-3B85-5BE2-B051-995077320E67}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 533
+// entity 535
 {
 guid "{5DB10621-2F6A-5BB9-9F0D-E58817921979}"
 "classname" "script_struct"
@@ -23308,7 +23325,7 @@ guid "{5DB10621-2F6A-5BB9-9F0D-E58817921979}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 534
+// entity 536
 {
 guid "{4265C3EB-0E96-59C3-BEB4-EB6E1A70D756}"
 "classname" "script_struct"
@@ -23317,7 +23334,7 @@ guid "{4265C3EB-0E96-59C3-BEB4-EB6E1A70D756}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 535
+// entity 537
 {
 guid "{09172498-434D-5948-A1A5-35C4414D8E68}"
 "classname" "script_struct"
@@ -23326,7 +23343,7 @@ guid "{09172498-434D-5948-A1A5-35C4414D8E68}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 536
+// entity 538
 {
 guid "{A18F1B53-0115-545A-8A18-D4D9034894C3}"
 "classname" "script_struct"
@@ -23335,7 +23352,7 @@ guid "{A18F1B53-0115-545A-8A18-D4D9034894C3}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 537
+// entity 539
 {
 guid "{2A29EF92-ED1F-5A5D-8F1B-87BA1CA27374}"
 "classname" "script_struct"
@@ -23344,7 +23361,7 @@ guid "{2A29EF92-ED1F-5A5D-8F1B-87BA1CA27374}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 538
+// entity 540
 {
 guid "{31D8B270-0131-539C-832F-F277094A6F90}"
 "classname" "script_struct"
@@ -23353,7 +23370,7 @@ guid "{31D8B270-0131-539C-832F-F277094A6F90}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 539
+// entity 541
 {
 guid "{874A1BB0-161C-5D36-BF29-498C178D0842}"
 "classname" "script_struct"
@@ -23362,7 +23379,7 @@ guid "{874A1BB0-161C-5D36-BF29-498C178D0842}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 540
+// entity 542
 {
 guid "{1DE751D1-EC5E-54F4-A4F6-FE2BD666EB23}"
 "classname" "script_struct"
@@ -23371,7 +23388,7 @@ guid "{1DE751D1-EC5E-54F4-A4F6-FE2BD666EB23}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 541
+// entity 543
 {
 guid "{A2E9AE12-CD54-5C0D-9885-10467824B1B3}"
 "classname" "script_struct"
@@ -23380,7 +23397,7 @@ guid "{A2E9AE12-CD54-5C0D-9885-10467824B1B3}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 542
+// entity 544
 {
 guid "{0232740B-1DA6-509E-A4C3-9371E7A1CA24}"
 "classname" "script_struct"
@@ -23389,7 +23406,7 @@ guid "{0232740B-1DA6-509E-A4C3-9371E7A1CA24}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 543
+// entity 545
 {
 guid "{EC392F03-85F2-5208-B2EE-B3625D4F5D82}"
 "classname" "script_struct"
@@ -23398,7 +23415,7 @@ guid "{EC392F03-85F2-5208-B2EE-B3625D4F5D82}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 544
+// entity 546
 {
 guid "{44E92B74-9AAC-5993-818A-82D1940A0853}"
 "classname" "script_struct"
@@ -23407,7 +23424,7 @@ guid "{44E92B74-9AAC-5993-818A-82D1940A0853}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 545
+// entity 547
 {
 guid "{E1446228-FF46-552E-86C6-486DA200378D}"
 "classname" "script_struct"
@@ -23416,7 +23433,7 @@ guid "{E1446228-FF46-552E-86C6-486DA200378D}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 546
+// entity 548
 {
 guid "{E39A132A-A9F6-5CED-96E6-76120E310A1F}"
 "classname" "script_struct"
@@ -23425,7 +23442,7 @@ guid "{E39A132A-A9F6-5CED-96E6-76120E310A1F}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 547
+// entity 549
 {
 guid "{E228E3CD-7506-5DFB-A42D-0F049CD203EE}"
 "classname" "script_struct"
@@ -23434,7 +23451,7 @@ guid "{E228E3CD-7506-5DFB-A42D-0F049CD203EE}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 548
+// entity 550
 {
 guid "{F8616792-B8FF-58F6-B10D-CFAD238D4B00}"
 "classname" "script_struct"
@@ -23443,7 +23460,7 @@ guid "{F8616792-B8FF-58F6-B10D-CFAD238D4B00}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 549
+// entity 551
 {
 guid "{540406BF-3110-55D6-B885-648B66A0B868}"
 "classname" "script_struct"
@@ -23452,7 +23469,7 @@ guid "{540406BF-3110-55D6-B885-648B66A0B868}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 550
+// entity 552
 {
 guid "{3F76086D-75E9-52EB-8C93-8B6F937AE9FA}"
 "classname" "script_struct"
@@ -23461,7 +23478,7 @@ guid "{3F76086D-75E9-52EB-8C93-8B6F937AE9FA}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 551
+// entity 553
 {
 guid "{3028CBA1-3D6F-5A60-A492-95281F4A10C9}"
 "classname" "script_struct"
@@ -23470,7 +23487,7 @@ guid "{3028CBA1-3D6F-5A60-A492-95281F4A10C9}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 552
+// entity 554
 {
 guid "{3C1C3DA7-0560-56AC-BB2D-7FFC85DB1BF0}"
 "classname" "script_struct"
@@ -23479,7 +23496,7 @@ guid "{3C1C3DA7-0560-56AC-BB2D-7FFC85DB1BF0}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 553
+// entity 555
 {
 guid "{1388C01E-9DFF-5BCF-81CF-A5227394F901}"
 "classname" "script_struct"
@@ -23488,7 +23505,7 @@ guid "{1388C01E-9DFF-5BCF-81CF-A5227394F901}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 554
+// entity 556
 {
 guid "{518F6361-F65A-553C-A496-6D80EF7375C4}"
 "classname" "script_struct"
@@ -23497,7 +23514,7 @@ guid "{518F6361-F65A-553C-A496-6D80EF7375C4}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 555
+// entity 557
 {
 guid "{AD3FFBCF-4340-5E41-830B-103B291AA80F}"
 "classname" "script_struct"
@@ -23506,7 +23523,7 @@ guid "{AD3FFBCF-4340-5E41-830B-103B291AA80F}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 556
+// entity 558
 {
 guid "{5B064B30-CEF3-51C7-A471-AD77D4A01BF1}"
 "classname" "script_struct"
@@ -23515,7 +23532,7 @@ guid "{5B064B30-CEF3-51C7-A471-AD77D4A01BF1}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 557
+// entity 559
 {
 guid "{3CD199BF-4194-551D-9664-2CFF297EA219}"
 "classname" "script_struct"
@@ -23524,7 +23541,7 @@ guid "{3CD199BF-4194-551D-9664-2CFF297EA219}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 558
+// entity 560
 {
 guid "{629D47F2-9555-5C58-963F-85D2833D8140}"
 "classname" "script_struct"
@@ -23533,7 +23550,7 @@ guid "{629D47F2-9555-5C58-963F-85D2833D8140}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 559
+// entity 561
 {
 guid "{6A46C209-B644-58E3-A082-556559C2B447}"
 "classname" "script_struct"
@@ -23542,7 +23559,7 @@ guid "{6A46C209-B644-58E3-A082-556559C2B447}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 560
+// entity 562
 {
 guid "{3767DCDE-8EED-535C-8BCB-4490FC55C6C1}"
 "classname" "script_struct"
@@ -23551,7 +23568,7 @@ guid "{3767DCDE-8EED-535C-8BCB-4490FC55C6C1}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 561
+// entity 563
 {
 guid "{5A1759FD-7CA2-5D80-9DE9-8AD33F75F05B}"
 "classname" "script_struct"
@@ -23560,7 +23577,7 @@ guid "{5A1759FD-7CA2-5D80-9DE9-8AD33F75F05B}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 562
+// entity 564
 {
 guid "{511374EF-AF19-57D0-A820-E96008C7D79A}"
 "classname" "script_struct"
@@ -23569,7 +23586,7 @@ guid "{511374EF-AF19-57D0-A820-E96008C7D79A}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 563
+// entity 565
 {
 guid "{E448F239-3D04-5065-8061-F19F967015C9}"
 "classname" "script_struct"
@@ -23578,7 +23595,7 @@ guid "{E448F239-3D04-5065-8061-F19F967015C9}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 564
+// entity 566
 {
 guid "{DF6CF00C-2928-58C2-A055-C2AAEE4CE892}"
 "classname" "script_struct"
@@ -23587,7 +23604,7 @@ guid "{DF6CF00C-2928-58C2-A055-C2AAEE4CE892}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 565
+// entity 567
 {
 guid "{9893ECCF-B244-53F7-959D-445C3097628E}"
 "classname" "script_struct"
@@ -23596,7 +23613,7 @@ guid "{9893ECCF-B244-53F7-959D-445C3097628E}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 566
+// entity 568
 {
 guid "{BD3B7884-A226-5507-A998-C00EEBF4AEF9}"
 "classname" "script_struct"
@@ -23605,7 +23622,7 @@ guid "{BD3B7884-A226-5507-A998-C00EEBF4AEF9}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 567
+// entity 569
 {
 guid "{5DAD28FB-2447-5B0D-9426-24B6F534D8AE}"
 "classname" "script_struct"
@@ -23614,7 +23631,7 @@ guid "{5DAD28FB-2447-5B0D-9426-24B6F534D8AE}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 568
+// entity 570
 {
 guid "{4EE0479C-8154-5F7B-8F4A-D0551CCDD60C}"
 "classname" "script_struct"
@@ -23623,7 +23640,7 @@ guid "{4EE0479C-8154-5F7B-8F4A-D0551CCDD60C}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 569
+// entity 571
 {
 guid "{387B3CC5-DD81-5DD3-86FA-7C5A432C9B1D}"
 "classname" "script_struct"
@@ -23632,7 +23649,7 @@ guid "{387B3CC5-DD81-5DD3-86FA-7C5A432C9B1D}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 570
+// entity 572
 {
 guid "{6854EA03-F267-5167-9D04-8D60D3D19A7A}"
 "classname" "script_struct"
@@ -23641,7 +23658,7 @@ guid "{6854EA03-F267-5167-9D04-8D60D3D19A7A}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 571
+// entity 573
 {
 guid "{1706FDB3-A7E3-53E2-9D0A-FA360FBCA900}"
 "classname" "script_struct"
@@ -23650,7 +23667,7 @@ guid "{1706FDB3-A7E3-53E2-9D0A-FA360FBCA900}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 572
+// entity 574
 {
 guid "{82FDCD95-B589-5FB3-A620-90A7EBC3BAA9}"
 "classname" "script_struct"
@@ -23659,7 +23676,7 @@ guid "{82FDCD95-B589-5FB3-A620-90A7EBC3BAA9}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 573
+// entity 575
 {
 guid "{823D4E47-CF0F-59D0-BB6A-9B8DE9CEF52E}"
 "classname" "script_struct"
@@ -23668,7 +23685,7 @@ guid "{823D4E47-CF0F-59D0-BB6A-9B8DE9CEF52E}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 574
+// entity 576
 {
 guid "{A2D8431E-119C-5FBF-9759-DCA6BA219D7C}"
 "classname" "script_struct"
@@ -23677,7 +23694,7 @@ guid "{A2D8431E-119C-5FBF-9759-DCA6BA219D7C}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 575
+// entity 577
 {
 guid "{DB4462D6-5F6E-560E-9429-9587CBB94045}"
 "classname" "script_struct"
@@ -23686,7 +23703,7 @@ guid "{DB4462D6-5F6E-560E-9429-9587CBB94045}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 576
+// entity 578
 {
 guid "{F99B77CE-C6DD-573E-A6B6-1E3FB0CFD381}"
 "classname" "script_struct"
@@ -23695,7 +23712,7 @@ guid "{F99B77CE-C6DD-573E-A6B6-1E3FB0CFD381}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 577
+// entity 579
 {
 guid "{05AED393-C54F-5E9F-A18D-EC66D15CBDB6}"
 "classname" "script_struct"
@@ -23704,7 +23721,7 @@ guid "{05AED393-C54F-5E9F-A18D-EC66D15CBDB6}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 578
+// entity 580
 {
 guid "{2BDCF836-E77F-544A-8807-0D210165FCB0}"
 "classname" "script_struct"
@@ -23713,7 +23730,7 @@ guid "{2BDCF836-E77F-544A-8807-0D210165FCB0}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 579
+// entity 581
 {
 guid "{77D46F8B-86D6-5069-92BB-529822FBD7E2}"
 "classname" "script_struct"
@@ -23722,7 +23739,7 @@ guid "{77D46F8B-86D6-5069-92BB-529822FBD7E2}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 580
+// entity 582
 {
 guid "{9D5C2FBF-B1E0-59C5-97B1-8316260F8DEA}"
 "classname" "script_struct"
@@ -23731,7 +23748,7 @@ guid "{9D5C2FBF-B1E0-59C5-97B1-8316260F8DEA}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 581
+// entity 583
 {
 guid "{3B955653-2456-54ED-BED3-713EE0E9ACA3}"
 "classname" "script_struct"
@@ -23740,7 +23757,7 @@ guid "{3B955653-2456-54ED-BED3-713EE0E9ACA3}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 582
+// entity 584
 {
 guid "{345C9196-34EE-5E4E-9081-40DD62A17544}"
 "classname" "script_struct"
@@ -23749,7 +23766,7 @@ guid "{345C9196-34EE-5E4E-9081-40DD62A17544}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 583
+// entity 585
 {
 guid "{D41704AF-ABAC-54B9-91C5-D24823FD16FA}"
 "classname" "script_struct"
@@ -23758,7 +23775,7 @@ guid "{D41704AF-ABAC-54B9-91C5-D24823FD16FA}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 584
+// entity 586
 {
 guid "{61802EA1-E54C-5EEB-BF57-1BB77D60758A}"
 "classname" "script_struct"
@@ -23767,7 +23784,7 @@ guid "{61802EA1-E54C-5EEB-BF57-1BB77D60758A}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 585
+// entity 587
 {
 guid "{E26D8042-D881-54F5-B588-129B378D6EA2}"
 "classname" "script_struct"
@@ -23776,7 +23793,7 @@ guid "{E26D8042-D881-54F5-B588-129B378D6EA2}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 586
+// entity 588
 {
 guid "{45709525-793E-51F3-8C30-05B8933BE0E8}"
 "classname" "script_struct"
@@ -23785,7 +23802,7 @@ guid "{45709525-793E-51F3-8C30-05B8933BE0E8}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 587
+// entity 589
 {
 guid "{8D23384E-9539-5DF1-9DC8-116F830E957B}"
 "classname" "script_struct"
@@ -23794,7 +23811,7 @@ guid "{8D23384E-9539-5DF1-9DC8-116F830E957B}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 588
+// entity 590
 {
 guid "{5C1FC4C9-8487-5E7F-BA53-B3B5FA3C05C2}"
 "classname" "script_struct"
@@ -23803,7 +23820,7 @@ guid "{5C1FC4C9-8487-5E7F-BA53-B3B5FA3C05C2}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 589
+// entity 591
 {
 guid "{520CBF48-42EF-5759-80EB-94BD62EF6667}"
 "classname" "script_struct"
@@ -23812,7 +23829,7 @@ guid "{520CBF48-42EF-5759-80EB-94BD62EF6667}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 590
+// entity 592
 {
 guid "{EA9AF148-3CF4-565C-B802-EDEC27B9E611}"
 "classname" "script_struct"
@@ -23821,7 +23838,7 @@ guid "{EA9AF148-3CF4-565C-B802-EDEC27B9E611}"
 "origin" "-872 -2336 0"
 "angles" "0 0 0"
 }
-// entity 591
+// entity 593
 {
 guid "{064547E2-2B69-5C23-B41A-9D93FF1B08B2}"
 "classname" "script_struct"
@@ -23829,7 +23846,7 @@ guid "{064547E2-2B69-5C23-B41A-9D93FF1B08B2}"
 "origin" "-872 -2336 0"
 "angles" "0 270 0"
 }
-// entity 592
+// entity 594
 {
 guid "{65E91C37-25C2-53A1-BEDE-4A9477CE61A9}"
 "classname" "script_struct"
@@ -23838,7 +23855,7 @@ guid "{65E91C37-25C2-53A1-BEDE-4A9477CE61A9}"
 "origin" "-944 284 85"
 "angles" "0 262 0"
 }
-// entity 593
+// entity 595
 {
 guid "{8F6D916C-3018-51A7-8E09-F58FC4BA34AD}"
 "classname" "script_struct"
@@ -23847,7 +23864,7 @@ guid "{8F6D916C-3018-51A7-8E09-F58FC4BA34AD}"
 "origin" "-292 160 66"
 "angles" "0 187 0"
 }
-// entity 594
+// entity 596
 {
 guid "{A629F7CD-E86A-5420-996D-B8833196BC92}"
 "classname" "script_struct"
@@ -23856,7 +23873,7 @@ guid "{A629F7CD-E86A-5420-996D-B8833196BC92}"
 "origin" "-541 -299 38.6"
 "angles" "0 101 0"
 }
-// entity 595
+// entity 597
 {
 guid "{39633DB6-A7B0-5214-90AB-9AC73096B2E5}"
 "classname" "script_struct"
@@ -23865,7 +23882,7 @@ guid "{39633DB6-A7B0-5214-90AB-9AC73096B2E5}"
 "origin" "529 293 29.6"
 "angles" "0 358 0"
 }
-// entity 596
+// entity 598
 {
 guid "{D1DF4C10-9EE6-5C94-8F9E-B045C1BEC2A0}"
 "classname" "script_struct"
@@ -23874,7 +23891,7 @@ guid "{D1DF4C10-9EE6-5C94-8F9E-B045C1BEC2A0}"
 "origin" "475 552 30.8"
 "angles" "0 222 0"
 }
-// entity 597
+// entity 599
 {
 guid "{8B2E00B8-7B4D-5D8A-9302-A718EECE2F39}"
 "classname" "script_struct"
@@ -23883,7 +23900,7 @@ guid "{8B2E00B8-7B4D-5D8A-9302-A718EECE2F39}"
 "origin" "-437 812 30.4"
 "angles" "0 155 0"
 }
-// entity 598
+// entity 600
 {
 guid "{0484660B-FBBA-5A20-9799-6917161D15B4}"
 "classname" "script_struct"
@@ -23892,7 +23909,7 @@ guid "{0484660B-FBBA-5A20-9799-6917161D15B4}"
 "origin" "-89 -150 20.3"
 "angles" "0 225 0"
 }
-// entity 599
+// entity 601
 {
 guid "{4EAB05FD-1E96-51C5-B170-4E8132DF45C3}"
 "classname" "script_struct"
@@ -23901,7 +23918,7 @@ guid "{4EAB05FD-1E96-51C5-B170-4E8132DF45C3}"
 "origin" "-326 -410 46"
 "angles" "0 55 0"
 }
-// entity 600
+// entity 602
 {
 guid "{18FEE930-F3E3-5F4A-A0A0-8DB73B60157D}"
 "classname" "script_struct"
@@ -23910,7 +23927,7 @@ guid "{18FEE930-F3E3-5F4A-A0A0-8DB73B60157D}"
 "origin" "926 -413 85"
 "angles" "0 84 0"
 }
-// entity 601
+// entity 603
 {
 guid "{4D70B226-56D0-51A9-9EDA-79460E18E1E2}"
 "classname" "script_struct"
@@ -23919,7 +23936,7 @@ guid "{4D70B226-56D0-51A9-9EDA-79460E18E1E2}"
 "origin" "672 -925 85"
 "angles" "0 97 0"
 }
-// entity 602
+// entity 604
 {
 guid "{04EA46F2-655B-510E-8CC9-9E9FCDD39E59}"
 "classname" "script_struct"
@@ -23928,7 +23945,7 @@ guid "{04EA46F2-655B-510E-8CC9-9E9FCDD39E59}"
 "origin" "-349 -1455 46"
 "angles" "0 215 0"
 }
-// entity 603
+// entity 605
 {
 guid "{93E62858-5DCA-5BBB-BC60-44492B8245B9}"
 "classname" "script_struct"
@@ -23937,7 +23954,7 @@ guid "{93E62858-5DCA-5BBB-BC60-44492B8245B9}"
 "origin" "660 -1757 25.7"
 "angles" "0 154 0"
 }
-// entity 604
+// entity 606
 {
 guid "{DD2EC1E2-5A0F-5F64-8F24-7B6A154D7326}"
 "classname" "script_struct"
@@ -23946,7 +23963,7 @@ guid "{DD2EC1E2-5A0F-5F64-8F24-7B6A154D7326}"
 "origin" "1457 93 17.6"
 "angles" "0 302 0"
 }
-// entity 605
+// entity 607
 {
 guid "{28A94237-9127-5D0F-949F-AE64D9F409CF}"
 "classname" "script_struct"
@@ -23955,7 +23972,7 @@ guid "{28A94237-9127-5D0F-949F-AE64D9F409CF}"
 "origin" "574 -610 30.8"
 "angles" "0 179 0"
 }
-// entity 606
+// entity 608
 {
 guid "{B3D85100-BA89-52D7-85A0-F906FA121513}"
 "classname" "script_struct"
@@ -23964,7 +23981,7 @@ guid "{B3D85100-BA89-52D7-85A0-F906FA121513}"
 "origin" "-1255 -1161 16"
 "angles" "0 229 0"
 }
-// entity 607
+// entity 609
 {
 guid "{BD7309E2-D06D-5ED2-B70A-29EEF1C31159}"
 "classname" "script_struct"
@@ -23973,7 +23990,7 @@ guid "{BD7309E2-D06D-5ED2-B70A-29EEF1C31159}"
 "origin" "319 -975 30.4"
 "angles" "0 4 0"
 }
-// entity 608
+// entity 610
 {
 guid "{A5AEB2B2-0ED1-5B39-8BCC-87BEEA9EF1A1}"
 "classname" "script_struct"
@@ -23982,7 +23999,7 @@ guid "{A5AEB2B2-0ED1-5B39-8BCC-87BEEA9EF1A1}"
 "origin" "-1245 -681 29"
 "angles" "0 124 0"
 }
-// entity 609
+// entity 611
 {
 guid "{12842695-5741-5DB8-BA6F-DD9EDE9F1369}"
 "classname" "script_struct"
@@ -23991,7 +24008,7 @@ guid "{12842695-5741-5DB8-BA6F-DD9EDE9F1369}"
 "origin" "1030 -1329 20.3"
 "angles" "0 0 0"
 }
-// entity 610
+// entity 612
 {
 guid "{C2D9B9F2-59F9-5DBB-B600-DE8FFC3BDC68}"
 "classname" "script_struct"
@@ -24000,7 +24017,7 @@ guid "{C2D9B9F2-59F9-5DBB-B600-DE8FFC3BDC68}"
 "origin" "-1796 1000 30.8"
 "angles" "0 151 0"
 }
-// entity 611
+// entity 613
 {
 guid "{39E6BA0A-5B5F-5600-B991-047CAEECAE0D}"
 "classname" "script_struct"
@@ -24009,7 +24026,7 @@ guid "{39E6BA0A-5B5F-5600-B991-047CAEECAE0D}"
 "origin" "-2360 1429 30.8"
 "angles" "0 138 0"
 }
-// entity 612
+// entity 614
 {
 guid "{6991F043-4329-5F8D-883F-DF81CE2BE7CE}"
 "classname" "script_struct"
@@ -24018,7 +24035,7 @@ guid "{6991F043-4329-5F8D-883F-DF81CE2BE7CE}"
 "origin" "-1553 775 36.4"
 "angles" "0 104 0"
 }
-// entity 613
+// entity 615
 {
 guid "{D460F1E7-70AD-5353-852B-5A20002FFCD5}"
 "classname" "script_struct"
@@ -24027,7 +24044,7 @@ guid "{D460F1E7-70AD-5353-852B-5A20002FFCD5}"
 "origin" "-1300 1183 40.4"
 "angles" "0 279 0"
 }
-// entity 614
+// entity 616
 {
 guid "{49B9FB9F-4D18-5B15-9959-02D512D16BE4}"
 "classname" "script_struct"
@@ -24036,7 +24053,7 @@ guid "{49B9FB9F-4D18-5B15-9959-02D512D16BE4}"
 "origin" "-1778 1464 30.2"
 "angles" "0 54 0"
 }
-// entity 615
+// entity 617
 {
 guid "{153AC316-E23F-517D-A5E9-4C967CAB82FF}"
 "classname" "script_struct"
@@ -24045,7 +24062,7 @@ guid "{153AC316-E23F-517D-A5E9-4C967CAB82FF}"
 "origin" "-1314 502 16.1"
 "angles" "0 183 0"
 }
-// entity 616
+// entity 618
 {
 guid "{1B411AB1-CEA1-5A6A-8415-554AE0287222}"
 "classname" "script_struct"
@@ -24054,7 +24071,7 @@ guid "{1B411AB1-CEA1-5A6A-8415-554AE0287222}"
 "origin" "-2404 812 0.3"
 "angles" "0 99 0"
 }
-// entity 617
+// entity 619
 {
 guid "{728A2BC2-140B-537D-9244-905B162A100F}"
 "classname" "script_struct"
@@ -24063,7 +24080,7 @@ guid "{728A2BC2-140B-537D-9244-905B162A100F}"
 "origin" "-1715 -1598 9.6"
 "angles" "0 125 0"
 }
-// entity 618
+// entity 620
 {
 guid "{9BA4EC1B-3E8B-59A0-9BC0-BFE576967DEE}"
 "classname" "script_struct"
@@ -24072,7 +24089,7 @@ guid "{9BA4EC1B-3E8B-59A0-9BC0-BFE576967DEE}"
 "origin" "-2366 -1289 28.6"
 "angles" "0 141 0"
 }
-// entity 619
+// entity 621
 {
 guid "{0AB87266-7C2E-5CF5-8B17-FE19A81A1E0B}"
 "classname" "script_struct"
@@ -24081,7 +24098,7 @@ guid "{0AB87266-7C2E-5CF5-8B17-FE19A81A1E0B}"
 "origin" "-1916 -1765 12"
 "angles" "0 186 0"
 }
-// entity 620
+// entity 622
 {
 guid "{6ECF211D-C6C0-58D2-91B5-DCFE932303AB}"
 "classname" "script_struct"
@@ -24090,7 +24107,7 @@ guid "{6ECF211D-C6C0-58D2-91B5-DCFE932303AB}"
 "origin" "-1483 -1742 31.6"
 "angles" "0 321 0"
 }
-// entity 621
+// entity 623
 {
 guid "{E2AE81FC-9C25-5960-89FB-121F4A4CA4AA}"
 "classname" "script_struct"
@@ -24099,7 +24116,7 @@ guid "{E2AE81FC-9C25-5960-89FB-121F4A4CA4AA}"
 "origin" "-1646 -537 28.6"
 "angles" "0 16 0"
 }
-// entity 622
+// entity 624
 {
 guid "{2C3BCD79-82E7-5D2F-94CE-DB35EEADF1C9}"
 "classname" "script_struct"
@@ -24108,7 +24125,7 @@ guid "{2C3BCD79-82E7-5D2F-94CE-DB35EEADF1C9}"
 "origin" "-2320 -864 21"
 "angles" "0 99 0"
 }
-// entity 623
+// entity 625
 {
 guid "{02454DA5-B03A-5AD1-8B69-CAEB742B6B13}"
 "classname" "script_struct"
@@ -24117,7 +24134,7 @@ guid "{02454DA5-B03A-5AD1-8B69-CAEB742B6B13}"
 "origin" "-2144 -639 39.5"
 "angles" "0 145 0"
 }
-// entity 624
+// entity 626
 {
 guid "{5EE42056-ACAB-59A2-8713-587C0CB553D4}"
 "classname" "script_struct"
@@ -24126,7 +24143,7 @@ guid "{5EE42056-ACAB-59A2-8713-587C0CB553D4}"
 "origin" "-1516 -292 30.2"
 "angles" "0 300 0"
 }
-// entity 625
+// entity 627
 {
 guid "{6975EB5E-B637-5F84-8452-FEAC2447B44C}"
 "classname" "script_struct"
@@ -24135,7 +24152,7 @@ guid "{6975EB5E-B637-5F84-8452-FEAC2447B44C}"
 "origin" "-933 974.6 85"
 "angles" "0 96 0"
 }
-// entity 626
+// entity 628
 {
 guid "{E3F93FA5-F39E-54CB-9AF9-ADE0B5163C8F}"
 "classname" "script_struct"
@@ -24144,7 +24161,7 @@ guid "{E3F93FA5-F39E-54CB-9AF9-ADE0B5163C8F}"
 "origin" "-843 974.6 85"
 "angles" "0 84 0"
 }
-// entity 627
+// entity 629
 {
 guid "{F750E4AB-E0E6-5990-9AE6-5F2A58A868C9}"
 "classname" "script_struct"
@@ -24153,7 +24170,7 @@ guid "{F750E4AB-E0E6-5990-9AE6-5F2A58A868C9}"
 "origin" "-753 974.6 85"
 "angles" "0 92 0"
 }
-// entity 628
+// entity 630
 {
 guid "{81834997-F9D6-5CC5-A852-8A4E6409C5DC}"
 "classname" "script_struct"
@@ -24162,7 +24179,7 @@ guid "{81834997-F9D6-5CC5-A852-8A4E6409C5DC}"
 "origin" "-595 1630 81"
 "angles" "0 276 0"
 }
-// entity 629
+// entity 631
 {
 guid "{9B143EAA-91DB-5CD5-A223-28D94CD25E67}"
 "classname" "script_struct"
@@ -24171,7 +24188,7 @@ guid "{9B143EAA-91DB-5CD5-A223-28D94CD25E67}"
 "origin" "-808 1487 100"
 "angles" "0 90 0"
 }
-// entity 630
+// entity 632
 {
 guid "{622534F4-7BE8-5F6F-A83C-E57608C8B719}"
 "classname" "script_struct"
@@ -24180,7 +24197,7 @@ guid "{622534F4-7BE8-5F6F-A83C-E57608C8B719}"
 "origin" "666 1878 17.9"
 "angles" "0 73 0"
 }
-// entity 631
+// entity 633
 {
 guid "{68DB89E1-B0BA-56CC-8EAB-BAF65350A537}"
 "classname" "script_struct"
@@ -24189,7 +24206,7 @@ guid "{68DB89E1-B0BA-56CC-8EAB-BAF65350A537}"
 "origin" "-749 1891 18"
 "angles" "0 117 0"
 }
-// entity 632
+// entity 634
 {
 guid "{F3E6A392-13C4-55CD-8E78-6CEA9FE40FB0}"
 "classname" "script_struct"
@@ -24198,7 +24215,7 @@ guid "{F3E6A392-13C4-55CD-8E78-6CEA9FE40FB0}"
 "origin" "-376 2207 30.7"
 "angles" "0 245 0"
 }
-// entity 633
+// entity 635
 {
 guid "{96AF2803-1CFB-529E-BF14-27F8F44B63D6}"
 "classname" "script_struct"
@@ -24207,7 +24224,7 @@ guid "{96AF2803-1CFB-529E-BF14-27F8F44B63D6}"
 "origin" "-868 2476 34.4"
 "angles" "0 358 0"
 }
-// entity 634
+// entity 636
 {
 guid "{36782D49-EB54-5BE8-9215-BCD544C0DCD1}"
 "classname" "script_struct"
@@ -24216,7 +24233,7 @@ guid "{36782D49-EB54-5BE8-9215-BCD544C0DCD1}"
 "origin" "-1001 1453 15.7"
 "angles" "0 199 0"
 }
-// entity 635
+// entity 637
 {
 guid "{3991F818-D612-51E2-85AA-D839E737715C}"
 "classname" "script_struct"
@@ -24225,7 +24242,7 @@ guid "{3991F818-D612-51E2-85AA-D839E737715C}"
 "origin" "700 1246 72.6"
 "angles" "0 264 0"
 }
-// entity 636
+// entity 638
 {
 guid "{595A0FF3-3766-52AE-92FE-555D7CB79648}"
 "classname" "script_struct"
@@ -24234,7 +24251,7 @@ guid "{595A0FF3-3766-52AE-92FE-555D7CB79648}"
 "origin" "988 1180 66"
 "angles" "0 176 0"
 }
-// entity 637
+// entity 639
 {
 guid "{2A6D26B7-BB44-5456-998A-1ADE38EF62D3}"
 "classname" "script_struct"
@@ -24243,7 +24260,7 @@ guid "{2A6D26B7-BB44-5456-998A-1ADE38EF62D3}"
 "origin" "835 1587 46"
 "angles" "0 131 0"
 }
-// entity 638
+// entity 640
 {
 guid "{27512A16-B9F8-5A2C-AFD7-41C3981E09D9}"
 "classname" "script_struct"
@@ -24252,7 +24269,7 @@ guid "{27512A16-B9F8-5A2C-AFD7-41C3981E09D9}"
 "origin" "1057 376 16"
 "angles" "0 241 0"
 }
-// entity 639
+// entity 641
 {
 guid "{1DD4C906-6DB2-5810-BD07-3E67253F5873}"
 "classname" "script_struct"
@@ -24261,7 +24278,7 @@ guid "{1DD4C906-6DB2-5810-BD07-3E67253F5873}"
 "origin" "1034 1200 16.1"
 "angles" "0 226 0"
 }
-// entity 640
+// entity 642
 {
 guid "{FBB15340-5D5B-5F12-9E70-ABD705E580A7}"
 "classname" "script_struct"
@@ -24270,7 +24287,7 @@ guid "{FBB15340-5D5B-5F12-9E70-ABD705E580A7}"
 "origin" "1304 987 24.5"
 "angles" "0 54 0"
 }
-// entity 641
+// entity 643
 {
 guid "{99A1A8D0-DF46-5092-A4F0-47C3A112AF9C}"
 "classname" "script_struct"
@@ -24279,7 +24296,7 @@ guid "{99A1A8D0-DF46-5092-A4F0-47C3A112AF9C}"
 "origin" "1461 1570 0"
 "angles" "0 108 0"
 }
-// entity 642
+// entity 644
 {
 guid "{D1F282EF-D56D-50AE-84C0-3D6991A7361C}"
 "classname" "script_struct"
@@ -24288,7 +24305,7 @@ guid "{D1F282EF-D56D-50AE-84C0-3D6991A7361C}"
 "origin" "2216 1456 14"
 "angles" "0 20 0"
 }
-// entity 643
+// entity 645
 {
 guid "{CC1D5B0A-4AB1-5CC5-A2E1-603741C1A26E}"
 "classname" "script_struct"
@@ -24297,7 +24314,7 @@ guid "{CC1D5B0A-4AB1-5CC5-A2E1-603741C1A26E}"
 "origin" "-1384 -2524 88.8"
 "angles" "0 268 0"
 }
-// entity 644
+// entity 646
 {
 guid "{1E880CBE-E205-5139-9655-C8D2432AA51C}"
 "classname" "script_struct"
@@ -24306,7 +24323,7 @@ guid "{1E880CBE-E205-5139-9655-C8D2432AA51C}"
 "origin" "-2036 -2368 30.8"
 "angles" "0 98 0"
 }
-// entity 645
+// entity 647
 {
 guid "{3CD89848-FBD7-5D8F-BF8B-352E4FF008DB}"
 "classname" "script_struct"
@@ -24315,7 +24332,7 @@ guid "{3CD89848-FBD7-5D8F-BF8B-352E4FF008DB}"
 "origin" "-1547 -2477 37.1"
 "angles" "0 1 0"
 }
-// entity 646
+// entity 648
 {
 guid "{A5E45910-0DF5-5032-B0DE-9D3567DE3D6D}"
 "classname" "script_struct"
@@ -24324,7 +24341,7 @@ guid "{A5E45910-0DF5-5032-B0DE-9D3567DE3D6D}"
 "origin" "-955 -1868 40.4"
 "angles" "0 258 0"
 }
-// entity 647
+// entity 649
 {
 guid "{27ED5E39-6DEE-55F9-B23C-F102D58D5442}"
 "classname" "script_struct"
@@ -24333,7 +24350,7 @@ guid "{27ED5E39-6DEE-55F9-B23C-F102D58D5442}"
 "origin" "-1446 -1881 42.4"
 "angles" "0 134 0"
 }
-// entity 648
+// entity 650
 {
 guid "{2D2824DA-F69A-5E77-B5AF-7EC9B469E66F}"
 "classname" "script_struct"
@@ -24342,7 +24359,7 @@ guid "{2D2824DA-F69A-5E77-B5AF-7EC9B469E66F}"
 "origin" "-2024 -2710 0"
 "angles" "0 179 0"
 }
-// entity 649
+// entity 651
 {
 guid "{AA34B4AB-D9CE-5AE9-BC97-EFEBA1BA5915}"
 "classname" "script_struct"
@@ -24351,7 +24368,7 @@ guid "{AA34B4AB-D9CE-5AE9-BC97-EFEBA1BA5915}"
 "origin" "-1422 -2763 48"
 "angles" "0 162 0"
 }
-// entity 650
+// entity 652
 {
 guid "{820B4D9B-7C1F-563F-818D-E00B6770F410}"
 "classname" "script_struct"
@@ -24360,7 +24377,7 @@ guid "{820B4D9B-7C1F-563F-818D-E00B6770F410}"
 "origin" "161 -2839 130.6"
 "angles" "0 4 0"
 }
-// entity 651
+// entity 653
 {
 guid "{D6B5FB2B-E714-5C80-8FB6-E43B32FEA160}"
 "classname" "script_struct"
@@ -24369,7 +24386,7 @@ guid "{D6B5FB2B-E714-5C80-8FB6-E43B32FEA160}"
 "origin" "778 -2843 19"
 "angles" "0 131 0"
 }
-// entity 652
+// entity 654
 {
 guid "{0F40D26C-D3F1-5732-B06B-DAA38D845153}"
 "classname" "script_struct"
@@ -24378,7 +24395,7 @@ guid "{0F40D26C-D3F1-5732-B06B-DAA38D845153}"
 "origin" "-572 -1872 34.3"
 "angles" "0 358 0"
 }
-// entity 653
+// entity 655
 {
 guid "{268BC00F-3EE3-590B-BC6F-A4C470C228CF}"
 "classname" "script_struct"
@@ -24387,7 +24404,7 @@ guid "{268BC00F-3EE3-590B-BC6F-A4C470C228CF}"
 "origin" "302 -1871 30.8"
 "angles" "0 294 0"
 }
-// entity 654
+// entity 656
 {
 guid "{626ECC40-3628-5E10-A074-F2A72D8DA96E}"
 "classname" "script_struct"
@@ -24396,7 +24413,7 @@ guid "{626ECC40-3628-5E10-A074-F2A72D8DA96E}"
 "origin" "1005 -2286 34.3"
 "angles" "0 194 0"
 }
-// entity 655
+// entity 657
 {
 guid "{B647DCA5-0DE9-5828-9730-71DBD8D83BC0}"
 "classname" "script_struct"
@@ -24405,7 +24422,7 @@ guid "{B647DCA5-0DE9-5828-9730-71DBD8D83BC0}"
 "origin" "-226 -1876 33.1"
 "angles" "0 210 0"
 }
-// entity 656
+// entity 658
 {
 guid "{1324CD50-FBE7-5A49-8C5F-03E754F1A9CE}"
 "classname" "script_struct"
@@ -24414,7 +24431,7 @@ guid "{1324CD50-FBE7-5A49-8C5F-03E754F1A9CE}"
 "origin" "93 -2660 0"
 "angles" "0 36 0"
 }
-// entity 657
+// entity 659
 {
 guid "{2E0E3AB0-B975-5403-883C-FD8AFF4B2012}"
 "classname" "script_struct"
@@ -24423,7 +24440,7 @@ guid "{2E0E3AB0-B975-5403-883C-FD8AFF4B2012}"
 "origin" "1873 -2481 40.8"
 "angles" "0 177 0"
 }
-// entity 658
+// entity 660
 {
 guid "{5A9CA204-E851-5115-ACEF-0DA717FCCF80}"
 "classname" "script_struct"
@@ -24432,7 +24449,7 @@ guid "{5A9CA204-E851-5115-ACEF-0DA717FCCF80}"
 "origin" "1693 -2069 40.5"
 "angles" "0 226 0"
 }
-// entity 659
+// entity 661
 {
 guid "{18B72089-DD2C-5A92-B815-ECA2D8D1745B}"
 "classname" "script_struct"
@@ -24441,7 +24458,7 @@ guid "{18B72089-DD2C-5A92-B815-ECA2D8D1745B}"
 "origin" "2046 -2087 48"
 "angles" "0 27 0"
 }
-// entity 660
+// entity 662
 {
 guid "{7FA88A26-6E54-54B6-A324-9B69C8BE6CE7}"
 "classname" "script_struct"
@@ -24450,7 +24467,7 @@ guid "{7FA88A26-6E54-54B6-A324-9B69C8BE6CE7}"
 "origin" "1743 -2562 0"
 "angles" "0 137 0"
 }
-// entity 661
+// entity 663
 {
 guid "{9E350599-4BE1-523E-9B28-E0610A57578C}"
 "classname" "script_struct"
@@ -24459,7 +24476,7 @@ guid "{9E350599-4BE1-523E-9B28-E0610A57578C}"
 "origin" "1379 -2865 40.5"
 "angles" "0 359 0"
 }
-// entity 662
+// entity 664
 {
 guid "{8B660DE9-E774-517F-ABA9-6FDD79114A7A}"
 "classname" "script_struct"
@@ -24468,7 +24485,7 @@ guid "{8B660DE9-E774-517F-ABA9-6FDD79114A7A}"
 "origin" "1237 -2394 0"
 "angles" "0 156 0"
 }
-// entity 663
+// entity 665
 {
 guid "{42930A40-BC3D-5BB1-A648-E8B59B4978C7}"
 "classname" "script_struct"
@@ -24477,7 +24494,7 @@ guid "{42930A40-BC3D-5BB1-A648-E8B59B4978C7}"
 "origin" "-2124 1657 30.8"
 "angles" "0 193 0"
 }
-// entity 664
+// entity 666
 {
 guid "{3ADDAE4C-710F-549A-B6CA-838C63B63ADB}"
 "classname" "script_struct"
@@ -24486,7 +24503,7 @@ guid "{3ADDAE4C-710F-549A-B6CA-838C63B63ADB}"
 "origin" "-1720 1706 0"
 "angles" "0 126 0"
 }
-// entity 665
+// entity 667
 {
 guid "{5D075F5F-BF75-5A31-90DE-27E1450BEFBD}"
 "classname" "script_struct"
@@ -24495,7 +24512,7 @@ guid "{5D075F5F-BF75-5A31-90DE-27E1450BEFBD}"
 "origin" "-1360 2454 0"
 "angles" "0 244 0"
 }
-// entity 666
+// entity 668
 {
 guid "{629026CE-2EF3-589B-B65E-47834EA3DE06}"
 "classname" "script_struct"
@@ -24504,7 +24521,7 @@ guid "{629026CE-2EF3-589B-B65E-47834EA3DE06}"
 "origin" "-1891 1773 0"
 "angles" "0 355 0"
 }
-// entity 667
+// entity 669
 {
 guid "{68B40859-2EA6-5760-AE30-78CCD9098C35}"
 "classname" "script_struct"
@@ -24513,7 +24530,7 @@ guid "{68B40859-2EA6-5760-AE30-78CCD9098C35}"
 "origin" "-1848 1910 0"
 "angles" "0 235 0"
 }
-// entity 668
+// entity 670
 {
 guid "{285D7130-DA9B-5CC4-93FC-66E082122C11}"
 "classname" "script_struct"
@@ -24522,7 +24539,7 @@ guid "{285D7130-DA9B-5CC4-93FC-66E082122C11}"
 "origin" "-2262 2400 0"
 "angles" "0 70 0"
 }
-// entity 669
+// entity 671
 {
 guid "{CEE1EBF5-03F3-5648-B293-E2D6BB59BC57}"
 "classname" "script_struct"
@@ -24531,7 +24548,7 @@ guid "{CEE1EBF5-03F3-5648-B293-E2D6BB59BC57}"
 "origin" "-2372 1808 0"
 "angles" "0 15 0"
 }
-// entity 670
+// entity 672
 {
 guid "{41FB7D92-CC6E-5C07-8296-B5CAD1A6588A}"
 "classname" "script_struct"
@@ -24540,7 +24557,7 @@ guid "{41FB7D92-CC6E-5C07-8296-B5CAD1A6588A}"
 "origin" "-701.5 256.1 68"
 "angles" "0 271 0"
 }
-// entity 671
+// entity 673
 {
 guid "{E18301ED-6A74-55A1-B8C1-EDFE92E3ED30}"
 "classname" "script_struct"
@@ -24549,7 +24566,7 @@ guid "{E18301ED-6A74-55A1-B8C1-EDFE92E3ED30}"
 "origin" "-1156.4 256.7 68"
 "angles" "0 269 0"
 }
-// entity 672
+// entity 674
 {
 guid "{174D3A1F-46C3-59B0-900D-1956CA069D79}"
 "classname" "script_struct"
@@ -24558,7 +24575,7 @@ guid "{174D3A1F-46C3-59B0-900D-1956CA069D79}"
 "origin" "-337.4 -1087.8 68"
 "angles" "0 94 0"
 }
-// entity 673
+// entity 675
 {
 guid "{BB5725F3-3C27-5786-BCA8-669547612556}"
 "classname" "script_struct"
@@ -24567,7 +24584,7 @@ guid "{BB5725F3-3C27-5786-BCA8-669547612556}"
 "origin" "-573.2 1023.2 68"
 "angles" "0 89 0"
 }
-// entity 674
+// entity 676
 {
 guid "{27F30D9A-3E82-574F-9E3A-369370E77446}"
 "classname" "script_struct"
@@ -24576,7 +24593,7 @@ guid "{27F30D9A-3E82-574F-9E3A-369370E77446}"
 "origin" "-545.3 1023.9 68"
 "angles" "0 89 0"
 }
-// entity 675
+// entity 677
 {
 guid "{93C1735F-C90F-56E7-8AFB-3EA460E8F791}"
 "classname" "script_struct"
@@ -24585,7 +24602,7 @@ guid "{93C1735F-C90F-56E7-8AFB-3EA460E8F791}"
 "origin" "729.1 1216.9 68"
 "angles" "0 265 0"
 }
-// entity 676
+// entity 678
 {
 guid "{DDD01EB6-B460-5F37-800B-541D1668DA76}"
 "classname" "script_struct"
@@ -24594,7 +24611,7 @@ guid "{DDD01EB6-B460-5F37-800B-541D1668DA76}"
 "origin" "759.4 1215.8 68"
 "angles" "0 275 0"
 }
-// entity 677
+// entity 679
 {
 guid "{982140AB-4EA0-57DE-9A62-28EC97693EBB}"
 "classname" "script_struct"
@@ -24603,7 +24620,7 @@ guid "{982140AB-4EA0-57DE-9A62-28EC97693EBB}"
 "origin" "552.3 -313.5 68"
 "angles" "0 266 0"
 }
-// entity 678
+// entity 680
 {
 guid "{DAAF51EC-5A32-554E-97A0-38FC7EECF61E}"
 "classname" "script_struct"
@@ -24612,7 +24629,7 @@ guid "{DAAF51EC-5A32-554E-97A0-38FC7EECF61E}"
 "origin" "522.2 -825.1 68"
 "angles" "0 266 0"
 }
-// entity 679
+// entity 681
 {
 guid "{25DA273F-045A-5F84-8D1D-A2FEE7638F5E}"
 "classname" "script_model"
@@ -24621,7 +24638,7 @@ guid "{25DA273F-045A-5F84-8D1D-A2FEE7638F5E}"
 "origin" "660 1101 48"
 "angles" "0 180 0"
 }
-// entity 680
+// entity 682
 {
 guid "{F234C07C-E426-5A70-8576-0674A441C346}"
 "classname" "script_model"
@@ -24630,7 +24647,7 @@ guid "{F234C07C-E426-5A70-8576-0674A441C346}"
 "origin" "660 1107 96.4"
 "angles" "0 184 0"
 }
-// entity 681
+// entity 683
 {
 guid "{641C9101-B2CD-58E5-8436-1D23698FEFED}"
 "classname" "script_struct"
@@ -24638,7 +24655,7 @@ guid "{641C9101-B2CD-58E5-8436-1D23698FEFED}"
 "origin" "673 1099 80"
 "angles" "0 180 0"
 }
-// entity 682
+// entity 684
 {
 guid "{A2483C6A-B3CC-5F8A-B3E3-C12C0E909C2F}"
 "classname" "script_struct"
@@ -24646,7 +24663,7 @@ guid "{A2483C6A-B3CC-5F8A-B3E3-C12C0E909C2F}"
 "origin" "668 1146 48"
 "angles" "0 0 0"
 }
-// entity 683
+// entity 685
 {
 guid "{09CF91CB-2D95-5D89-9C92-C1787BCAC974}"
 "classname" "script_struct"
@@ -24654,7 +24671,7 @@ guid "{09CF91CB-2D95-5D89-9C92-C1787BCAC974}"
 "origin" "-908 -2660 48"
 "angles" "0 0 0"
 }
-// entity 684
+// entity 686
 {
 guid "{8FD00DBC-BC12-50B2-8B2A-973D1D7582F7}"
 "classname" "script_struct"
@@ -24662,7 +24679,7 @@ guid "{8FD00DBC-BC12-50B2-8B2A-973D1D7582F7}"
 "origin" "-908 -2612 48"
 "angles" "0 0 0"
 }
-// entity 685
+// entity 687
 {
 guid "{7F0B5449-2436-5ADD-B867-038B40353CD4}"
 "classname" "script_struct"
@@ -24670,7 +24687,7 @@ guid "{7F0B5449-2436-5ADD-B867-038B40353CD4}"
 "origin" "300 -332 48"
 "angles" "0 0 0"
 }
-// entity 686
+// entity 688
 {
 guid "{62C63A6C-3BAA-5490-93B6-A5EB3CC1D36B}"
 "classname" "script_struct"
@@ -24678,7 +24695,7 @@ guid "{62C63A6C-3BAA-5490-93B6-A5EB3CC1D36B}"
 "origin" "580 1204 48"
 "angles" "0 0 0"
 }
-// entity 687
+// entity 689
 {
 guid "{FD469201-A9C2-53B1-81E5-021787645393}"
 "classname" "script_struct"
@@ -24686,7 +24703,7 @@ guid "{FD469201-A9C2-53B1-81E5-021787645393}"
 "origin" "-460 1400 0"
 "angles" "0 0 0"
 }
-// entity 688
+// entity 690
 {
 guid "{3F7F42A2-8131-526E-881D-D080208599A1}"
 "classname" "script_struct"
@@ -24695,7 +24712,7 @@ guid "{3F7F42A2-8131-526E-881D-D080208599A1}"
 "origin" "-1504 2224 1"
 "angles" "0 0 0"
 }
-// entity 689
+// entity 691
 {
 guid "{8B0D97AB-B263-5D18-B35E-C45877ECA675}"
 "classname" "script_struct"
@@ -24704,7 +24721,7 @@ guid "{8B0D97AB-B263-5D18-B35E-C45877ECA675}"
 "origin" "1232 -2720 1"
 "angles" "0 45 0"
 }
-// entity 690
+// entity 692
 {
 guid "{F175187F-18E9-5F11-B7C4-C315DFB05CB9}"
 "classname" "script_struct"
@@ -24712,7 +24729,7 @@ guid "{F175187F-18E9-5F11-B7C4-C315DFB05CB9}"
 "origin" "-768 2192 48"
 "angles" "0 0 0"
 }
-// entity 691
+// entity 693
 {
 guid "{704CA8F3-9A30-549F-B351-22C290DC4740}"
 "classname" "script_brushmodel"
@@ -24730,7 +24747,7 @@ guid "{704CA8F3-9A30-549F-B351-22C290DC4740}"
  ( -648 2240 320 ) ( -648 2144 320 ) ( -648 2144 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 692
+// entity 694
 {
 guid "{555E9136-6D56-5EA1-A2CB-2348F2FCE6DC}"
 "classname" "script_struct"
@@ -24738,7 +24755,7 @@ guid "{555E9136-6D56-5EA1-A2CB-2348F2FCE6DC}"
 "origin" "-504 2192 0"
 "angles" "0 0 0"
 }
-// entity 693
+// entity 695
 {
 guid "{9323ECD2-F9AA-564E-A326-F30A3225FC85}"
 "classname" "script_brushmodel"
@@ -24756,7 +24773,7 @@ guid "{9323ECD2-F9AA-564E-A326-F30A3225FC85}"
  ( -896 2240 320 ) ( -896 2144 320 ) ( -896 2144 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 694
+// entity 696
 {
 guid "{6BFF87C3-1E0A-5F87-9011-757D95AB430B}"
 "classname" "script_struct"
@@ -24764,7 +24781,7 @@ guid "{6BFF87C3-1E0A-5F87-9011-757D95AB430B}"
 "origin" "-1032 2192 0"
 "angles" "0 0 0"
 }
-// entity 695
+// entity 697
 {
 guid "{BCD58249-D874-5FF2-BE9B-E429B008054A}"
 "classname" "misc_prefab"

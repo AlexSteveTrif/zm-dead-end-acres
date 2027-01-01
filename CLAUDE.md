@@ -126,7 +126,7 @@ The .map is edited in Radiant: always run `from-game` before touching it here.
 
 | Area | Name in scripts | Role |
 |---|---|---|
-| Julian's | `start_zone` (from the template) | Start. Julian's trailer and driveway, a bar and gym on the deck, parked cars, and three doors out. Pack-a-Punch inside |
+| Julian's | `start_zone` (from the template) | Start. Julian's trailer and driveway, a bar and gym on the deck, parked cars, and three doors out. The Pack-a-Punch starts here, and moves every round |
 | Trailer Row | `row_zone` | Long lane by the lake, blocked by half a house. Three trailers to run through. Double Tap |
 | Front Gate | `gate_zone` | Entrance, park sign, burger RV to circle |
 | Catnap Acres, my Kittyland | `field_zone` | A cat daycare with an obstacle course to run, five cat rooms and a guest shed, round a giant can of cat food. The main spot for training zombies. Stamin-Up |
@@ -134,8 +134,8 @@ The .map is edited in Radiant: always run `from-game` before touching it here.
 | The Docks | `docks_zone` | Quiet shore path. Narrow and risky. Speed Cola |
 | Low Rent Lane | `lane_zone` | West half of the old Dump. A slippery hockey rink and a laundromat to run through. Randy, behind a locked door, turns the power on for four cheeseburgers. Juggernog |
 | The Dump | `dump_zone` | A garbage mountain to circle, a raised trailer on crushed cars, a sleeper cab and the Back Forty |
-| Lahey's Still | `still_zone` | The old pump house, without its breaker box. Second Pack-a-Punch. Lander pad |
-| The Campground | `camp_zone` | Clearing in the woods with a motorhome to run around. Deadshot. Lander pad |
+| Lahey's Still | `still_zone` | The old pump house, without its breaker box. Second place for the Pack-a-Punch. Lander pad |
+| The Campground | `camp_zone` | Clearing in the woods with a motorhome to run around. Deadshot. Third place for the Pack-a-Punch. Lander pad |
 
 Every area has at least two ways out and a loop for training zombies. Keep it that way.
 Zombies climb out of trailers you can't enter, never through the windows of ones you can. In Julian's they come up through the floor. The other trailers you can enter stay free of them.

@@ -38,6 +38,7 @@ MACHINES = {
     "Stamin-Up": ("vending_marathon_struct", 90, 0), "Mule Kick": ("vending_additionalprimaryweapon_struct", 90, 0),
     "Deadshot": ("vending_deadshot_struct", 90, 0),
     "Pack-a-Punch": ("vending_weapon_upgrade_spawnable", 180, 0), "Second Pack-a-Punch": ("vending_weapon_upgrade_spawnable", 180, 0),
+    "Third Pack-a-Punch": ("vending_weapon_upgrade_spawnable", 180, 0),
 }
 UNDRAWN = {"ar_cqb": "wpn_t7_ar_talon_world"}  # wall guns whose chalk outline is missing from the Mod Tools
 STAND = 14  # the mystery box sits on a stand this high
@@ -288,6 +289,8 @@ def build():
         if i.kind != "box":
             file, turn, up = MACHINES[i.name]
             piece(i.name, file, i.x, i.y, z + up, i.yaw + turn, script_string="zclassic_perks_start_room")
+            if i.name == "Pack-a-Punch":  # only one of the three is ever there, and this is where it starts. dea_pack.gsc moves it
+                thing("script_struct", "pack start", targetname="pack_start", origin=f"{i.x} {i.y} {z}", angles="0 0 0")
             continue
         # The game shuffles these when it starts, then puts the box at the first one with "start_chest" in its name
         chest = f"start_chest_{i.zone}" if i in L.box_starts() else f"{i.zone}_chest"

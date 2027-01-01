@@ -890,6 +890,8 @@
 <text x="2620" y="2786" font-size="38" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">PP</text>
 <circle cx="5072" cy="5536" r="40" fill="#6741d9" stroke="#fff" stroke-width="8"/>
 <text x="5072" y="5536" font-size="38" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">PP</text>
+<circle cx="872" cy="536" r="40" fill="#6741d9" stroke="#fff" stroke-width="8"/>
+<text x="872" y="536" font-size="38" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">PP</text>
 <circle cx="600" cy="1024" r="40" fill="#2b8a3e" stroke="#fff" stroke-width="8"/>
 <text x="600" y="1024" font-size="46" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">P</text>
 <circle cx="1408" cy="536" r="40" fill="#8a5a00" stroke="#fff" stroke-width="8"/>

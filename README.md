@@ -59,7 +59,7 @@ Someone poured a whole drum of cattle growth formula on a field that used to be 
 | **Areas** | 10, each with at least two ways out and a loop for training zombies |
 | **Doors** | 15, from 750 to 1,250 points |
 | **Perks** | Quick Revive, Juggernog, Speed Cola, Double Tap, Stamin-Up, Mule Kick and Deadshot |
-| **Pack-a-Punch** | 2 machines. Both start with the power |
+| **Pack-a-Punch** | One, and it moves every round. It can be in 3 places, and it starts with the power |
 | **Mystery box** | 7 spots. It starts at a random one, two or three doors from the start |
 | **Guns on walls** | 8 |
 | **Zombie spawns** | 76: 12 windows they climb out of, and 64 patches of ground |
@@ -84,7 +84,7 @@ A few things to look for:
 
 | Area | What's there |
 |---|---|
-| **Julian's** | Where you start. The bar deck, Quick Revive, a Pack-a-Punch inside the trailer, and three doors out. Two cars have run into each other on the lane |
+| **Julian's** | Where you start. The bar deck, Quick Revive, the first place for the Pack-a-Punch, and three doors out. Two cars have run into each other on the lane |
 | **Trailer Row** | The long lane by the lake, blocked by half a house. Three trailers to run through, one of them a recording studio. Double Tap |
 | **Front Gate** | The entrance and the burger RV |
 | **Catnap Acres** | A cat daycare with an obstacle course, five cat rooms and a giant can of cat food. Stamin-Up |
@@ -92,8 +92,8 @@ A few things to look for:
 | **The Docks** | A quiet shore path. Narrow and risky. Speed Cola |
 | **Low Rent Lane** | A hockey rink and a laundromat to run through, and Randy, who turns the power on. Juggernog |
 | **The Dump** | The garbage mountain, a trailer up on crushed cars, and a hangout called the Back Forty |
-| **Lahey's Still** | The second Pack-a-Punch and one end of the lander ride |
-| **The Campground** | A clearing in the woods with a motorhome to run around. Deadshot, and the other end of the lander ride |
+| **Lahey's Still** | Another place for the Pack-a-Punch, and one end of the lander ride |
+| **The Campground** | A clearing in the woods with a motorhome to run around. Deadshot, the third place for the Pack-a-Punch, and the other end of the lander ride |
 
 [docs/LAYOUT.md](docs/LAYOUT.md) has every size, door, spawn and route.
 
@@ -103,7 +103,7 @@ A few things to look for:
 
 1. Find four different cheeseburgers. Each one is in another area and glows green, and the game tells you which areas to look in.
 2. Take them to the yellow trailer with the teal door on Low Rent Lane. You can hand them over one at a time.
-3. After the fourth, the power comes on for everything: perks, both Pack-a-Punch machines, the traps and the lander.
+3. After the fourth, the power comes on for everything: perks, the Pack-a-Punch, the traps and the lander.
 
 You never need to open more than five doors to do it, and the burgers are somewhere else every game. In co-op they're shared.
 

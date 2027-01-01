@@ -221,6 +221,12 @@ My ideas while we talked about the store. **All of it is built and has passed it
 | [x] | A hidden quest: all 20 novels in random places every game, and whoever finds them can buy the Ray Gun. No clues about which are left. They glow green, and picking one up shows a count and nothing more. Only the novels, and you have to be able to tell them from the movies | `dea_novels.gsc`. 87 hiding places, and each game uses 20, with at least one in every area. After the last one, Marguerite's bookcase slides aside, and the Ray Gun behind it costs 5,000. The single novels for show are gone, so one lying by itself is always part of it. Made and checked, but not built yet |
 | [x] | A TV that's on, with MP4s I made | All five clips from `Videos/higgers`, one after another, on the old set in Julian's addition, with their own sound. The game plays one video at a time, so every TV would show the same. Made and checked, but not built yet, and I've never seen it work in the game |
 
+## Small changes, 31 December
+
+| | My note | What was done |
+|---|---|---|
+| [x] | Not two Pack-a-Punches at the same time. One that moves to another place every round, as in Call of the Dead, with a third place in the opposite corner of the map | `dea_pack.gsc`. It starts in Julian's, then goes to one of the other two at random. The third place is in the campground, beside the camp kitchen, as far from the still as the park goes. Made and checked, but not built yet |
+
 ## Later phases
 
 Agree the details of each one with me when we get there.

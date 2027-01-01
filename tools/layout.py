@@ -717,6 +717,7 @@ ITEMS = [
     Item("Mystery box, can start here", "box", "dump_zone", 32, -2840, 90),
     Item("Pack-a-Punch", "pap", "start_zone", -388, 286, 270),
     Item("Second Pack-a-Punch", "pap", "still_zone", 2064, -2464, 180),
+    Item("Third Pack-a-Punch", "pap", "camp_zone", -2136, 2536, 270),
     Item("Deadshot", "perk", "camp_zone", -2408, 2048, 0),
     Item("Mystery box, can start here", "box", "camp_zone", -1600, 2536, 270),
 ]

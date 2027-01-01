@@ -209,7 +209,8 @@ This covers most of the map in about 15 minutes, and it's a good way to check th
 
 | Try this | You should see |
 |---|---|
-| Buy a perk, or use a Pack-a-Punch | They work now |
+| Buy a perk, or use the Pack-a-Punch | They work now |
+| Look for the Pack-a-Punch when a new round begins | It's gone from where it was. It's in Julian's, by the camp kitchen in the campground, or at Lahey's still, and never in the same place two rounds in a row |
 | Pull a trap switch, 1,000 points | Sparks or flames between the posts. Zombies that walk in die, and so can you |
 | Buy the time-out in the mattress ring, 2,000 points | The ropes close, and nothing can hurt you for 60 seconds |
 | Ride the lander from the campground, 500 points | It lifts off on brown flames, flies over the park and lands by the old pump house |

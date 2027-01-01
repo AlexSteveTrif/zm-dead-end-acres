@@ -16,6 +16,7 @@ What's new in each version of Sunnyvale, newest first.
 - The TV at the back of Julian's works. Five short cartoons play on it, over and over, with sound: hockey, golf, a quiet night in, and two men who stare at you.
 - All 148 cats are real cats now, with proper fur. There are twelve: two tabbies, a silver spotted one, a tuxedo, a calico, a tortoiseshell, a seal point, a black one, a blue-grey one that's offended, a ginger and white one, a cream one and a grey one curled up asleep.
 - There's a secret in the park now. That's all we're saying.
+- The Pack-a-Punch won't stay put. There's only one now, and every round it turns up somewhere else: in Julian's, in the campground or at Lahey's still.
 
 **Fixed**
 

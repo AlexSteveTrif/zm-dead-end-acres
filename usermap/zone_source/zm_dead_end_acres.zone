@@ -20,6 +20,7 @@ scriptparsetree,scripts/zm/dea_button.gsc
 scriptparsetree,scripts/zm/dea_campers.gsc
 scriptparsetree,scripts/zm/dea_lander.gsc
 scriptparsetree,scripts/zm/dea_novels.gsc
+scriptparsetree,scripts/zm/dea_pack.gsc
 scriptparsetree,scripts/zm/dea_rink.gsc
 scriptparsetree,scripts/zm/dea_ring.gsc
 scriptparsetree,scripts/zm/dea_snacks.gsc

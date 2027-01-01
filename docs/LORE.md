@@ -118,7 +118,7 @@ Use these for signs and hints. The details can change as each part gets built.
 | Perk machines | Pop machines Ricky bought at an auction and left wherever they fit |
 | The power | The park's breaker box. It was on the old pump house, until Randy took it home to keep an eye on it |
 | Reviving someone | Sam's cattle stimulant |
-| Pack-a-Punch | Lahey's still. A gun dipped in it comes out changed. There is a second one in Julian's trailer. Both start with the power |
+| Pack-a-Punch | Lahey's still. A gun dipped in it comes out changed. Mr. Lahey moves it every round so nobody finds it: to Julian's trailer, to the campground, and back to the still. It only works when the power is on |
 | Four cheeseburgers | What Randy wants before he goes near any wiring. A plain one, a double, one with bacon and one with everything |
 | Time-out in the ring | House rules. When the ropes close, the bout stops, and even the dead go along with it |
 | Traps | What happens when you let Ricky do the wiring |
