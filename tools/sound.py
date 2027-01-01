@@ -15,10 +15,13 @@ import wave
 from math import pi, sin
 from pathlib import Path
 
+import video
+
 RATE, HOME = 48000, Path(__file__).resolve().parents[1] / "free-models" / "sound"
 
 # name: how loud (0 to 100), how close you hear it at full strength, and how far away it's gone. In inches
 SOUNDS = {"dea_icebox_hum": (76, 130, 1000)}
+FILMED = (84, 110, 620)  # the same for the clips on TV. tools/video.py takes those from our own videos, and they play once each time
 # Every column has to be there, also the empty ones. With one missing the game turns the whole list away, and the build still says done
 HEAD = "Name,Behavior,Storage,FileSpec,FileSpecSustain,FileSpecRelease,Template,Loadspec,Secondary,SustainAlias,ReleaseAlias,Bus,VolumeGroup,DuckGroup,Duck,ReverbSend,CenterSend,VolMin,VolMax,DistMin,DistMaxDry,DistMaxWet,DryMinCurve,DryMaxCurve,WetMinCurve,WetMaxCurve,LimitCount,LimitType,EntityLimitCount,EntityLimitType,PitchMin,PitchMax,PriorityMin,PriorityMax,PriorityThresholdMin,PriorityThresholdMax,AmplitudePriority,PanType,Pan,Futz,Looping,RandomizeType,Probability,StartDelay,EnvelopMin,EnvelopMax,EnvelopPercent,OcclusionLevel,IsBig,DistanceLpf,FluxType,FluxTime,Subtitle,Doppler,ContextType,ContextValue,Timescale,IsMusic,FadeIn,FadeOut,Pauseable,StopOnEntDeath,Compression"
 
@@ -86,6 +89,12 @@ def put(tools):
     for name, (loud, near, far) in SOUNDS.items():
         (folder / f"{name}.wav").write_bytes((HOME / f"{name}.wav").read_bytes())
         row = dict(Name=name, Storage="loaded", FileSpec=f"dea\\{name}.wav", Template="AMB_AMBIENCE_3D_MOD", VolMin=loud, VolMax=loud, DistMin=near, DistMaxDry=far, DistMaxWet=far, LimitCount=4, LimitType="priority", PitchMin=0, PitchMax=0, Looping="looping", ReverbSend=15)
+        rows.append(",".join(str(row.get(k, "")) for k in names))
+    video.make()
+    for name in video.sounds():
+        (folder / f"{name}.wav").write_bytes((video.CLIPS / f"{name}.wav").read_bytes())
+        loud, near, far = FILMED
+        row = dict(Name=name, Storage="loaded", FileSpec=f"dea\\{name}.wav", Template="AMB_AMBIENCE_3D_MOD", VolMin=loud, VolMax=loud, DistMin=near, DistMaxDry=far, DistMaxWet=far, LimitCount=1, LimitType="priority", PitchMin=0, PitchMax=0, ReverbSend=15)
         rows.append(",".join(str(row.get(k, "")) for k in names))
     (Path(tools) / "share/raw/sound/aliases/dea_aliases.csv").write_text("\n".join(rows) + "\n", encoding="ascii", newline="\r\n")
 

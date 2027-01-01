@@ -26,6 +26,7 @@ import light
 import looks
 import models
 import sound
+import video
 
 NAME, HERE = "zm_dead_end_acres", Path(__file__).resolve().parent
 PAGE, SIZE = HERE / "paint.html", 2048
@@ -267,6 +268,7 @@ def main():
     (lists / f"{NAME}.gdt").write_text(listing(tools, wears), encoding="latin-1", newline="\r\n")
     for name in effects.EFFECTS:
         (flames / f"{name}.efx").write_text(effects.written(name), encoding="latin-1", newline="\r\n")
+    video.put(tools)
     sound.put(tools)
     print(f"Our own art: {len(looks.TINTS)} colours, {len(jobs)} pictures ({len(todo)} new), {len(marks)} models ({len(late)} new) and {len(effects.EFFECTS)} effects")
 

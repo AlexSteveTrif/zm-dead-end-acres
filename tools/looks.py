@@ -60,6 +60,7 @@ TINTS = {
     "siding_olive": (LAP, .42, .47, .28), "siding_slate": (LAP, .30, .37, .44), "siding_lilac": (LAP, .58, .53, .70),
     "siding_ice": (LAP, .66, .82, .88), "siding_coral": (LAP, .84, .44, .32), "siding_plum": (LAP, .40, .24, .36),
     "wall_sage": ("t7_plaster_smooth_light_01", .52, .60, .46), "wall_lilac": ("t7_plaster_smooth_light_01", .66, .58, .74), "wall_ice": ("t7_plaster_smooth_light_01", .74, .86, .92), "wall_mint": ("t7_plaster_smooth_light_01", .56, .78, .70),
+    "tv_screen": ("cinematic_mp4_3d", 1, 1, 1),  # Treyarch's own video screen, as bright as it set it. It shows whatever usermap/scripts/zm/dea_tv.gsc plays
     "ice": ("t7_plastic_base_clean", .74, .86, .92), "boards_green": ("t7_wood_worn_painted_white", .30, .46, .28), "boards_pink": ("t7_wood_worn_painted_white", .82, .46, .50), "boards_teal": ("t7_wood_worn_painted_white", .18, .46, .46),
     "siding_brick": (LAP, .46, .19, .15), "siding_white": (LAP, .82, .82, .79), "siding_burnt": (LAP, .055, .05, .045),
     "paint_red": (PAINT, .50, .07, .05), "paint_blue": (PAINT, .10, .22, .42), "paint_green": (PAINT, .13, .27, .15),
@@ -83,7 +84,7 @@ TINTS = {
     "vinyl": ("t7_cloth_leather_black", .035, .032, .03), "plastic_sheet": ("t7_plastic_tarp_flat", .52, .56, .56), "rust_red": ("t7_metal_corrugated_01", .75, .55, .48), "ruts": ("t7_decal_tire_marks_03_sand_blend", .30, .25, .19), "pool_water": ("t7_water_sector_opacity_40", .74, .92, 1), "netting": ("t7_metal_chainlink_worn", 1, 1, .95), "netting_brown": ("t7_metal_chainlink_worn", .46, .36, .24),
 }
 # Other settings to change in a few of them. Treyarch's pool water shines like polished metal, so all you see in it is the sky
-CHANGES = {"pool_water": dict(specColorTint="0.05 0.05 0.05 1", glossRangeMin=4, glossRangeMax=12, reflectionProbeAmount=.2)}
+CHANGES = {"tv_screen": dict(tilingWidth=1024, tilingHeight=1024), "pool_water": dict(specColorTint="0.05 0.05 0.05 1", glossRangeMin=4, glossRangeMax=12, reflectionProbeAmount=.2)}
 
 
 def shown(name):

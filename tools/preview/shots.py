@@ -86,12 +86,13 @@ def made_from():
 
 def export():
     """Turns the map into something a web page can draw"""
-    t = time.time(); I = S.stock(); S.our_art(); import looks
+    t = time.time(); I = S.stock(); S.our_art(); import looks, video
     ours = S.our_names()
     for n in ours:
         I["models"][n] = {}
         if S.our_picture(n[4:]): MINE[n] = S.our_picture(n[4:]); I["mats"][n] = {"materialType": "lit"}  # the others only wear plain colours
     for n in looks.PAINTED: MINE["dea_" + n] = S.our_picture(n); I["mats"]["dea_" + n] = {"materialType": "lit"}
+    if video.STILL.exists(): MINE["dea_tv_screen"] = video.STILL.as_uri(); I["mats"]["dea_tv_screen"] = {"materialType": "lit"}  # a picture from what's on TV
     load((S.REPO / "map/prefabs/blocks.map").read_text(encoding="utf-8"), ONE, (0, 0, 0), 0, True)
     infos = S.models(sorted(n for n in models if n not in ours)) | {n: S.our_model(n[4:]) for n in models if n in ours}
     S.textures(({*world} | {p[0] for i in infos.values() for p in i.get("parts", [])}) - {*MINE})

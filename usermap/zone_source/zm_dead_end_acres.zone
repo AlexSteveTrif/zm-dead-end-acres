@@ -22,6 +22,7 @@ scriptparsetree,scripts/zm/dea_lander.gsc
 scriptparsetree,scripts/zm/dea_rink.gsc
 scriptparsetree,scripts/zm/dea_ring.gsc
 scriptparsetree,scripts/zm/dea_snacks.gsc
+scriptparsetree,scripts/zm/dea_tv.gsc
 xmodel,dea_cheeseburger
 xmodel,dea_lander
 fx,zm_dead_end_acres/brown_flame

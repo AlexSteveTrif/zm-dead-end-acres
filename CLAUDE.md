@@ -55,6 +55,7 @@ Long conversations fill up, get slow and lose details, so I work in short ones. 
 | `tools/mend.py` | Repairs a Higgsfield model before `tools/free_models.py` uses it: surfaces that came inside out, torn edges, and cloth with only one side. Runs in Blender, by hand, once for each new model | Yes |
 | `tools/sound.py` | Our own sounds, made from scratch with sums, such as the hum of the air conditioner on the Ice Box. `to-game` puts them in the Mod Tools | Yes |
 | `tools/effects.py` | Our own effects: the lander's brown flames, its splatter and its fumes | Yes |
+| `tools/video.py` | What's on the TV in Julian's: puts our own clips from `free-models/tv`, which isn't on GitHub, together as one video, with a sound for each | Yes |
 | `tools/art.py` | Turns those three into files the Mod Tools can read. `sync.ps1 to-game` runs it. Nothing it makes goes on GitHub | Yes |
 | `tools/fit.py`, `tools/check_scripts.py` | Checks that `to-game` runs before it sends anything: props standing where zombies walk, missing models and textures, models with a wall you can see through, and script calls that don't match the stock scripts | Yes |
 | `tools/preview/` | Pictures of the map, our models and our effects without starting the game. `render.py` makes them in real light, with Blender. Each tool explains itself when you run it with nothing after it. What they make stays in the temporary folder | Yes |

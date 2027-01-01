@@ -6,8 +6,9 @@ from math import cos, hypot, pi, radians, sin
 
 import layout as L
 import library
+import mapfile as M
 import sound
-from looks import (BLACK, CONCRETE, DARK, DARK_WOOD, GREY, HUBCAPS, OLD_PLANKS, PLANKS, PLYWOOD, RUST, RUSTY, WHITE, Local, Wall, on_ellipse, own)
+from looks import (BLACK, CONCRETE, DARK, DARK_WOOD, GREY, HUBCAPS, OLD_PLANKS, PLANKS, PLYWOOD, RUST, RUSTY, SIZE, WHITE, Local, Wall, on_ellipse, own, turned)
 from places import BRASS, STEEL, bunting, lamp, string_lights, wire
 from yards import BAGS
 
@@ -259,6 +260,21 @@ def near_wall(b):
         return min((("W", b.x1 - r[0]), ("E", r[2] - b.x2), ("S", b.y1 - r[1]), ("N", r[3] - b.y2)), key=lambda q: q[1])[0]
 
 
+# The glass of the old set, before it gets its size on the map: from one side to the other, and from the bottom up
+GLASS_X = (-10.12, -8.45, -6.77, -5.09, -3.41, -1.74, -.06, 1.62, 3.3, 4.98)
+GLASS_Z = (4.49, 5.76, 7.03, 8.3, 9.57, 10.84, 12.11, 13.38, 14.65, 15.91)
+
+
+def on_air(s, x, y, z, turn):
+    """A picture on the glass of an old set that stands here. It shows the video that usermap/scripts/zm/dea_tv.gsc plays, and that
+    finds the set by the spot this leaves in front of it."""
+    bulge = lambda a, c: 7.68 + .8 * max(0, 1 - ((a + 2.57) / 7.55) ** 2) * max(0, 1 - ((c - 10.2) / 5.71) ** 2) + .3  # the glass, and a little in front of it
+    at = lambda p: tuple(round(v * SIZE["dea_old_tv"] + o, 3) for v, o in zip(turned(turn, p), (x, y, z)))
+    wide, tall = GLASS_X[-1] - GLASS_X[0], GLASS_Z[-1] - GLASS_Z[0]
+    s.whole("dea_tv_screen", [[(*at((bulge(a, c), a, c)), 255, (a - GLASS_X[0]) / wide, 1 - (c - GLASS_Z[0]) / tall) for c in GLASS_Z] for a in GLASS_X])
+    s.things.append(M.entity(s.name("tv set"), {"classname": "script_struct", "origin": "{:g} {:g} {:g}".format(*at((16, -2.57, 10.2))), "targetname": "tv_set"}))
+
+
 def television(s, b):
     """An old set on a sideboard, with an aerial somebody made. The set is one of the free models."""
     p, base = Local(s, b), L.floor_at(b.x1 + 4, b.y1 + 4)
@@ -269,6 +285,8 @@ def television(s, b):
     s.rng.random()  # the old set chose its picture with this. It keeps the rest of the park where it was
     mx, my = (x1 + x2) / 2, (y1 + y2) / 2
     s.prop("dea_old_tv", mx, my, base + 18, {"E": 0, "N": 90, "W": 180, "S": 270}[face], 1, True)
+    if b.name == "Television, Julian's addition":
+        on_air(s, mx, my, base + 18, {"E": 0, "N": 90, "W": 180, "S": 270}[face])
     for side in (-1, 1):
         s.pole((mx + side * 2, my, base + 39), (mx + side * 17, my, base + 58), .35, STEEL)
     for k, kind in enumerate(("newspaper_vintage_folded_stack", "nt_2020_books_row03")):

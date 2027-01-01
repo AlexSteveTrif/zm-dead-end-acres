@@ -28,7 +28,7 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-**Version 0.9.1:** eight coffee tables in the trailers, and every movie and novel off the floor. All checks passed. **No builds for now:** I said so on 31 December, because I have other things in the works. Make changes, check and commit them, and wait until I ask for a build. This one needs a full build. What to test: does anybody get stuck on a table, and is there still room to run past?
+**Version 0.9.1:** eight coffee tables in the trailers, and every movie and novel off the floor. All checks passed. **The TV in Julian's** plays my five clips (`tools/video.py`). What to test: is there a picture, is it bright enough, is there sound and does it fit the picture, and does the game stay up? If it crashes at the start of a game, the video is the first suspect: take `dea_tv.mkv` out of the map's `zone/video` folder. **No builds for now:** I said so on 31 December, because I have other things in the works. Make changes, check and commit them, and wait until I ask for a build. This one needs a full build. What to test: does anybody get stuck on a table, and is there still room to run past?
 
 ## Next
 
