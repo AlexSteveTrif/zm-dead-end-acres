@@ -12,6 +12,7 @@ import sys
 from math import atan2, cos, degrees, hypot, radians, sin
 
 import layout as L
+import library
 import light
 import looks as K
 import mapfile as M
@@ -24,7 +25,7 @@ SCRIPT = L.ROOT / "usermap" / "scripts" / "zm" / f"{NAME}.gsc"
 HIDDEN, CLIP = "caulk", "clip"  # "caulk" is for sides nobody sees, and "clip" is an invisible wall
 EDGE, EDGE_TOP, CLIP_TOP = 16, 96, 320  # the fence around the map, and how high its invisible part goes
 DOOR_TOP, SILL = L.FLOOR + 96, L.FLOOR + 32
-BUTTONS, HANGS = ("burger_reach_", "burger_door", "snack_machine", "ring_center", "lander_pad"), 40  # the same height as in dea_button.gsc
+BUTTONS, HANGS = ("burger_reach_", "burger_door", "novel_reach", "snack_machine", "ring_center", "lander_pad"), 40  # the same height as in dea_button.gsc
 REACH = 40  # how far the button of a gate comes out on both sides
 
 CORE = "_prefabs/zm/zm_core/{}.map"  # Treyarch's own pieces
@@ -329,6 +330,15 @@ def build():
     for n, plan in enumerate(L.PLANS):  # four areas you can clear without buying more than five doors
         thing("script_struct", f"burger plan {n}", targetname="burger_plan", script_noteworthy=" ".join(plan), origin="{} {} 0".format(*L.RANDY), angles="0 0 0")
     thing("script_struct", "burger door", targetname="burger_door", origin="{} {} 0".format(*L.RANDY), angles="0 270 0")
+    # The hidden quest: where the novels can be, and the bookcase that moves aside for the Ray Gun
+    for n, h in enumerate(library.hiding()):
+        thing("script_struct", f"novel {n}", targetname="novel_spot", script_noteworthy=h.area, origin=f"{h.x:g} {h.y:g} {h.z:g}", angles=f"0 {h.turn:g} 0")
+    x, y, z, turn = library.BOOKCASE
+    dx, dy, _ = K.turned(turn, (*K.MIDDLE["bookcase_wood_3_shelves"], 0))
+    for n, (model, *at, yaw) in enumerate((("p7_bookcase_wood_3_shelves", x - dx, y - dy, z, turn), library.PILE)):
+        thing("script_model", f"novel bookcase {n}", targetname="novel_bookcase", model=model, origin="{:g} {:g} {:g}".format(*at), angles=f"0 {yaw} 0")
+    thing("script_struct", "novel prize", targetname="novel_prize", origin="{} {} {}".format(*library.PRIZE[:3]), angles=f"0 {library.PRIZE[3]} 0")
+    thing("script_struct", "novel reach", targetname="novel_reach", origin="{} {} {}".format(*library.REACH), angles="0 0 0")
     for n, (x, y) in enumerate(L.SNACKS):
         thing("script_struct", f"snack machine {n}", targetname="snack_machine", origin=f"{x} {y} {L.floor_at(x, y)}", angles="0 0 0")
     for n, (zone, x1, y1, x2, y2) in enumerate(L.PADS):
@@ -636,6 +646,7 @@ def main():
     text, scene = build()
     problems, blocks, reach = check(text)
     problems += L.check()[0]
+    problems += library.check(L.flood(L.shrink(L.walk_grid([d.n for d in L.DOORS])), *L.home_of("start_zone")))
     if not problems and "setup" in sys.argv:
         if not MAIN.exists():
             sys.exit(f"{MAIN.relative_to(L.ROOT)} is not here yet. Create the map in the launcher, then run sync.ps1 import.")

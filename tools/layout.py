@@ -463,7 +463,7 @@ PROPS = [
     Box("Fridge, Phil's", 752, -952, 792, -912, 82, "fridge"),
     Box("Television, Phil's", 504, -952, 584, -928, 60, "television"),
     Box("Sofa, Marguerite's", 632, 1232, 768, 1272, 36, "sofa"),
-    Box("Bookcase, Marguerite's", 640, 1096, 680, 1120, 48, "bookcase"),
+    Box("Bookcase, Marguerite's", 616, 1096, 680, 1120, 48, "bookcase"),  # it slides to the inner wall when all the novels are found, so its box goes that far
     Box("Bed, Marguerite's", 960, 1136, 1016, 1224, 48, "bed"),
     Box("Pop machine, Marguerite's", 560, 1232, 600, 1272, 80, "vending"),
 ]

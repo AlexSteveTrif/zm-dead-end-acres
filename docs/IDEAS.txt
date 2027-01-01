@@ -36,46 +36,12 @@ My ideas for later. Nothing on this list gets built until I say so.
        To decide:  - Whether the cats are next. Nobody gives away good ones,
                      so they'd come from an AI 3D service
 
-[ ] 3. Collect all 20 novels, and buy the Ray Gun
+[x] 3. Collect all 20 novels, and buy the Ray Gun
        Added: 31 December 2026
 
        The idea:   A hidden Easter egg. The 20 novels lie scattered around
                    the park, in new random spots every game. Whoever finds
                    all of them unlocks a spot where you can buy the Ray Gun.
 
-       Hidden:     No hints at all. The game never says that there's a
-                   quest, how many are left, or which ones.
-
-       Only the    The movies aren't part of it. You have to tell the two
-       novels:     apart at a glance, also on the ground: movies stay thin
-                   black cases, and the novels to collect stay thick, with
-                   their pages showing.
-
-       Based on:   The four cheeseburgers for Randy. Picking things up and
-                   counting them works the same way.
-
-       Concept:    Claude's proposal, waiting for my OK.
-                   - About 60 hiding places, at least four in every area:
-                     on tables and shelves, under a picnic table, on a
-                     dock, in the grass. Each game uses 20 of them, one or
-                     more in every area, so the whole park has to be open.
-                     The cheapest way to do that is 9 doors for 8,000.
-                   - No text, no glow and no "hold to pick up". You stand at
-                     a book, hold the button, and it's gone, with the sound
-                     of a page. That's all you ever get.
-                   - After the 20th, the ground shakes and something heavy
-                     slides, loud enough to hear in the whole park. The
-                     bookcase at Marguerite's has moved aside, and the Ray
-                     Gun hangs on the wall behind it.
-                   - Shared in co-op. Every player can buy it, as often as
-                     they like.
-                   - The single novels that are only for show go away, 23 of
-                     them. The piles and rows stay, because they're clearly
-                     decoration. So one book on its own is always real.
-
-       Good to     The Ray Gun is in the mystery box already, and the game's
-       know:       own price for it is 10,000. This makes it a sure thing.
-
-       To decide:  - The price. Claude suggests 5,000, because finding the
-                     books is most of the work
-                   - Whether the bookcase at Marguerite's is the right spot
+       Done:       31 December 2026, for version 0.9.1. See "Movies and
+                   novels" in docs/PLAN.md, and dea_novels.gsc.

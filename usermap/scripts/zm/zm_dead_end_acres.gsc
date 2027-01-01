@@ -57,6 +57,7 @@
 #using scripts\zm\dea_burgers;
 #using scripts\zm\dea_campers;
 #using scripts\zm\dea_lander;
+#using scripts\zm\dea_novels;
 #using scripts\zm\dea_rink;
 #using scripts\zm\dea_ring;
 #using scripts\zm\dea_snacks;
@@ -88,6 +89,7 @@ function main()
 	level thread dea_lander::start();	// the ride between the campground and the power yard
 	level thread dea_rink::start();		// slippery ice
 	level thread dea_snacks::start();	// snack machines
+	level thread dea_novels::start();	// twenty novels, and what's behind a bookcase. It's a secret
 	level thread dea_tv::start();		// our own clips on the TV in Julian's
 	level thread dea_campers::start();	// zombies dig in under shut gates, and come up behind anybody who sits still
 }

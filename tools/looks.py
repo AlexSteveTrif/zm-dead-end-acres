@@ -1189,6 +1189,8 @@ def dress_prop(s, b):
         p.prop("bed_frame_wood_queen_02", n * .5, w * .5, 0, 90 - p.turn + 90, .96)
     elif kind == "speakers":
         roc.stage(s, b)
+    elif b.name == "Bookcase, Marguerite's":
+        pass  # this one can move, so tools/greybox.py makes it
     elif kind == "bookcase":
         p.prop("bookcase_wood_3_shelves", n * .5, w * .5, 0, (180 if b.y2 % 64 else 0) if p.along else 180)
     elif kind == "desk":

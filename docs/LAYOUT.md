@@ -777,7 +777,7 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Fridge, Phil's | 752, 792 | -952, -912 | 40 x 40 | 82 |
 | Television, Phil's | 504, 584 | -952, -928 | 80 x 24 | 60 |
 | Sofa, Marguerite's | 632, 768 | 1232, 1272 | 136 x 40 | 36 |
-| Bookcase, Marguerite's | 640, 680 | 1096, 1120 | 40 x 24 | 48 |
+| Bookcase, Marguerite's | 616, 680 | 1096, 1120 | 64 x 24 | 48 |
 | Bed, Marguerite's | 960, 1016 | 1136, 1224 | 56 x 88 | 48 |
 | Pop machine, Marguerite's | 560, 600 | 1232, 1272 | 40 x 40 | 80 |
 <!-- sizes:end -->

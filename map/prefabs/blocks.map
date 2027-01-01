@@ -10931,13 +10931,13 @@ guid "{12AAFC09-3210-582A-9C40-CB943AE81764}"
 }
 // brush 1092
 {
- guid "{A1E5B896-D440-56DD-976D-7B14B0AAFB5D}"
- ( 680 1120 48 ) ( 640 1120 48 ) ( 640 1096 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 640 1096 160 ) ( 640 1120 160 ) ( 680 1120 160 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 640 1096 160 ) ( 680 1096 160 ) ( 680 1096 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ guid "{6E1F67A7-F583-5EC0-835B-A74B5D47D218}"
+ ( 680 1120 48 ) ( 616 1120 48 ) ( 616 1096 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 616 1096 160 ) ( 616 1120 160 ) ( 680 1120 160 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 616 1096 160 ) ( 680 1096 160 ) ( 680 1096 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 680 1096 160 ) ( 680 1120 160 ) ( 680 1120 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 680 1120 160 ) ( 640 1120 160 ) ( 640 1120 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 640 1120 160 ) ( 640 1096 160 ) ( 640 1096 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 680 1120 160 ) ( 616 1120 160 ) ( 616 1120 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 616 1120 160 ) ( 616 1096 160 ) ( 616 1096 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 // brush 1093
 {
@@ -23831,13 +23831,830 @@ guid "{064547E2-2B69-5C23-B41A-9D93FF1B08B2}"
 }
 // entity 592
 {
+guid "{65E91C37-25C2-53A1-BEDE-4A9477CE61A9}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "start_zone"
+"origin" "-944 284 85"
+"angles" "0 262 0"
+}
+// entity 593
+{
+guid "{8F6D916C-3018-51A7-8E09-F58FC4BA34AD}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "start_zone"
+"origin" "-292 160 66"
+"angles" "0 187 0"
+}
+// entity 594
+{
+guid "{A629F7CD-E86A-5420-996D-B8833196BC92}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "start_zone"
+"origin" "-541 -299 38.6"
+"angles" "0 101 0"
+}
+// entity 595
+{
+guid "{39633DB6-A7B0-5214-90AB-9AC73096B2E5}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "start_zone"
+"origin" "529 293 29.6"
+"angles" "0 358 0"
+}
+// entity 596
+{
+guid "{D1DF4C10-9EE6-5C94-8F9E-B045C1BEC2A0}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "start_zone"
+"origin" "475 552 30.8"
+"angles" "0 222 0"
+}
+// entity 597
+{
+guid "{8B2E00B8-7B4D-5D8A-9302-A718EECE2F39}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "start_zone"
+"origin" "-437 812 30.4"
+"angles" "0 155 0"
+}
+// entity 598
+{
+guid "{0484660B-FBBA-5A20-9799-6917161D15B4}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "start_zone"
+"origin" "-89 -150 20.3"
+"angles" "0 225 0"
+}
+// entity 599
+{
+guid "{4EAB05FD-1E96-51C5-B170-4E8132DF45C3}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "start_zone"
+"origin" "-326 -410 46"
+"angles" "0 55 0"
+}
+// entity 600
+{
+guid "{18FEE930-F3E3-5F4A-A0A0-8DB73B60157D}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "926 -413 85"
+"angles" "0 84 0"
+}
+// entity 601
+{
+guid "{4D70B226-56D0-51A9-9EDA-79460E18E1E2}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "672 -925 85"
+"angles" "0 97 0"
+}
+// entity 602
+{
+guid "{04EA46F2-655B-510E-8CC9-9E9FCDD39E59}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "-349 -1455 46"
+"angles" "0 215 0"
+}
+// entity 603
+{
+guid "{93E62858-5DCA-5BBB-BC60-44492B8245B9}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "660 -1757 25.7"
+"angles" "0 154 0"
+}
+// entity 604
+{
+guid "{DD2EC1E2-5A0F-5F64-8F24-7B6A154D7326}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "1457 93 17.6"
+"angles" "0 302 0"
+}
+// entity 605
+{
+guid "{28A94237-9127-5D0F-949F-AE64D9F409CF}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "574 -610 30.8"
+"angles" "0 179 0"
+}
+// entity 606
+{
+guid "{B3D85100-BA89-52D7-85A0-F906FA121513}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "-1255 -1161 16"
+"angles" "0 229 0"
+}
+// entity 607
+{
+guid "{BD7309E2-D06D-5ED2-B70A-29EEF1C31159}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "319 -975 30.4"
+"angles" "0 4 0"
+}
+// entity 608
+{
+guid "{A5AEB2B2-0ED1-5B39-8BCC-87BEEA9EF1A1}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "-1245 -681 29"
+"angles" "0 124 0"
+}
+// entity 609
+{
+guid "{12842695-5741-5DB8-BA6F-DD9EDE9F1369}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "1030 -1329 20.3"
+"angles" "0 0 0"
+}
+// entity 610
+{
+guid "{C2D9B9F2-59F9-5DBB-B600-DE8FFC3BDC68}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "gate_zone"
+"origin" "-1796 1000 30.8"
+"angles" "0 151 0"
+}
+// entity 611
+{
+guid "{39E6BA0A-5B5F-5600-B991-047CAEECAE0D}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "gate_zone"
+"origin" "-2360 1429 30.8"
+"angles" "0 138 0"
+}
+// entity 612
+{
+guid "{6991F043-4329-5F8D-883F-DF81CE2BE7CE}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "gate_zone"
+"origin" "-1553 775 36.4"
+"angles" "0 104 0"
+}
+// entity 613
+{
+guid "{D460F1E7-70AD-5353-852B-5A20002FFCD5}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "gate_zone"
+"origin" "-1300 1183 40.4"
+"angles" "0 279 0"
+}
+// entity 614
+{
+guid "{49B9FB9F-4D18-5B15-9959-02D512D16BE4}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "gate_zone"
+"origin" "-1778 1464 30.2"
+"angles" "0 54 0"
+}
+// entity 615
+{
+guid "{153AC316-E23F-517D-A5E9-4C967CAB82FF}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "gate_zone"
+"origin" "-1314 502 16.1"
+"angles" "0 183 0"
+}
+// entity 616
+{
+guid "{1B411AB1-CEA1-5A6A-8415-554AE0287222}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "gate_zone"
+"origin" "-2404 812 0.3"
+"angles" "0 99 0"
+}
+// entity 617
+{
+guid "{728A2BC2-140B-537D-9244-905B162A100F}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "field_zone"
+"origin" "-1715 -1598 9.6"
+"angles" "0 125 0"
+}
+// entity 618
+{
+guid "{9BA4EC1B-3E8B-59A0-9BC0-BFE576967DEE}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "field_zone"
+"origin" "-2366 -1289 28.6"
+"angles" "0 141 0"
+}
+// entity 619
+{
+guid "{0AB87266-7C2E-5CF5-8B17-FE19A81A1E0B}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "field_zone"
+"origin" "-1916 -1765 12"
+"angles" "0 186 0"
+}
+// entity 620
+{
+guid "{6ECF211D-C6C0-58D2-91B5-DCFE932303AB}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "field_zone"
+"origin" "-1483 -1742 31.6"
+"angles" "0 321 0"
+}
+// entity 621
+{
+guid "{E2AE81FC-9C25-5960-89FB-121F4A4CA4AA}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "field_zone"
+"origin" "-1646 -537 28.6"
+"angles" "0 16 0"
+}
+// entity 622
+{
+guid "{2C3BCD79-82E7-5D2F-94CE-DB35EEADF1C9}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "field_zone"
+"origin" "-2320 -864 21"
+"angles" "0 99 0"
+}
+// entity 623
+{
+guid "{02454DA5-B03A-5AD1-8B69-CAEB742B6B13}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "field_zone"
+"origin" "-2144 -639 39.5"
+"angles" "0 145 0"
+}
+// entity 624
+{
+guid "{5EE42056-ACAB-59A2-8713-587C0CB553D4}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "field_zone"
+"origin" "-1516 -292 30.2"
+"angles" "0 300 0"
+}
+// entity 625
+{
+guid "{6975EB5E-B637-5F84-8452-FEAC2447B44C}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "office_zone"
+"origin" "-933 974.6 85"
+"angles" "0 96 0"
+}
+// entity 626
+{
+guid "{E3F93FA5-F39E-54CB-9AF9-ADE0B5163C8F}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "office_zone"
+"origin" "-843 974.6 85"
+"angles" "0 84 0"
+}
+// entity 627
+{
+guid "{F750E4AB-E0E6-5990-9AE6-5F2A58A868C9}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "office_zone"
+"origin" "-753 974.6 85"
+"angles" "0 92 0"
+}
+// entity 628
+{
+guid "{81834997-F9D6-5CC5-A852-8A4E6409C5DC}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "office_zone"
+"origin" "-595 1630 81"
+"angles" "0 276 0"
+}
+// entity 629
+{
+guid "{9B143EAA-91DB-5CD5-A223-28D94CD25E67}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "office_zone"
+"origin" "-808 1487 100"
+"angles" "0 90 0"
+}
+// entity 630
+{
+guid "{622534F4-7BE8-5F6F-A83C-E57608C8B719}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "office_zone"
+"origin" "666 1878 17.9"
+"angles" "0 73 0"
+}
+// entity 631
+{
+guid "{68DB89E1-B0BA-56CC-8EAB-BAF65350A537}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "office_zone"
+"origin" "-749 1891 18"
+"angles" "0 117 0"
+}
+// entity 632
+{
+guid "{F3E6A392-13C4-55CD-8E78-6CEA9FE40FB0}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "office_zone"
+"origin" "-376 2207 30.7"
+"angles" "0 245 0"
+}
+// entity 633
+{
+guid "{96AF2803-1CFB-529E-BF14-27F8F44B63D6}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "office_zone"
+"origin" "-868 2476 34.4"
+"angles" "0 358 0"
+}
+// entity 634
+{
+guid "{36782D49-EB54-5BE8-9215-BCD544C0DCD1}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "office_zone"
+"origin" "-1001 1453 15.7"
+"angles" "0 199 0"
+}
+// entity 635
+{
+guid "{3991F818-D612-51E2-85AA-D839E737715C}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "docks_zone"
+"origin" "700 1246 72.6"
+"angles" "0 264 0"
+}
+// entity 636
+{
+guid "{595A0FF3-3766-52AE-92FE-555D7CB79648}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "docks_zone"
+"origin" "988 1180 66"
+"angles" "0 176 0"
+}
+// entity 637
+{
+guid "{2A6D26B7-BB44-5456-998A-1ADE38EF62D3}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "docks_zone"
+"origin" "835 1587 46"
+"angles" "0 131 0"
+}
+// entity 638
+{
+guid "{27512A16-B9F8-5A2C-AFD7-41C3981E09D9}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "docks_zone"
+"origin" "1057 376 16"
+"angles" "0 241 0"
+}
+// entity 639
+{
+guid "{1DD4C906-6DB2-5810-BD07-3E67253F5873}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "docks_zone"
+"origin" "1034 1200 16.1"
+"angles" "0 226 0"
+}
+// entity 640
+{
+guid "{FBB15340-5D5B-5F12-9E70-ABD705E580A7}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "docks_zone"
+"origin" "1304 987 24.5"
+"angles" "0 54 0"
+}
+// entity 641
+{
+guid "{99A1A8D0-DF46-5092-A4F0-47C3A112AF9C}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "docks_zone"
+"origin" "1461 1570 0"
+"angles" "0 108 0"
+}
+// entity 642
+{
+guid "{D1F282EF-D56D-50AE-84C0-3D6991A7361C}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "docks_zone"
+"origin" "2216 1456 14"
+"angles" "0 20 0"
+}
+// entity 643
+{
+guid "{CC1D5B0A-4AB1-5CC5-A2E1-603741C1A26E}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "lane_zone"
+"origin" "-1384 -2524 88.8"
+"angles" "0 268 0"
+}
+// entity 644
+{
+guid "{1E880CBE-E205-5139-9655-C8D2432AA51C}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "lane_zone"
+"origin" "-2036 -2368 30.8"
+"angles" "0 98 0"
+}
+// entity 645
+{
+guid "{3CD89848-FBD7-5D8F-BF8B-352E4FF008DB}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "lane_zone"
+"origin" "-1547 -2477 37.1"
+"angles" "0 1 0"
+}
+// entity 646
+{
+guid "{A5E45910-0DF5-5032-B0DE-9D3567DE3D6D}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "lane_zone"
+"origin" "-955 -1868 40.4"
+"angles" "0 258 0"
+}
+// entity 647
+{
+guid "{27ED5E39-6DEE-55F9-B23C-F102D58D5442}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "lane_zone"
+"origin" "-1446 -1881 42.4"
+"angles" "0 134 0"
+}
+// entity 648
+{
+guid "{2D2824DA-F69A-5E77-B5AF-7EC9B469E66F}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "lane_zone"
+"origin" "-2024 -2710 0"
+"angles" "0 179 0"
+}
+// entity 649
+{
+guid "{AA34B4AB-D9CE-5AE9-BC97-EFEBA1BA5915}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "lane_zone"
+"origin" "-1422 -2763 48"
+"angles" "0 162 0"
+}
+// entity 650
+{
+guid "{820B4D9B-7C1F-563F-818D-E00B6770F410}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "dump_zone"
+"origin" "161 -2839 130.6"
+"angles" "0 4 0"
+}
+// entity 651
+{
+guid "{D6B5FB2B-E714-5C80-8FB6-E43B32FEA160}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "dump_zone"
+"origin" "778 -2843 19"
+"angles" "0 131 0"
+}
+// entity 652
+{
+guid "{0F40D26C-D3F1-5732-B06B-DAA38D845153}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "dump_zone"
+"origin" "-572 -1872 34.3"
+"angles" "0 358 0"
+}
+// entity 653
+{
+guid "{268BC00F-3EE3-590B-BC6F-A4C470C228CF}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "dump_zone"
+"origin" "302 -1871 30.8"
+"angles" "0 294 0"
+}
+// entity 654
+{
+guid "{626ECC40-3628-5E10-A074-F2A72D8DA96E}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "dump_zone"
+"origin" "1005 -2286 34.3"
+"angles" "0 194 0"
+}
+// entity 655
+{
+guid "{B647DCA5-0DE9-5828-9730-71DBD8D83BC0}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "dump_zone"
+"origin" "-226 -1876 33.1"
+"angles" "0 210 0"
+}
+// entity 656
+{
+guid "{1324CD50-FBE7-5A49-8C5F-03E754F1A9CE}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "dump_zone"
+"origin" "93 -2660 0"
+"angles" "0 36 0"
+}
+// entity 657
+{
+guid "{2E0E3AB0-B975-5403-883C-FD8AFF4B2012}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "still_zone"
+"origin" "1873 -2481 40.8"
+"angles" "0 177 0"
+}
+// entity 658
+{
+guid "{5A9CA204-E851-5115-ACEF-0DA717FCCF80}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "still_zone"
+"origin" "1693 -2069 40.5"
+"angles" "0 226 0"
+}
+// entity 659
+{
+guid "{18B72089-DD2C-5A92-B815-ECA2D8D1745B}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "still_zone"
+"origin" "2046 -2087 48"
+"angles" "0 27 0"
+}
+// entity 660
+{
+guid "{7FA88A26-6E54-54B6-A324-9B69C8BE6CE7}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "still_zone"
+"origin" "1743 -2562 0"
+"angles" "0 137 0"
+}
+// entity 661
+{
+guid "{9E350599-4BE1-523E-9B28-E0610A57578C}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "still_zone"
+"origin" "1379 -2865 40.5"
+"angles" "0 359 0"
+}
+// entity 662
+{
+guid "{8B660DE9-E774-517F-ABA9-6FDD79114A7A}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "still_zone"
+"origin" "1237 -2394 0"
+"angles" "0 156 0"
+}
+// entity 663
+{
+guid "{42930A40-BC3D-5BB1-A648-E8B59B4978C7}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "camp_zone"
+"origin" "-2124 1657 30.8"
+"angles" "0 193 0"
+}
+// entity 664
+{
+guid "{3ADDAE4C-710F-549A-B6CA-838C63B63ADB}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "camp_zone"
+"origin" "-1720 1706 0"
+"angles" "0 126 0"
+}
+// entity 665
+{
+guid "{5D075F5F-BF75-5A31-90DE-27E1450BEFBD}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "camp_zone"
+"origin" "-1360 2454 0"
+"angles" "0 244 0"
+}
+// entity 666
+{
+guid "{629026CE-2EF3-589B-B65E-47834EA3DE06}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "camp_zone"
+"origin" "-1891 1773 0"
+"angles" "0 355 0"
+}
+// entity 667
+{
+guid "{68B40859-2EA6-5760-AE30-78CCD9098C35}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "camp_zone"
+"origin" "-1848 1910 0"
+"angles" "0 235 0"
+}
+// entity 668
+{
+guid "{285D7130-DA9B-5CC4-93FC-66E082122C11}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "camp_zone"
+"origin" "-2262 2400 0"
+"angles" "0 70 0"
+}
+// entity 669
+{
+guid "{CEE1EBF5-03F3-5648-B293-E2D6BB59BC57}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "camp_zone"
+"origin" "-2372 1808 0"
+"angles" "0 15 0"
+}
+// entity 670
+{
+guid "{41FB7D92-CC6E-5C07-8296-B5CAD1A6588A}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "start_zone"
+"origin" "-701.5 256.1 68"
+"angles" "0 271 0"
+}
+// entity 671
+{
+guid "{E18301ED-6A74-55A1-B8C1-EDFE92E3ED30}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "start_zone"
+"origin" "-1156.4 256.7 68"
+"angles" "0 269 0"
+}
+// entity 672
+{
+guid "{174D3A1F-46C3-59B0-900D-1956CA069D79}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "-337.4 -1087.8 68"
+"angles" "0 94 0"
+}
+// entity 673
+{
+guid "{BB5725F3-3C27-5786-BCA8-669547612556}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "office_zone"
+"origin" "-573.2 1023.2 68"
+"angles" "0 89 0"
+}
+// entity 674
+{
+guid "{27F30D9A-3E82-574F-9E3A-369370E77446}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "office_zone"
+"origin" "-545.3 1023.9 68"
+"angles" "0 89 0"
+}
+// entity 675
+{
+guid "{93C1735F-C90F-56E7-8AFB-3EA460E8F791}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "docks_zone"
+"origin" "729.1 1216.9 68"
+"angles" "0 265 0"
+}
+// entity 676
+{
+guid "{DDD01EB6-B460-5F37-800B-541D1668DA76}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "docks_zone"
+"origin" "759.4 1215.8 68"
+"angles" "0 275 0"
+}
+// entity 677
+{
+guid "{982140AB-4EA0-57DE-9A62-28EC97693EBB}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "552.3 -313.5 68"
+"angles" "0 266 0"
+}
+// entity 678
+{
+guid "{DAAF51EC-5A32-554E-97A0-38FC7EECF61E}"
+"classname" "script_struct"
+"targetname" "novel_spot"
+"script_noteworthy" "row_zone"
+"origin" "522.2 -825.1 68"
+"angles" "0 266 0"
+}
+// entity 679
+{
+guid "{25DA273F-045A-5F84-8D1D-A2FEE7638F5E}"
+"classname" "script_model"
+"targetname" "novel_bookcase"
+"model" "p7_bookcase_wood_3_shelves"
+"origin" "660 1101 48"
+"angles" "0 180 0"
+}
+// entity 680
+{
+guid "{F234C07C-E426-5A70-8576-0674A441C346}"
+"classname" "script_model"
+"targetname" "novel_bookcase"
+"model" "dea_novel_pile_1"
+"origin" "660 1107 96.4"
+"angles" "0 184 0"
+}
+// entity 681
+{
+guid "{641C9101-B2CD-58E5-8436-1D23698FEFED}"
+"classname" "script_struct"
+"targetname" "novel_prize"
+"origin" "673 1099 80"
+"angles" "0 180 0"
+}
+// entity 682
+{
+guid "{A2483C6A-B3CC-5F8A-B3E3-C12C0E909C2F}"
+"classname" "script_struct"
+"targetname" "novel_reach"
+"origin" "668 1146 48"
+"angles" "0 0 0"
+}
+// entity 683
+{
 guid "{09CF91CB-2D95-5D89-9C92-C1787BCAC974}"
 "classname" "script_struct"
 "targetname" "snack_machine"
 "origin" "-908 -2660 48"
 "angles" "0 0 0"
 }
-// entity 593
+// entity 684
 {
 guid "{8FD00DBC-BC12-50B2-8B2A-973D1D7582F7}"
 "classname" "script_struct"
@@ -23845,7 +24662,7 @@ guid "{8FD00DBC-BC12-50B2-8B2A-973D1D7582F7}"
 "origin" "-908 -2612 48"
 "angles" "0 0 0"
 }
-// entity 594
+// entity 685
 {
 guid "{7F0B5449-2436-5ADD-B867-038B40353CD4}"
 "classname" "script_struct"
@@ -23853,7 +24670,7 @@ guid "{7F0B5449-2436-5ADD-B867-038B40353CD4}"
 "origin" "300 -332 48"
 "angles" "0 0 0"
 }
-// entity 595
+// entity 686
 {
 guid "{62C63A6C-3BAA-5490-93B6-A5EB3CC1D36B}"
 "classname" "script_struct"
@@ -23861,7 +24678,7 @@ guid "{62C63A6C-3BAA-5490-93B6-A5EB3CC1D36B}"
 "origin" "580 1204 48"
 "angles" "0 0 0"
 }
-// entity 596
+// entity 687
 {
 guid "{FD469201-A9C2-53B1-81E5-021787645393}"
 "classname" "script_struct"
@@ -23869,7 +24686,7 @@ guid "{FD469201-A9C2-53B1-81E5-021787645393}"
 "origin" "-460 1400 0"
 "angles" "0 0 0"
 }
-// entity 597
+// entity 688
 {
 guid "{3F7F42A2-8131-526E-881D-D080208599A1}"
 "classname" "script_struct"
@@ -23878,7 +24695,7 @@ guid "{3F7F42A2-8131-526E-881D-D080208599A1}"
 "origin" "-1504 2224 1"
 "angles" "0 0 0"
 }
-// entity 598
+// entity 689
 {
 guid "{8B0D97AB-B263-5D18-B35E-C45877ECA675}"
 "classname" "script_struct"
@@ -23887,7 +24704,7 @@ guid "{8B0D97AB-B263-5D18-B35E-C45877ECA675}"
 "origin" "1232 -2720 1"
 "angles" "0 45 0"
 }
-// entity 599
+// entity 690
 {
 guid "{F175187F-18E9-5F11-B7C4-C315DFB05CB9}"
 "classname" "script_struct"
@@ -23895,7 +24712,7 @@ guid "{F175187F-18E9-5F11-B7C4-C315DFB05CB9}"
 "origin" "-768 2192 48"
 "angles" "0 0 0"
 }
-// entity 600
+// entity 691
 {
 guid "{704CA8F3-9A30-549F-B351-22C290DC4740}"
 "classname" "script_brushmodel"
@@ -23913,7 +24730,7 @@ guid "{704CA8F3-9A30-549F-B351-22C290DC4740}"
  ( -648 2240 320 ) ( -648 2144 320 ) ( -648 2144 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 601
+// entity 692
 {
 guid "{555E9136-6D56-5EA1-A2CB-2348F2FCE6DC}"
 "classname" "script_struct"
@@ -23921,7 +24738,7 @@ guid "{555E9136-6D56-5EA1-A2CB-2348F2FCE6DC}"
 "origin" "-504 2192 0"
 "angles" "0 0 0"
 }
-// entity 602
+// entity 693
 {
 guid "{9323ECD2-F9AA-564E-A326-F30A3225FC85}"
 "classname" "script_brushmodel"
@@ -23939,7 +24756,7 @@ guid "{9323ECD2-F9AA-564E-A326-F30A3225FC85}"
  ( -896 2240 320 ) ( -896 2144 320 ) ( -896 2144 48 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
-// entity 603
+// entity 694
 {
 guid "{6BFF87C3-1E0A-5F87-9011-757D95AB430B}"
 "classname" "script_struct"
@@ -23947,7 +24764,7 @@ guid "{6BFF87C3-1E0A-5F87-9011-757D95AB430B}"
 "origin" "-1032 2192 0"
 "angles" "0 0 0"
 }
-// entity 604
+// entity 695
 {
 guid "{BCD58249-D874-5FF2-BE9B-E429B008054A}"
 "classname" "misc_prefab"

@@ -108,7 +108,7 @@ def work(folder, repo):
     shapes, props = [], []
     for m in scene["models"]:
         data = np.fromfile(folder / m["bin"], np.float32).reshape(-1, 8)[:, :3]; hard = [p for p in m["parts"] if p["kind"] < 2] or m["parts"]; data = np.concatenate([data[p["at"]:p["at"] + p["n"]] for p in hard])  # a bottle is see-through all over
-        tris, spots = data.reshape(-1, 3, 3).astype(float), np.unique(data.round(1), axis=0); shapes.append(dict(name=Path(m["bin"]).stem, tree=tree(tris), spots=spots, some=np.concatenate([spots[rng.choice(len(spots), min(len(spots), 120), replace=False)], dots(tris, 220)])))
+        more = 8 if "light_string" in m["bin"] else 1; tris, spots = data.reshape(-1, 3, 3).astype(float), np.unique(data.round(1), axis=0); shapes.append(dict(name=Path(m["bin"]).stem, tree=tree(tris), spots=spots, some=np.concatenate([spots[rng.choice(len(spots), min(len(spots), 120 * more), replace=False)], dots(tris, 220 * more)])))
         for i in m["inst"]: props.append((len(shapes) - 1, np.array(i[:9]).reshape(3, 3).T, np.array(i[9:])))
     N = len(props); low, high, held, gap, over, feet = np.zeros((N, 3)), np.zeros((N, 3)), np.zeros(N, bool), np.full(N, 999.0), np.zeros(N), [None] * N
     for a, (k, R, at) in enumerate(props):
