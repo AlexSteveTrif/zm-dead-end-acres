@@ -292,6 +292,10 @@ PROPS = [
     Box("Dresser, start trailer", -624, 136, -560, 160, 40, "dresser"),
     Box("Bed, start trailer", -320, 136, -264, 224, 48, "bed"),
     Box("Sofa, Julian's addition", -1200, 272, -1104, 312, 36, "sofa"),
+    # Low tables in front of the couches, for movies and novels. Each box goes up to the couch, and leaves 96 or more to run past
+    Box("Coffee table, start trailer", -744, 248, -672, 272, 20, "coffee"), Box("Coffee table, Julian's addition", -1184, 248, -1120, 272, 20, "coffee"), Box("TV table, Julian's addition", -1168, -32, -1104, -8, 20, "coffee"),
+    Box("Coffee table, studio", -368, -1104, -312, -1080, 20, "coffee"), Box("Coffee table, salon", -600, 1008, -536, 1032, 20, "coffee"), Box("Coffee table, Marguerite's", 720, 1208, 768, 1232, 20, "coffee"),
+    Box("Coffee table, Tyrone's", 512, -320, 584, -304, 20, "coffee"), Box("Coffee table, Phil's", 512, -832, 584, -816, 20, "coffee"),
     Box("Bookcase, Julian's addition", -1208, 104, -1184, 144, 48, "bookcase"),
     Box("Television, Julian's addition", -1176, -56, -1096, -32, 60, "television"),
     Box("Speakers, studio", -1016, -1016, -984, -968, 64, "speakers"),

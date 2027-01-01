@@ -2,7 +2,7 @@
 
 Every session loads this page first. Keep it true and under 60 lines. What was done, and why, goes in `docs/LOG.md`.
 
-**Last changed:** 31 December 2026, 6:55 PM
+**Last changed:** 31 December 2026, 7:25 PM
 
 ## In my game
 
@@ -28,7 +28,7 @@ Nobody has tried these in the game yet:
 
 ## Made, but not in my game yet
 
-Nothing. Everything that's made is in 0.9.
+**Version 0.9.1:** eight coffee tables in the trailers, and every movie and novel off the floor. All checks passed. **No builds for now:** I said so on 31 December, because I have other things in the works. Make changes, check and commit them, and wait until I ask for a build. This one needs a full build. What to test: does anybody get stuck on a table, and is there still room to run past?
 
 ## Next
 
@@ -36,7 +36,7 @@ Nothing. Everything that's made is in 0.9.
 2. **What I think of 0.6 and 0.7.** After that, a build with Light on Medium, more inside the trailers, and maybe the cats.
 3. Then the later phases in `docs/PLAN.md`: a bigger quest, sound, and an online test. Ask me before starting one.
 
-Ideas in `docs/IDEAS.txt` wait until I say so. The hash driveway is the first.
+Ideas in `docs/IDEAS.txt` wait until I say so. The newest is the hidden Ray Gun quest: its concept is in there, and waits for my OK.
 
 Waiting for my answer:
 

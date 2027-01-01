@@ -554,6 +554,14 @@ Trailer floors and Julian's deck are 48 above the ground. That's six steps, each
 | Dresser, start trailer | -624, -560 | 136, 160 | 64 x 24 | 40 |
 | Bed, start trailer | -320, -264 | 136, 224 | 56 x 88 | 48 |
 | Sofa, Julian's addition | -1200, -1104 | 272, 312 | 96 x 40 | 36 |
+| Coffee table, start trailer | -744, -672 | 248, 272 | 72 x 24 | 20 |
+| Coffee table, Julian's addition | -1184, -1120 | 248, 272 | 64 x 24 | 20 |
+| TV table, Julian's addition | -1168, -1104 | -32, -8 | 64 x 24 | 20 |
+| Coffee table, studio | -368, -312 | -1104, -1080 | 56 x 24 | 20 |
+| Coffee table, salon | -600, -536 | 1008, 1032 | 64 x 24 | 20 |
+| Coffee table, Marguerite's | 720, 768 | 1208, 1232 | 48 x 24 | 20 |
+| Coffee table, Tyrone's | 512, 584 | -320, -304 | 72 x 16 | 20 |
+| Coffee table, Phil's | 512, 584 | -832, -816 | 72 x 16 | 20 |
 | Bookcase, Julian's addition | -1208, -1184 | 104, 144 | 24 x 40 | 48 |
 | Television, Julian's addition | -1176, -1096 | -56, -32 | 80 x 24 | 60 |
 | Speakers, studio | -1016, -984 | -1016, -968 | 32 x 48 | 64 |

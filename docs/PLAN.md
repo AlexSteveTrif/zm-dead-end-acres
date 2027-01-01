@@ -216,6 +216,7 @@ My ideas while we talked about the store. **All of it is built and has passed it
 | [x] | Funny, raunchy AI covers for the 18 bootleg movies, made with my Higgsfield | 12 kept the titles they had, and the six that only had marker on them became new movies. Crude jokes, but nothing naked. 9 credits |
 | [x] | Scatter the movies around the trailers too, in a case of our own that costs nothing | Our own case in `tools/models.py`: one for each movie, a back cover, an open one with its disc, and three piles. `tools/library.py` says where they lie |
 | [x] | About 20 thick novels: corny romances with a windswept man on the cover, and a parody of the Hunger Games | Ten romances by Desiree Thunderbutt, two books of The Hangry Trials, and eight other parodies. Paperbacks with a curled corner, hardcovers with a round spine, piles and rows. The man is invented. 10 credits |
+| [x] | No movies and books on the ground. Put them on coffee tables, in front of the couch or the TV | Eight low tables of our own, one at every couch and one at the TV in Julian's addition. They're narrow, so there's still 96 or more to run past. What lay in the office, the laundromat and High Rent went on the filing cabinets, a blanket and the good chair. Made and checked, but not built yet |
 
 ## Later phases
 

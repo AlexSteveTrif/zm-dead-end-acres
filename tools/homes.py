@@ -5,6 +5,7 @@ Furniture sits in invisible blocks from tools/layout.py. Everything else here ha
 from math import cos, hypot, pi, radians, sin
 
 import layout as L
+import library
 import sound
 from looks import (BLACK, CONCRETE, DARK, DARK_WOOD, GREY, HUBCAPS, OLD_PLANKS, PLANKS, PLYWOOD, RUST, RUSTY, WHITE, Local, Wall, on_ellipse, own)
 from places import BRASS, STEEL, bunting, lamp, string_lights, wire
@@ -383,7 +384,36 @@ def paintshelf(s, b):
         s.tube(x, b.y1 + 11, z + up, z + up + 9, 4.4, (STEEL, own("paint_cream"), own("paint_teal"), own("paint_orange"))[k % 4], 12, True)
 
 
-KINDS = {"readingnook": readingnook, "paintshelf": paintshelf, "washers": washers, "dryers": dryers, "vending": vending, "television": television}
+def coffee(s, b):
+    """A low table, as far from the couch as its box goes. Nobody here bought one in a shop, except the people who keep things tidy."""
+    p = Local(s, b, L.floor_at(b.x1 + 4, b.y1 + 4))
+    n, top, name = p.long, b.height, b.name.split(", ")[1]
+    c0, c1 = (y - b.y1 for y in library.table(b)[1:])
+    deep = c1 - c0
+    box = lambda a, e, c, d, z0, z1, paint: p.box(a, e, c, d, z0, z1, paint, False)
+    if name in ("Tyrone's", "Marguerite's", "salon"):  # a real one, with a shelf under it
+        box(0, n, c0, c1, top - 1.8, top, DARK_WOOD)
+        box(2, n - 2, c0 + 1, c1 - 1, top - 5, top - 1.8, DARK_WOOD)
+        box(2, n - 2, c0 + 1, c1 - 1, 5, 6.2, DARK_WOOD)
+        for a in (1, n - 4):
+            for c in (c0 + .6, c1 - 3.6):
+                box(a, a + 3, c, c + 3, 0, top - 1.8, DARK_WOOD)
+    elif b.name == "Coffee table, Julian's addition" or name == "Phil's":  # boards on milk crates
+        size = min(1, (deep - .6) / 16)
+        for k, a in enumerate((11, n - 11)):
+            s.prop("crate_milk_plastic_" + ("red", "green")[k], *p.at(a, (c0 + c1) / 2), p.base, 4 - 7 * k, size)
+            box(a - 5, a + 5, c0 + 1, c1 - 1, 13 * size, top - 1.6, PLANKS)  # a few blocks to make up the height
+        for k in range(3):
+            step = deep / 3
+            box(.8 * (k % 2), n - .6 * k, c0 + step * k + .1, c0 + step * (k + 1) - .1, top - 1.6, top, OLD_PLANKS)
+    else:  # somebody's door, on cinder blocks
+        for a in (6, n - 14):
+            for k in range(2):
+                box(a + .8 * k, a + 8 + .8 * k, c0 + 1, c1 - 1, 9.1 * k, 9.1 * (k + 1), "t7_concrete_bare_weathered_01")
+        box(0, n, c0, c1, 18.2, top, own("boards_teal" if "TV" in b.name else "boards_yellow"))
+
+
+KINDS = {"coffee": coffee, "readingnook": readingnook, "paintshelf": paintshelf, "washers": washers, "dryers": dryers, "vending": vending, "television": television}
 
 
 def extras(s):

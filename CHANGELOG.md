@@ -6,6 +6,18 @@ What's new in each version of Sunnyvale, newest first.
 - **0.5.1:** a third number means fixes only.
 - **1.0:** will be the first version on the Steam Workshop.
 
+## 0.9.1: Off the floor
+
+*Being made*
+
+**New**
+
+- Coffee tables in front of the couches, and one in front of Julian's second TV. Some are somebody's old door on cinder blocks, some are boards on milk crates, and the tidy people have a real one.
+
+**Fixed**
+
+- No more movies and novels underfoot. They're on the tables, couches, beds and shelves now.
+
 ## 0.9: Now showing
 
 *31 December 2026, 6:48 PM*
