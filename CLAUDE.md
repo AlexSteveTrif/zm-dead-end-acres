@@ -51,6 +51,7 @@ Long conversations fill up, get slow and lose details, so I work in short ones. 
 | `tools/yards.py`, `tools/clutter.py` | What fills the yards along every wall and fence, the things to run round in the open, and the small litter everywhere. Used by `tools/looks.py` | Yes |
 | `tools/models.py`, `tools/paint.html` | Our own 3D models, such as the cars, and the paint and signs that go on them. All original designs | Yes |
 | `tools/free_models.py` | Gets a few free models from Poly Haven and has Blender make them light enough for the game. `to-game` runs it. What it downloads and makes is in `free-models/`, which isn't on GitHub. It also reads our own Higgsfield models in `free-models/higgsfield/`, which can't be downloaded again | Yes |
+| `tools/mend.py` | Repairs a Higgsfield model before `tools/free_models.py` uses it: surfaces that came inside out, torn edges, and cloth with only one side. Runs in Blender, by hand, once for each new model | Yes |
 | `tools/sound.py` | Our own sounds, made from scratch with sums, such as the hum of the air conditioner on the Ice Box. `to-game` puts them in the Mod Tools | Yes |
 | `tools/effects.py` | Our own effects: the lander's brown flames, its splatter and its fumes | Yes |
 | `tools/art.py` | Turns those three into files the Mod Tools can read. `sync.ps1 to-game` runs it. Nothing it makes goes on GitHub | Yes |
@@ -86,7 +87,7 @@ Run as: `powershell -ExecutionPolicy Bypass -File sync.ps1 <action>`
 | `share` | Puts a zip of the version in my game in the Google Drive folder I share with my friend, replacing the last one. `built-to-game` does this by itself. The folder's path is in `share-path.txt`, which stays off GitHub |
 | `release` | After pushing a version that's in my game. Gives it its own entry on the GitHub Releases page |
 
-**After every build that finishes without errors, save it and copy it to my game, without asking.** `build` saves it in `H:\Sunnyvale builds`, in a folder named by version, date and time. Then run `built-to-game`. If the game is open, tell me to close it and copy it once it's closed. Never delete a saved version unless I ask. They stay out of this folder because OneDrive would upload 2 GB for each one.
+**After every build that finishes without errors, save it and copy it to my game, without asking.** `build` saves it in `H:\Sunnyvale builds`, in a folder named by version, date and time. Then run `built-to-game`. If the game is open, tell me to close it and copy it once it's closed. Never delete a saved version unless I ask. They stay out of this folder because each one is 2 GB.
 
 Scripts are edited here, never in the game folder: `to-game` overwrites the game's copy.
 The .map is edited in Radiant: always run `from-game` before touching it here.
