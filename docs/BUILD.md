@@ -244,7 +244,7 @@ The park is generated. `blocks.map` and `looks.map` in `map/prefabs/` are writte
 | The big set pieces and the junk in the yards | `tools/places.py`, `tools/setpieces.py`, `tools/grounds.py`, `tools/homes.py`, `tools/catnap.py`, `tools/yards.py` and `tools/clutter.py` |
 | Our own 3D models, the paint and signs, and the lander's flames | `tools/models.py`, `tools/paint.html` and `tools/effects.py` |
 | The free models: which ones, their size and how light they are | `tools/free_models.py`. Run `py tools/free_models.py again` after a change |
-| Where the movies and novels lie, and the hiding places of the secret quest | `tools/library.py`. To see a book in every hiding place: `NOVELS=1 py tools/greybox.py`, and run it again without `NOVELS=1` afterwards |
+| Where the movies and novels lie, and the hiding places of the secret quest | `tools/library.py`. To see a book in every hiding place: `NOVELS=1 py tools/greybox.py`, and run it again without `NOVELS=1` afterwards. `py tools/preview/hiding.py` checks them all, and `find` after it looks for new ones |
 | The secret quest itself, and what the Ray Gun costs | `usermap/scripts/zm/dea_novels.gsc` |
 | A Higgsfield model with holes in it | `tools/mend.py`. Its first lines say how to run it |
 | How the game behaves | The scripts in `usermap/scripts/zm/` |

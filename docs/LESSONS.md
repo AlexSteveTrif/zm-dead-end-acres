@@ -24,6 +24,7 @@ Add a line when something breaks, or when the game turns out to work differently
 - **Animals from Higgsfield** work well with its cheapest engine, `hyper3d_rodin_v2_5_fast_image_to_3d`: 3 credits, with tier `Gen-2.5-Low`, PBR and 10K Triangle. Give it two pictures at 1 credit each, one from the front corner and one made from it from the back. It gives whole bodies without tears, but paints no hairs, so they look like china until `tools/fur.py` has been over them. Take the pictures from the animal's own height: from above, a curled-up cat came out as a ball on its edge.
 - **Pictures from Higgsfield,** such as covers and posters: ask for one flat picture with the exact words in quotes and nothing else written on it. All 38 came back spelled right, at half a credit each. Put them in a folder in `free-models/higgsfield`, numbered, and name that folder in `COVERS` in `tools/models.py`. `tools/paint.html` then puts them together on one big picture, which costs the game less than many small ones. They aren't on GitHub.
 - **Sounds** that never stop are loopers: a `script_struct` with `script_label` "looper". The sound itself needs a line in `dea_aliases.csv`, and that list has to be in the map's `.szc` file. `tools/sound.py` does all of it. The list needs every column, also the empty ones: with one missing, the game turns the whole list away and the build still says done. Look for `ERROR` in `build.log`.
+- **Things a script moves,** such as Marguerite's bookcase, are a `script_model` that `tools/greybox.py` makes. The invisible wall round it stays where it is, so its box in the layout also covers the place it moves to.
 - **Effects** (`.efx`) are plain text. Z is up. Glowing pictures can't look brown. The ones with `lit` in their name can.
 - **Videos** on a screen: the texture `dea_tv_screen` shows whatever `VideoStart` plays, one video at a time in the whole map. The file isn't packed in the map. It goes in `zone/video` beside it, as an .mkv with H.264, 30 pictures a second and no sound, made like the game's own, because others are known to crash it. `tools/video.py` does all of that. Not tried in the game yet.
 - **Model walls.** Our own models are only visible from the outside of each face. A tub or a boat needs faces on the inside too.
@@ -46,9 +47,11 @@ Add a line when something breaks, or when the game turns out to work differently
 - Link always ends with a complaint about spaces in the folder's name. It's harmless. What counts is that it says `done`.
 - After a build, `usermaps/zm_dead_end_acres/zone_source/all/assetlist/zm_dead_end_acres.csv` in the Mod Tools folder lists everything that was packed. Use it to check that something new is really in there.
 - Pushing needs `git -c http.postBuffer=209715200 push origin main`, because the map files are big.
-- Other sessions work in this folder at the same time. If `git status` shows changes that aren't yours, find out who made them with `ListAgents`, agree on who edits what and who builds, and commit your own files by name. A git worktree in the temporary folder keeps half-finished work apart.
+- Other sessions work in this folder at the same time. If `git status` shows changes that aren't yours, find out who made them with `ListAgents`, agree on who edits what and who builds with `SendMessage`, and commit your own files by name. In files you share, change single lines. Whoever commits last runs `py tools/greybox.py` again, because the maps come from everybody's files. A git worktree in the temporary folder keeps half-finished work apart.
 - Other sessions push from this folder too. Before you amend a commit, run `git fetch` and check that it isn't on GitHub yet. One already was, so the next one went up unfinished.
 - Changes to `sync.ps1` get tried in a pretend game folder first, with `tools/test/versions.ps1`. That found two builds in the same minute being mixed up.
+- Secrets only get a hint in `CHANGELOG.md`, because it becomes the public release page, and my friend reads it.
+- `py tools/layout.py` can mark `docs/LAYOUT.md` and the map picture as changed when only their line endings are. If `git diff` shows nothing, put them back with `git checkout`.
 - The README and `docs/BUILD.md` also get changed from other sessions. Run `git fetch` and read them again before editing.
 
 ## Checking
@@ -62,6 +65,7 @@ Add a line when something breaks, or when the game turns out to work differently
 - **New zombie windows move the whole park,** because every part of the looks keeps clear of them and that uses up the shared shuffle. Spots in the ground move nothing.
 - **`floating.py` measures at random points,** so something that only just touches can fail once and pass the next time. Run it again before looking for a cause.
 - **When something players use gets moved, check how it's used, not only how it looks.** The gates broke because their buttons were moved to look tidier. `tools/preview/changes.py` shows that nothing else moved along with it.
+- **Furniture puts things out of reach.** Everything indoors stands in an invisible box up to the ceiling, and you can use something from about 52 away. A table in front of a couch put the couch too far. `tools/preview/hiding.py` checks the novels of the secret quest: run it after moving anything near one.
 - **None of the checks can see the game.** Say so, and say exactly what to test and what I should see.
 - **Save after every change,** by adding it to the objective's own commit (`git commit --amend`) until that's on GitHub. Splitting a pile of changes into commits afterwards once cut a function in half.
 

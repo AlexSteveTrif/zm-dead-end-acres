@@ -9,6 +9,23 @@ Everything done on the map so far, newest first. Sessions add an entry at the to
 
 **An entry has:** what I asked for, what changed, which build it went into, and what's left over. Keep it under 25 lines.
 
+## 31 December 2026: bootleg movies, novels, coffee tables and a secret
+
+**I asked for:** to check that everything still works after I moved the project out of OneDrive. Then funny covers for the 18 bootleg movies, movies and thick novels in the trailers, coffee tables to put them on, and a hidden quest for the Ray Gun.
+
+**What changed**
+
+- **The move:** everything came along, and nothing points to OneDrive anymore. `tools/mend.py` was only in a temporary folder and is in the project now.
+- **38 covers from Higgsfield,** 18 movies and 20 novels, for 19 credits. All of them were spelled right the first time. It was the first time a picture I asked for ended up on something in the game.
+- **Our own movie cases and thick books** in `tools/models.py`, made for free. `tools/library.py` says where they lie.
+- **Eight coffee tables.** They're narrow, because 96 has to stay free between a couch and a TV.
+- **The secret quest,** in `dea_novels.gsc`: 87 hiding places, 20 in use each game. I first wanted no clues at all. Then I asked for the green glow and a count, and nothing more than that.
+- **`tools/preview/hiding.py`** checks that every book can be reached and seen, and finds new places. `floating.py` no longer raises false alarms about light strings.
+
+**Build:** 0.9, with the covers, the movies and the novels. It's in my game and in my friend's folder. The tables and the quest are for 0.9.1, which isn't built, because I asked for no more builds for now.
+
+**Left over:** nobody has tried 0.9 yet, and the quest script has never run. The top shelf in the store looked a bit pale in the pictures. The barrel grill has a gap low on its back. Three other sessions worked on the map at the same time: the TV in Julian's, the cats, and a Pack-a-Punch that moves every round. All of it is in 0.9.1.
+
 ## 30 December 2026, afternoon: a prompt for a friend's own map
 
 **I asked for:** a prompt for a friend who uses Gemini, so he can make his own castle map with my way of working. Then small steps, because it's his first time, and the same GitHub setup as mine.
